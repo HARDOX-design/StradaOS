@@ -1,0 +1,118 @@
+name: Limpiar ramas viejas
+# Borra de una vez las ramas de capturas y de trabajo que ya cumplieron su función (28 nov. 2026, 87 ramas).
+# El código de cada versión sigue en main y en sus etiquetas v2.x; las imágenes de la página y de las
+# promociones están en main (site/img y docs/promo). Se quedan: main, licencias, wip-2.40, bloque26-capturas
+# y regresion-capturas-wip-2.40. Solo corre a mano y pidiendo que escribas BORRAR.
+on:
+  workflow_dispatch:
+    inputs:
+      confirmar:
+        description: 'Escribe BORRAR para confirmar'
+        required: true
+permissions:
+  contents: write
+jobs:
+  limpiar:
+    runs-on: ubuntu-latest
+    if: ${{ inputs.confirmar == 'BORRAR' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Borrar ramas
+        env:
+          RAMAS: |
+            ajustes-emulador
+            analisis-hcn5
+            bloque11-capturas
+            bloque13-capturas
+            bloque14-capturas
+            bloque15-capturas
+            bloque16-capturas
+            bloque17-capturas
+            bloque20-capturas
+            bloque21-capturas
+            bloque25-capturas
+            bloque5-capturas
+            bloque6-capturas
+            bloque7-capturas
+            bloque8-capturas
+            bloque9-capturas
+            capturas
+            capturas-promo
+            capturas-promo-224
+            capturas-promo-224-v
+            capturas-promo-239
+            capturas-promo-239b
+            capturas-promo-v
+            capturas-proyecto
+            capturas-sorteo
+            capturas-web
+            capturas-web-cards
+            capturas-web-cockpit
+            diag26-capturas
+            hcn-capturas
+            hu-capturas
+            lic-capturas
+            mapa-emulador-16
+            mapa-emulador-30
+            mapa-pruebas
+            nav35-capturas
+            obd-capturas
+            obdvel-capturas
+            pl-capturas
+            pr42-capturas
+            pr43-capturas
+            promo-2.39
+            pruebas
+            regresion-capturas
+            regresion-capturas-wip-2.30
+            regresion-capturas-wip-2.31
+            regresion-capturas-wip-2.32
+            regresion-capturas-wip-2.33
+            regresion-capturas-wip-2.34
+            regresion-capturas-wip-2.35
+            regresion-capturas-wip-2.36
+            regresion-capturas-wip-2.37
+            regresion-capturas-wip-2.38
+            regresion-capturas-wip-2.39
+            regresion-capturas-wip-regresion-check
+            regresion-capturas-wip-regresion-main
+            revision-pr31
+            revision-pr35
+            revision-pr42
+            revision-pr43
+            wip-2.21
+            wip-2.21.1
+            wip-2.21.2
+            wip-2.22
+            wip-2.23
+            wip-2.24
+            wip-2.24.1
+            wip-2.24.2
+            wip-2.25
+            wip-2.25.2
+            wip-2.26
+            wip-2.27
+            wip-2.28
+            wip-2.28.1
+            wip-2.29
+            wip-2.30
+            wip-2.31
+            wip-2.32
+            wip-2.33
+            wip-2.34
+            wip-2.35
+            wip-2.36
+            wip-2.37
+            wip-2.38
+            wip-2.39
+            wip-regresion-check
+            wip-regresion-main
+        run: |
+          n=0
+          for r in $RAMAS; do
+            case "$r" in main|licencias|wip-2.40|bloque26-capturas|regresion-capturas-wip-2.40) echo "se queda: $r"; continue;; esac
+            if git push origin --delete "$r" 2>/dev/null; then echo "borrada: $r"; n=$((n+1)); else echo "no estaba: $r"; fi
+          done
+          echo "Ramas borradas: $n"
