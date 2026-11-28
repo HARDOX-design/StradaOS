@@ -97,7 +97,7 @@ Sin cuentas, anuncios ni analíticas. Tu ubicación se usa solo en el equipo. De
 
 ## ☕ Apoya el proyecto
 
-StradaOS es y seguirá siendo gratis. Si te sirvió, dale una ⭐ a este repositorio o invítame un café en **[ko-fi.com/stradaos](https://ko-fi.com/stradaos)**. Reportes, ideas y traducciones son bienvenidos: lee [CONTRIBUTING.md](CONTRIBUTING.md).
+StradaOS es y seguirá siendo gratis. Si te sirvió, dale una ⭐ a este repositorio o apóyalo en **[ko-fi.com/stradaos](https://ko-fi.com/stradaos)** (tarjeta o PayPal, sin cuenta) o como patrocinador en **[GitHub Sponsors](https://github.com/sponsors/lordnordic-debug)**. Reportes, ideas y traducciones son bienvenidos: lee [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### 👥 Contribuidores
 
