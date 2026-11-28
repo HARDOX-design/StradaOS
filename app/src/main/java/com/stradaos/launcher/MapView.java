@@ -34,7 +34,7 @@ public class MapView extends View {
         road.setStyle(Paint.Style.STROKE);
         road.setStrokeCap(Paint.Cap.ROUND);
         road.setStrokeJoin(Paint.Join.ROUND);
-        road.setColor(Main.LIGHT ? 0xFFD3D8E0 : 0xFF2B2F38);
+        road.setColor(Main.MAP_LIGHT ? 0xFFD3D8E0 : 0xFF2B2F38);
         route.setStyle(Paint.Style.STROKE);
         route.setStrokeCap(Paint.Cap.ROUND);
         route.setStrokeJoin(Paint.Join.ROUND);
@@ -48,7 +48,7 @@ public class MapView extends View {
         clip.addRoundRect(new RectF(0, 0, w, h), radius, radius, Path.Direction.CW);
         cv.save();
         cv.clipPath(clip);
-        cv.drawColor(Main.LIGHT ? 0xFFEDF0F4 : 0xFF1A1D23);
+        cv.drawColor(Main.MAP_LIGHT ? 0xFFEDF0F4 : 0xFF1A1D23);
         for (float[] r : ROADS) {
             road.setStrokeWidth(r[4] * s);
             cv.drawLine(r[0] * w, r[1] * h, r[2] * w, r[3] * h, road);

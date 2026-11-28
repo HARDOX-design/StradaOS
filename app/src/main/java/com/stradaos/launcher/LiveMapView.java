@@ -190,9 +190,12 @@ public class LiveMapView extends View {
     // Tema Faro (2.25): dónde va la atribución de OSM (px; alineada a la izquierda), si no se navega.
     private float attrX = -1, attrY = -1;
     private boolean attrCenter;
-    void setAttribution(float x, float y) { attrX = x; attrY = y; attrCenter = false; invalidate(); }
+    void setAttribution(float x, float y) { attrX = x; attrY = y; attrCenter = false; attrMaxW = 0; invalidate(); }
     /** Sport Cockpit: la atribución centrada en x (dentro del círculo o de la píldora). */
-    void setAttributionCentered(float x, float y) { attrX = x; attrY = y; attrCenter = true; invalidate(); }
+    void setAttributionCentered(float x, float y) { setAttributionCentered(x, y, 0); }
+    /** Igual, pero sin pasar de maxW px: se achica o va en dos líneas (el círculo de Sport Cockpit, con el mapa sin conexión). */
+    void setAttributionCentered(float x, float y, float maxW) { attrX = x; attrY = y; attrCenter = true; attrMaxW = maxW; invalidate(); }
+    private float attrMaxW;
 
     // Sport Cockpit (2.40): el mapa llena la píldora, pero en «Cabina» solo se ve por un hueco redondo. El carro se
     // centra en ese hueco (focus, en px); el hueco crece hasta la píldora y el centro lo sigue cuadro a cuadro.
@@ -264,9 +267,9 @@ public class LiveMapView extends View {
         deleteOld(new File(c.getCacheDir(), "tiles"));
         deleteOld(new File(c.getCacheDir(), "tiles_v2"));
         bright = c.getSharedPreferences("launcher", 0).getInt("map_bright", 1);
-        grid.setColor(Main.LIGHT ? 0xFFD5D9E0 : 0xFF22252C);
+        grid.setColor(Main.MAP_LIGHT ? 0xFFD5D9E0 : 0xFF22252C);
         grid.setStrokeWidth(Math.max(1, s));
-        text.setColor(Main.LIGHT ? 0x99000000 : 0x99FFFFFF);
+        text.setColor(Main.MAP_LIGHT ? 0x99000000 : 0x99FFFFFF);
         text.setTextSize(10 * s);
         corner.setColor(Main.BG);
         routeOut.setStyle(Paint.Style.STROKE);
@@ -327,12 +330,12 @@ public class LiveMapView extends View {
     float leftInset() { return leftInset; }
 
     private File tileFile(int pv, int layer, int z, int x, int y) {
-        return new File(dir, pv + "_" + layer + "_" + z + "_" + x + "_" + y + (Main.LIGHT && pv == 5 ? "L" : "") + ".png");
+        return new File(dir, pv + "_" + layer + "_" + z + "_" + x + "_" + y + (Main.MAP_LIGHT && pv == 5 ? "L" : "") + ".png");
     }
 
     /** Clave de una tesela: capa, estilo (claro/oscuro y brillo), fuente, zoom, x, y. */
     private long key(int layer, int pv, int z, int x, int y) {
-        int style = (Main.LIGHT ? 4 : 0) | (bright & 3);
+        int style = (Main.MAP_LIGHT ? 4 : 0) | (bright & 3);
         return ((long) layer << 61) | ((long) style << 58) | ((long) pv << 55) | ((long) z << 48) | ((long) x << 24) | (long) y;
     }
 
@@ -877,8 +880,8 @@ public class LiveMapView extends View {
             float bx = row ? x0 - side * i * (b + gap) : x0, by = row ? y0 : y0 + i * (b + gap);
             if (side > 0) btn[i].set(bx - b, by, bx, by + b); else btn[i].set(bx, by, bx + b, by + b);
         }
-        btnBg.setColor(Main.LIGHT ? 0xF2FFFFFF : 0xEB1C1E23);
-        int fg = Main.LIGHT ? 0xFF1A1D24 : 0xFFFFFFFF;
+        btnBg.setColor(Main.MAP_LIGHT ? 0xF2FFFFFF : 0xEB1C1E23);
+        int fg = Main.MAP_LIGHT ? 0xFF1A1D24 : 0xFFFFFFFF;
         btnFg.setStrokeWidth(2.4f * s);
         btnFg.setStrokeCap(Paint.Cap.ROUND);
         for (int i = 0; i < 3; i++) {
@@ -911,7 +914,7 @@ public class LiveMapView extends View {
         float w = getWidth(), h = getHeight();
         boolean bd = syncBackdrop();
         if (bd) c.drawRect(0, 0, w, h, back);
-        else c.drawColor(Main.LIGHT ? 0xFFE8EBF0 : 0xFF15171C);
+        else c.drawColor(Main.MAP_LIGHT ? 0xFFE8EBF0 : 0xFF15171C);
         long now = SystemClock.uptimeMillis();
         boolean moving = step(now);
         final boolean ex = exploring;
@@ -1044,7 +1047,8 @@ public class LiveMapView extends View {
                 ax = Math.max(12 * s, w - fadeLen * 0.72f - text.measureText(attr));
                 if (Nav.active == null) ay = 13 * s;
             }
-            c.drawText(attr, ax, ay, text);
+            if (attrCenter && attrMaxW > 0 && attrY >= 0 && text.measureText(attr) > attrMaxW) drawAttrFit(c, attr, ay);
+            else c.drawText(attr, ax, ay, text);
         }
         if (bd) c.drawPath(corners, back);
         else {
@@ -1053,6 +1057,29 @@ public class LiveMapView extends View {
         }
         drawButtons(c, w, h);
         if (moving || zooming || fading || backing || (carLow && !ex && lowMoving)) postInvalidateDelayed(FRAME_MS);
+    }
+
+    /**
+     * Atribución centrada que no cabe en attrMaxW (2.41, Sport Cockpit con «© colaboradores de OpenStreetMap ·
+     * mapsforge»): se achica hasta un 62 %; si aun así no cabe y tiene « · », va en dos líneas (la primera más
+     * arriba, donde el círculo es más ancho). El tamaño de la letra se devuelve al terminar.
+     */
+    private void drawAttrFit(Canvas c, String attr, float ay) {
+        float ts0 = text.getTextSize(), tw = text.measureText(attr);
+        try {
+            int cut = attr.indexOf(" · ");
+            if (attrMaxW / tw < 0.8f && cut > 0) {
+                String a1 = attr.substring(0, cut), a2 = attr.substring(cut + 3);
+                float k = Math.max(0.62f, Math.min(1f, attrMaxW / Math.max(text.measureText(a1), text.measureText(a2))));
+                text.setTextSize(ts0 * k);
+                float lh = ts0 * k * 1.15f;
+                c.drawText(a1, attrX - text.measureText(a1) / 2f, ay - lh, text);
+                c.drawText(a2, attrX - text.measureText(a2) / 2f, ay, text);
+            } else {
+                text.setTextSize(ts0 * Math.max(0.62f, attrMaxW / tw));
+                c.drawText(attr, attrX - text.measureText(attr) / 2f, ay, text);
+            }
+        } finally { text.setTextSize(ts0); }
     }
 
     private final Rect src = new Rect(), sub = new Rect();
@@ -1220,7 +1247,7 @@ public class LiveMapView extends View {
     private void drawRoute(Canvas c, double fx, double fy, float cx, float cy, float ts, int n) {
         java.util.List<Nav.Route> alts = Nav.altRoutes;
         if (alts != null && alts.size() > 1) {
-            routeBack.setColor(Main.LIGHT ? 0x554A5568 : 0x779AA2B1);
+            routeBack.setColor(Main.MAP_LIGHT ? 0x554A5568 : 0x779AA2B1);
             for (int ai = 0; ai < alts.size(); ai++) {
                 Nav.Route ar = alts.get(ai);
                 if (ar == null || ar == Nav.active || ar.pts == null || ar.pts.length < 4) continue;
@@ -1255,7 +1282,7 @@ public class LiveMapView extends View {
             routePath.reset();
             routePath.moveTo(carX, carY);
             routePath.lineTo(startX, startY);
-            routeBack.setColor(Main.LIGHT ? 0xAA000000 : 0xCCFFFFFF);
+            routeBack.setColor(Main.MAP_LIGHT ? 0xAA000000 : 0xCCFFFFFF);
             c.drawPath(routePath, routeBack);
         }
         routePath.reset();
@@ -1282,7 +1309,7 @@ public class LiveMapView extends View {
                 lastY = sy;
             }
         }
-        routeOut.setColor(Main.LIGHT ? 0x66000000 : 0xCC0D0E11);
+        routeOut.setColor(Main.MAP_LIGHT ? 0x66000000 : 0xCC0D0E11);
         routeIn.setColor(Main.RED);
         c.drawPath(routePath, routeOut);
         c.drawPath(routePath, routeIn);
@@ -1378,7 +1405,7 @@ public class LiveMapView extends View {
         try {
             String ek = java.net.URLEncoder.encode(key, "UTF-8");
             return "https://api.tomtom.com/traffic/map/4/tile/flow/"
-                    + (Main.LIGHT ? "relative0" : "relative0-dark")
+                    + (Main.MAP_LIGHT ? "relative0" : "relative0-dark")
                     + "/{z}/{x}/{y}.png?tileSize=256&key=" + ek;
         } catch (Throwable e) {
             return null;
@@ -1389,7 +1416,7 @@ public class LiveMapView extends View {
         String tpl = trafficTpl();
         if (tpl == null) return null;
         int tag = tpl.hashCode() & 0xFFFF;
-        File f = new File(dir, "tr_" + (Main.LIGHT ? "l" : "d") + "_" + tag + "_" + z + "_" + x + "_" + y + ".png");
+        File f = new File(dir, "tr_" + (Main.MAP_LIGHT ? "l" : "d") + "_" + tag + "_" + z + "_" + x + "_" + y + ".png");
         long now = System.currentTimeMillis();
         if (f.exists() && Math.abs(now - f.lastModified()) < TRAFFIC_TTL_MS) {
             Bitmap b = BitmapFactory.decodeFile(f.getAbsolutePath());
@@ -1425,7 +1452,7 @@ public class LiveMapView extends View {
                 try {
                     if (layer == L_FILE) {
                         OfflineMap fm = fileMap;
-                        if (fm != null) b = fm.render(z, x, y, fileTile, Main.LIGHT, bright);
+                        if (fm != null) b = fm.render(z, x, y, fileTile, Main.MAP_LIGHT, bright);
                     } else if (layer == L_TRAFFIC) {
                         b = fetchTrafficTile(z, x, y);
                     } else {
@@ -1438,7 +1465,7 @@ public class LiveMapView extends View {
                         }
                         if (b == null) {
                             String tpl = layer == 1 ? LABELS[pv] : URLS[pv];
-                            if (Main.LIGHT) tpl = tpl.replace("Dark_Gray", "Light_Gray");
+                            if (Main.MAP_LIGHT) tpl = tpl.replace("Dark_Gray", "Light_Gray");
                             String url = tpl.replace("{z}", String.valueOf(z)).replace("{x}", String.valueOf(x)).replace("{y}", String.valueOf(y));
                             byte[] data;
                             try {
@@ -1454,7 +1481,7 @@ public class LiveMapView extends View {
                                     if (any != null) {
                                         netErrors++;
                                         netOffline = netErrors >= 3;
-                                        final Bitmap ab = DARKEN[(Integer) any[1]] && !Main.LIGHT ? darken((Bitmap) any[0], bright) : (Bitmap) any[0];
+                                        final Bitmap ab = DARKEN[(Integer) any[1]] && !Main.MAP_LIGHT ? darken((Bitmap) any[0], bright) : (Bitmap) any[0];
                                         final long fk0 = k;
                                         ui.post(new Runnable() { public void run() {
                                             synchronized (queue) { pending.remove(fk0); }
@@ -1482,7 +1509,7 @@ public class LiveMapView extends View {
                                 netOffline = false;
                             }
                         }
-                        if (b != null && DARKEN[pv] && layer == 0 && !Main.LIGHT) b = darken(b, bright);
+                        if (b != null && DARKEN[pv] && layer == 0 && !Main.MAP_LIGHT) b = darken(b, bright);
                     }
                 } catch (Throwable e) {
                     if (layer != L_FILE && layer != L_TRAFFIC) { netErrors++; netOffline = netErrors >= 3; }

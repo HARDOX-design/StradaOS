@@ -1981,3 +1981,13 @@ Buscando imágenes…	正在查找图片…
 Abriendo la imagen…	正在打开图片…
 No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	未找到图片（.png/.jpg）。请将它们复制到 USB 存储设备或 Download 文件夹。
 No se pudo guardar el ícono	无法保存图标
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	地图模式
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	与界面主题分开。自动：按时间表。系统：跟随屏幕的深色模式
+Igual que la interfaz	与界面相同
+Mapa oscuro desde	地图深色开始于
+Mapa claro desde	地图浅色开始于
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	仪表盘使用的单位，用于机油和保养（例如显示英里的进口车）
+Como la velocidad	与速度相同
+Reproducir al abrir	打开时播放
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	请应用开始播放。几乎所有音乐应用都支持；部分原厂收音机不支持

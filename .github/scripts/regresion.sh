@@ -94,6 +94,20 @@ if part 1; then
   step premium-cockpit-vuelve-cabina cabina:0 3
   for i in 0 1 2 3 4 5; do step "gratis-$i" "tema-gratis:$i" 5; done
   step gratis-1 tema-gratis:1 5
+  # ── 2.41 (#86): modo del mapa aparte (interfaz oscura + mapa claro y al revés), en el clásico, Faro, Cockpit y Cards ──
+  step mapa-claro-ui-oscura pref:map_theme=light 6
+  step mapa-claro-faro tema-premium:faro 6
+  step mapa-claro-cockpit tema-premium:cockpit 6
+  step mapa-claro-cockpit-mapa cabina:1 4
+  step mapa-claro-cockpit-cabina cabina:0 3
+  step mapa-oscuro-ui-clara tema:claro 5
+  step mapa-oscuro-ui-clara-2 pref:map_theme=dark 5
+  step mapa-oscuro-cards tema-premium:cards 6
+  step mapa-auto pref:map_theme=auto 4
+  step mapa-sistema pref:map_theme=system 4
+  step mapa-igual pref:map_theme= 4
+  step mapa-ui-oscura tema:oscuro 5
+  step mapa-gratis tema-gratis:1 5
   # ── 2.36 (#74): íconos «Muy grande» y «Enorme» en la barra lateral (agrupada al centro), abajo y compacta ──
   step barra-lateral diseno:lateral 4
   step barra-lateral-4 diseno:botones-4 4
@@ -218,6 +232,32 @@ if part 2; then
   # ── diálogos y pantallas sueltas ──
   for d in diag-reproductor diag-mapa clima cajon ocultas musica demo-aceite reposo; do step "$d" "$d" 5 1; done
   step inicio inicio 3
+  # ── 2.41 (PR #82): ícono propio de cada app (editor, y los íconos de prueba en el cajón y la barra, claro y oscuro) ──
+  step icono-editor icono-editor 4 1
+  step icono-demo icono-demo:1 5
+  step icono-cajon-oscuro cajon 4 1
+  step icono-claro tema:claro 5
+  step icono-cajon-claro cajon 4 1
+  step icono-oscuro tema:oscuro 5
+  step icono-quitar icono-demo:0 4
+  # ── 2.41 (#87): mantenimientos en millas con la velocidad en km/h (Unidades, aceite, mantenimientos e inicio) ──
+  step mant-millas pref:maint_unit=s:mi 4
+  step mant-millas-unidades ajustes:1 4
+  scroll; shot "$(printf %03d $N)-mant-millas-unidades-medio"
+  step mant-millas-lista ajustes:2 4
+  step mant-millas-aceite demo-aceite 5 1
+  step mant-km pref:maint_unit=s:km 3
+  step mant-igual pref:maint_unit= 3
+  # ── 2.41 (#60): «Reproducir al abrir» junto a «Abrir una app al encender»; se simula el encendido (abre la app,
+  # manda ▶ y vuelve al inicio) ──
+  step encender-app pref:boot_app=s:com.android.settings/com.android.settings.Settings 3
+  step encender-play pref:boot_play=true 3
+  step ajustes-sistema-encender ajustes:9 4
+  step al-encender al-encender 3
+  sleep 6; shot "$(printf %03d $N)-al-encender-vuelve"
+  adb logcat -d -s StradaBt 2>/dev/null | grep "Al encender" > $OUT/al-encender.txt
+  step encender-limpiar pref:boot_app= 3
+  step encender-play-off pref:boot_play= 3
   # ── 2.38 (#80, #48): bienvenida. Ajustes → Sistema con los interruptores, la animación quieta en varios instantes
   # (la luz de atrás en sus dos pasadas, el final abriéndose y todo iluminado) y la animación completa (al final se quita)
   step bienvenida-nombre pref:user_name=Andres 2

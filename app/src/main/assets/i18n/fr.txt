@@ -1981,3 +1981,13 @@ Buscando imágenes…	Recherche d'images…
 Abriendo la imagen…	Ouverture de l'image…
 No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	Aucune image trouvée (.png/.jpg). Copiez-les sur la clé USB ou dans Download.
 No se pudo guardar el ícono	Impossible d'enregistrer l'icône
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	Mode de la carte
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	Séparé du thème de l'interface. Auto : selon l'horaire. Système : suit le mode sombre de l'écran
+Igual que la interfaz	Comme l'interface
+Mapa oscuro desde	Carte sombre à partir de
+Mapa claro desde	Carte claire à partir de
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	Celle de votre tableau de bord, pour l'huile et les entretiens (p. ex. une voiture importée qui affiche des miles)
+Como la velocidad	Comme la vitesse
+Reproducir al abrir	Lire à l'ouverture
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Demande à l'appli de lancer la lecture. Presque toutes les applis de musique l'acceptent ; certaines radios d'origine non

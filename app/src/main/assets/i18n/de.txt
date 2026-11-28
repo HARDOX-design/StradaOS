@@ -1981,3 +1981,13 @@ Buscando imágenes…	Bilder werden gesucht…
 Abriendo la imagen…	Bild wird geöffnet…
 No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	Keine Bilder gefunden (.png/.jpg). Kopiere sie auf den USB-Stick oder nach Download.
 No se pudo guardar el ícono	Symbol konnte nicht gespeichert werden
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	Kartenmodus
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	Getrennt vom Design der Oberfläche. Auto: nach Uhrzeit. System: folgt dem Dunkelmodus des Bildschirms
+Igual que la interfaz	Wie die Oberfläche
+Mapa oscuro desde	Dunkle Karte ab
+Mapa claro desde	Helle Karte ab
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	Die Einheit deines Tachos, für Öl und Wartung (z. B. ein Importauto, das Meilen anzeigt)
+Como la velocidad	Wie die Geschwindigkeit
+Reproducir al abrir	Beim Öffnen abspielen
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Bittet die App, mit der Wiedergabe zu beginnen. Fast alle Musik-Apps machen das; manche Werksradios nicht

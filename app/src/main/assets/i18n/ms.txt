@@ -1981,3 +1981,13 @@ Buscando imágenes…	Mencari imej…
 Abriendo la imagen…	Membuka imej…
 No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	Tiada imej dijumpai (.png/.jpg). Salin ke pemacu USB atau ke Download.
 No se pudo guardar el ícono	Tidak dapat menyimpan ikon
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	Mod peta
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	Berasingan daripada tema antara muka. Auto: ikut jadual. Sistem: ikut mod gelap skrin
+Igual que la interfaz	Sama seperti antara muka
+Mapa oscuro desde	Peta gelap dari
+Mapa claro desde	Peta cerah dari
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	Unit papan pemuka anda, untuk minyak dan penyelenggaraan (cth. kereta import yang menunjukkan batu)
+Como la velocidad	Sama seperti kelajuan
+Reproducir al abrir	Main apabila dibuka
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Meminta aplikasi mula memainkan muzik. Hampir semua aplikasi muzik menerimanya; sesetengah radio kilang tidak

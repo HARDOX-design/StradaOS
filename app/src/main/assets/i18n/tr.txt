@@ -1983,3 +1983,13 @@ Buscando imágenes…	Görseller aranıyor…
 Abriendo la imagen…	Görsel açılıyor…
 No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	Görsel bulunamadı (.png/.jpg). Bunları USB belleğe veya Download klasörüne kopyalayın.
 No se pudo guardar el ícono	Simge kaydedilemedi
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	Harita modu
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	Arayüz temasından ayrı. Otomatik: zamanlamaya göre. Sistem: ekranın koyu modunu izler
+Igual que la interfaz	Arayüzle aynı
+Mapa oscuro desde	Koyu harita başlangıcı
+Mapa claro desde	Açık harita başlangıcı
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	Göstergenizin birimi, yağ ve bakımlar için (ör. mil gösteren ithal bir araç)
+Como la velocidad	Hızla aynı
+Reproducir al abrir	Açılınca çal
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Uygulamadan çalmaya başlamasını ister. Neredeyse tüm müzik uygulamaları kabul eder; bazı fabrika radyoları etmez

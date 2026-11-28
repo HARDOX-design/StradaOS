@@ -1985,3 +1985,13 @@ Buscando imágenes…	Looking for images…
 Abriendo la imagen…	Opening the image…
 No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	No images found (.png/.jpg). Copy them to the USB drive or to Download.
 No se pudo guardar el ícono	Couldn't save the icon
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	Map mode
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	Separate from the interface theme. Auto: by schedule. System: follows the screen's dark mode
+Igual que la interfaz	Same as the interface
+Mapa oscuro desde	Dark map from
+Mapa claro desde	Light map from
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	Your dashboard's unit, for oil and maintenance (e.g. an imported car that shows miles)
+Como la velocidad	Same as speed
+Reproducir al abrir	Play when opened
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Asks the app to start playing. Almost all music apps accept it; some factory radios don't

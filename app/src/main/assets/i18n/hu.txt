@@ -1966,3 +1966,13 @@ Buscando imágenes…	Képek keresése…
 Abriendo la imagen…	Kép megnyitása…
 No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	Nem található kép (.png/.jpg). Másold őket a pendrive-ra vagy a Download mappába.
 No se pudo guardar el ícono	Nem sikerült menteni az ikont
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	Térkép módja
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	A felület témájától külön. Auto: időbeosztás szerint. Rendszer: a kijelző sötét módját követi
+Igual que la interfaz	Mint a felület
+Mapa oscuro desde	Sötét térkép ettől
+Mapa claro desde	Világos térkép ettől
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	A műszerfalad egysége, az olajhoz és a karbantartásokhoz (pl. mérföldet mutató importautó)
+Como la velocidad	Mint a sebesség
+Reproducir al abrir	Lejátszás megnyitáskor
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Megkéri az alkalmazást, hogy kezdjen lejátszani. Szinte minden zenealkalmazás elfogadja; néhány gyári rádió nem

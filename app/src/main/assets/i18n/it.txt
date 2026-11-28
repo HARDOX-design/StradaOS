@@ -1981,3 +1981,13 @@ Buscando imágenes…	Ricerca immagini…
 Abriendo la imagen…	Apertura dell'immagine…
 No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	Nessuna immagine trovata (.png/.jpg). Copiale sulla chiavetta USB o in Download.
 No se pudo guardar el ícono	Impossibile salvare l'icona
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	Modalità della mappa
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	Separata dal tema dell'interfaccia. Auto: a orario. Sistema: segue la modalità scura dello schermo
+Igual que la interfaz	Come l'interfaccia
+Mapa oscuro desde	Mappa scura dalle
+Mapa claro desde	Mappa chiara dalle
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	Quella del tuo cruscotto, per l'olio e le manutenzioni (es. un'auto importata che segna miglia)
+Como la velocidad	Come la velocità
+Reproducir al abrir	Riproduci all'apertura
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Chiede all'app di iniziare a suonare. Quasi tutte le app musicali lo accettano; alcune radio di fabbrica no

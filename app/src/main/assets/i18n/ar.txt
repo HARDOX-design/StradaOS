@@ -1981,3 +1981,13 @@ Buscando imágenes…	جارٍ البحث عن الصور…
 Abriendo la imagen…	جارٍ فتح الصورة…
 No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	لم أجد صوراً (.png/.jpg). انسخها إلى ذاكرة USB أو إلى مجلد Download.
 No se pudo guardar el ícono	تعذّر حفظ الأيقونة
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	وضع الخريطة
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	منفصل عن سمة الواجهة. تلقائي: حسب الجدول. النظام: يتبع الوضع الداكن للشاشة
+Igual que la interfaz	مثل الواجهة
+Mapa oscuro desde	خريطة داكنة من
+Mapa claro desde	خريطة فاتحة من
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	وحدة لوحة العدادات، للزيت والصيانة (مثلاً سيارة مستوردة تعرض الأميال)
+Como la velocidad	مثل السرعة
+Reproducir al abrir	التشغيل عند الفتح
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	يطلب من التطبيق بدء التشغيل. تقبله معظم تطبيقات الموسيقى تقريبًا؛ بعض أجهزة الراديو الأصلية لا

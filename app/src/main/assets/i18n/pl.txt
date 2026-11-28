@@ -1960,3 +1960,13 @@ Buscando imágenes…	Wyszukiwanie obrazów…
 Abriendo la imagen…	Otwieranie obrazu…
 No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	Nie znaleziono obrazów (.png/.jpg). Skopiuj je na pamięć USB lub do folderu Download.
 No se pudo guardar el ícono	Nie udało się zapisać ikony
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	Tryb mapy
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	Niezależnie od motywu interfejsu. Auto: według harmonogramu. System: podąża za trybem ciemnym ekranu
+Igual que la interfaz	Jak interfejs
+Mapa oscuro desde	Ciemna mapa od
+Mapa claro desde	Jasna mapa od
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	Jednostka z twojego licznika, do oleju i przeglądów (np. sprowadzone auto, które pokazuje mile)
+Como la velocidad	Jak prędkość
+Reproducir al abrir	Odtwarzaj po otwarciu
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Prosi aplikację o rozpoczęcie odtwarzania. Prawie wszystkie aplikacje muzyczne to akceptują; niektóre fabryczne radia nie

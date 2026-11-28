@@ -1956,3 +1956,13 @@ Buscando imágenes…	Поиск изображений…
 Abriendo la imagen…	Открываем изображение…
 No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	Изображения (.png/.jpg) не найдены. Скопируйте их на USB-накопитель или в папку Download.
 No se pudo guardar el ícono	Не удалось сохранить значок
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	Режим карты
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	Отдельно от темы интерфейса. Авто: по расписанию. Система: следует тёмной теме экрана
+Igual que la interfaz	Как в интерфейсе
+Mapa oscuro desde	Тёмная карта с
+Mapa claro desde	Светлая карта с
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	Единица вашей приборной панели, для масла и обслуживания (например, импортный автомобиль, который показывает мили)
+Como la velocidad	Как у скорости
+Reproducir al abrir	Воспроизводить при открытии
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Просит приложение начать воспроизведение. Почти все музыкальные приложения это принимают; некоторые штатные радио — нет

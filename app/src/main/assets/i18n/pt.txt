@@ -1984,3 +1984,13 @@ Buscando imágenes…	Procurando imagens…
 Abriendo la imagen…	Abrindo a imagem…
 No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	Não encontrei imagens (.png/.jpg). Copie-as para o pendrive ou para Download.
 No se pudo guardar el ícono	Não foi possível salvar o ícone
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	Modo do mapa
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	Separado do tema da interface. Auto: por horário. Sistema: segue o modo escuro da tela
+Igual que la interfaz	Igual à interface
+Mapa oscuro desde	Mapa escuro a partir de
+Mapa claro desde	Mapa claro a partir de
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	A do seu painel, para o óleo e as manutenções (p. ex. um carro importado que marca milhas)
+Como la velocidad	Igual à velocidade
+Reproducir al abrir	Reproduzir ao abrir
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Pede ao app que comece a tocar. Quase todos os apps de música aceitam; alguns rádios de fábrica não
