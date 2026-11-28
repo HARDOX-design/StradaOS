@@ -1967,3 +1967,17 @@ Próximos mantenimientos	Prossime manutenzioni
 Los mantenimientos van del otro lado.	Le manutenzioni vanno dall'altro lato.
 A un costado o abajo de todo.	Su un lato o in fondo.
 Está oculta en Barra de apps → Diseño de la barra.	È nascosta in Barra delle app → Aspetto della barra.
+# ícono propio de cada app: el mismo para los dos temas o uno para cada tema
+Editar ícono	Modifica icona
+El mismo en los dos temas	Uguale nei due temi
+Uno para cada tema	Una per ogni tema
+Toca un ícono para cambiarlo. Mejor una imagen PNG cuadrada con fondo transparente	Tocca un'icona per cambiarla. Meglio un'immagine PNG quadrata con sfondo trasparente
+Ícono para los dos temas	Icona per entrambi i temi
+Ícono para el tema claro	Icona per il tema chiaro
+Ícono para el tema oscuro	Icona per il tema scuro
+Ícono original	Icona originale
+Elige la imagen	Scegli l'immagine
+Buscando imágenes…	Ricerca immagini…
+Abriendo la imagen…	Apertura dell'immagine…
+No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	Nessuna immagine trovata (.png/.jpg). Copiale sulla chiavetta USB o in Download.
+No se pudo guardar el ícono	Impossibile salvare l'icona
