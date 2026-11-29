@@ -1967,3 +1967,10 @@ Como la velocidad	Как у скорости
 Reproducir al abrir	Воспроизводить при открытии
 Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Просит приложение начать воспроизведение. Почти все музыкальные приложения это принимают; некоторые штатные радио — нет
 No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	Вы не выбрали изображение: значок остаётся прежним. Нажмите «Светлый» или «Тёмный», чтобы выбрать
+# 2.41: aviso contra páginas falsas (stradaos.com)
+Cuidado con las estafas	Осторожно, мошенники
+StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	StradaOS бесплатен и не продаётся. stradaos.com и похожие сайты не наши: ничего там не оплачивайте и не скачивайте. Единственные официальные источники:
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.	Если когда-нибудь появится новый сайт, мы объявим об этом здесь и там, где всегда рассказывали о StradaOS.
+Descarga oficial	Официальная загрузка
+StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS бесплатен. Скачивайте его только с GitHub или с нашего сайта
+StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS бесплатен и не продаётся. Единственные официальные источники — GitHub (github.com/lordnordic-debug/StradaOS) и наш сайт:

@@ -1996,3 +1996,10 @@ Como la velocidad	Same as speed
 Reproducir al abrir	Play when opened
 Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Asks the app to start playing. Almost all music apps accept it; some factory radios don't
 No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	You didn't choose an image: the icon stays as it was. Tap Light or Dark to choose one
+# 2.41: aviso contra páginas falsas (stradaos.com)
+Cuidado con las estafas	Beware of scams
+StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	StradaOS is free and not for sale. stradaos.com and similar sites are not ours: don't pay or download anything there. The only official sources are:
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.	If there is ever a new website, we'll announce it here and wherever we've always promoted StradaOS.
+Descarga oficial	Official download
+StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS is free. Only download it from GitHub or from our website
+StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS is free and not for sale. The only official sources are GitHub (github.com/lordnordic-debug/StradaOS) and our website:

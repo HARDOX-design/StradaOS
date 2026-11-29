@@ -1977,3 +1977,10 @@ Como la velocidad	Mint a sebesség
 Reproducir al abrir	Lejátszás megnyitáskor
 Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Megkéri az alkalmazást, hogy kezdjen lejátszani. Szinte minden zenealkalmazás elfogadja; néhány gyári rádió nem
 No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	Nem választottál képet: az ikon marad a régi. Koppints a Világos vagy Sötét gombra, hogy válassz egyet
+# 2.41: aviso contra páginas falsas (stradaos.com)
+Cuidado con las estafas	Vigyázz a csalásokkal
+StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	A StradaOS ingyenes, és nem eladó. A stradaos.com és a hasonló oldalak nem a mieink: ne fizess és ne tölts le onnan semmit. Az egyetlen hivatalos források:
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.	Ha egyszer lesz új weboldal, itt jelentjük be, és ott, ahol mindig is népszerűsítettük a StradaOS-t.
+Descarga oficial	Hivatalos letöltés
+StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	A StradaOS ingyenes. Csak a GitHubról vagy a weboldalunkról töltsd le
+StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	A StradaOS ingyenes, és nem eladó. Az egyetlen hivatalos források a GitHub (github.com/lordnordic-debug/StradaOS) és a weboldalunk:

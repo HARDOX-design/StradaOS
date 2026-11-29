@@ -1992,3 +1992,10 @@ Como la velocidad	Sama seperti kelajuan
 Reproducir al abrir	Main apabila dibuka
 Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Meminta aplikasi mula memainkan muzik. Hampir semua aplikasi muzik menerimanya; sesetengah radio kilang tidak
 No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	Anda tidak memilih sebarang imej: ikon kekal seperti asal. Ketik Cerah atau Gelap untuk memilih satu
+# 2.41: aviso contra páginas falsas (stradaos.com)
+Cuidado con las estafas	Awas penipuan
+StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	StradaOS adalah percuma dan tidak dijual. stradaos.com dan laman yang serupa bukan milik kami: jangan bayar atau muat turun apa-apa dari sana. Satu-satunya sumber rasmi ialah:
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.	Jika ada laman web baharu suatu hari nanti, kami akan umumkan di sini dan di tempat kami selalu mempromosikan StradaOS.
+Descarga oficial	Muat turun rasmi
+StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS adalah percuma. Muat turun hanya dari GitHub atau dari laman web kami
+StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS adalah percuma dan tidak dijual. Satu-satunya sumber rasmi ialah GitHub (github.com/lordnordic-debug/StradaOS) dan laman web kami:

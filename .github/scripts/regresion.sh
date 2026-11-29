@@ -304,8 +304,12 @@ if part 2; then
     step "bienvenida-$l" "bienvenida:6400" 3
     [ "$l" != es ] && { step "diagr-$l" diag-reproductor 4 1; step "diagm-$l" diag-mapa 4 1; }
     # 2.35 r7: la ventana de actualización con las notas en el idioma elegido (inglés si no hay sección del idioma)
-    case $l in en|pt|es) step "actualizacion-$l" actualizacion-demo 4 1;; esac
+    # 2.41: en todos los idiomas, porque ahora trae el aviso contra estafas traducido antes de las notas
+    step "actualizacion-$l" actualizacion-demo 4 1
   done
+  # 2.41: con «[](#sin-aviso)» en las notas el aviso desaparece; y la fila «Descarga oficial» en Acerca de
+  step actualizacion-sin-aviso actualizacion-sin-aviso 4 1
+  step acerca-de-oficial ajustes:10 4
   step bienvenida-off pref:welcome_on=false 2
   step final inicio 4
 fi

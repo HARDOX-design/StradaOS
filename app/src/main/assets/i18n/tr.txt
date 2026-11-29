@@ -1994,3 +1994,10 @@ Como la velocidad	Hızla aynı
 Reproducir al abrir	Açılınca çal
 Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Uygulamadan çalmaya başlamasını ister. Neredeyse tüm müzik uygulamaları kabul eder; bazı fabrika radyoları etmez
 No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	Hiç resim seçmediniz: simge olduğu gibi kalır. Seçmek için Açık veya Koyu'ya dokunun
+# 2.41: aviso contra páginas falsas (stradaos.com)
+Cuidado con las estafas	Dolandırıcılığa dikkat
+StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	StradaOS ücretsizdir ve satılmaz. stradaos.com ve benzeri siteler bize ait değildir: oradan hiçbir şey ödemeyin ve indirmeyin. Tek resmi kaynaklar şunlardır:
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.	Bir gün yeni bir site olursa, bunu burada ve StradaOS'u her zaman tanıttığımız yerlerde duyuracağız.
+Descarga oficial	Resmi indirme
+StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS ücretsizdir. Yalnızca GitHub'dan veya web sitemizden indirin
+StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS ücretsizdir ve satılmaz. Tek resmi kaynaklar GitHub (github.com/lordnordic-debug/StradaOS) ve web sitemizdir:

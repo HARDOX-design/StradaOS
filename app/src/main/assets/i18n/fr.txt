@@ -1992,3 +1992,10 @@ Como la velocidad	Comme la vitesse
 Reproducir al abrir	Lire à l'ouverture
 Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Demande à l'appli de lancer la lecture. Presque toutes les applis de musique l'acceptent ; certaines radios d'origine non
 No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	Vous n'avez choisi aucune image : l'icône reste comme avant. Touchez Clair ou Sombre pour en choisir une
+# 2.41: aviso contra páginas falsas (stradaos.com)
+Cuidado con las estafas	Attention aux arnaques
+StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	StradaOS est gratuit et n'est pas à vendre. stradaos.com et les sites similaires ne sont pas à nous : n'y payez rien et n'y téléchargez rien. Les seules sources officielles sont :
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.	Si un jour il y a un nouveau site, nous l'annoncerons ici et là où nous avons toujours présenté StradaOS.
+Descarga oficial	Téléchargement officiel
+StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS est gratuit. Téléchargez-le uniquement depuis GitHub ou depuis notre site
+StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS est gratuit et n'est pas à vendre. Les seules sources officielles sont GitHub (github.com/lordnordic-debug/StradaOS) et notre site :

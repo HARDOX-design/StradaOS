@@ -1992,3 +1992,10 @@ Como la velocidad	مثل السرعة
 Reproducir al abrir	التشغيل عند الفتح
 Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	يطلب من التطبيق بدء التشغيل. تقبله معظم تطبيقات الموسيقى تقريبًا؛ بعض أجهزة الراديو الأصلية لا
 No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	لم تختر أي صورة: تبقى الأيقونة كما كانت. اضغط على فاتح أو داكن لاختيار صورة
+# 2.41: aviso contra páginas falsas (stradaos.com)
+Cuidado con las estafas	احذر من الاحتيال
+StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	StradaOS مجاني ولا يُباع. موقع stradaos.com والمواقع المشابهة ليست لنا: لا تدفع ولا تنزّل أي شيء منها. المصادر الرسمية الوحيدة هي:
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.	إذا أنشأنا موقعًا جديدًا يومًا ما، فسنعلن عنه هنا وفي الأماكن التي روّجنا فيها دائمًا لـ StradaOS.
+Descarga oficial	التنزيل الرسمي
+StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS مجاني. نزّله فقط من GitHub أو من موقعنا
+StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS مجاني ولا يُباع. المصادر الرسمية الوحيدة هي GitHub (github.com/lordnordic-debug/StradaOS) وموقعنا:

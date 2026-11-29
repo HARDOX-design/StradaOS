@@ -1992,3 +1992,10 @@ Como la velocidad	与速度相同
 Reproducir al abrir	打开时播放
 Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	请应用开始播放。几乎所有音乐应用都支持；部分原厂收音机不支持
 No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	你没有选择任何图片：图标保持不变。点按“浅色”或“深色”来选择一张
+# 2.41: aviso contra páginas falsas (stradaos.com)
+Cuidado con las estafas	谨防诈骗
+StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	StradaOS 免费且不出售。stradaos.com 及类似网站不属于我们：请勿在那里付款或下载任何内容。唯一的官方来源是：
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.	如果将来有新网站，我们会在这里以及我们一直推广 StradaOS 的地方公布。
+Descarga oficial	官方下载
+StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS 免费。请只从 GitHub 或我们的网站下载
+StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS 免费且不出售。唯一的官方来源是 GitHub（github.com/lordnordic-debug/StradaOS）和我们的网站：

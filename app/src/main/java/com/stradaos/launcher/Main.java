@@ -757,6 +757,13 @@ public class Main extends Activity {
                     r.notes = "# StradaOS 9.9.9\n\n- **Prueba.** Notas en español.\n\n[](#lang-en)\n# StradaOS 9.9.9 (English)\n\n- **Test.** Notes in English.\n\n---\n**Cómo instalar:** …";
                     updateDialog(r);
                 }
+                // 2.41: la misma ventana con la marca «[](#sin-aviso)» en las notas: sin el aviso contra estafas
+                else if ("actualizacion-sin-aviso".equals(v)) {
+                    Updates.Release r = new Updates.Release();
+                    r.version = "9.9.9";
+                    r.notes = "# StradaOS 9.9.9\n\n- **Prueba.** Sin aviso.\n\n[](#sin-aviso)\n\n[](#lang-en)\n# StradaOS 9.9.9 (English)\n\n- **Test.** No notice.";
+                    updateDialog(r);
+                }
                 else if ("obd-elegir".equals(v)) obdDialogs().pickAdapter();
                 else if ("obd-usb".equals(v)) obdDialogs().pickUsb();
                 else if (v.startsWith("obd-addr:")) obdDialogs().choose(v.substring(9), "Prueba " + v.substring(9));
@@ -13289,6 +13296,9 @@ public class Main extends Activity {
         logo.setImageBitmap(asset("logo.png"));
         r.addView(logo, 0, new LinearLayout.LayoutParams((int) (56 * s), (int) (56 * s)));
         ((LinearLayout.LayoutParams) r.getChildAt(1).getLayoutParams()).leftMargin = (int) (14 * s);
+        // 2.41: descarga oficial (por la página falsa stradaos.com)
+        row(c, "Descarga oficial", "StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página", null,
+            new Runnable() { public void run() { linkDialog("Descarga oficial", "StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:", Updates.SITE_URL); } });
         row(c, "Versión", null, Updates.currentVersion(this), null);
         row(c, "Android de la pantalla", "Real: " + androidName(SDK) + " · ver qué funciona aquí", android.os.Build.VERSION.RELEASE + " (API " + SDK + ")", new Runnable() { public void run() { showCompat(); } });
         row(c, "Registro de fallos", "Cierres inesperados o bloqueos de StradaOS en esta pantalla", Guard.read(this) == null ? "Sin fallos" : "Ver",
@@ -13400,6 +13410,8 @@ public class Main extends Activity {
         box.setPadding(pad, pad / 2, pad, 0);
         TextView v = tv("Tienes la " + Updates.currentVersion(this) + " · nueva: " + r.version, 13, MUTED, false);
         box.addView(v);
+        // 2.41: aviso contra páginas falsas antes de las notas (se retira con «[](#sin-aviso)» en las notas; ver Updates)
+        if (Updates.scamNotice(r.notes)) box.addView(scamCard());
         android.widget.ScrollView sc = new android.widget.ScrollView(this);
         // las notas vienen en español y en inglés (y a veces en más idiomas): se muestra la del idioma elegido
         String nt = Updates.plain(Updates.localNotes(r.notes));
@@ -13408,7 +13420,8 @@ public class Main extends Activity {
         notes.setSingleLine(false);
         notes.setPadding(0, (int) (10 * s), 0, (int) (10 * s));
         sc.addView(notes);
-        box.addView(sc, new LinearLayout.LayoutParams(-1, (int) (200 * s)));
+        // con el aviso contra estafas las notas quedan un poco más bajas, para que la ventana quepa en 600 px
+        box.addView(sc, new LinearLayout.LayoutParams(-1, (int) ((Updates.scamNotice(r.notes) ? 150 : 200) * s)));
         AlertDialog.Builder b = new TB(this, dlg())
             .setTitle("Nueva versión de StradaOS")
             .setView(box);
@@ -13433,6 +13446,40 @@ public class Main extends Activity {
             })
             .setNegativeButton("Más tarde", null);
         b.show();
+    }
+
+    /**
+     * 2.41: tarjeta de aviso contra estafas (stradaos.com y páginas parecidas no son de StradaOS). Va en la ventana de
+     * «Nueva versión», antes de las notas. Los textos pasan por I18n como todos, así que entran en cada idioma nuevo.
+     */
+    private View scamCard() {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        int p = (int) (12 * s);
+        card.setPadding(p, (int) (10 * s), p, (int) (10 * s));
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setCornerRadius(12 * s);
+        bg.setColor((RED & 0x00FFFFFF) | 0x22000000);
+        bg.setStroke(Math.max(1, (int) (1.5f * s)), (RED & 0x00FFFFFF) | 0x99000000);
+        card.setBackgroundDrawable(bg);
+        TextView t = tv("Cuidado con las estafas", 14, RED, true);
+        card.addView(t);
+        TextView m = tv("StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:", 13, TEXT, false);
+        m.setSingleLine(false);
+        m.setPadding(0, (int) (4 * s), 0, 0);
+        card.addView(m);
+        TextView links = tv(Updates.REPO_URL.replace("https://", "") + "\n" + Updates.SITE_URL.replace("https://", "").replaceAll("/$", ""), 13, TEXT, true);
+        links.setSingleLine(false);
+        links.setPadding(0, (int) (4 * s), 0, 0);
+        card.addView(links);
+        TextView f = tv("Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.", 12, MUTED, false);
+        f.setSingleLine(false);
+        f.setPadding(0, (int) (4 * s), 0, 0);
+        card.addView(f);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.topMargin = (int) (10 * s);
+        card.setLayoutParams(lp);
+        return card;
     }
 
     /** Descarga el APK y abre el instalador; si esta pantalla no puede conectarse, muestra el código QR. */

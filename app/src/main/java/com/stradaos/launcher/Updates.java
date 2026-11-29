@@ -19,6 +19,19 @@ public class Updates {
     public static final String REPO = "StradaOS";
     public static final String REPO_URL = "https://github.com/" + OWNER + "/" + REPO;
     public static final String RELEASES_URL = REPO_URL + "/releases/latest";
+    /** Página oficial (GitHub Pages). Con el repositorio, las únicas fuentes oficiales de StradaOS. */
+    public static final String SITE_URL = "https://" + OWNER + ".github.io/" + REPO + "/";
+
+    /**
+     * 2.41: aviso contra estafas en la ventana de «Nueva versión» (stradaos.com se hizo pasar por el sitio oficial y
+     * cobraba por un «StradaOS Pro»). Sale siempre, salvo que las notas de la versión nueva traigan una línea
+     * «[](#sin-aviso)». Para retirarlo cuando todo vuelva a la normalidad basta con poner esa línea en
+     * changelogs/X.md de la próxima versión: así también lo dejan de mostrar las 2.41 ya instaladas, sin tocar el
+     * código. (Las versiones anteriores convierten esa línea en una línea en blanco.)
+     */
+    public static boolean scamNotice(String notes) {
+        return notes == null || !notes.contains("[](#sin-aviso)");
+    }
     public static final String ISSUES_URL = REPO_URL + "/issues";
     public static final String DONATE_DEFAULT = REPO_URL + "#-apoya-el-proyecto";
     /** Único lugar del que se descarga el APK (los Releases del repositorio). */
