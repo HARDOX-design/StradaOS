@@ -16,6 +16,11 @@
 
 ---
 
+> [!WARNING]
+> **StradaOS es gratis y no se vende.** **stradaos.com no es nuestro** ni tiene ninguna relación con el proyecto, aunque diga ser el sitio oficial y cobre por un «StradaOS Pro». Las únicas fuentes oficiales son este repositorio ([Releases](https://github.com/lordnordic-debug/StradaOS/releases)) y [lordnordic-debug.github.io/StradaOS](https://lordnordic-debug.github.io/StradaOS/). Si te cobraron por StradaOS, no fuimos nosotros: [avísanos](https://github.com/lordnordic-debug/StradaOS/issues).
+>
+> **EN:** StradaOS is free and not for sale. **stradaos.com is not ours**, even though it claims to be official and sells a “StradaOS Pro”. Only download it from this repository or the website above. · **PT:** O StradaOS é grátis e não é vendido. **stradaos.com não é nosso**; baixe só por este repositório ou pelo site acima.
+
 **StradaOS** es un launcher (pantalla de inicio) **gratis, sin anuncios y de código abierto** para las pantallas Android de los carros. Se instala como una app más, **sin flashear ni tocar el sistema**, y si no te gusta la quitas y todo queda como estaba. Nació para revivir las radios que dicen *«Android 6»* pero por dentro corren Android 4.x, y también funciona en pantallas modernas.
 
 <p align="center">
