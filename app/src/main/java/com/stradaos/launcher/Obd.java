@@ -325,7 +325,9 @@ public class Obd {
         status01 = null; freeze = null; freezeCode = null; freezeDone = false;
         reloadPrefs(app);
         initVoice();
-        thread = new Thread(new Runnable() { public void run() { loop(); } }, "StradaOBD");
+        // 2.41: pila propia de 512 KB. En Android 4.x los hilos nacen con una pila muy chica y la regresión en 4.2 vio
+        // una vez «double-overflow of stack» en este hilo al volver a la demo (cierre de la app); no cambia nada más.
+        thread = new Thread(null, new Runnable() { public void run() { loop(); } }, "StradaOBD", 512 * 1024);
         thread.start();
     }
 
