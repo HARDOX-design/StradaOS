@@ -1966,3 +1966,4 @@ La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado
 Como la velocidad	Как у скорости
 Reproducir al abrir	Воспроизводить при открытии
 Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Просит приложение начать воспроизведение. Почти все музыкальные приложения это принимают; некоторые штатные радио — нет
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	Вы не выбрали изображение: значок остаётся прежним. Нажмите «Светлый» или «Тёмный», чтобы выбрать

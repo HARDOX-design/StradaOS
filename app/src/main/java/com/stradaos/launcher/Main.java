@@ -14553,6 +14553,12 @@ public class Main extends Activity {
         b.setTitle(I18n.t("Editar ícono") + "  ·  " + r.loadLabel(getPackageManager()))
             .setView(box)
             .setPositiveButton(I18n.t("Guardar"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                // 2.41: «Uno para cada tema» sin ninguna imagen elegida no guarda nada (los dos quedan con el de siempre)
+                // y al volver a abrir sale «El mismo en los dos temas»; se avisa para que no parezca que se perdió
+                if (img[0] == null && img[1] == null && !AppIcons.has(Main.this, key)) {
+                    toast("No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una");
+                    return;
+                }
                 saveIcon(key, same[0], img[0], img[1]);
             }})
             .setNegativeButton(I18n.t("Cancelar"), null);

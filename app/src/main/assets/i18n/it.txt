@@ -1991,3 +1991,4 @@ La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado
 Como la velocidad	Come la velocità
 Reproducir al abrir	Riproduci all'apertura
 Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Chiede all'app di iniziare a suonare. Quasi tutte le app musicali lo accettano; alcune radio di fabbrica no
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	Non hai scelto nessuna immagine: l'icona resta com'era. Tocca Chiara o Scura per sceglierne una

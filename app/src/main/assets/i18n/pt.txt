@@ -1994,3 +1994,4 @@ La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado
 Como la velocidad	Igual à velocidade
 Reproducir al abrir	Reproduzir ao abrir
 Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Pede ao app que comece a tocar. Quase todos os apps de música aceitam; alguns rádios de fábrica não
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	Você não escolheu nenhuma imagem: o ícone fica como estava. Toque em Claro ou Escuro para escolher uma

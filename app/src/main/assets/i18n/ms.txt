@@ -1991,3 +1991,4 @@ La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado
 Como la velocidad	Sama seperti kelajuan
 Reproducir al abrir	Main apabila dibuka
 Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Meminta aplikasi mula memainkan muzik. Hampir semua aplikasi muzik menerimanya; sesetengah radio kilang tidak
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	Anda tidak memilih sebarang imej: ikon kekal seperti asal. Ketik Cerah atau Gelap untuk memilih satu

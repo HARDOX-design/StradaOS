@@ -1970,3 +1970,4 @@ La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado
 Como la velocidad	Jak prędkość
 Reproducir al abrir	Odtwarzaj po otwarciu
 Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Prosi aplikację o rozpoczęcie odtwarzania. Prawie wszystkie aplikacje muzyczne to akceptują; niektóre fabryczne radia nie
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	Nie wybrano obrazu: ikona zostaje bez zmian. Dotknij Jasny lub Ciemny, aby wybrać obraz

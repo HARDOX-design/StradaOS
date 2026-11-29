@@ -1991,3 +1991,4 @@ La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado
 Como la velocidad	与速度相同
 Reproducir al abrir	打开时播放
 Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	请应用开始播放。几乎所有音乐应用都支持；部分原厂收音机不支持
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	你没有选择任何图片：图标保持不变。点按“浅色”或“深色”来选择一张

@@ -1995,3 +1995,4 @@ La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado
 Como la velocidad	Same as speed
 Reproducir al abrir	Play when opened
 Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Asks the app to start playing. Almost all music apps accept it; some factory radios don't
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	You didn't choose an image: the icon stays as it was. Tap Light or Dark to choose one

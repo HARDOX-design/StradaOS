@@ -1976,3 +1976,4 @@ La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado
 Como la velocidad	Mint a sebesség
 Reproducir al abrir	Lejátszás megnyitáskor
 Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Megkéri az alkalmazást, hogy kezdjen lejátszani. Szinte minden zenealkalmazás elfogadja; néhány gyári rádió nem
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	Nem választottál képet: az ikon marad a régi. Koppints a Világos vagy Sötét gombra, hogy válassz egyet
