@@ -16,8 +16,8 @@ android {
         minSdk 16
         // 28 a propósito: mantiene el comportamiento probado en pantallas viejas y nuevas.
         targetSdk 28
-        versionCode 77
-        versionName '2.40.0'
+        versionCode 78
+        versionName '2.41.0'
         manifestPlaceholders = [appLabel: 'StradaOS']
     }
 
