@@ -1,0 +1,1 @@
+Açılışta karşılama: yumuşak bir ışık logoyu, adı ve selamınızı ortaya çıkarır; isteğe bağlı sesli selamlama. Ayrıca fabrika Bluetooth uygulamasını .zip olarak dışa aktarma, ADB gerekmez.
