@@ -13164,10 +13164,16 @@ public class Main extends Activity {
                 // si el usuario ya abrió otra cosa, no se le quita
                 String now = topPackage();
                 if (now != null && !now.equals(cn.getPackageName()) && !now.equals(getPackageName())) return;
+                if (getPackageName().equals(now) && hasWindowFocus()) return;   // ya está en el inicio
+                // 2.41: como la vuelta del Bluetooth (2.30): solo startActivity no traía StradaOS al frente (comprobado en
+                // los emuladores 4.1, 4.2, 6 y 14: se quedaba en la app abierta). Primero la tarea propia (REORDER_TASKS).
+                try { ((android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE)).moveTaskToFront(getTaskId(), 0); }
+                catch (Throwable e) { BtBridge.log("Al encender, moveTaskToFront: " + e); }
                 try {
                     startActivity(new Intent(Main.this, Main.class)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
                 } catch (Throwable ignored) { }
+                BtBridge.log("Al encender: vuelta al inicio");
             }}, play ? 4500 : 3500);   // con «Reproducir al abrir», un poco más para que alcance a sonar
         }}, delay);
     }
