@@ -1102,7 +1102,13 @@ public class LiveMapView extends View {
             if (ex) { tiltV = 0; tiltMoving = false; tv = 0; }
             else tv = stepTilt(tilt3d && !focusOn, now);
             boolean tilted = tv > 0.05f;
-            if (tilted) cy += (Math.max(cy, h * 0.64f) - cy) * (tv / TILT);   // el carro baja: más camino por delante
+            if (tilted) {
+                // el carro baja (más camino por delante), pero sin meterse detrás del panel de abajo (Android Auto y
+                // CarPlay, el reproductor de Carbono…): queda espacio para el nombre de la calle debajo
+                float bot = h - Math.max(coverB, ctlBottom);
+                if (fadeEdge == 2 && fadeLen > 0) bot = Math.min(bot, h - fadeLen * 0.5f);
+                cy += (Math.max(cy, Math.min(h * 0.64f, bot * 0.74f)) - cy) * (tv / TILT);
+            }
             if (bk > 0) cy += (backCy - cy) * bk;
             viewFx = fx; viewFy = fy; viewN = n; viewTs = ts; viewCx = cx; viewCy = cy;   // para latLonAt (toque largo)
             viewRot = rot; viewBr = mapBr;

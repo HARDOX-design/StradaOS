@@ -46,7 +46,7 @@ final class RoadName {
         if (demo != null) return demo;
         String n = name;
         if (n == null || Double.isNaN(lastLat) || Double.isNaN(nameLat)) return null;
-        double far = fromFile ? 120 : 350;
+        double far = fromFile ? 80 : 350;
         return OfflineMap.distM(nameLat, nameLon, lastLat, lastLon) > far ? null : n;
     }
 
@@ -115,10 +115,9 @@ final class RoadName {
 
     private static void set(String n, double lat, double lon, boolean file) {
         if (n != null && n.length() == 0) n = null;
-        boolean changed = n == null ? name != null : !n.equals(name);
+        boolean changed = n != null && !n.equals(name);
         // sin nombre aquí: se deja el anterior hasta que current() lo olvide por distancia (evita parpadeos en los cruces)
         if (n != null) { name = n; nameLat = lat; nameLon = lon; fromFile = file; }
-        else if (file && fromFile) { name = null; nameLat = Double.NaN; }
         if (changed && onChange != null) onChange.run();
     }
 
@@ -128,9 +127,15 @@ final class RoadName {
     }
 
     /** Photon: la calle más cercana (capa «street», hasta 60 m); si no hay, la calle de la dirección más cercana. */
+    private static volatile boolean noLayer;   // el servidor no entendió «layer=street»: se pregunta sin él
+
     private static String photon(Context c, double lat, double lon) throws Exception {
         String base = String.format(Locale.US, "https://photon.komoot.io/reverse?lat=%.5f&lon=%.5f&limit=1", lat, lon);
-        String n = pick(new String(Nav.navGet(c, base + "&radius=0.06&layer=street", 8000), "UTF-8"));
+        String n = null;
+        if (!noLayer) {
+            try { n = pick(new String(Nav.navGet(c, base + "&radius=0.06&layer=street", 8000), "UTF-8")); }
+            catch (Exception e) { noLayer = true; android.util.Log.w("StradaMapa", "Photon sin «layer»: " + e); }
+        }
         if (n == null) n = pick(new String(Nav.navGet(c, base + "&radius=0.06", 8000), "UTF-8"));
         return n;
     }
