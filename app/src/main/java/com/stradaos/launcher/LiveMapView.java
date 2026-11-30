@@ -315,8 +315,8 @@ public class LiveMapView extends View {
 
     // ── 2.43 (#62): vista inclinada («3D») ──
     // El plano del mapa se inclina hacia atrás alrededor del carro (perspectiva con una Matrix: la GPU la dibuja igual
-    // que el giro, sin capas por software). Solo siguiendo al carro: explorando, en el hueco redondo de Cabina o
-    // volviendo al carro queda plano. Al entrar y salir se inclina poco a poco. Con la vista inclinada el carro baja
+    // que el giro, sin capas por software). Solo siguiendo al carro: explorando queda plano. En Sport Cockpit se
+    // inclina también dentro del círculo de Cabina y de la píldora (la cámara se mide con el hueco, no con la vista). Al entrar y salir se inclina poco a poco. Con la vista inclinada el carro baja
     // un poco (se ve más camino por delante) y arriba el mapa se desvanece hacia el fondo, donde las teselas lejanas
     // se ven chicas.
     static boolean tilt3d;
@@ -1100,14 +1100,21 @@ public class LiveMapView extends View {
             // 2.43 (#62): vista inclinada solo siguiendo al carro (explorando, plana al instante: el dedo mueve el mapa plano)
             float tv;
             if (ex) { tiltV = 0; tiltMoving = false; tv = 0; }
-            else tv = stepTilt(tilt3d && !focusOn, now);
+            else tv = stepTilt(tilt3d, now);
             boolean tilted = tv > 0.05f;
+            // lo que se ve del mapa: toda la vista o, en Sport Cockpit, el hueco (círculo de Cabina o píldora de Mapa)
+            float vT = focusOn ? fT : 0, vB = focusOn ? fB : h, vL = focusOn ? fL : 0, vR = focusOn ? fR : w;
             if (tilted) {
                 // el carro baja (más camino por delante), pero sin meterse detrás del panel de abajo (Android Auto y
                 // CarPlay, el reproductor de Carbono…): queda espacio para el nombre de la calle debajo
-                float bot = h - Math.max(coverB, ctlBottom);
-                if (fadeEdge == 2 && fadeLen > 0) bot = Math.min(bot, h - fadeLen * 0.5f);
-                cy += (Math.max(cy, Math.min(h * 0.64f, bot * 0.74f)) - cy) * (tv / TILT);
+                float target;
+                if (focusOn) target = vT + (vB - vT) * 0.64f;
+                else {
+                    float bot = h - Math.max(coverB, ctlBottom);
+                    if (fadeEdge == 2 && fadeLen > 0) bot = Math.min(bot, h - fadeLen * 0.5f);
+                    target = Math.min(h * 0.64f, bot * 0.74f);
+                }
+                cy += (Math.max(cy, target) - cy) * (tv / TILT);
             }
             if (bk > 0) cy += (backCy - cy) * bk;
             viewFx = fx; viewFy = fy; viewN = n; viewTs = ts; viewCx = cx; viewCy = cy;   // para latLonAt (toque largo)
@@ -1124,12 +1131,16 @@ public class LiveMapView extends View {
             viewTilt = tilted;
             if (tilted) {
                 // lo que se ve de la pantalla, llevado al plano del mapa (antes del giro): un trapecio, ancho arriba
-                tiltMatrix(tv, cx, cy, 1.2f * h);
+                // la cámara, a 1,2 veces el alto de lo que se ve: así la inclinación se nota igual en una vista chica
+                // (el círculo de Cabina) que en una grande; nunca se ve el horizonte
+                float dCam = 1.2f * (vB - vT);
+                tiltMatrix(tv, cx, cy, dCam);
                 tiltM.invert(tiltInv);
                 quadM.set(tiltM);
                 if (rot) quadM.preRotate(-mapBr, cx, cy);
                 quadM.invert(quadInv);
-                quad[0] = 0; quad[1] = 0; quad[2] = w; quad[3] = 0; quad[4] = w; quad[5] = h; quad[6] = 0; quad[7] = h;
+                float qT = Math.max(vT, cy - 0.9f * dCam / (float) Math.tan(Math.toRadians(tv)));   // por debajo del horizonte
+                quad[0] = vL; quad[1] = qT; quad[2] = vR; quad[3] = qT; quad[4] = vR; quad[5] = vB; quad[6] = vL; quad[7] = vB;
                 quadInv.mapPoints(quad);
                 quadPrep();
             }
@@ -1199,7 +1210,7 @@ public class LiveMapView extends View {
             if (tilted) {
                 c.restore();
                 // arriba, lo lejano se desvanece hacia el fondo del mapa
-                if (!bd) drawHorizon(c, w, h, tv / TILT);
+                if (!bd) drawHorizon(c, vL, vT, vR, vB - vT, tv / TILT);
             }
             if (!ex) {
                 if (bk == 0) drawMarker(c, cx, cy, rot);
@@ -1394,7 +1405,7 @@ public class LiveMapView extends View {
     }
 
     /** Degradado arriba: del color del fondo del mapa (con la opacidad a) a transparente, en el 30 % de arriba. */
-    private void drawHorizon(Canvas c, float w, float h, float a) {
+    private void drawHorizon(Canvas c, float l, float top, float r, float h, float a) {
         int col = Main.MAP_LIGHT ? 0xFFE8EBF0 : 0xFF15171C;
         int hh = Math.round(h * 0.30f);
         if (col != horizonColor || hh != horizonH || horizon.getShader() == null) {
@@ -1402,7 +1413,10 @@ public class LiveMapView extends View {
             horizon.setShader(new android.graphics.LinearGradient(0, 0, 0, hh, col, col & 0x00FFFFFF, android.graphics.Shader.TileMode.CLAMP));
         }
         horizon.setAlpha(Math.round(255 * Math.max(0, Math.min(1, a))));
-        c.drawRect(0, 0, w, hh, horizon);
+        c.save();
+        c.translate(0, top);
+        c.drawRect(l, 0, r, hh, horizon);
+        c.restore();
     }
 
     private void drawMarker(Canvas c, float x, float y, boolean rotated) {
