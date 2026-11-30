@@ -118,6 +118,42 @@ if part 1; then
   step barra-abajo-enorme diseno:iconos-4 4
   step barra-compacta-enorme diseno:compacta 4
   step barra-base diseno:base 4
+  # ── 2.42 (Bloque 28, #91): Carbono con la barra a la derecha; Premium Cards con el reproductor a la derecha ──
+  step premium-carbono tema-premium:carbono 6
+  step premium-carbono-derecha pref:carb_dock=right 4
+  step premium-carbono-claro tema:claro 5
+  step premium-carbono-izquierda pref:carb_dock= 4
+  step premium-carbono-oscuro tema:oscuro 5
+  step premium-cards-rep tema-premium:cards 6
+  step premium-cards-rep-derecha pref:cards_player=right 4
+  step premium-cards-rep-escondido pref:cards_player_open=false 4
+  step premium-cards-rep-barra-der pref:cards_dock=right 4
+  step premium-cards-rep-visible pref:cards_player_open=true 4
+  step premium-cards-rep-claro tema:claro 5
+  step premium-cards-rep-video pref:center_card=both 4
+  step premium-cards-rep-pag-video pagina:1 4
+  step premium-cards-rep-pag-mapa pagina:1 4
+  step premium-cards-rep-sin-video pref:center_card= 4
+  step premium-cards-rep-oscuro tema:oscuro 5
+  step premium-cards-rep-vertical sim:6 6
+  step premium-cards-rep-horizontal sim:0 6
+  step premium-cards-rep-barra-abajo pref:cards_dock= 4
+  step premium-cards-rep-izquierda pref:cards_player= 4
+  # ── 2.42: Ajustes según el tema (opciones atenuadas) y Personalización con pestañas ──
+  for t in aurora cobalto faro carbono cards cockpit; do
+    step "tema-$t" "tema-premium:$t" 6
+    step "ajustes-inicio-$t" ajustes:3 4
+    scroll; scroll; shot "$(printf %03d $N)-ajustes-inicio-$t-medio"
+    step "ajustes-barra-$t" ajustes:4 4
+    step "ajustes-mapa-$t" ajustes:7 4
+  done
+  step personalizacion-premium pestana-temas:1 4
+  scroll; scroll; shot "$(printf %03d $N)-personalizacion-premium-medio"
+  step personalizacion-otro-modo pestana-temas:1:faro 4
+  step personalizacion-vertical vista-temas:v 4
+  step personalizacion-gratis pestana-temas:0 4
+  step quitar-premium tema-premium: 6
+  step gratis-vuelve tema-gratis:1 5
   # ── ajustes: las 12 secciones, arriba, en medio y abajo ──
   for c in 0 1 2 3 4 5 6 7 8 9 10 11; do
     step "ajustes-$c" "ajustes:$c" 4

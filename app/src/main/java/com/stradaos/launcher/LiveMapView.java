@@ -311,7 +311,9 @@ public class LiveMapView extends View {
         corners.reset();
         corners.setFillType(Path.FillType.EVEN_ODD);
         corners.addRect(-2, -2, w + 2, h + 2, Path.Direction.CW);
-        corners.addRoundRect(new RectF(Math.min(leftInset, Math.max(0, w - 2 * radius)), 0, w, h), radius, radius, Path.Direction.CW);
+        float l = Math.min(leftInset, Math.max(0, w - 2 * radius));
+        float r = Math.max(l + 2 * radius, w - Math.min(rightInset, Math.max(0, w - 2 * radius)));
+        corners.addRoundRect(new RectF(l, 0, Math.min(w, r), h), radius, radius, Path.Direction.CW);
     }
 
     // Premium Cards (2.39): el reproductor tapa la parte izquierda del mapa. Ahí no se ve el mapa (queda el fondo del
@@ -328,6 +330,17 @@ public class LiveMapView extends View {
     }
 
     float leftInset() { return leftInset; }
+
+    // 2.42 (#91): Premium Cards con el reproductor a la derecha: lo mismo, tapando la parte derecha del mapa
+    private float rightInset;
+
+    void setRightInset(float px) {
+        px = Math.max(0, px);
+        if (px == rightInset) return;
+        rightInset = px;
+        buildCorners(getWidth(), getHeight());
+        invalidate();
+    }
 
     private File tileFile(int pv, int layer, int z, int x, int y) {
         return new File(dir, pv + "_" + layer + "_" + z + "_" + x + "_" + y + (Main.MAP_LIGHT && pv == 5 ? "L" : "") + ".png");
@@ -752,7 +765,7 @@ public class LiveMapView extends View {
     private void zoomAt(int dz, float px, float py) {
         int nz = Math.max(MINZ, Math.min(maxZoom(), zoom + dz));
         if (nz == zoom) return;
-        float cx = leftInset + (getWidth() - leftInset) / 2f, cy = getHeight() / 2f;
+        float cx = leftInset + (getWidth() - leftInset - rightInset) / 2f, cy = getHeight() / 2f;
         double k0 = 256 * s * (double) (1 << zoom), k1 = 256 * s * (double) (1 << nz);
         double wxp = eX + (px - cx) / k0, wyp = eY + (py - cy) / k0;
         eX = wxp - (px - cx) / k1; eY = wyp - (py - cy) / k1;
@@ -960,7 +973,7 @@ public class LiveMapView extends View {
             float ts = 256 * s * (float) Math.pow(2, zv - lv);   // tamaño de tesela en pantalla
             boolean rot = !ex && headingUp && !Float.isNaN(dBr);   // explorando: norte arriba
             float mapBr = rot ? dBr + backBr * bk : 0;             // al volver al carro, el giro también se desliza
-            float cx = leftInset + (w - leftInset) / 2f, cy = ex ? h / 2f : Nav.active != null ? (rot ? h * 0.54f : h * 0.50f) : h * 0.42f;
+            float cx = leftInset + (w - leftInset - rightInset) / 2f, cy = ex ? h / 2f : Nav.active != null ? (rot ? h * 0.54f : h * 0.50f) : h * 0.42f;
             if (focusOn && !ex) {
                 float fh = fB - fT;
                 cx = (fL + fR) / 2f;

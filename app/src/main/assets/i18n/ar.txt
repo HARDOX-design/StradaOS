@@ -1999,3 +1999,28 @@ Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemo
 Descarga oficial	التنزيل الرسمي
 StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS مجاني. نزّله فقط من GitHub أو من موقعنا
 StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS مجاني ولا يُباع. المصادر الرسمية الوحيدة هي GitHub (github.com/lordnordic-debug/StradaOS) وموقعنا:
+# 2.42 (Bloque 28): opciones según el tema, Personalización y Ajustes en grupos
+Con {} el reproductor va sobre el mapa	في {} يكون المشغّل فوق الخريطة
+Con {} las tarjetas tienen un lugar fijo	في {} للبطاقات مكان ثابت
+{} siempre muestra tu vehículo	{} يعرض سيارتك دائمًا
+{} no tiene tarjeta del vehículo	{} لا يحتوي على بطاقة السيارة
+{} tiene su propio velocímetro	{} له عدّاد سرعة خاص به
+Con {} se navega con «Ir a…» del mapa	في {} تتم الملاحة عبر «اذهب إلى…» في الخريطة
+La barra de {} no tiene espacio para los nombres	شريط {} لا يتسع للأسماء
+{} tiene su propia tarjeta de mantenimientos	{} له بطاقة صيانة خاصة به
+Tema en uso: {}	السمة المستخدمة: {}
+Las opciones atenuadas no cambian nada con este tema. Vuelven a funcionar si cambias de tema.	الخيارات الباهتة لا تغيّر شيئًا مع هذه السمة. تعود للعمل إذا غيّرت السمة.
+Cambiar tema	تغيير السمة
+Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	مع سمة مميزة، يظهر الشريط أو يختفي. جانبه في الأسفل إن سمحت السمة
+Visible	ظاهر
+Lado de la barra	جانب الشريط
+Del lado del conductor (volante a la derecha: Derecha)	في جانب السائق (المقود على اليمين: اليمين)
+Con {}, Muy grande y Enorme se ven como Grande	في {}، يبدو «كبير جدًا» و«ضخم» مثل «كبير»
+Botones del mapa	أزرار الخريطة
+Ajustes de {}	إعدادات {}
+Pantalla	الشاشة
+Tu carro	سيارتك
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	Aurora وCobalto مجانيتان. تُفتح السمات الأخرى بتبرع قدره 5 دولارات، أو 8 دولارات لسمتين. تبقى كل ميزات StradaOS مجانية.
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Aurora وCobalto مجانيتان. تُفتح السمات الأخرى بتبرع. تبقى كل ميزات StradaOS مجانية.
+Quitar	إزالة
+Ver más	المزيد

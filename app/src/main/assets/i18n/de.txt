@@ -1999,3 +1999,28 @@ Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemo
 Descarga oficial	Offizieller Download
 StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS ist kostenlos. Lade es nur von GitHub oder von unserer Website herunter
 StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS ist kostenlos und wird nicht verkauft. Die einzigen offiziellen Quellen sind GitHub (github.com/lordnordic-debug/StradaOS) und unsere Website:
+# 2.42 (Bloque 28): opciones según el tema, Personalización y Ajustes en grupos
+Con {} el reproductor va sobre el mapa	Bei {} liegt der Player auf der Karte
+Con {} las tarjetas tienen un lugar fijo	Bei {} haben die Karten einen festen Platz
+{} siempre muestra tu vehículo	{} zeigt immer dein Fahrzeug
+{} no tiene tarjeta del vehículo	{} hat keine Fahrzeugkarte
+{} tiene su propio velocímetro	{} hat einen eigenen Tacho
+Con {} se navega con «Ir a…» del mapa	Bei {} navigierst du mit „Ziel…“ auf der Karte
+La barra de {} no tiene espacio para los nombres	Die Leiste von {} hat keinen Platz für Namen
+{} tiene su propia tarjeta de mantenimientos	{} hat eine eigene Wartungskarte
+Tema en uso: {}	Aktives Design: {}
+Las opciones atenuadas no cambian nada con este tema. Vuelven a funcionar si cambias de tema.	Abgeblendete Optionen ändern bei diesem Design nichts. Sie funktionieren wieder, wenn du das Design wechselst.
+Cambiar tema	Design wechseln
+Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	Bei einem Premium-Design wird die Leiste angezeigt oder ausgeblendet. Die Seite steht darunter, wenn das Design es erlaubt
+Visible	Sichtbar
+Lado de la barra	Seite der Leiste
+Del lado del conductor (volante a la derecha: Derecha)	Auf der Fahrerseite (Rechtslenker: Rechts)
+Con {}, Muy grande y Enorme se ven como Grande	Bei {} sehen Sehr groß und Riesig wie Groß aus
+Botones del mapa	Kartentasten
+Ajustes de {}	Einstellungen von {}
+Pantalla	Anzeige
+Tu carro	Dein Auto
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	Aurora und Cobalto sind kostenlos. Die anderen werden mit einer Spende von 5 USD freigeschaltet, oder 8 USD für zwei Designs. Alle Funktionen von StradaOS bleiben kostenlos.
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Aurora und Cobalto sind kostenlos. Die anderen werden mit einer Spende freigeschaltet. Alle Funktionen von StradaOS bleiben kostenlos.
+Quitar	Entfernen
+Ver más	Mehr

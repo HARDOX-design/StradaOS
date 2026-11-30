@@ -1974,3 +1974,28 @@ Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemo
 Descarga oficial	Официальная загрузка
 StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS бесплатен. Скачивайте его только с GitHub или с нашего сайта
 StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS бесплатен и не продаётся. Единственные официальные источники — GitHub (github.com/lordnordic-debug/StradaOS) и наш сайт:
+# 2.42 (Bloque 28): opciones según el tema, Personalización y Ajustes en grupos
+Con {} el reproductor va sobre el mapa	В теме {} плеер лежит на карте
+Con {} las tarjetas tienen un lugar fijo	В теме {} у карточек фиксированное место
+{} siempre muestra tu vehículo	{} всегда показывает ваш автомобиль
+{} no tiene tarjeta del vehículo	В теме {} нет карточки автомобиля
+{} tiene su propio velocímetro	У темы {} свой спидометр
+Con {} se navega con «Ir a…» del mapa	В теме {} навигация через «Куда…» на карте
+La barra de {} no tiene espacio para los nombres	На панели {} нет места для названий
+{} tiene su propia tarjeta de mantenimientos	У темы {} своя карточка обслуживания
+Tema en uso: {}	Текущая тема: {}
+Las opciones atenuadas no cambian nada con este tema. Vuelven a funcionar si cambias de tema.	Приглушённые настройки ничего не меняют в этой теме. Они снова заработают, если сменить тему.
+Cambiar tema	Сменить тему
+Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	В премиум-теме панель можно только показать или скрыть. Сторона — ниже, если тема это позволяет
+Visible	Показана
+Lado de la barra	Сторона панели
+Del lado del conductor (volante a la derecha: Derecha)	Со стороны водителя (правый руль: Справа)
+Con {}, Muy grande y Enorme se ven como Grande	В теме {} «Очень крупные» и «Огромные» выглядят как «Крупные»
+Botones del mapa	Кнопки карты
+Ajustes de {}	Настройки {}
+Pantalla	Экран
+Tu carro	Ваш автомобиль
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	Aurora и Cobalto бесплатны. Остальные открываются пожертвованием 5 USD или 8 USD за две темы. Все функции StradaOS остаются бесплатными.
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Aurora и Cobalto бесплатны. Остальные открываются пожертвованием. Все функции StradaOS остаются бесплатными.
+Quitar	Убрать
+Ver más	Подробнее
