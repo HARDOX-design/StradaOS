@@ -1,4 +1,4 @@
-name: Bloque 29 (mapa: 3D y nombre de la calle, 2.43)
+name: Bloque 29 (mapa 3D y nombre de la calle, 2.43)
 
 # Compila la rama y toma capturas de la 2.43: #62 vista 3D y #85 nombre de la calle. Quedan en la rama «bloque29-capturas».
 on:
