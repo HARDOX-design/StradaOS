@@ -1984,3 +1984,28 @@ Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemo
 Descarga oficial	Hivatalos letöltés
 StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	A StradaOS ingyenes. Csak a GitHubról vagy a weboldalunkról töltsd le
 StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	A StradaOS ingyenes, és nem eladó. Az egyetlen hivatalos források a GitHub (github.com/lordnordic-debug/StradaOS) és a weboldalunk:
+# 2.42 (Bloque 28): opciones según el tema, Personalización y Ajustes en grupos
+Con {} el reproductor va sobre el mapa	A(z) {} témában a lejátszó a térképen van
+Con {} las tarjetas tienen un lugar fijo	A(z) {} témában a kártyák helye rögzített
+{} siempre muestra tu vehículo	A(z) {} mindig mutatja a járművedet
+{} no tiene tarjeta del vehículo	A(z) {} témában nincs járműkártya
+{} tiene su propio velocímetro	A(z) {} témának saját sebességmérője van
+Con {} se navega con «Ir a…» del mapa	A(z) {} témában a térkép „Ugrás ide…” mezőjével navigálsz
+La barra de {} no tiene espacio para los nombres	A(z) {} sávjában nincs hely a neveknek
+{} tiene su propia tarjeta de mantenimientos	A(z) {} témának saját karbantartási kártyája van
+Tema en uso: {}	Használt téma: {}
+Las opciones atenuadas no cambian nada con este tema. Vuelven a funcionar si cambias de tema.	A halványított beállítások ennél a témánál nem változtatnak semmit. Témaváltás után újra működnek.
+Cambiar tema	Téma cseréje
+Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	Prémium témánál a sáv vagy látszik, vagy rejtve van. Az oldala lent van, ha a téma engedi
+Visible	Látható
+Lado de la barra	A sáv oldala
+Del lado del conductor (volante a la derecha: Derecha)	A vezető oldalán (jobbkormányos autó: Jobb)
+Con {}, Muy grande y Enorme se ven como Grande	A(z) {} témában a Nagyon nagy és az Óriási úgy néz ki, mint a Nagy
+Botones del mapa	Térkép gombjai
+Ajustes de {}	{} beállításai
+Pantalla	Kijelző
+Tu carro	Az autód
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	Az Aurora és a Cobalto ingyenes. A többi 5 USD adománnyal, vagy két téma esetén 8 USD-vel oldható fel. A StradaOS minden funkciója ingyenes marad.
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Az Aurora és a Cobalto ingyenes. A többi adománnyal oldható fel. A StradaOS minden funkciója ingyenes marad.
+Quitar	Eltávolítás
+Ver más	Bővebben

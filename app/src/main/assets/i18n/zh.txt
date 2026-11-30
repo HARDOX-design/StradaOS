@@ -1999,3 +1999,28 @@ Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemo
 Descarga oficial	官方下载
 StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS 免费。请只从 GitHub 或我们的网站下载
 StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS 免费且不出售。唯一的官方来源是 GitHub（github.com/lordnordic-debug/StradaOS）和我们的网站：
+# 2.42 (Bloque 28): opciones según el tema, Personalización y Ajustes en grupos
+Con {} el reproductor va sobre el mapa	在 {} 中播放器位于地图上
+Con {} las tarjetas tienen un lugar fijo	在 {} 中卡片位置固定
+{} siempre muestra tu vehículo	{} 始终显示你的车辆
+{} no tiene tarjeta del vehículo	{} 没有车辆卡片
+{} tiene su propio velocímetro	{} 有自己的速度表
+Con {} se navega con «Ir a…» del mapa	在 {} 中通过地图上的“前往…”导航
+La barra de {} no tiene espacio para los nombres	{} 的栏没有空间显示名称
+{} tiene su propia tarjeta de mantenimientos	{} 有自己的保养卡片
+Tema en uso: {}	当前主题：{}
+Las opciones atenuadas no cambian nada con este tema. Vuelven a funcionar si cambias de tema.	变暗的选项在此主题下不起作用。更换主题后会重新生效。
+Cambiar tema	更换主题
+Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	使用高级主题时，栏只能显示或隐藏。如果主题允许，位置设置在下方
+Visible	显示
+Lado de la barra	栏的位置
+Del lado del conductor (volante a la derecha: Derecha)	驾驶员一侧（右舵车：右）
+Con {}, Muy grande y Enorme se ven como Grande	在 {} 中，“特大”和“巨大”显示为“大”
+Botones del mapa	地图按钮
+Ajustes de {}	{} 设置
+Pantalla	屏幕
+Tu carro	你的车
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	Aurora 和 Cobalto 免费。其他主题通过捐赠 5 美元解锁，两个主题 8 美元。StradaOS 的所有功能仍然免费。
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Aurora 和 Cobalto 免费。其他主题通过捐赠解锁。StradaOS 的所有功能仍然免费。
+Quitar	移除
+Ver más	更多

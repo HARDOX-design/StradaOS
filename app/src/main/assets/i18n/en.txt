@@ -2003,3 +2003,28 @@ Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemo
 Descarga oficial	Official download
 StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS is free. Only download it from GitHub or from our website
 StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS is free and not for sale. The only official sources are GitHub (github.com/lordnordic-debug/StradaOS) and our website:
+# 2.42 (Bloque 28): opciones según el tema, Personalización y Ajustes en grupos
+Con {} el reproductor va sobre el mapa	In {} the player sits on the map
+Con {} las tarjetas tienen un lugar fijo	In {} the cards have a fixed place
+{} siempre muestra tu vehículo	{} always shows your vehicle
+{} no tiene tarjeta del vehículo	{} has no vehicle card
+{} tiene su propio velocímetro	{} has its own speedometer
+Con {} se navega con «Ir a…» del mapa	In {} you navigate with “Go to…” on the map
+La barra de {} no tiene espacio para los nombres	The {} bar has no room for names
+{} tiene su propia tarjeta de mantenimientos	{} has its own maintenance card
+Tema en uso: {}	Theme in use: {}
+Las opciones atenuadas no cambian nada con este tema. Vuelven a funcionar si cambias de tema.	Dimmed options don't change anything with this theme. They work again if you change themes.
+Cambiar tema	Change theme
+Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	With a premium theme, the bar is either shown or hidden. Its side is below if the theme allows it
+Visible	Shown
+Lado de la barra	Bar position
+Del lado del conductor (volante a la derecha: Derecha)	On the driver's side (right-hand drive: Right)
+Con {}, Muy grande y Enorme se ven como Grande	In {}, Extra large and Huge look like Large
+Botones del mapa	Map buttons
+Ajustes de {}	{} settings
+Pantalla	Display
+Tu carro	Your car
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	Aurora and Cobalto are free. The others are unlocked with a donation of 5 USD, or 8 USD for two themes. All StradaOS features remain free.
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Aurora and Cobalto are free. The others are unlocked with a donation. All StradaOS features remain free.
+Quitar	Remove
+Ver más	More

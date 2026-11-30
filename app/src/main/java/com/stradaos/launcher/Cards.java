@@ -78,14 +78,19 @@ final class Cards {
             card = new Faro.Card(light, radiusPx, marginPx, scale);
         }
 
-        void setInset(float px) {
-            if (px == inset) return;
+        private boolean right;
+
+        /** right: el reproductor está a la derecha (2.42) y la sombra se recorta por ese lado. */
+        void setInset(float px, boolean right) {
+            if (px == inset && right == this.right) return;
             inset = px;
+            this.right = right;
             invalidate();
         }
 
         @Override protected void onDraw(Canvas c) {
-            card.setBounds(Math.round(inset), 0, getWidth(), getHeight());
+            if (right) card.setBounds(0, 0, getWidth() - Math.round(inset), getHeight());
+            else card.setBounds(Math.round(inset), 0, getWidth(), getHeight());
             card.draw(c);
         }
     }

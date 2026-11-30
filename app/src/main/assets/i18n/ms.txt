@@ -1999,3 +1999,28 @@ Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemo
 Descarga oficial	Muat turun rasmi
 StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS adalah percuma. Muat turun hanya dari GitHub atau dari laman web kami
 StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS adalah percuma dan tidak dijual. Satu-satunya sumber rasmi ialah GitHub (github.com/lordnordic-debug/StradaOS) dan laman web kami:
+# 2.42 (Bloque 28): opciones según el tema, Personalización y Ajustes en grupos
+Con {} el reproductor va sobre el mapa	Dalam {} pemain muzik terletak di atas peta
+Con {} las tarjetas tienen un lugar fijo	Dalam {} kad mempunyai tempat tetap
+{} siempre muestra tu vehículo	{} sentiasa menunjukkan kenderaan anda
+{} no tiene tarjeta del vehículo	{} tiada kad kenderaan
+{} tiene su propio velocímetro	{} mempunyai meter kelajuan sendiri
+Con {} se navega con «Ir a…» del mapa	Dalam {} navigasi dibuat dengan «Pergi ke…» pada peta
+La barra de {} no tiene espacio para los nombres	Bar {} tiada ruang untuk nama
+{} tiene su propia tarjeta de mantenimientos	{} mempunyai kad penyelenggaraan sendiri
+Tema en uso: {}	Tema digunakan: {}
+Las opciones atenuadas no cambian nada con este tema. Vuelven a funcionar si cambias de tema.	Pilihan yang dimalapkan tidak mengubah apa-apa dengan tema ini. Ia berfungsi semula jika anda menukar tema.
+Cambiar tema	Tukar tema
+Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	Dengan tema premium, bar sama ada dipaparkan atau disembunyikan. Sisinya di bawah jika tema membenarkan
+Visible	Dipaparkan
+Lado de la barra	Sisi bar
+Del lado del conductor (volante a la derecha: Derecha)	Di sisi pemandu (pemanduan kanan: Kanan)
+Con {}, Muy grande y Enorme se ven como Grande	Dalam {}, Sangat besar dan Gergasi kelihatan seperti Besar
+Botones del mapa	Butang peta
+Ajustes de {}	Tetapan {}
+Pantalla	Paparan
+Tu carro	Kereta anda
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	Aurora dan Cobalto percuma. Yang lain dibuka dengan derma 5 USD, atau 8 USD untuk dua tema. Semua ciri StradaOS kekal percuma.
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Aurora dan Cobalto percuma. Yang lain dibuka dengan derma. Semua ciri StradaOS kekal percuma.
+Quitar	Buang
+Ver más	Lagi

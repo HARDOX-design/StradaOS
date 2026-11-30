@@ -2001,3 +2001,28 @@ Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemo
 Descarga oficial	Resmi indirme
 StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS ücretsizdir. Yalnızca GitHub'dan veya web sitemizden indirin
 StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS ücretsizdir ve satılmaz. Tek resmi kaynaklar GitHub (github.com/lordnordic-debug/StradaOS) ve web sitemizdir:
+# 2.42 (Bloque 28): opciones según el tema, Personalización y Ajustes en grupos
+Con {} el reproductor va sobre el mapa	{} temasında oynatıcı haritanın üzerindedir
+Con {} las tarjetas tienen un lugar fijo	{} temasında kartların yeri sabittir
+{} siempre muestra tu vehículo	{} aracınızı her zaman gösterir
+{} no tiene tarjeta del vehículo	{} temasında araç kartı yok
+{} tiene su propio velocímetro	{} temasının kendi hız göstergesi var
+Con {} se navega con «Ir a…» del mapa	{} temasında haritadaki «Git…» ile gezinilir
+La barra de {} no tiene espacio para los nombres	{} çubuğunda adlar için yer yok
+{} tiene su propia tarjeta de mantenimientos	{} temasının kendi bakım kartı var
+Tema en uso: {}	Kullanılan tema: {}
+Las opciones atenuadas no cambian nada con este tema. Vuelven a funcionar si cambias de tema.	Soluk seçenekler bu temada hiçbir şeyi değiştirmez. Temayı değiştirirseniz yeniden çalışır.
+Cambiar tema	Temayı değiştir
+Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	Premium bir temada çubuk ya görünür ya gizlidir. Tema izin veriyorsa konumu aşağıdadır
+Visible	Görünür
+Lado de la barra	Çubuğun konumu
+Del lado del conductor (volante a la derecha: Derecha)	Sürücü tarafında (sağdan direksiyonlu: Sağ)
+Con {}, Muy grande y Enorme se ven como Grande	{} temasında Çok büyük ve Devasa, Büyük gibi görünür
+Botones del mapa	Harita düğmeleri
+Ajustes de {}	{} ayarları
+Pantalla	Ekran
+Tu carro	Aracınız
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	Aurora ve Cobalto ücretsizdir. Diğerlerinin kilidi 5 USD bağışla, iki tema için 8 USD ile açılır. StradaOS'un tüm özellikleri ücretsiz kalır.
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Aurora ve Cobalto ücretsizdir. Diğerlerinin kilidi bağışla açılır. StradaOS'un tüm özellikleri ücretsiz kalır.
+Quitar	Kaldır
+Ver más	Daha fazla
