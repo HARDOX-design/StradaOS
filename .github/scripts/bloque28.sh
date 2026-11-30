@@ -94,9 +94,10 @@ go tema:oscuro 6
 go pref:center_card=both 4; go pagina:1 5; shot e06-cards-rep-derecha-video; go pagina:1 4; shot e07-cards-vuelve-mapa; go pref:center_card= 4
 go sim:6 7; demo; shot e08-cards-rep-derecha-vertical
 go sim:0 7
-go nav-ir:6.2100,-75.5700,Parque 12; shot e09-cards-rep-derecha-navegando
-go nav-salir 4
-go ajustes:3 4; shot e10-ajustes-inicio-cards
+go nav-ir:6.2100,-75.5700,Parque 12; shot e09-cards-rep-derecha-elegir-ruta
+adb shell input tap 512 330; sleep 6; shot e10-cards-rep-derecha-navegando
+adb shell input keyevent 4; sleep 2; go nav-salir 4; adb shell input keyevent 4; sleep 2
+go ajustes:3 4; shot e11-ajustes-inicio-cards
 go pref:cards_player= 5
 # ── en otros idiomas ──
 go tema-premium:carbono 7

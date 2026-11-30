@@ -1,4 +1,4 @@
-name: Bloque 28 (Ajustes según el tema y #91, 2.42)
+name: Bloque 28 (Ajustes según el tema, 2.42)
 
 # Compila la rama y toma capturas de la 2.42: Ajustes según el tema, Personalización con pestañas, Ajustes en grupos,
 # Carbono con la barra a la derecha y Premium Cards con el reproductor a la derecha (#91). Rama «bloque28-capturas».
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [ 'wip-2.42' ]
-    paths-ignore: [ 'docs/**', '**.md' ]
+    paths-ignore: [ 'docs/**', '**.md', 'fastlane/**', 'changelogs/**' ]
 
 permissions:
   contents: write
