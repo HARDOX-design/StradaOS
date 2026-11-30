@@ -2024,3 +2024,10 @@ Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 US
 Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Aurora dan Cobalto percuma. Yang lain dibuka dengan derma. Semua ciri StradaOS kekal percuma.
 Quitar	Buang
 Ver más	Lagi
+Vista del mapa	Paparan peta
+3D: el mapa se inclina y ves más camino por delante (mejor con «Según tu dirección»). Si la pantalla va lenta, vuelve a 2D	3D: peta condong dan anda nampak lebih banyak jalan di hadapan (terbaik dengan «Ikut arah anda»). Jika skrin jadi perlahan, kembali ke 2D
+Nombre de la calle	Nama jalan
+Debajo del carro, como en Waze. Con el mapa sin conexión sale del archivo .map; si no, se pregunta por internet	Di bawah kereta, seperti dalam Waze. Dengan peta luar talian ia datang dari fail .map; jika tidak, ia ditanya melalui internet
+Mapa en 3D (inclinado) y nombre de la calle	Peta 3D (condong) dan nama jalan
+nombre de la calle desde el mapa sin conexión	nama jalan daripada peta luar talian
+nombre de la calle por internet (Photon)	nama jalan melalui internet (Photon)

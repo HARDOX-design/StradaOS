@@ -1056,6 +1056,24 @@ public class Main extends Activity {
                         feedMap(l);
                     }}, 1500);
                 }
+                // 2.43: «mapa-3d:1|0» (vista inclinada), «calle:1|0» (nombre de la calle), «calle-demo:texto» (nombre fijo)
+                else if (v.startsWith("mapa-3d:")) {
+                    boolean on = v.endsWith("1");
+                    prefs.edit().putBoolean("map_tilt", on).apply(); LiveMapView.tilt3d = on;
+                    if (liveMap != null) liveMap.invalidate();
+                }
+                else if (v.startsWith("calle:")) {
+                    boolean on = v.endsWith("1");
+                    prefs.edit().putBoolean("map_road_name", on).apply(); LiveMapView.roadLabel = on;
+                    if (!on) RoadName.clear();
+                    if (liveMap != null) liveMap.invalidate();
+                }
+                else if (v.startsWith("calle-demo:")) {
+                    String nm = v.substring(11).replace('_', ' ');   // «_» = espacio (adb corta en los espacios)
+                    roadDemo = nm.length() > 0;
+                    RoadName.demo(roadDemo ? nm : null, wLat, wLon);
+                    if (liveMap != null) liveMap.invalidate();
+                }
                 else if (v.startsWith("mapa-archivo:")) {
                     prefs.edit().putString("map_file", v.substring(13)).apply();
                     LiveMapView.loadFile(Main.this); rebuild();
@@ -3665,6 +3683,9 @@ public class Main extends Activity {
         return validLoc(l) ? l : null;
     }
 
+    /** Pruebas: «calle-demo:texto» fija el nombre de la calle (las lecturas del GPS no lo cambian hasta «calle-demo:»). */
+    private boolean roadDemo;
+
     private void feedMap(Location l) {
         if (l != null && !validLoc(l)) return;
         if (l != null) {
@@ -3686,6 +3707,8 @@ public class Main extends Activity {
         if (liveMap == null || l == null) return;
         float kmh = l.hasSpeed() ? l.getSpeed() * 3.6f : 0;
         liveMap.setPosition(l.getLatitude(), l.getLongitude(), l.hasBearing() && kmh > 4 ? l.getBearing() : Float.NaN, kmh);
+        // 2.43 (#85): nombre de la calle debajo de la flecha (del archivo .map o por internet, con calma)
+        if (LiveMapView.roadLabel && !roadDemo) RoadName.update(this, l.getLatitude(), l.getLongitude(), l.hasBearing() && kmh > 4 ? l.getBearing() : Float.NaN);
         liveMap.setVisibility(View.VISIBLE);
         updateMapTag();
     }
@@ -12454,6 +12477,18 @@ public class Main extends Activity {
                 prefs.edit().putBoolean("map_heading", i == 1).apply(); LiveMapView.headingUp = i == 1;
                 if (liveMap != null) liveMap.invalidate(); showSettings(settingsCat);
             }});
+        // 2.43 (#62): vista inclinada; (#85): nombre de la calle debajo de la flecha
+        segmented(mo, "Vista del mapa", "3D: el mapa se inclina y ves más camino por delante (mejor con «Según tu dirección»). Si la pantalla va lenta, vuelve a 2D",
+            new String[]{"2D", "3D"}, prefs.getBoolean("map_tilt", false) ? 1 : 0, new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("map_tilt", i == 1).apply(); LiveMapView.tilt3d = i == 1;
+                if (liveMap != null) liveMap.invalidate(); showSettings(settingsCat);
+            }});
+        toggle(mo, "Nombre de la calle", "Debajo del carro, como en Waze. Con el mapa sin conexión sale del archivo .map; si no, se pregunta por internet",
+            prefs.getBoolean("map_road_name", true), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("map_road_name", i == 1).apply(); LiveMapView.roadLabel = i == 1;
+                if (i == 0) RoadName.clear();
+                if (liveMap != null) liveMap.invalidate(); showSettings(settingsCat);
+            }});
         // #68: «Abajo» deja ver más camino por delante al navegar con el mapa según la dirección (Centro = como siempre)
         segmented(mo, "Posición del carro", "Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)",
             new String[]{"Centro", "Abajo"}, prefs.getInt("map_car_pos", 0) == 1 ? 1 : 0, new IntCb() { public void on(int i) {
@@ -13437,6 +13472,7 @@ public class Main extends Activity {
         compatLine(b, "Android Auto con Open Headunit", "Android 4.1+ · cable USB", true, installed(PKG_HUR) ? "Open Headunit instalado" : "falta instalar Open Headunit");
         compatLine(b, "Android Auto / CarPlay de la pantalla", "Si la pantalla lo trae", nativeProjectionApp() != null, nativeProjectionApp() != null ? labelOf(nativeProjectionApp()) : "no detectado");
         compatLine(b, "CarPlay", "Pantalla con CarPlay o adaptador USB", carPlayApp() != null, carPlayApp() != null ? labelOf(carPlayApp()) : "no detectado");
+        compatLine(b, "Mapa en 3D (inclinado) y nombre de la calle", "Android 4.1+", true, LiveMapView.fileMap != null ? "nombre de la calle desde el mapa sin conexión" : "nombre de la calle por internet (Photon)");
         compatLine(b, "Mapa con internet seguro (TLS 1.2)", "Android 4.1+ (StradaOS lo activa)", true, SDK < 20 ? "en Android 4.x solo algunos servidores de mapas responden" : null);
         compatLine(b, "Instalar actualizaciones desde la app", "Android 4.1+", true, SDK >= 26 ? "pide permiso «Instalar apps desconocidas»" : null);
         compatLine(b, "Íconos de Wi-Fi y Bluetooth arriba", "Android 4.1+", true, clwBt ? "Bluetooth: estado del celular desde la app de fábrica; toca para abrirla" : null);

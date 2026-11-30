@@ -2009,3 +2009,10 @@ Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 US
 Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Az Aurora és a Cobalto ingyenes. A többi adománnyal oldható fel. A StradaOS minden funkciója ingyenes marad.
 Quitar	Eltávolítás
 Ver más	Bővebben
+Vista del mapa	Térképnézet
+3D: el mapa se inclina y ves más camino por delante (mejor con «Según tu dirección»). Si la pantalla va lenta, vuelve a 2D	3D: a térkép megdől, és több utat látsz magad előtt (legjobb a «Haladási irány» beállítással). Ha a kijelző lelassul, válts vissza 2D-re
+Nombre de la calle	Utcanév
+Debajo del carro, como en Waze. Con el mapa sin conexión sale del archivo .map; si no, se pregunta por internet	Az autó alatt, mint a Waze-ben. Offline térképpel a .map fájlból jön, különben interneten kérdezi le
+Mapa en 3D (inclinado) y nombre de la calle	3D (döntött) térkép és utcanév
+nombre de la calle desde el mapa sin conexión	utcanév az offline térképből
+nombre de la calle por internet (Photon)	utcanév interneten (Photon)

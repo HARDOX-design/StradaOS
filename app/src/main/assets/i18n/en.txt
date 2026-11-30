@@ -2028,3 +2028,10 @@ Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 US
 Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Aurora and Cobalto are free. The others are unlocked with a donation. All StradaOS features remain free.
 Quitar	Remove
 Ver más	More
+Vista del mapa	Map view
+3D: el mapa se inclina y ves más camino por delante (mejor con «Según tu dirección»). Si la pantalla va lenta, vuelve a 2D	3D: the map tilts so you see more road ahead (best with «Direction of travel»). If the screen gets slow, go back to 2D
+Nombre de la calle	Street name
+Debajo del carro, como en Waze. Con el mapa sin conexión sale del archivo .map; si no, se pregunta por internet	Below the car, like in Waze. With the offline map it comes from the .map file; otherwise it is looked up online
+Mapa en 3D (inclinado) y nombre de la calle	3D (tilted) map and street name
+nombre de la calle desde el mapa sin conexión	street name from the offline map
+nombre de la calle por internet (Photon)	street name online (Photon)

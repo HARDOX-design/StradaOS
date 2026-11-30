@@ -293,7 +293,7 @@ public class OfflineMap {
     static final class W {
         int kind, layer;
         boolean tunnel;
-        String name;
+        String name, ref;
         float[][] pts;
     }
 
@@ -465,7 +465,7 @@ public class OfflineMap {
             int fb = b.byte8();
             String name = (fb & 0x80) != 0 ? local(b.str()) : null;
             if ((fb & 0x40) != 0) b.str();
-            if ((fb & 0x20) != 0) b.str();
+            String ref = (fb & 0x20) != 0 ? b.str() : null;   // número de la vía («45»), para el nombre de la calle (#85)
             if ((fb & 0x10) != 0) { b.svar(); b.svar(); }
             int blocks = (fb & 0x08) != 0 ? b.uvar() : 1;
             boolean dd = (fb & 0x04) != 0;
@@ -494,7 +494,7 @@ public class OfflineMap {
                 }
                 if (maxx < -margin || minx > size + margin || maxy < -margin || miny > size + margin) continue;
                 W w = new W();
-                w.kind = kind; w.layer = layer; w.tunnel = tunnel; w.name = name; w.pts = pts;
+                w.kind = kind; w.layer = layer; w.tunnel = tunnel; w.name = name; w.ref = ref; w.pts = pts;
                 out.ways.add(w);
             }
             b.p = end;
@@ -814,6 +814,48 @@ public class OfflineMap {
         long len = next - cur;
         if (len <= 0 || len > 10000000 || s.start + cur + len > fileSize) return null;
         return read(s.start + cur, (int) len);
+    }
+
+    /**
+     * 2.43 (#85): nombre de la vía por la que va el carro, como en Waze. Se leen las vías de la tesela de zoom 16 del
+     * punto (unos 600 m, con su margen) y gana la vía con nombre más cercana, a menos de 30 m; si se conoce el rumbo,
+     * las que cruzan de lado cuentan como más lejos (así, en un cruce gana la calle por la que se va y no la que
+     * atraviesa). Sin nombre pero con número de vía («45») se usa el número. null si no hay ninguna cerca.
+     */
+    String roadNameAt(double lat, double lon, float br) throws IOException {
+        if (!contains(lat, lon)) return null;
+        final int z = 16;
+        int x = (int) tileX(lon, z), y = (int) tileY(lat, z);
+        Data d = read(z, x, y, 256f);
+        double px = (lonX(lon, z) - x) * 256, py = (latY(lat, z) - y) * 256;
+        double mpp = 40075016.686 * Math.cos(Math.toRadians(lat)) / (256.0 * (1 << z));   // metros por px
+        boolean hasBr = !Float.isNaN(br);
+        double best = Double.MAX_VALUE;
+        String out = null;
+        for (W w : d.ways) {
+            if (w.kind < ROAD || w.pts == null) continue;
+            String nm = w.name != null ? w.name.trim() : null;
+            if (nm == null || nm.length() == 0) nm = w.ref != null && w.ref.trim().length() > 0 ? w.ref.trim() : null;
+            if (nm == null) continue;
+            for (float[] p : w.pts) {
+                for (int i = 0; i + 3 < p.length; i += 2) {
+                    double ax = p[i], ay = p[i + 1], bx = p[i + 2], by = p[i + 3];
+                    double vx = bx - ax, vy = by - ay, l2 = vx * vx + vy * vy;
+                    double t = l2 > 0 ? Math.max(0, Math.min(1, ((px - ax) * vx + (py - ay) * vy) / l2)) : 0;
+                    double dx = ax + vx * t - px, dy = ay + vy * t - py;
+                    double dm = Math.sqrt(dx * dx + dy * dy) * mpp;
+                    if (dm > 30) continue;
+                    double score = dm;
+                    if (hasBr && l2 > 0) {
+                        double segBr = Math.toDegrees(Math.atan2(vx, -vy));   // y de la tesela crece hacia el sur
+                        double diff = Math.toRadians(segBr - br);
+                        score += 22 * Math.abs(Math.sin(diff));   // de lado: hasta 22 m «más lejos» (doble sentido: da igual ida o vuelta)
+                    }
+                    if (score < best) { best = score; out = nm; }
+                }
+            }
+        }
+        return out;
     }
 
     static double distM(double la1, double lo1, double la2, double lo2) {

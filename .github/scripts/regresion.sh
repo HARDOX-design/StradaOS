@@ -207,6 +207,28 @@ if part 1; then
   step nav-salir-3 nav-salir 3
   step navegar-aqui navegar-aqui 6 1
   step carro-centro carro:centro 2
+  # ── 2.43 (#62, #85): vista 3D (inclinada) y nombre de la calle, con y sin ruta, explorando y en todos los temas ──
+  step mapa-3d mapa-3d:1 4
+  step mapa-3d-rumbo rumbo:1 5
+  step mapa-3d-calle calle-demo:Avenida_Carrera_68 3
+  step mapa-3d-nav nav-demo 8
+  step mapa-3d-explorar explorar:1 3
+  step mapa-3d-seguir explorar:0 4
+  step mapa-3d-abajo carro:abajo 4
+  step mapa-3d-nav-salir nav-salir 3
+  step mapa-3d-centro carro:centro 2
+  for t in faro carbono cards cockpit aurora cobalto; do step "mapa-3d-$t" "tema-premium:$t" 6; done
+  step mapa-3d-cockpit-mapa cabina:1 4
+  step mapa-3d-cockpit-cabina cabina:0 3
+  step mapa-3d-claro tema:claro 5
+  step mapa-3d-oscuro tema:oscuro 5
+  step mapa-3d-sin-premium tema-premium: 6
+  step mapa-3d-gratis tema-gratis:1 5
+  step mapa-3d-norte rumbo:0 4
+  step mapa-2d mapa-3d:0 3
+  step calle-normal calle-demo: 2
+  step calle-off calle:0 2
+  step calle-on calle:1 2
   step video-vel-0 video-vel:0 1
   step centro-video centro:video 9
   step video-solo video-modo:1 5
