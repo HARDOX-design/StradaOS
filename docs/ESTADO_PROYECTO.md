@@ -148,6 +148,7 @@
 - Página: en navegadores internos (Facebook, Instagram, Messenger, TikTok…) muestra una barra y, al tocar Descargar, instrucciones con «Abrir en Chrome» (intent de Android) y copiar enlace. Para probarla en un navegador normal se agrega `?iab=1` a la URL.
 
 ## Historial
+- 2026-11-30: stradaos.com: APK analizado (copia de la 2.40.0 firmada «CN=StradaOS Pro», paquete com.stradaospro.launcher, funciones gratis bloqueadas tras pago en Whop, video sin tapar hasta 50 km/h o «Nunca»; sin malware). Documento de evidencia (Claude Doc https://claude.ai/artifact/GaDMGWcb7AVc5XJxnG1KBn, PDF en Drive de la cuenta StradaOS). Denuncias: Cloudflare General 21611bf787cda0cb (sin datos del denunciante), Whop caso abrp_gi06xvYpohdMr con la evidencia unida, Namecheap con el PDF. El sitio bloquea Colombia. Aviso a usuarios en redes: pendiente, cuando Andrés lo pida.
 - 2026-11-30: Bloque 29 (2.43, mapa 3D y nombre de la calle): Prueba r1 entregada (3a0d98a, rama wip-2.43).
 - 2026-11-30: 2.42.0 publicada (eb1666e, Release v2.42.0). Hoja de ruta al día.
 - 2026-11-30: Bloque 28 (2.42) en prueba (wip-2.42, 5ecff60): Ajustes según el tema, Carbono barra a la derecha, Cards reproductor a la derecha (#91), Personalización con pestañas, Ajustes en grupos. Regresión verde.
