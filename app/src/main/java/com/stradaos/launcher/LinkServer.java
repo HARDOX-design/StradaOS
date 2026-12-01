@@ -59,6 +59,8 @@ final class LinkServer {
     volatile int rttMs = -1;
     volatile boolean showing;
     volatile String error;
+    /** r2b: último error al abrir el decodificador (StradaOS Prueba lo muestra en el panel). */
+    volatile String decError;
     /** Ya se dibujó al menos un cuadro en el panel. */
     volatile boolean live;
 
@@ -339,8 +341,10 @@ final class LinkServer {
                     public void firstFrame() { live = true; changed(); }
                 });
                 error = null;
+                decError = null;
             } catch (Throwable t) {
                 Guard.log("Link: el decodificador no aceptó " + cfgW + "×" + cfgH + ": " + t);
+                decError = cfgW + "×" + cfgH + " · " + (t.getMessage() != null ? t.getMessage() : t.toString());
                 final int w = cfgW, h = cfgH;
                 thread("StradaLinkFail", new Runnable() { public void run() {
                     try { Link.write(out, Link.DEC_FAIL, Link.u16pair(w, h)); } catch (Throwable ignored) { }

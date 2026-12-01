@@ -636,6 +636,15 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
         LinearLayout.LayoutParams nl = new LinearLayout.LayoutParams(-1, -2);
         nl.topMargin = px(12);
         box.addView(note, nl);
+        LinkServer ls = LinkServer.get();
+        if (host.testBuild() && ls != null && ls.decError != null) {      // StradaOS Prueba: por qué no se vio el video
+            TextView de = tv("Decodificador: " + ls.decError + " · Android " + android.os.Build.VERSION.SDK_INT + " · "
+                    + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL, 11, ObdDialogs.DANGER, false);
+            de.setSingleLine(false);
+            LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(-1, -2);
+            dl.topMargin = px(10);
+            box.addView(de, dl);
+        }
         TextView set = tv(I18n.t("Ajustes de la pantalla del celular") + "  ›", 13, Main.RED, true);
         set.setPadding(0, px(10), 0, px(4));
         set.setOnClickListener(new OnClickListener() { public void onClick(View v) { closeNow(); host.openSettings(); } });

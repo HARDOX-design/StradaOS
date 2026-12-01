@@ -44,31 +44,45 @@ final class LinkDecoder {
         MediaCodec c = null;
         Exception last = null;
         boolean usedFix = false;
-        // primero con el SPS ajustado; si este decodificador no lo acepta, con el original
-        for (int attempt = fixed != null ? 0 : 1; attempt < 2 && c == null; attempt++) {
-            byte[] s0 = attempt == 0 ? fixed : sp[0];
+        StringBuilder errs = new StringBuilder();
+        // r2b: escalera de intentos. Algunas pantallas (una tablet Huawei con Android 12) no abrían el decodificador en
+        // la r2: primero SPS ajustado con las claves de baja demora, luego sin las claves, y al final todo como en la r1.
+        int[][] ladder = fixed != null ? new int[][]{{1, 1}, {1, 0}, {0, 1}, {0, 0}} : new int[][]{{0, 1}, {0, 0}};
+        for (int[] at : ladder) {
+            if (c != null) break;
+            boolean useFix = at[0] == 1, keys = at[1] == 1;
+            byte[] s0 = useFix ? fixed : sp[0];
             MediaFormat f = MediaFormat.createVideoFormat("video/avc", w, h);
             if (s0 != null) f.setByteBuffer("csd-0", ByteBuffer.wrap(s0));
             if (sp[1] != null) f.setByteBuffer("csd-1", ByteBuffer.wrap(sp[1]));
             // un cuadro clave de 720p puede pasar del búfer que algunas pantallas dan por defecto
             f.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, Math.max(256 * 1024, w * h));
-            // pantallas nuevas: modo de baja demora y prioridad de tiempo real (las viejas ignoran estas claves)
-            if (android.os.Build.VERSION.SDK_INT >= 30) f.setInteger("low-latency", 1);
-            if (android.os.Build.VERSION.SDK_INT >= 23) f.setInteger("priority", 0);
-            MediaCodec m = MediaCodec.createDecoderByType("video/avc");
+            if (keys) {
+                // pantallas nuevas: modo de baja demora y prioridad de tiempo real
+                if (android.os.Build.VERSION.SDK_INT >= 30) f.setInteger("low-latency", 1);
+                if (android.os.Build.VERSION.SDK_INT >= 23) f.setInteger("priority", 0);
+            }
+            MediaCodec m = null;
             try {
+                m = MediaCodec.createDecoderByType("video/avc");
                 m.configure(f, surface, null, 0);
                 m.setVideoScalingMode(MediaCodec.VIDEO_SCALING_MODE_SCALE_TO_FIT);
                 m.start();
                 c = m;
-                usedFix = attempt == 0;
+                usedFix = useFix;
+                if (errs.length() > 0) Guard.log("Link: decodificador abierto con SPS " + (useFix ? "ajustado" : "original")
+                        + (keys ? "" : ", sin claves de baja demora") + " (antes: " + errs + ")");
             } catch (Exception e) {
                 last = e;
-                try { m.release(); } catch (Throwable ignored) { }
-                if (attempt == 0) Guard.log("Link: el decodificador no aceptó el SPS ajustado: " + e);
+                errs.append(errs.length() > 0 ? " | " : "").append(useFix ? "SPS aj." : "SPS orig.").append(keys ? "+claves" : "")
+                        .append(": ").append(e.getClass().getSimpleName()).append(e.getMessage() != null ? " " + e.getMessage() : "");
+                if (m != null) try { m.release(); } catch (Throwable ignored) { }
             }
         }
-        if (c == null) throw last;
+        if (c == null) {
+            Exception e = new Exception(errs.toString(), last);
+            throw e;
+        }
         spsFixed = usedFix;
         codec = c;
         inputs = c.getInputBuffers();
