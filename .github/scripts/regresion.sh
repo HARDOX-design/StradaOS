@@ -387,6 +387,42 @@ if part 3; then
   step obd-vel obd-vel-demo:1 4
   step obd-vel-off obd-vel-demo:0 3
   step obd-off obd-off 4
+  # ── 2.44: pantalla del celular (StradaOS Link) con un Link simulado que manda video H.264 de verdad ──
+  step celular-sin-ajuste celular-panel 4 1
+  step celular-encender pref:link_on=true 5
+  step celular-ajustes celular-ajustes 4 1
+  step celular-esperando celular-panel 5
+  step celular-esperando-vertical sim:6 6
+  step celular-esperando-horizontal sim:0 6
+  adb forward tcp:47322 tcp:47322
+  echo v > /tmp/link-ctl
+  python3 "$(dirname "$0")/link-falso.py" 127.0.0.1 47322 /tmp/link-ctl > $OUT/link-falso.txt 2>&1 &
+  LF=$!
+  sleep 10
+  step celular-vertical celular-panel 6
+  step celular-vertical-ampliado celular-ampliar:1 5
+  step celular-vertical-normal celular-ampliar:0 5
+  echo h > /tmp/link-ctl; sleep 4
+  step celular-horizontal celular-panel 6
+  step celular-horizontal-ampliado celular-ampliar:1 5
+  step celular-horizontal-normal celular-ampliar:0 5
+  step celular-cerrado celular-cerrar 3
+  echo v > /tmp/link-ctl; sleep 2
+  step celular-reabierto celular-panel 6
+  step celular-claro tema:claro 6
+  step celular-claro-panel celular-panel 6
+  step celular-oscuro tema:oscuro 5
+  step celular-cockpit tema-premium:cockpit 7
+  step celular-cockpit-panel celular-panel 6
+  step celular-pantalla-vertical sim:6 7
+  step celular-pantalla-vertical-panel celular-panel 6
+  step celular-pantalla-horizontal sim:0 7
+  step celular-gratis tema-gratis:1 6
+  echo bye > /tmp/link-ctl; sleep 5
+  step celular-desconectado celular-panel 5
+  step celular-fin celular-cerrar 2
+  step celular-apagar pref:link_on=false 4
+  kill $LF 2>/dev/null; adb forward --remove tcp:47322 2>/dev/null
   # ── temas de pago: desbloqueo, código y paquete ──
   step lic-prueba lic-prueba:1 3
   step desbloquear desbloquear:faro 5 1
