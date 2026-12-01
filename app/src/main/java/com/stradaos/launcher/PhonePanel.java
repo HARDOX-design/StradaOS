@@ -12,8 +12,9 @@ import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MotionEvent;
-import android.view.SurfaceHolder;
-import android.view.SurfaceView;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.TextureView;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
@@ -29,11 +30,10 @@ import java.util.List;
  * ancho con el celular en horizontal. «Ampliar» lo lleva a toda la pantalla. Sin celular conectado explica cómo
  * conectarlo (código QR de StradaOS Link y la dirección de esta pantalla).
  *
- * El video se dibuja en un SurfaceView: el decodificador escribe directo en él, sin copias por la GPU (lo más liviano
- * para las pantallas sencillas). Las esquinas redondeadas se tapan con el color del panel, porque Android 4 no recorta
- * un SurfaceView.
+ * El video se dibuja en un TextureView, como el video del carrusel (VideoCard): así se ve igual en Android 4.1/4.2 (el
+ * Picanto) que en los nuevos y se mueve con el panel. Las esquinas redondeadas se tapan con el color del panel.
  */
-class PhonePanel extends FrameLayout implements SurfaceHolder.Callback {
+class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListener {
 
     interface Host {
         View backdrop();
@@ -55,7 +55,8 @@ class PhonePanel extends FrameLayout implements SurfaceHolder.Callback {
     private final Glyph expandBtn;
     private final FrameLayout body;
     private FrameLayout videoBox;
-    private SurfaceView surface;
+    private TextureView surface;
+    private Surface out;
     private TextView waitTv;
     private View idleView;
     private boolean open, expanded, animating;
@@ -164,7 +165,7 @@ class PhonePanel extends FrameLayout implements SurfaceHolder.Callback {
                 if (!open) return;
                 takeShot();                                   // como el panel del vehículo: el difuminado entra después
                 blur.animate().alpha(1f).setDuration(200).start();
-                refresh();                                    // ahora sí se pone el video (un SurfaceView no se anima bien en Android 4)
+                refresh();                                    // ahora sí se pone el video (la animación queda liviana)
             }}); }}).start();
         dim.animate().alpha(1f).setDuration(240).start();
     }
@@ -224,10 +225,6 @@ class PhonePanel extends FrameLayout implements SurfaceHolder.Callback {
             boolean pic = srv.hasPicture();
             if (waitTv != null) waitTv.setVisibility(pic ? GONE : VISIBLE);
             if (surface == null && !animating && vw > 0) addSurface(vw, vh);
-            else if (surface != null && (vw != fixedW || vh != fixedH) && vw > 0) {
-                fixedW = vw; fixedH = vh;
-                surface.getHolder().setFixedSize(vw, vh);
-            }
         } else {
             removeSurface();
             title.setText(I18n.t("Pantalla del celular"));
@@ -272,7 +269,7 @@ class PhonePanel extends FrameLayout implements SurfaceHolder.Callback {
             waitTv = tv(I18n.t("Conectando…"), 14, 0xFFC5C8CE, false);
             waitTv.setGravity(Gravity.CENTER);
             videoBox.addView(waitTv, new LayoutParams(-1, -1));
-            // esquinas redondeadas: se tapan con el color del panel (encima del SurfaceView)
+            // esquinas redondeadas: se tapan con el color del panel (encima del video)
             videoBox.addView(new Corners(getContext(), expanded ? 0xFF000000 : sheetColor(), px(16)), new LayoutParams(-1, -1));
             LayoutParams vl = new LayoutParams(px(bw), px(bh));
             vl.gravity = Gravity.CENTER_HORIZONTAL | (expanded ? Gravity.CENTER_VERTICAL : Gravity.TOP);
@@ -298,34 +295,42 @@ class PhonePanel extends FrameLayout implements SurfaceHolder.Callback {
 
     private void addSurface(int vw, int vh) {
         if (videoBox == null) return;
-        surface = new SurfaceView(getContext());
+        surface = new TextureView(getContext());
         fixedW = vw; fixedH = vh;
-        surface.getHolder().setFixedSize(vw, vh);       // el escalado lo hace el hardware de la pantalla
-        surface.getHolder().addCallback(this);
+        surface.setSurfaceTextureListener(this);
         videoBox.addView(surface, 0, new LayoutParams(-1, -1));
     }
 
     private void removeSurface() {
         if (surface == null) return;
-        SurfaceView s = surface;
+        TextureView t = surface;
         surface = null;
         LinkServer srv = LinkServer.get();
         if (srv != null) srv.setSurface(null, 0, 0);
-        s.getHolder().removeCallback(this);
-        if (s.getParent() != null) ((FrameLayout) s.getParent()).removeView(s);
+        t.setSurfaceTextureListener(null);
+        if (t.getParent() != null) ((FrameLayout) t.getParent()).removeView(t);
+        if (out != null) { out.release(); out = null; }
     }
 
-    @Override public void surfaceCreated(SurfaceHolder h) { }
-
-    @Override public void surfaceChanged(SurfaceHolder h, int format, int w, int hh) {
+    @Override public void onSurfaceTextureAvailable(SurfaceTexture st, int w, int h) {
+        if (surface == null || st != surface.getSurfaceTexture()) return;
+        st.setDefaultBufferSize(fixedW, fixedH);          // el decodificador escribe del tamaño del video; el TextureView escala
+        if (out != null) out.release();
+        out = new Surface(st);
         LinkServer srv = LinkServer.get();
-        if (srv != null && surface != null && h == surface.getHolder()) srv.setSurface(h.getSurface(), w, hh);
+        if (srv != null) srv.setSurface(out, fixedW, fixedH);
     }
 
-    @Override public void surfaceDestroyed(SurfaceHolder h) {
+    @Override public void onSurfaceTextureSizeChanged(SurfaceTexture st, int w, int h) { }
+
+    @Override public boolean onSurfaceTextureDestroyed(SurfaceTexture st) {
         LinkServer srv = LinkServer.get();
         if (srv != null) srv.setSurface(null, 0, 0);
+        if (out != null) { out.release(); out = null; }
+        return true;
     }
+
+    @Override public void onSurfaceTextureUpdated(SurfaceTexture st) { }
 
     // ───────────────────────── sin celular: cómo conectar ─────────────────────────
 
