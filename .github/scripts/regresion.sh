@@ -406,9 +406,18 @@ if part 3; then
   step celular-horizontal celular-panel 6
   step celular-horizontal-ampliado celular-ampliar:1 5
   step celular-horizontal-normal celular-ampliar:0 5
+  # 2.44 r2: tarjetas (clima, velocidad, accesos), un acceso puesto, su menú, el selector y sin tarjetas
+  step celular-acceso-puesto pref:link_app_0=s:com.android.settings/com.android.settings.Settings 3
+  step celular-acceso-panel celular-panel 5
+  step celular-acceso-menu celular-acceso-menu:0 4 1
+  step celular-acceso-elegir celular-acceso:1 5 1
+  step celular-sin-tarjetas pref:link_cards=false 3
+  step celular-sin-tarjetas-panel celular-panel 5
+  step celular-con-tarjetas pref:link_cards=true 3
   step celular-cerrado celular-cerrar 3
   echo v > /tmp/link-ctl; sleep 2
   step celular-reabierto celular-panel 6
+  step celular-vertical-tarjetas celular-panel 4
   step celular-claro tema:claro 6
   step celular-claro-panel celular-panel 6
   step celular-oscuro tema:oscuro 5

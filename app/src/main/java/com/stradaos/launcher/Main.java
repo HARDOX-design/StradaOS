@@ -396,16 +396,16 @@ public class Main extends Activity {
     }
 
     /** Abre la app de música Bluetooth un instante (para que tome el sonido) y regresa a donde estaba el usuario. */
-    private void openBtAudioApp(boolean manual) {
+    private boolean openBtAudioApp(boolean manual) {
         final String top = topPackage();
         if (!manual) {
             long now = SystemClock.elapsedRealtime();
-            if (now - lastBtOpen < 15000) return;
+            if (now - lastBtOpen < 15000) return false;
             if (top != null && (top.contains("backcar") || top.contains("avin") || top.contains("camera") || top.contains("dvr"))) {
-                BtBridge.log("no se abrió la app BT: cámara de reversa al frente"); return;
+                BtBridge.log("no se abrió la app BT: cámara de reversa al frente"); return false;
             }
-            if (top == null && !hasWindowFocus()) { BtBridge.log("no se abrió la app BT: no sé qué app está al frente"); return; }
-            if (settingsView != null && hasWindowFocus()) { BtBridge.log("no se abrió la app BT: ajustes abiertos"); return; }
+            if (top == null && !hasWindowFocus()) { BtBridge.log("no se abrió la app BT: no sé qué app está al frente"); return false; }
+            if (settingsView != null && hasWindowFocus()) { BtBridge.log("no se abrió la app BT: ajustes abiertos"); return false; }
             lastBtOpen = now;
         }
         // tarea a la que se vuelve después (otra app, por ejemplo Waze), o StradaOS
@@ -419,7 +419,7 @@ public class Main extends Activity {
         ComponentName cn = btMusicApp();
         if (cn == null) {
             if (manual) { toast("Elige primero la app de música Bluetooth"); pickFor("btaudio", "Música Bluetooth"); }
-            return;
+            return false;
         }
         try {
             Intent i = new Intent(Intent.ACTION_MAIN);
@@ -432,7 +432,7 @@ public class Main extends Activity {
             BtBridge.log("abierta " + cn.getPackageName() + " para tomar el sonido" + (back >= 0 ? " (luego vuelve a " + top + ")" : ""));
         } catch (Throwable e) {
             if (manual) toast("No se pudo abrir la app");
-            return;
+            return false;
         }
         h.postDelayed(new Runnable() { public void run() {
             // si el usuario ya cambió de app, no lo movemos
@@ -461,6 +461,7 @@ public class Main extends Activity {
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
             } catch (Throwable e) { BtBridge.log("no se pudo volver: " + e); }
         }}, prefs.getInt("bt_return_ms", clwBt ? 2000 : 2500));
+        return true;
     }
 
     @Override
@@ -523,7 +524,11 @@ public class Main extends Activity {
         if (pendingPhoneOpen) {
             pendingPhoneOpen = false;
             LinkServer srv = LinkServer.get();
-            if (srv != null && srv.state == LinkServer.CONNECTED) h.postDelayed(new Runnable() { public void run() { openPhonePanel(); } }, 400);
+            if (srv != null && srv.state == LinkServer.CONNECTED) h.postDelayed(new Runnable() { public void run() {
+                if (!resumed) return;
+                if (linkBtAudio()) { pendingPhoneOpen = true; return; }
+                openPhonePanel();
+            } }, 400);
         }
     }
 
@@ -812,6 +817,8 @@ public class Main extends Activity {
                 else if ("celular-cerrar".equals(v)) { if (ppanel != null) ppanel.closeNow(); }
                 else if (v.startsWith("celular-ampliar:")) { if (ppanel != null) ppanel.setExpanded(v.endsWith("1")); }
                 else if ("celular-ajustes".equals(v)) showSettings(C_CONN);
+                else if (v.startsWith("celular-acceso:")) phost.pickSlot(Integer.parseInt(v.substring(15)));
+                else if (v.startsWith("celular-acceso-menu:")) phost.slotMenu(Integer.parseInt(v.substring(20)));
                 else if (v.startsWith("obd-ajustes:")) { settingsSub = v.substring(12); showSettings(C_VEHICLE); }
                 else if ("ocultas".equals(v)) manageHidden(null);
                 else if ("salir-fabrica".equals(v)) openFactoryLauncher();
@@ -9489,6 +9496,7 @@ public class Main extends Activity {
             if (idleSpeedTv != null) idleSpeedTv.setText(ok ? String.valueOf(Math.round(kmh < 2 ? 0 : iv)) : "--");
             if (idleGauge != null) idleGauge.setSpeed(kmh < 2 ? 0 : iv, ok);
         }
+        if (ppanel != null) ppanel.setSpeed(kmh < 2 ? 0 : conv, ok);
         if (speedTv == null) return;
         float v = conv;
         speedTv.setText(ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--");
@@ -11251,6 +11259,7 @@ public class Main extends Activity {
 
     private void showWeather() {
         showPanelWeather();
+        if (ppanel != null) ppanel.refreshCards();
         if (weatherBox == null) return;
         if (!prefs.getBoolean("weather_on", true) || weatherNow == null) { weatherBox.setVisibility(View.GONE); return; }
         weatherBox.setVisibility(View.VISIBLE);
@@ -12368,6 +12377,13 @@ public class Main extends Activity {
             toggle(ph, "Pestaña en el borde", "Del lado contrario al panel del vehículo", prefs.getBoolean("link_handle", true), new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("link_handle", i == 1).apply(); attachPhone(); showSettings(C_CONN);
             }});
+            toggle(ph, "Tarjetas junto al celular", "Clima, velocidad y accesos directos al lado del video", prefs.getBoolean("link_cards", true), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("link_cards", i == 1).apply(); attachPhone(); showSettings(C_CONN);
+            }});
+            if (clwBt || btMusicApp() != null)
+                toggle(ph, "Pasar el sonido al Bluetooth", "Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro", linkBtOn(), new IntCb() { public void on(int i) {
+                    prefs.edit().putBoolean("link_bt_audio", i == 1).apply(); showSettings(C_CONN);
+                }});
             java.util.List<String> ips = Link.localIps();
             row(ph, "Dirección de esta pantalla", "Por si el celular no la encuentra solo: escríbela en StradaOS Link",
                 ips.isEmpty() ? I18n.t("Sin red") : TextUtils.join(", ", ips), null);
@@ -15163,7 +15179,9 @@ public class Main extends Activity {
         public void onLinkChanged() {
             if (ppanel != null) ppanel.refresh();
             LinkServer srv = LinkServer.get();
-            if (phandle != null) phandle.setConnected(srv != null && srv.state == LinkServer.CONNECTED);
+            boolean conn = srv != null && srv.state == LinkServer.CONNECTED;
+            if (phandle != null) phandle.setConnected(conn);
+            if (!conn) linkBtTried = false;
         }
         public void onLinkConnected() {
             if (isFinishing()) return;
@@ -15177,15 +15195,74 @@ public class Main extends Activity {
                 return;
             }
             if (settingsView != null) { toast(I18n.t("Celular conectado: ábrelo con la pestaña del borde")); return; }
+            if (linkBtAudio()) { pendingPhoneOpen = true; return; }   // el panel se abre al volver de la app Bluetooth
             openPhonePanel();
         }
     };
+
+    /** Ya se intentó pasar el sonido a Bluetooth en esta conexión del celular. */
+    private boolean linkBtTried;
+
+    /** «Pasar el sonido al Bluetooth»: de fábrica encendido en las pantallas Clinkway (como el Picanto). */
+    private boolean linkBtOn() { return prefs.getBoolean("link_bt_audio", clwBt); }
+
+    /**
+     * 2.44 r2: al conectarse el celular, el sonido sale por el Bluetooth del carro solo si la app «Audio Bluetooth» de la
+     * pantalla tomó la fuente de audio (en el Picanto había que abrirla a mano). Se abre un instante, como al empezar a
+     * sonar por Bluetooth (2.9), y StradaOS vuelve con el panel. Una vez por conexión; true si la abrió.
+     */
+    private boolean linkBtAudio() {
+        if (linkBtTried || !linkBtOn()) return false;
+        linkBtTried = true;
+        if (clwBt) {
+            trackSource();
+            if (btRouted) { BtBridge.log("Link: el sonido ya es Bluetooth"); return false; }
+        } else if (btMusicApp() == null) return false;
+        if ("Android Auto".equals(curSource) && aaRunning()) { BtBridge.log("Link: Android Auto tiene el sonido"); return false; }
+        BtBridge.log("Link: celular conectado, se pasa el sonido a Bluetooth");
+        return openBtAudioApp(false);
+    }
 
     private final PhonePanel.Host phost = new PhonePanel.Host() {
         public View backdrop() { return root; }
         public void openSettings() { showSettings(C_CONN); }
         public Bitmap qr(String text, int size) { return qrBitmap(text, size); }
         public void onClosed() { }
+        public boolean cardsOn() { return prefs.getBoolean("link_cards", true); }
+        public Weather.Now weather() { return prefs.getBoolean("weather_on", true) ? weatherNow : null; }
+        public boolean mph() { return useMph(); }
+        public void openWeather() { showWeatherDetail(); }
+        public Drawable slotIcon(int slot) {
+            String comp = prefs.getString("link_app_" + slot, null);
+            if (comp == null) return null;
+            ComponentName cn = ComponentName.unflattenFromString(comp);
+            return cn != null && installed(cn.getPackageName()) ? appIcon(comp) : null;
+        }
+        public void openSlot(int slot) {
+            String comp = prefs.getString("link_app_" + slot, null);
+            if (comp == null) return;
+            if (ppanel != null) ppanel.closeNow();
+            launchComponent(comp);
+        }
+        public void pickSlot(final int slot) {
+            pickApp(I18n.t("Acceso directo"), null, null, true, new TargetCb() { public void on(String target) {
+                if (target == null || !target.startsWith("app:")) return;
+                prefs.edit().putString("link_app_" + slot, target.substring(4)).apply();
+                if (ppanel != null) ppanel.refreshCards();
+            }});
+        }
+        public void slotMenu(final int slot) {
+            new TB(Main.this, dlg())
+                .setTitle(labelOf(prefs.getString("link_app_" + slot, "")))
+                .setItems(new CharSequence[]{"Cambiar la app", "Quitar el acceso"}, new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        if (w == 0) pickSlot(slot);
+                        else { prefs.edit().remove("link_app_" + slot).apply(); if (ppanel != null) ppanel.refreshCards(); }
+                    }
+                })
+                .show();
+        }
+        public boolean testBuild() { return getPackageName().endsWith(".debug"); }
     };
 
     /** Lado del panel del celular: el contrario al del vehículo (así nunca se cruzan). */

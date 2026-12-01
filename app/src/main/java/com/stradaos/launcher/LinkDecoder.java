@@ -29,25 +29,47 @@ final class LinkDecoder {
     private boolean shown;
     private final Thread out;
     long frames, dropped;
+    /** 2.44 r2: el SPS se ajustó para mostrar cada cuadro sin guardarlo (ver Sps). */
+    final boolean spsFixed;
+    // demora del decodificador: cuándo entró cada cuadro (por su pts) y promedio de lo que tarda en salir
+    private final long[] inPts = new long[64], inAt = new long[64];
+    private int inIdx;
+    private volatile float delayAvg = -1;
 
     /** Lanza una excepción si el decodificador no acepta este tamaño (el celular baja la resolución y vuelve a probar). */
     LinkDecoder(Surface surface, int w, int h, byte[] csd, Events ev) throws Exception {
         width = w; height = h; events = ev;
         byte[][] sp = Link.splitCsd(csd);
-        MediaFormat f = MediaFormat.createVideoFormat("video/avc", w, h);
-        if (sp[0] != null) f.setByteBuffer("csd-0", ByteBuffer.wrap(sp[0]));
-        if (sp[1] != null) f.setByteBuffer("csd-1", ByteBuffer.wrap(sp[1]));
-        // un cuadro clave de 720p puede pasar del búfer que algunas pantallas dan por defecto
-        f.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, Math.max(256 * 1024, w * h));
-        MediaCodec c = MediaCodec.createDecoderByType("video/avc");
-        try {
-            c.configure(f, surface, null, 0);
-            c.setVideoScalingMode(MediaCodec.VIDEO_SCALING_MODE_SCALE_TO_FIT);
-            c.start();
-        } catch (Exception e) {
-            try { c.release(); } catch (Throwable ignored) { }
-            throw e;
+        byte[] fixed = sp[0] != null ? Sps.lowLatency(sp[0]) : null;
+        MediaCodec c = null;
+        Exception last = null;
+        boolean usedFix = false;
+        // primero con el SPS ajustado; si este decodificador no lo acepta, con el original
+        for (int attempt = fixed != null ? 0 : 1; attempt < 2 && c == null; attempt++) {
+            byte[] s0 = attempt == 0 ? fixed : sp[0];
+            MediaFormat f = MediaFormat.createVideoFormat("video/avc", w, h);
+            if (s0 != null) f.setByteBuffer("csd-0", ByteBuffer.wrap(s0));
+            if (sp[1] != null) f.setByteBuffer("csd-1", ByteBuffer.wrap(sp[1]));
+            // un cuadro clave de 720p puede pasar del búfer que algunas pantallas dan por defecto
+            f.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, Math.max(256 * 1024, w * h));
+            // pantallas nuevas: modo de baja demora y prioridad de tiempo real (las viejas ignoran estas claves)
+            if (android.os.Build.VERSION.SDK_INT >= 30) f.setInteger("low-latency", 1);
+            if (android.os.Build.VERSION.SDK_INT >= 23) f.setInteger("priority", 0);
+            MediaCodec m = MediaCodec.createDecoderByType("video/avc");
+            try {
+                m.configure(f, surface, null, 0);
+                m.setVideoScalingMode(MediaCodec.VIDEO_SCALING_MODE_SCALE_TO_FIT);
+                m.start();
+                c = m;
+                usedFix = attempt == 0;
+            } catch (Exception e) {
+                last = e;
+                try { m.release(); } catch (Throwable ignored) { }
+                if (attempt == 0) Guard.log("Link: el decodificador no aceptó el SPS ajustado: " + e);
+            }
         }
+        if (c == null) throw last;
+        spsFixed = usedFix;
         codec = c;
         inputs = c.getInputBuffers();
         out = new Thread(new Runnable() { public void run() { drain(); } }, "StradaLinkOut");
@@ -58,6 +80,10 @@ final class LinkDecoder {
     void feed(byte[] d, int off, int len, long ptsUs, boolean key) {
         if (!running) return;
         if (waitKey && !key) { dropped++; return; }
+        if (key && spsFixed && hasSps(d, off, len)) {           // SPS repetido dentro del cuadro clave: también se ajusta
+            byte[] f = Sps.fixAnnexB(d, off, len);
+            if (f != null) { d = f; off = 0; len = f.length; }
+        }
         try {
             int i = codec.dequeueInputBuffer(40000);
             if (i < 0) {
@@ -76,6 +102,7 @@ final class LinkDecoder {
                 return;
             }
             b.put(d, off, len);
+            synchronized (inPts) { inPts[inIdx] = ptsUs; inAt[inIdx] = android.os.SystemClock.uptimeMillis(); inIdx = (inIdx + 1) % inPts.length; }
             codec.queueInputBuffer(i, 0, len, ptsUs, 0);
             waitKey = false;
             frames++;
@@ -93,6 +120,7 @@ final class LinkDecoder {
                 int o = codec.dequeueOutputBuffer(info, 20000);
                 if (o >= 0) {
                     codec.releaseOutputBuffer(o, true);
+                    measure(info.presentationTimeUs);
                     if (!shown) { shown = true; events.firstFrame(); }
                 }
                 // INFO_OUTPUT_BUFFERS_CHANGED / INFO_OUTPUT_FORMAT_CHANGED / INFO_TRY_AGAIN_LATER: nada que hacer
@@ -100,6 +128,25 @@ final class LinkDecoder {
                 if (running) { Guard.log("Link: salida " + t); try { Thread.sleep(30); } catch (InterruptedException e) { return; } }
             }
         }
+    }
+
+    private void measure(long pts) {
+        long now = android.os.SystemClock.uptimeMillis(), at = -1;
+        synchronized (inPts) {
+            for (int i = 0; i < inPts.length; i++) if (inPts[i] == pts && inAt[i] > 0) { at = inAt[i]; inAt[i] = 0; break; }
+        }
+        if (at < 0) return;
+        float d = now - at;
+        delayAvg = delayAvg < 0 ? d : delayAvg * 0.85f + d * 0.15f;
+    }
+
+    /** Lo que tarda un cuadro desde que llega hasta que se dibuja (promedio, ms), o -1 si aún no se sabe. */
+    int delayMs() { return delayAvg < 0 ? -1 : Math.round(delayAvg); }
+
+    private static boolean hasSps(byte[] d, int off, int len) {
+        int end = Math.min(off + len, off + 256);
+        for (int i = off; i + 3 < end; i++) if (d[i] == 0 && d[i + 1] == 0 && d[i + 2] == 1 && (d[i + 3] & 0x1F) == 7) return true;
+        return false;
     }
 
     void release() {

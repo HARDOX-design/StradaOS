@@ -2040,3 +2040,7 @@ La app gratis para el celular (Android 5 o más nuevo)	Darmowa aplikacja na tele
 Instala StradaOS Link en tu celular Android para ver su pantalla aquí.	Zainstaluj StradaOS Link na telefonie z Androidem, aby widzieć tu jego ekran.
 Celular conectado: ábrelo con la pestaña del borde	Telefon połączony: otwórz go kartą przy krawędzi
 Enciende «Pantalla del celular» para usar StradaOS Link	Włącz „Ekran telefonu”, aby używać StradaOS Link
+Tarjetas junto al celular	Karty obok telefonu
+Clima, velocidad y accesos directos al lado del video	Pogoda, prędkość i skróty obok obrazu
+Pasar el sonido al Bluetooth	Przełącz dźwięk na Bluetooth
+Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	Po połączeniu telefonu na chwilę otwiera „Audio Bluetooth”, żeby dźwięk szedł przez auto

@@ -384,6 +384,20 @@ final class LinkServer {
 
     boolean hasPicture() { return live; }
 
+    /** Demora del decodificador de la pantalla en ms (-1 = aún no se sabe), para el diagnóstico de StradaOS Prueba. */
+    int decoderDelayMs() {
+        LinkDecoder d;
+        synchronized (lock) { d = dec; }
+        return d == null ? -1 : d.delayMs();
+    }
+
+    /** true si el decodificador usa el SPS ajustado (sin cuadros guardados). */
+    boolean decoderFixed() {
+        LinkDecoder d;
+        synchronized (lock) { d = dec; }
+        return d != null && d.spsFixed;
+    }
+
     private void changed() {
         main.post(new Runnable() { public void run() { if (listener != null && inst == LinkServer.this) listener.onLinkChanged(); } });
     }

@@ -40,7 +40,21 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
         void openSettings();
         Bitmap qr(String text, int size);
         void onClosed();
+        /** 2.44 r2: tarjetas junto al video (clima, velocidad y accesos directos). */
+        boolean cardsOn();
+        Weather.Now weather();
+        boolean mph();
+        void openWeather();
+        /** Ícono de la app del acceso n (null = vacío o la app ya no está instalada). */
+        android.graphics.drawable.Drawable slotIcon(int slot);
+        void openSlot(int slot);
+        void pickSlot(int slot);
+        void slotMenu(int slot);
+        /** StradaOS Prueba: muestra la demora del decodificador en el estado. */
+        boolean testBuild();
     }
+
+    static final int SLOTS = 6;
 
     static final String DOWNLOAD_URL = Updates.SITE_URL + "#link";
 
@@ -63,6 +77,12 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
     private String shape = "";
     private Bitmap shot;
     private int fixedW, fixedH;
+    // tarjetas (2.44 r2)
+    private Gauge gauge;
+    private float speedV;
+    private boolean speedOk;
+    private FrameLayout wxCard, appsCard;
+    private float wxW, wxH, appsW, appsH;
 
     PhonePanel(Context c, float scale, float boardW, float boardH, boolean left, Host host) {
         super(c);
@@ -214,12 +234,16 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
         LinkServer srv = LinkServer.get();
         boolean conn = srv != null && srv.state == LinkServer.CONNECTED;
         int vw = conn ? srv.videoW : 0, vh = conn ? srv.videoH : 0;
-        String sh = (conn ? "c" + vw + "x" + vh : "i") + expanded + Main.LIGHT;
+        String sh = (conn ? "c" + vw + "x" + vh : "i") + expanded + Main.LIGHT + host.cardsOn();
         if (!sh.equals(shape)) { shape = sh; layoutFor(conn, vw, vh); }
         if (conn) {
             title.setText(I18n.t("Celular"));
             String st = I18n.t("Conectado") + " · " + srv.device;
             if (srv.rttMs >= 0) st += " · " + srv.rttMs + " ms";
+            if (host.testBuild()) {
+                int dm = srv.decoderDelayMs();
+                st += " · dec " + (dm >= 0 ? dm + " ms" : "…") + (srv.decoderFixed() ? "" : " (SPS orig.)");
+            }
             status.setText(st);
             status.setTextColor(ObdDialogs.GOOD);
             boolean pic = srv.hasPicture();
@@ -242,6 +266,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
         body.removeAllViews();
         removeSurface();
         videoBox = null; waitTv = null; idleView = null;
+        gauge = null; wxCard = appsCard = null;
         if (!conn) {
             sw = narrow ? W * 0.92f : Math.min(620, W * 0.64f);
             idleView = buildIdle(sw - pad * 2);
@@ -249,6 +274,10 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
         } else {
             float availH = H - m * 2 - pad * 2 - head - gap;
             float a = vw > 0 && vh > 0 ? vw / (float) vh : 9 / 19.5f;
+            // 2.44 r2: tarjetas al lado del video (celular en vertical) o debajo (en horizontal)
+            boolean cards = !expanded && host.cardsOn();
+            final float colW = 196, rowMin = 112;
+            boolean side = false, bottom = false;
             float bw, bh;
             if (expanded) {
                 sw = W;
@@ -258,11 +287,24 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
                 bh = availH; bw = bh * a;
                 float maxW = W * (narrow ? 0.92f : 0.6f) - pad * 2;
                 if (bw > maxW) { bw = maxW; bh = bw / a; }
-                sw = Math.max(300, bw + pad * 2);
+                if (cards && !narrow) {
+                    side = true;
+                    sw = bw + colW + gap + pad * 2;
+                } else {
+                    if (cards && availH - rowMin - gap > 200) {
+                        bottom = true;
+                        float maxH = availH - Math.max(rowMin, Math.min(150, availH * 0.24f)) - gap;
+                        if (bh > maxH) { bh = maxH; bw = bh * a; }
+                    }
+                    sw = Math.max(300, bw + pad * 2);
+                    if (bottom) sw = Math.max(sw, W * 0.92f);
+                }
             } else {                                           // en horizontal: ancho
                 sw = W * (narrow ? 0.94f : 0.78f);
                 bw = sw - pad * 2; bh = bw / a;
-                if (bh > availH) { bh = availH; bw = bh * a; }
+                float maxH = cards ? availH - rowMin - gap : availH;
+                if (bh > maxH) { bh = maxH; bw = bh * a; }
+                bottom = cards && availH - bh - gap >= rowMin;
             }
             videoBox = new FrameLayout(getContext());
             videoBox.setBackgroundColor(0xFF000000);
@@ -272,8 +314,21 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
             // esquinas redondeadas: se tapan con el color del panel (encima del video)
             videoBox.addView(new Corners(getContext(), expanded ? 0xFF000000 : sheetColor(), px(16)), new LayoutParams(-1, -1));
             LayoutParams vl = new LayoutParams(px(bw), px(bh));
-            vl.gravity = Gravity.CENTER_HORIZONTAL | (expanded ? Gravity.CENTER_VERTICAL : Gravity.TOP);
+            if (side) vl.gravity = Gravity.TOP | (left ? Gravity.LEFT : Gravity.RIGHT);   // las tarjetas hacia el centro
+            else vl.gravity = Gravity.CENTER_HORIZONTAL | (expanded ? Gravity.CENTER_VERTICAL : Gravity.TOP);
             body.addView(videoBox, vl);
+            if (side) {
+                View col = buildCards(true, colW, bh);
+                LayoutParams cl = new LayoutParams(px(colW), px(bh));
+                cl.gravity = Gravity.TOP | (left ? Gravity.RIGHT : Gravity.LEFT);
+                body.addView(col, cl);
+            } else if (bottom) {
+                float rw = sw - pad * 2, rh = availH - bh - gap;
+                View row = buildCards(false, rw, rh);
+                LayoutParams rl = new LayoutParams(px(rw), px(rh));
+                rl.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
+                body.addView(row, rl);
+            }
         }
         LayoutParams sl = (LayoutParams) sheet.getLayoutParams();
         sl.width = expanded ? -1 : px(sw);
@@ -331,6 +386,184 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
     }
 
     @Override public void onSurfaceTextureUpdated(SurfaceTexture st) { }
+
+    // ───────────────────────── tarjetas: clima, velocidad y accesos (2.44 r2) ─────────────────────────
+
+    /** column = al lado del video (de arriba abajo: clima, velocidad, accesos); si no, en fila debajo del video. */
+    private View buildCards(boolean column, float w, float h) {
+        Context c = getContext();
+        FrameLayout box = new FrameLayout(c);
+        float g = 10;
+        float wxx, wxy, spx, spy, spw, sph, apx, apy;
+        if (column) {
+            appsW = w;
+            float tile = (w - 20 - 12) / 3f;
+            appsH = tile * 2 + 6 + 20;
+            wxW = w;
+            wxH = h >= 420 ? Math.min(168, Math.max(128, h * 0.31f)) : 0;
+            spw = w; sph = h - appsH - wxH - g * (wxH > 0 ? 2 : 1);
+            if (sph < 110) { wxH = 0; sph = h - appsH - g; }
+            wxx = 0; wxy = 0;
+            spx = 0; spy = wxH > 0 ? wxH + g : 0;
+            apx = 0; apy = h - appsH;
+        } else {
+            appsH = h;
+            float tile = Math.min(64, (h - 20 - 6) / 2f);
+            appsW = tile * 3 + 12 + 20;
+            sph = h; spw = Math.min(h * 1.25f, w * 0.28f);
+            wxW = w - appsW - spw - g * 2; wxH = h;
+            if (wxW < 150) { wxW = 0; spw = w - appsW - g; }
+            wxx = 0; wxy = 0;
+            spx = wxW > 0 ? wxW + g : 0; spy = 0;
+            apx = w - appsW; apy = 0;
+        }
+        if (wxW > 0 && wxH > 0) {
+            wxCard = card(c);
+            wxCard.setOnClickListener(new OnClickListener() { public void onClick(View v) { host.openWeather(); } });
+            box.addView(wxCard, at(wxx, wxy, wxW, wxH));
+            fillWeather();
+        }
+        FrameLayout sp = card(c);
+        gauge = new Gauge(c, k);
+        gauge.setColors(Main.RED, Main.TEXT, Main.SOFT);
+        gauge.setUnit(host.mph());
+        gauge.setNumber(true);                           // «Mixto»: aguja y el número en el centro
+        float gs = Math.min(spw, sph) - 12;
+        LayoutParams gl = new LayoutParams(px(gs), px(gs));
+        gl.gravity = Gravity.CENTER;
+        sp.addView(gauge, gl);
+        gauge.setSpeed(speedV, speedOk);
+        box.addView(sp, at(spx, spy, spw, sph));
+        appsCard = card(c);
+        box.addView(appsCard, at(apx, apy, appsW, appsH));
+        fillApps();
+        return box;
+    }
+
+    private FrameLayout card(Context c) {
+        FrameLayout f = new FrameLayout(c);
+        f.setBackground(round(Main.LIGHT ? 0x0A000000 : 0x0FFFFFFF, 16));
+        return f;
+    }
+
+    private LayoutParams at(float x, float y, float w, float h) {
+        LayoutParams l = new LayoutParams(px(w), px(h));
+        l.gravity = Gravity.LEFT | Gravity.TOP;
+        l.leftMargin = px(x); l.topMargin = px(y);
+        return l;
+    }
+
+    /** Velocidad para el velocímetro de la tarjeta (ya convertida a km/h o mph). */
+    void setSpeed(float v, boolean ok) {
+        speedV = v; speedOk = ok;
+        if (gauge != null) gauge.setSpeed(v, ok);
+    }
+
+    /** El clima o los accesos cambiaron. */
+    void refreshCards() {
+        if (gauge != null) gauge.setUnit(host.mph());
+        fillWeather();
+        fillApps();
+    }
+
+    private void fillWeather() {
+        final FrameLayout card = wxCard;
+        if (card == null) return;
+        card.removeAllViews();
+        Context c = getContext();
+        Weather.Now n = host.weather();
+        float w = wxW, h = wxH, p = 12;
+        boolean wide = w >= h * 2.1f;
+        float lw = wide ? w * 0.5f : w;
+        float is = Math.min(40, h * 0.27f), ts = Math.min(36, Math.max(24, h * 0.24f));
+        Faro.Icon ic = new Faro.Icon(c, n != null ? Faro.weatherIcon(n.code, n.day) : Faro.I_CLOUD, Main.TEXT);
+        ic.setStroke(1.4f);
+        card.addView(ic, at(p, p, is, is));
+        TextView t = tv(n != null ? I18n.integer(Math.round(n.temp)) + "°" + (n.unit != null ? n.unit : "") : "--°", ts, Main.TEXT, false);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_PX, ts * k);
+        t.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
+        t.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        t.setSingleLine(true);
+        card.addView(t, at(p + is + 4, p - 2, lw - p * 2 - is - 4, Math.max(is, ts * 1.15f)));
+        float y = p + Math.max(is, ts * 1.15f) + 4;
+        TextView d = tv(n != null ? I18n.t(Weather.describe(n.code)) : I18n.t("Cargando…"), 12, Main.MUTED, false);
+        d.setSingleLine(true);
+        d.setEllipsize(TextUtils.TruncateAt.END);
+        card.addView(d, at(p, y, lw - p * 2, 16));
+        y += 20;
+        if (n == null) return;
+        String extra = "";
+        if (!Double.isNaN(n.wind)) extra = I18n.t("Viento " + I18n.integer(Math.round(n.wind)) + " " + n.windUnit);
+        if (n.humidity >= 0) extra += (extra.length() > 0 ? " · " : "") + I18n.t("Humedad " + I18n.integer(n.humidity) + "%");
+        if (extra.length() > 0 && y + 16 <= h - p + 2) {
+            TextView e = tv(extra, 11, Main.SOFT, false);
+            e.setSingleLine(true);
+            e.setEllipsize(TextUtils.TruncateAt.END);
+            card.addView(e, at(p, wide ? h - p - 14 : y, lw - p * 2, 15));
+            if (!wide) y += 19;
+        }
+        // próximos días: a la derecha si la tarjeta es ancha; si no, debajo mientras quepan
+        float dx = wide ? lw + 4 : p, dw = wide ? w - lw - 4 - p : w - p * 2, dy = wide ? p : y + 2;
+        int rows = (int) ((h - p - dy) / 19);
+        rows = Math.max(0, Math.min(wide ? 4 : 3, rows));
+        java.text.SimpleDateFormat in = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US);
+        String todayIso = in.format(new java.util.Date());
+        for (int i = 0, shown = 0; i < n.days.size() && shown < rows; i++) {
+            Weather.Day dd = n.days.get(i);
+            if (dd.date == null || dd.date.compareTo(todayIso) <= 0) continue;
+            String name;
+            try {
+                name = I18n.sdf("EEE").format(in.parse(dd.date));
+                name = name.substring(0, 1).toUpperCase(I18n.loc) + name.substring(1);
+            } catch (Throwable e) { name = dd.date; }
+            LinearLayout r = new LinearLayout(c);
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            r.addView(tv(name, 12, Main.MUTED, false), new LinearLayout.LayoutParams(0, -2, 1));
+            r.addView(tv(I18n.integer(Math.round(dd.hi)) + "°", 12, Main.TEXT, true));
+            TextView lo = tv(I18n.integer(Math.round(dd.lo)) + "°", 12, Main.MUTED, false);
+            lo.setGravity(Gravity.RIGHT);
+            lo.setMinWidth(px(32));
+            r.addView(lo);
+            card.addView(r, at(dx, dy + shown * 19, dw, 18));
+            shown++;
+        }
+    }
+
+    private void fillApps() {
+        final FrameLayout card = appsCard;
+        if (card == null) return;
+        card.removeAllViews();
+        Context c = getContext();
+        float p = 10, g = 6, w = appsW, h = appsH;
+        int cols = 3, rows = 2;
+        float tw = (w - p * 2 - g * (cols - 1)) / cols, th = (h - p * 2 - g * (rows - 1)) / rows;
+        float t = Math.min(tw, th);
+        float ox = (w - (t * cols + g * (cols - 1))) / 2, oy = (h - (t * rows + g * (rows - 1))) / 2;
+        for (int i = 0; i < SLOTS; i++) {
+            final int slot = i;
+            android.graphics.drawable.Drawable d = host.slotIcon(i);
+            FrameLayout tile = new FrameLayout(c);
+            tile.setBackground(round(Main.LIGHT ? 0x0F000000 : 0x14FFFFFF, 12));
+            float isz = t * (d != null ? 0.66f : 0.4f);
+            View iv;
+            if (d != null) {
+                ImageView im = new ImageView(c);
+                im.setImageDrawable(d);
+                im.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                iv = im;
+                tile.setOnClickListener(new OnClickListener() { public void onClick(View v) { host.openSlot(slot); } });
+                tile.setOnLongClickListener(new OnLongClickListener() { public boolean onLongClick(View v) { host.slotMenu(slot); return true; } });
+            } else {
+                iv = new Faro.Icon(c, Faro.I_PLUS, Main.MUTED);
+                tile.setContentDescription(I18n.t("Acceso directo"));
+                tile.setOnClickListener(new OnClickListener() { public void onClick(View v) { host.pickSlot(slot); } });
+            }
+            LayoutParams il = new LayoutParams(px(isz), px(isz));
+            il.gravity = Gravity.CENTER;
+            tile.addView(iv, il);
+            card.addView(tile, at(ox + (i % cols) * (t + g), oy + (i / cols) * (t + g), t, t));
+        }
+    }
 
     // ───────────────────────── sin celular: cómo conectar ─────────────────────────
 
