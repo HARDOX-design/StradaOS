@@ -520,6 +520,11 @@ public class Main extends Activity {
         hideIdle();
         idleReset();
         syncLink();
+        if (pendingPhoneOpen) {
+            pendingPhoneOpen = false;
+            LinkServer srv = LinkServer.get();
+            if (srv != null && srv.state == LinkServer.CONNECTED) h.postDelayed(new Runnable() { public void run() { openPhonePanel(); } }, 400);
+        }
     }
 
     // ───────────────────────── pantalla en reposo (2.22, #27 / #28) ─────────────────────────
@@ -15135,6 +15140,8 @@ public class Main extends Activity {
     private PhonePanel ppanel;
     /** StradaOS está a la vista (entre onResume y onPause). */
     private boolean resumed;
+    /** Un celular se conectó con StradaOS detrás: el panel se abre al volver al frente. */
+    private boolean pendingPhoneOpen;
     private PhonePanel.Handle phandle;
 
     private boolean phoneOn() { return prefs.getBoolean("link_on", false); }
@@ -15161,9 +15168,12 @@ public class Main extends Activity {
         public void onLinkConnected() {
             if (isFinishing()) return;
             if (!resumed) {
-                // StradaOS estaba detrás (otra app abierta): se trae adelante con el panel abierto
-                try { startActivity(new Intent(Main.this, Main.class).putExtra("celular", true)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)); } catch (Throwable ignored) { }
+                // StradaOS estaba detrás (otra app abierta): se trae adelante (permiso REORDER_TASKS, como la vuelta del
+                // Bluetooth de la 2.30) y el panel se abre al volver. En Android 10+ el sistema no deja traerla: queda la
+                // pestaña en verde.
+                pendingPhoneOpen = true;
+                try { ((android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE)).moveTaskToFront(getTaskId(), 0); }
+                catch (Throwable e) { Guard.log("Link: moveTaskToFront " + e); }
                 return;
             }
             if (settingsView != null) { toast(I18n.t("Celular conectado: ábrelo con la pestaña del borde")); return; }
