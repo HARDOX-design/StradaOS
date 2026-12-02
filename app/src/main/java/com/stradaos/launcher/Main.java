@@ -15208,8 +15208,12 @@ public class Main extends Activity {
     /** Ya se intentó pasar el sonido a Bluetooth en esta conexión del celular. */
     private boolean linkBtTried;
 
-    /** «Pasar el sonido al Bluetooth»: de fábrica encendido en las pantallas Clinkway (como el Picanto). */
-    private boolean linkBtOn() { return prefs.getBoolean("link_bt_audio", clwBt); }
+    /**
+     * «Pasar el sonido al Bluetooth»: apagado de fábrica (r3). En el Picanto el sonido no salía porque el celular no estaba
+     * conectado por Bluetooth (Andrés tiene apagada la conexión automática), no por la fuente de audio; abrir la app un
+     * instante no conecta nada. Queda para quien lo necesite; «Pasar a Bluetooth al dar play» ya cubre la fuente.
+     */
+    private boolean linkBtOn() { return prefs.getBoolean("link_bt_audio", false); }
 
     /**
      * 2.44 r2: al conectarse el celular, el sonido sale por el Bluetooth del carro solo si la app «Audio Bluetooth» de la
