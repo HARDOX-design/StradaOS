@@ -245,6 +245,9 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
     /** Lee el estado del receptor y acomoda el panel (forma, textos, video). */
     void refresh() {
         if (!open) return;
+        // r4: se repite en cada actualización (cada ~2 s con el celular conectado) por si el inicio se volvió a mostrar
+        // (al cerrar los Ajustes o al reconstruirse el tema mientras el panel estaba abierto)
+        if (!animating && shot != null && blur.getAlpha() >= 1f) host.cover(true);
         LinkServer srv = LinkServer.get();
         boolean conn = srv != null && srv.state == LinkServer.CONNECTED;
         int vw = conn ? srv.videoW : 0, vh = conn ? srv.videoH : 0;
