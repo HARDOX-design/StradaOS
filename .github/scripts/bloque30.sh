@@ -13,8 +13,13 @@ else adb shell am display-size 1024x600; adb shell am display-density 160; fi
 sleep 6
 if [ "$API" -ge 23 ]; then adb install -r -g "$APK" | tail -1; else adb install -r "$APK" | tail -1; fi
 shot() {
-  rm -f /tmp/shot.png
+  rm -f /tmp/shot.png; rm -rf /tmp/emushot; mkdir -p /tmp/emushot
   adb shell screencap -p /data/local/tmp/s.png >/dev/null 2>&1 && adb pull /data/local/tmp/s.png /tmp/shot.png >/dev/null 2>&1
+  if [ ! -s /tmp/shot.png ] || [ "$(stat -c %s /tmp/shot.png)" -lt 15000 ]; then
+    adb emu screenrecord screenshot /tmp/emushot >/dev/null 2>&1; sleep 2
+    f=$(ls -t /tmp/emushot/*.png 2>/dev/null | head -1)
+    [ -n "$f" ] && cp "$f" /tmp/shot.png
+  fi
   [ -s /tmp/shot.png ] && cp /tmp/shot.png "$OUT/$1.png" && echo "captura $1"
 }
 go() { adb shell am start -n $ACT --es prueba "$1" >/dev/null; sleep "${2:-5}"; }
@@ -32,18 +37,15 @@ echo v > /tmp/link-ctl
 python3 .github/scripts/link-falso.py 127.0.0.1 47322 /tmp/link-ctl > $OUT/link-falso.txt 2>&1 &
 LF=$!
 sleep 12
-go celular-panel 8; shot a02-panel
-vistas a02 11,300 11,100 100,30 200,40
-go celular-cerrar 3; go pref:link_handle=false 6; go celular-panel 8; shot a03-sin-pestana
-vistas a03 11,300
-go celular-cerrar 3; go pref:link_handle=true 4; go pref:link_cards=false 5; go celular-panel 8; shot a04-sin-tarjetas
-go celular-cerrar 3; go pref:link_cards=true 4; go pref:cards_player_open=false 6; go celular-panel 8; shot a05-reproductor-escondido
-vistas a05 11,300
-go celular-cerrar 3; go pref:cards_player_open=true 4; go pref:cards_dock=left 6; go celular-panel 8; shot a06-barra-izq
-go celular-cerrar 3; go pref:cards_dock= 4; go tema:claro 6; go celular-panel 8; shot a07-claro
-go celular-cerrar 3; go tema:oscuro 6; go tema-premium:faro 8; go celular-panel 8; shot a08-faro
-vistas a08 11,300
-go celular-cerrar 3; go tema-premium:cards 8
+go celular-panel 8; shot b01-panel
+vistas b01 40,52 200,52 11,300 11,100
+go celular-fondo:0 3; shot b02-sin-difuminado
+go celular-fondo:1 2; go fondo-raiz:0 3; shot b03-sin-fondo-tema
+go fondo-raiz:1 2; go tablero:1 3; shot b04-tablero-visible
+go tablero:0 2; go celular-cerrar 3; go pref:link_handle=false 6; go inicio 4; go celular-panel 8; shot b05-sin-pestana
+go celular-cerrar 3; go pref:link_handle=true 6; go tema-premium:cockpit 8; go inicio 4; go celular-panel 8; shot b06-cockpit
+go celular-cerrar 3; go tema-premium:cards 8; go inicio 4; go celular-panel 8; shot b07-cards-otra-vez
+go celular-cerrar 3
 echo bye > /tmp/link-ctl; sleep 4; kill $LF 2>/dev/null
 adb logcat -d > $OUT/logcat.txt 2>/dev/null
 echo fin

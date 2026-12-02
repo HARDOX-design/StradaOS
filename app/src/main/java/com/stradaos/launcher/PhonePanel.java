@@ -168,6 +168,12 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
     }
 
     boolean isOpen() { return open; }
+
+    /** Diagnóstico (StradaOS Prueba): esconde el difuminado y el oscurecido detrás del panel. */
+    void debugBackdrop(boolean show) {
+        blur.setVisibility(show ? VISIBLE : INVISIBLE);
+        dim.setVisibility(show ? VISIBLE : INVISIBLE);
+    }
     boolean isExpanded() { return expanded; }
 
     void open() {
