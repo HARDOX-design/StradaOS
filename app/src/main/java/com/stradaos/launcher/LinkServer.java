@@ -339,6 +339,15 @@ final class LinkServer {
                 dec = new LinkDecoder(surface, cfgW, cfgH, csd, new LinkDecoder.Events() {
                     public void needKeyframe() { askKey(); }
                     public void firstFrame() { live = true; changed(); }
+                    public void restart() { restartDecoder(); }
+                    public void tooSlow(final int w, final int h) {
+                        Guard.log("Link: la pantalla no alcanza con " + w + "×" + h + ", se pide un video más pequeño");
+                        final OutputStream o = out;
+                        if (o == null) return;
+                        thread("StradaLinkSlow", new Runnable() { public void run() {
+                            try { Link.write(o, Link.DEC_FAIL, Link.u16pair(w, h)); } catch (Throwable ignored) { }
+                        }});
+                    }
                 });
                 error = null;
                 decError = null;
@@ -353,6 +362,28 @@ final class LinkServer {
             }
         }
         askKey();
+    }
+
+    /** r5: el decodificador no se pudo vaciar: se cierra y se abre otro con la misma configuración. */
+    private void restartDecoder() {
+        thread("StradaLinkRestart", new Runnable() { public void run() {
+            synchronized (lock) { if (dec != null) { dec.release(); dec = null; } }
+            openDecoder();
+        }});
+    }
+
+    /** Cuadros por segundo que llegan (-1 = aún no se sabe), para el diagnóstico de StradaOS Prueba. */
+    int decoderFps() {
+        LinkDecoder d;
+        synchronized (lock) { d = dec; }
+        return d == null ? -1 : d.fps();
+    }
+
+    /** Veces que el decodificador se vació por atraso en esta conexión (diagnóstico de StradaOS Prueba). */
+    int catchUps() {
+        LinkDecoder d;
+        synchronized (lock) { d = dec; }
+        return d == null ? 0 : d.catchUpCount;
     }
 
     private void askKey() {

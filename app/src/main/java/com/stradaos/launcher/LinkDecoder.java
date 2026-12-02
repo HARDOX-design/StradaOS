@@ -18,6 +18,10 @@ final class LinkDecoder {
         void needKeyframe();
         /** Primer cuadro dibujado (para quitar el «Conectando…» del panel). */
         void firstFrame();
+        /** r5: el decodificador no se pudo vaciar: hay que cerrarlo y abrir uno nuevo. */
+        void restart();
+        /** r5: la pantalla se atrasó varias veces seguidas: que el celular baje el tamaño del video. */
+        void tooSlow(int w, int h);
     }
 
     final int width, height;
@@ -29,6 +33,25 @@ final class LinkDecoder {
     private boolean shown;
     private final Thread out;
     long frames, dropped;
+    /**
+     * r5: vuelve el delimitador (AUD, 00 00 00 01 09 F0) al final de cada cuadro, siempre encendido. En la r3 con y sin
+     * dio parecido, pero en la r4 sin él el Picanto volvió a 79-133 ms con la pantalla quieta. No le hace daño a nadie.
+     */
+    private static final byte[] AUD = {0, 0, 0, 1, 9, (byte) 0xF0};
+    /** r5: SPS + PPS para volver a dárselos al decodificador después de vaciarlo. */
+    private final byte[] config;
+    private volatile boolean needConfig;
+    // r5: cuadros por segundo que llegan (diagnóstico de StradaOS Prueba)
+    private long fpsFrom;
+    private int fpsCount;
+    private volatile int fps = -1;
+    // r5: vaciados por atraso
+    private long lastCatchUp;
+    private final long[] catchUps = new long[3];
+    private int catchIdx;
+    volatile int catchUpCount;
+    private volatile int gen;
+    private volatile boolean dead;
     /** 2.44 r2: el SPS se ajustó para mostrar cada cuadro sin guardarlo (ver Sps). */
     final boolean spsFixed;
     // demora del decodificador: cuándo entró cada cuadro (por su pts) y promedio de lo que tarda en salir
@@ -84,6 +107,12 @@ final class LinkDecoder {
             throw e;
         }
         spsFixed = usedFix;
+        byte[] s0 = usedFix ? fixed : sp[0];
+        if (s0 != null && sp[1] != null) {
+            config = new byte[s0.length + sp[1].length];
+            System.arraycopy(s0, 0, config, 0, s0.length);
+            System.arraycopy(sp[1], 0, config, s0.length, sp[1].length);
+        } else config = null;
         codec = c;
         inputs = c.getInputBuffers();
         out = new Thread(new Runnable() { public void run() { drain(); } }, "StradaLinkOut");
@@ -92,8 +121,14 @@ final class LinkDecoder {
 
     /** Un cuadro desde la red. Si el decodificador está lleno se descarta y se espera el próximo cuadro clave. */
     void feed(byte[] d, int off, int len, long ptsUs, boolean key) {
-        if (!running) return;
+        if (!running || dead) return;
+        countFps();
+        if (!waitKey && backlog()) { catchUp(); return; }
         if (waitKey && !key) { dropped++; return; }
+        if (needConfig) {
+            if (!key) { dropped++; return; }
+            if (!queueConfig()) return;
+        }
         if (key && spsFixed && hasSps(d, off, len)) {           // SPS repetido dentro del cuadro clave: también se ajusta
             byte[] f = Sps.fixAnnexB(d, off, len);
             if (f != null) { d = f; off = 0; len = f.length; }
@@ -116,7 +151,8 @@ final class LinkDecoder {
                 return;
             }
             b.put(d, off, len);
-            int n = len;   // r3 probó un delimitador (AUD) al final de cada cuadro: en el Picanto no cambió nada (dec 26-37 ms con y sin)
+            int n = len;
+            if (len + AUD.length <= b.capacity()) { b.put(AUD); n += AUD.length; }
             synchronized (inPts) { inPts[inIdx] = ptsUs; inAt[inIdx] = android.os.SystemClock.uptimeMillis(); inIdx = (inIdx + 1) % inPts.length; }
             codec.queueInputBuffer(i, 0, n, ptsUs, 0);
             waitKey = false;
@@ -132,10 +168,21 @@ final class LinkDecoder {
         MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
         while (running) {
             try {
+                int g = gen;
                 int o = codec.dequeueOutputBuffer(info, 20000);
                 if (o >= 0) {
+                    // r5: si ya hay otro cuadro listo detrás, este se suelta sin dibujar: siempre se ve el más nuevo
+                    long pts = info.presentationTimeUs;
+                    int nx;
+                    while ((nx = codec.dequeueOutputBuffer(info, 0)) >= 0 && g == gen) {
+                        codec.releaseOutputBuffer(o, false);
+                        measure(pts);
+                        o = nx;
+                        pts = info.presentationTimeUs;
+                    }
+                    if (g != gen) continue;           // se vació mientras tanto: esos números ya no valen
                     codec.releaseOutputBuffer(o, true);
-                    measure(info.presentationTimeUs);
+                    measure(pts);
                     if (!shown) { shown = true; events.firstFrame(); }
                 }
                 // INFO_OUTPUT_BUFFERS_CHANGED / INFO_OUTPUT_FORMAT_CHANGED / INFO_TRY_AGAIN_LATER: nada que hacer
@@ -153,6 +200,92 @@ final class LinkDecoder {
         if (at < 0) return;
         float d = now - at;
         delayAvg = delayAvg < 0 ? d : delayAvg * 0.85f + d * 0.15f;
+    }
+
+    private void countFps() {
+        long now = android.os.SystemClock.uptimeMillis();
+        if (fpsFrom == 0) fpsFrom = now;
+        fpsCount++;
+        if (now - fpsFrom >= 1000) {
+            fps = Math.round(fpsCount * 1000f / (now - fpsFrom));
+            fpsCount = 0;
+            fpsFrom = now;
+        }
+    }
+
+    /** Cuadros por segundo que llegan del celular, o -1 si aún no se sabe. */
+    int fps() { return fps; }
+
+    /**
+     * r5: ¿el decodificador se está atrasando? En el Picanto, con video a pantalla completa, los cuadros se amontonaban
+     * dentro del decodificador hasta 0,8 s («dec 801 ms»). Cuenta los cuadros que entraron hace más de 300 ms y aún no
+     * salen (solo si la medición funciona en esta pantalla; los de hace más de 2 s se dan por perdidos).
+     */
+    private boolean backlog() {
+        if (delayAvg < 0) return false;
+        long now = android.os.SystemClock.uptimeMillis();
+        if (now - lastCatchUp < 1500) return false;
+        int late = 0;
+        synchronized (inPts) {
+            for (int i = 0; i < inAt.length; i++) {
+                long at = inAt[i];
+                if (at <= 0) continue;
+                long age = now - at;
+                if (age > 2000) inAt[i] = 0;
+                else if (age > 300) late++;
+            }
+        }
+        return late >= 4;
+    }
+
+    /** r5: tira lo atrasado (flush), espera un cuadro clave y vuelve a ver la imagen al día. */
+    private void catchUp() {
+        long now = android.os.SystemClock.uptimeMillis();
+        lastCatchUp = now;
+        catchUpCount++;
+        Guard.log("Link: el decodificador se atrasó, se vacía (" + catchUpCount + ")");
+        gen++;
+        try {
+            codec.flush();
+        } catch (Throwable t) {
+            Guard.log("Link: flush " + t);
+            dead = true;
+            events.restart();
+            return;
+        }
+        synchronized (inPts) { java.util.Arrays.fill(inAt, 0); }
+        delayAvg = -1;
+        waitKey = true;
+        needConfig = config != null;
+        dropped++;
+        events.needKeyframe();
+        // tres veces en 30 s: esta pantalla no alcanza con este tamaño
+        long first = catchUps[catchIdx];
+        catchUps[catchIdx] = now;
+        catchIdx = (catchIdx + 1) % catchUps.length;
+        if (first > 0 && now - first < 30000) {
+            java.util.Arrays.fill(catchUps, 0);
+            if (Math.max(width, height) > 720) events.tooSlow(width, height);
+        }
+    }
+
+    /** Después de vaciarlo, el decodificador vuelve a recibir el SPS y el PPS antes del cuadro clave. */
+    private boolean queueConfig() {
+        try {
+            int i = codec.dequeueInputBuffer(40000);
+            if (i < 0) { events.needKeyframe(); return false; }
+            ByteBuffer b = inputs[i];
+            b.clear();
+            b.put(config);
+            codec.queueInputBuffer(i, 0, config.length, 0, MediaCodec.BUFFER_FLAG_CODEC_CONFIG);
+            needConfig = false;
+            return true;
+        } catch (Throwable t) {
+            Guard.log("Link: config " + t);
+            dead = true;
+            events.restart();
+            return false;
+        }
     }
 
     /** Lo que tarda un cuadro desde que llega hasta que se dibuja (promedio, ms), o -1 si aún no se sabe. */
