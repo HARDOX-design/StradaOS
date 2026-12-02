@@ -817,6 +817,11 @@ public class Main extends Activity {
                 else if ("celular-cerrar".equals(v)) { if (ppanel != null) ppanel.closeNow(); }
                 else if (v.startsWith("celular-ampliar:")) { if (ppanel != null) ppanel.setExpanded(v.endsWith("1")); }
                 else if ("celular-ajustes".equals(v)) showSettings(C_CONN);
+                // diagnóstico: qué vistas visibles hay en un punto de la pantalla (px), al logcat «StradaVistas»
+                else if (v.startsWith("vistas-en:")) {
+                    String[] xy = v.substring(10).split(",");
+                    dumpViewsAt(getWindow().getDecorView(), Integer.parseInt(xy[0]), Integer.parseInt(xy[1]), 0);
+                }
                 else if (v.startsWith("celular-acceso:")) phost.pickSlot(Integer.parseInt(v.substring(15)));
                 else if (v.startsWith("celular-acceso-menu:")) phost.slotMenu(Integer.parseInt(v.substring(20)));
                 else if (v.startsWith("obd-ajustes:")) { settingsSub = v.substring(12); showSettings(C_VEHICLE); }
@@ -15300,6 +15305,24 @@ public class Main extends Activity {
             else root.addView(phandle, lp);
         }
         if (wasOpen) { ppanel.open(); if (wasBig) ppanel.setExpanded(true); }
+    }
+
+    private void dumpViewsAt(View v, int x, int y, int depth) {
+        if (v.getVisibility() != View.VISIBLE) return;
+        int[] o = new int[2];
+        v.getLocationOnScreen(o);
+        if (x < o[0] || y < o[1] || x >= o[0] + v.getWidth() || y >= o[1] + v.getHeight()) return;
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < depth; i++) sb.append("  ");
+        sb.append(v.getClass().getName().replace("com.stradaos.launcher.", "")).append(" [").append(o[0]).append(',').append(o[1])
+          .append(' ').append(v.getWidth()).append('x').append(v.getHeight()).append("] a=").append(v.getAlpha())
+          .append(" layer=").append(v.getLayerType()).append(" tx=").append(v.getTranslationX());
+        if (v.getBackground() != null) sb.append(" bg=").append(v.getBackground().getClass().getSimpleName());
+        android.util.Log.i("StradaVistas", sb.toString());
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) dumpViewsAt(g.getChildAt(i), x, y, depth + 1);
+        }
     }
 
     /** Abre el panel del celular; con el ajuste apagado lleva a Ajustes → Conexión. */
