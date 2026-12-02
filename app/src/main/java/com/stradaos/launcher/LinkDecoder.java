@@ -25,6 +25,8 @@ final class LinkDecoder {
          * LinkServer le pide al celular menos cuadros por segundo y, al llegar al mínimo, un video más pequeño.
          */
         void behind(int w, int h, String why);
+        /** r8: 20 s sin atraso: si se había bajado el ritmo (por un atasco pasajero), se puede volver a subir uno. */
+        void healthy();
     }
 
     final int width, height;
@@ -55,7 +57,7 @@ final class LinkDecoder {
     private volatile boolean dead;
     // r8: cuadros que entraron al decodificador y cuadros que salieron (dibujados o saltados): la diferencia es la cola
     private volatile long queued, outs;
-    private long lastCheck, behindSince;
+    private long lastCheck, behindSince, healthySince;
     private final long[] fullAt = new long[3];
     private int fullIdx;
     /** 2.44 r2: el SPS se ajustó para mostrar cada cuadro sin guardarlo (ver Sps). */
@@ -140,12 +142,18 @@ final class LinkDecoder {
             if (f != null) { d = f; off = 0; len = f.length; }
         }
         try {
+            // r8: si el decodificador no tiene dónde recibir, se espera un poco antes de botar el cuadro: hasta 400 ms un
+            // cuadro clave (si se bota, se pide otro, y con un decodificador lento se botaba también ese: la imagen no
+            // aparecía nunca; visto en el emulador de Android 10) y hasta 120 ms los demás. Esperar ya es señal de atraso.
             int i = codec.dequeueInputBuffer(40000);
+            if (i < 0) {
+                inputFull();
+                for (int t = key ? 9 : 2; i < 0 && t > 0 && running && !dead; t--) i = codec.dequeueInputBuffer(40000);
+            }
             if (i < 0) {
                 dropped++;
                 waitKey = true;
                 events.needKeyframe();
-                inputFull();
                 return;
             }
             ByteBuffer b = inputs[i];
@@ -247,7 +255,15 @@ final class LinkDecoder {
             catchUp(now, p, d);
             return true;
         }
-        if (p < 6 && (d < 0 || d <= 220)) { behindSince = 0; return false; }
+        if (p < 6 && (d < 0 || d <= 220)) {
+            behindSince = 0;
+            if (p <= 2 && d >= 0 && d < 120) {
+                if (healthySince == 0) healthySince = now;
+                else if (now - healthySince >= 20000) { healthySince = 0; events.healthy(); }
+            } else healthySince = 0;
+            return false;
+        }
+        healthySince = 0;
         if (behindSince == 0) behindSince = now;
         else if (now - behindSince >= 2000) {
             behindSince = 0;

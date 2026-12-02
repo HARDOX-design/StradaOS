@@ -78,7 +78,8 @@ final class LinkServer {
      */
     private static final int[] RATES = {30, 24, 20, 15};
     private volatile int rateIdx;
-    private long lastSlower;
+    private long lastSlower, lastFaster;
+    private boolean rateLocked;          // subir el ritmo la volvió a atrasar: se queda así hasta desconectar
 
     private LinkServer(Context c, Listener l, boolean allowTest) {
         app = c.getApplicationContext();
@@ -245,7 +246,8 @@ final class LinkServer {
                 error = null;
                 rttMs = -1;
                 rateIdx = 0;                 // el celular arranca a 30
-                lastSlower = 0;
+                lastSlower = lastFaster = 0;
+                rateLocked = false;
                 state = CONNECTED;
                 Guard.log("Link: conectado " + device + " (" + appVer + ")");
                 main.post(new Runnable() { public void run() { if (listener != null) { listener.onLinkChanged(); listener.onLinkConnected(); } } });
@@ -350,6 +352,7 @@ final class LinkServer {
                     public void firstFrame() { live = true; changed(); }
                     public void restart() { restartDecoder(); }
                     public void behind(int w, int h, String why) { slower(w, h, why); }
+                    public void healthy() { faster(); }
                 });
                 error = null;
                 decError = null;
@@ -375,6 +378,7 @@ final class LinkServer {
         synchronized (RATES) {
             if (now - lastSlower < 4000) return;
             lastSlower = now;
+            if (lastFaster > 0 && now - lastFaster < 15000) rateLocked = true;
         }
         final OutputStream o = out;
         if (o == null || state != CONNECTED) return;
@@ -391,6 +395,24 @@ final class LinkServer {
                 try { Link.write(o, Link.DEC_FAIL, Link.u16pair(w, h)); } catch (Throwable ignored) { }
             }});
         }
+        changed();
+    }
+
+    /** r8: 20 s estable con el ritmo bajado: se sube uno (solo los cuadros por segundo, nunca el tamaño). */
+    private void faster() {
+        long now = SystemClock.uptimeMillis();
+        synchronized (RATES) {
+            if (rateIdx == 0 || rateLocked || now - lastSlower < 20000 || now - lastFaster < 20000) return;
+            lastFaster = now;
+        }
+        final OutputStream o = out;
+        if (o == null || state != CONNECTED) return;
+        rateIdx--;
+        final int f = RATES[rateIdx];
+        Guard.log("Link: la pantalla va al día, se suben a " + f + " cuadros por segundo");
+        thread("StradaLinkFps", new Runnable() { public void run() {
+            try { Link.write(o, Link.FPS, new byte[]{(byte) f}); } catch (Throwable ignored) { }
+        }});
         changed();
     }
 
