@@ -52,6 +52,7 @@ final class LinkDecoder {
     volatile int catchUpCount;
     private volatile int gen;
     private volatile boolean dead;
+    private volatile int lateRun;
     /** 2.44 r2: el SPS se ajustó para mostrar cada cuadro sin guardarlo (ver Sps). */
     final boolean spsFixed;
     // demora del decodificador: cuándo entró cada cuadro (por su pts) y promedio de lo que tarda en salir
@@ -199,6 +200,7 @@ final class LinkDecoder {
         }
         if (at < 0) return;
         float d = now - at;
+        lateRun = d > 350 ? lateRun + 1 : 0;
         delayAvg = delayAvg < 0 ? d : delayAvg * 0.85f + d * 0.15f;
     }
 
@@ -217,25 +219,13 @@ final class LinkDecoder {
     int fps() { return fps; }
 
     /**
-     * r5: ¿el decodificador se está atrasando? En el Picanto, con video a pantalla completa, los cuadros se amontonaban
-     * dentro del decodificador hasta 0,8 s («dec 801 ms»). Cuenta los cuadros que entraron hace más de 300 ms y aún no
-     * salen (solo si la medición funciona en esta pantalla; los de hace más de 2 s se dan por perdidos).
+     * r6: ¿el decodificador se está atrasando? Cuenta solo los cuadros que SÍ salieron y salieron tarde (más de 350 ms
+     * desde que llegaron), tres seguidos. En la r5 se contaban también los que nunca salían (el Picanto se salta algunos
+     * con la pantalla quieta) y se vaciaba sin necesidad: «vac 11» con calidad Baja a 15 cuadros por segundo.
      */
     private boolean backlog() {
-        if (delayAvg < 0) return false;
-        long now = android.os.SystemClock.uptimeMillis();
-        if (now - lastCatchUp < 1500) return false;
-        int late = 0;
-        synchronized (inPts) {
-            for (int i = 0; i < inAt.length; i++) {
-                long at = inAt[i];
-                if (at <= 0) continue;
-                long age = now - at;
-                if (age > 2000) inAt[i] = 0;
-                else if (age > 300) late++;
-            }
-        }
-        return late >= 4;
+        if (lateRun < 3) return false;
+        return android.os.SystemClock.uptimeMillis() - lastCatchUp >= 1500;
     }
 
     /** r5: tira lo atrasado (flush), espera un cuadro clave y vuelve a ver la imagen al día. */
@@ -255,6 +245,7 @@ final class LinkDecoder {
         }
         synchronized (inPts) { java.util.Arrays.fill(inAt, 0); }
         delayAvg = -1;
+        lateRun = 0;
         waitKey = true;
         needConfig = config != null;
         dropped++;
