@@ -423,6 +423,9 @@ if part 3; then
   step celular-oscuro tema:oscuro 5
   step celular-cockpit tema-premium:cockpit 7
   step celular-cockpit-panel celular-panel 6
+  # r4: con el tema Cards los bordes de las tarjetas se colaban encima del panel en el Picanto
+  step celular-cards tema-premium:cards 7
+  step celular-cards-panel celular-panel 6
   step celular-pantalla-vertical sim:6 7
   step celular-pantalla-vertical-panel celular-panel 6
   step celular-pantalla-horizontal sim:0 7

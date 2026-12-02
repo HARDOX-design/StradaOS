@@ -40,6 +40,8 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
         void openSettings();
         Bitmap qr(String text, int size);
         void onClosed();
+        /** r4: el difuminado tapa toda la pantalla (true) o se va a destapar (false): el inicio deja de dibujarse detrás. */
+        void cover(boolean covered);
         /** 2.44 r2: tarjetas junto al video (clima, velocidad y accesos directos). */
         boolean cardsOn();
         Weather.Now weather();
@@ -184,7 +186,11 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
                 animating = false;
                 if (!open) return;
                 takeShot();                                   // como el panel del vehículo: el difuminado entra después
-                blur.animate().alpha(1f).setDuration(200).start();
+                // r4: con el difuminado puesto, el inicio no se dibuja detrás (Picanto, Android 4.2: los bordes de las
+                // tarjetas del tema Cards se colaban encima del panel, como pasaba con los Ajustes)
+                blur.animate().alpha(1f).setDuration(200).withEndAction(new Runnable() { public void run() {
+                    if (open && shot != null) host.cover(true);
+                }}).start();
                 refresh();                                    // ahora sí se pone el video (la animación queda liviana)
             }}); }}).start();
         dim.animate().alpha(1f).setDuration(240).start();
@@ -193,6 +199,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
     void close() {
         if (!open) return;
         open = false;
+        host.cover(false);
         removeSurface();
         float to = (left ? -1 : 1) * (sheetWidth() + px(30));
         sheet.animate().translationX(to).setDuration(200).setInterpolator(new DecelerateInterpolator()).withLayer().start();
@@ -203,6 +210,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
     void closeNow() {
         if (!open) return;
         open = false;
+        host.cover(false);
         removeSurface();
         finishClose();
     }

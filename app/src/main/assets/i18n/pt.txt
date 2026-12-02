@@ -2068,5 +2068,3 @@ Tarjetas junto al celular	Cartões ao lado do celular
 Clima, velocidad y accesos directos al lado del video	Clima, velocidade e atalhos ao lado do vídeo
 Pasar el sonido al Bluetooth	Passar o som para o Bluetooth
 Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	Ao conectar o celular, abre por um instante o «Áudio Bluetooth» para o som sair pelo carro
-Empujar cada cuadro (prueba)	Empurrar cada quadro (teste)
-Marca el final de cada cuadro para que la pantalla lo muestre sin esperar el siguiente	Marca o fim de cada quadro para a tela mostrá-lo sem esperar o próximo

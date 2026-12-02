@@ -2065,5 +2065,3 @@ Tarjetas junto al celular	手机旁的卡片
 Clima, velocidad y accesos directos al lado del video	在视频旁显示天气、车速和快捷方式
 Pasar el sonido al Bluetooth	把声音切换到蓝牙
 Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	手机连接时短暂打开“蓝牙音频”，让声音从车上播放
-Empujar cada cuadro (prueba)	推送每一帧（测试）
-Marca el final de cada cuadro para que la pantalla lo muestre sin esperar el siguiente	标记每一帧的结尾，让屏幕不必等下一帧就显示

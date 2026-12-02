@@ -29,13 +29,6 @@ final class LinkDecoder {
     private boolean shown;
     private final Thread out;
     long frames, dropped;
-    /**
-     * r3: marca el final de cada cuadro con un delimitador (AUD, 00 00 00 01 09 F0). Algunos decodificadores (el MediaTek
-     * del Picanto: «dec» de 55 a 174 ms, más alto cuanto más quieta la pantalla) solo sueltan un cuadro cuando ven el
-     * comienzo del siguiente. Ajuste de StradaOS Prueba «Empujar cada cuadro» (link_push).
-     */
-    static volatile boolean push = true;
-    private static final byte[] AUD = {0, 0, 0, 1, 9, (byte) 0xF0};
     /** 2.44 r2: el SPS se ajustó para mostrar cada cuadro sin guardarlo (ver Sps). */
     final boolean spsFixed;
     // demora del decodificador: cuándo entró cada cuadro (por su pts) y promedio de lo que tarda en salir
@@ -123,8 +116,7 @@ final class LinkDecoder {
                 return;
             }
             b.put(d, off, len);
-            int n = len;
-            if (push && len + AUD.length <= b.capacity()) { b.put(AUD); n += AUD.length; }
+            int n = len;   // r3 probó un delimitador (AUD) al final de cada cuadro: en el Picanto no cambió nada (dec 26-37 ms con y sin)
             synchronized (inPts) { inPts[inIdx] = ptsUs; inAt[inIdx] = android.os.SystemClock.uptimeMillis(); inIdx = (inIdx + 1) % inPts.length; }
             codec.queueInputBuffer(i, 0, n, ptsUs, 0);
             waitKey = false;

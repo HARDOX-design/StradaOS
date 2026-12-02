@@ -2069,5 +2069,3 @@ Tarjetas junto al celular	Cards next to the phone
 Clima, velocidad y accesos directos al lado del video	Weather, speed and shortcuts next to the video
 Pasar el sonido al Bluetooth	Switch sound to Bluetooth
 Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	When the phone connects, briefly opens “Bluetooth Audio” so the sound plays through the car
-Empujar cada cuadro (prueba)	Push every frame (test)
-Marca el final de cada cuadro para que la pantalla lo muestre sin esperar el siguiente	Marks the end of each frame so the screen shows it without waiting for the next one
