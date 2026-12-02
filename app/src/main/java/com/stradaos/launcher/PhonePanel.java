@@ -259,9 +259,11 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
             if (srv.rttMs >= 0) st += " · " + srv.rttMs + " ms";
             if (host.testBuild()) {
                 int dm = srv.decoderDelayMs();
-                int fp = srv.decoderFps(), cu = srv.catchUps();
+                int fp = srv.decoderFps(), cu = srv.catchUps(), q = srv.decoderPending();
+                // r8: «llegan/pedidos fps» y «cola» (cuadros dentro del decodificador; lo normal es 1-3)
                 st += " · dec " + (dm >= 0 ? dm + " ms" : "…") + (srv.decoderFixed() ? "" : " (SPS orig.)")
-                        + (fp >= 0 ? " · " + fp + " fps" : "") + (cu > 0 ? " · vac " + cu : "");
+                        + (fp >= 0 ? " · " + fp + "/" + srv.fpsTarget() + " fps" : "") + (q >= 0 ? " · cola " + q : "")
+                        + (cu > 0 ? " · vac " + cu : "");
             }
             status.setText(st);
             status.setTextColor(ObdDialogs.GOOD);

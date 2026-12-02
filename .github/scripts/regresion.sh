@@ -402,6 +402,7 @@ if part 3; then
   step celular-vertical celular-panel 6
   step celular-vertical-ampliado celular-ampliar:1 5
   step celular-vertical-normal celular-ampliar:0 5
+  step celular-lento celular-lento 5
   echo h > /tmp/link-ctl; sleep 4
   step celular-horizontal celular-panel 6
   step celular-horizontal-ampliado celular-ampliar:1 5

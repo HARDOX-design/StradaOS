@@ -72,6 +72,13 @@ final class LinkServer {
     private byte[] csd;
     private int cfgW, cfgH;
     private long lastKeyAsk;
+    /**
+     * r8: cuadros por segundo que se le piden al celular (Link 1.0.5+ los manda a ritmo fijo). Vive en la sesión y no en
+     * el decodificador, que se vuelve a abrir al girar el celular o al esconder el panel.
+     */
+    private static final int[] RATES = {30, 24, 20, 15};
+    private volatile int rateIdx;
+    private long lastSlower;
 
     private LinkServer(Context c, Listener l, boolean allowTest) {
         app = c.getApplicationContext();
@@ -237,6 +244,8 @@ final class LinkServer {
                 device = dev.length() > 0 ? dev : "Android";
                 error = null;
                 rttMs = -1;
+                rateIdx = 0;                 // el celular arranca a 30
+                lastSlower = 0;
                 state = CONNECTED;
                 Guard.log("Link: conectado " + device + " (" + appVer + ")");
                 main.post(new Runnable() { public void run() { if (listener != null) { listener.onLinkChanged(); listener.onLinkConnected(); } } });
@@ -340,14 +349,7 @@ final class LinkServer {
                     public void needKeyframe() { askKey(); }
                     public void firstFrame() { live = true; changed(); }
                     public void restart() { restartDecoder(); }
-                    public void tooSlow(final int w, final int h) {
-                        Guard.log("Link: la pantalla no alcanza con " + w + "×" + h + ", se pide un video más pequeño");
-                        final OutputStream o = out;
-                        if (o == null) return;
-                        thread("StradaLinkSlow", new Runnable() { public void run() {
-                            try { Link.write(o, Link.DEC_FAIL, Link.u16pair(w, h)); } catch (Throwable ignored) { }
-                        }});
-                    }
+                    public void behind(int w, int h, String why) { slower(w, h, why); }
                 });
                 error = null;
                 decError = null;
@@ -362,6 +364,50 @@ final class LinkServer {
             }
         }
         askKey();
+    }
+
+    /**
+     * r8: la pantalla no alcanza con el ritmo actual: primero menos cuadros por segundo (30 → 24 → 20 → 15) y, ya en
+     * 15, un video más pequeño (hasta 480). Como mucho un cambio cada 4 s, para que el anterior alcance a notarse.
+     */
+    private void slower(final int w, final int h, String why) {
+        long now = SystemClock.uptimeMillis();
+        synchronized (RATES) {
+            if (now - lastSlower < 4000) return;
+            lastSlower = now;
+        }
+        final OutputStream o = out;
+        if (o == null || state != CONNECTED) return;
+        if (rateIdx < RATES.length - 1) {
+            rateIdx++;
+            final int f = RATES[rateIdx];
+            Guard.log("Link: la pantalla no alcanza (" + why + "), se piden " + f + " cuadros por segundo");
+            thread("StradaLinkFps", new Runnable() { public void run() {
+                try { Link.write(o, Link.FPS, new byte[]{(byte) f}); } catch (Throwable ignored) { }
+            }});
+        } else if (Math.max(w, h) > 480) {
+            Guard.log("Link: la pantalla no alcanza con " + w + "×" + h + " a " + RATES[rateIdx] + " fps (" + why + "), se pide un video más pequeño");
+            thread("StradaLinkSlow", new Runnable() { public void run() {
+                try { Link.write(o, Link.DEC_FAIL, Link.u16pair(w, h)); } catch (Throwable ignored) { }
+            }});
+        }
+        changed();
+    }
+
+    /** Cuadros por segundo pedidos al celular (diagnóstico de StradaOS Prueba). */
+    int fpsTarget() { return RATES[rateIdx]; }
+
+    /** Cuadros en cola dentro del decodificador (-1 = sin decodificador), para el diagnóstico de StradaOS Prueba. */
+    int decoderPending() {
+        LinkDecoder d;
+        synchronized (lock) { d = dec; }
+        return d == null ? -1 : d.pending();
+    }
+
+    /** Gancho de pruebas «celular-lento»: actúa como si la pantalla no alcanzara (para la regresión). */
+    void debugSlower() {
+        synchronized (RATES) { lastSlower = 0; }
+        slower(videoW, videoH, "prueba");
     }
 
     /** r5: el decodificador no se pudo vaciar: se cierra y se abre otro con la misma configuración. */

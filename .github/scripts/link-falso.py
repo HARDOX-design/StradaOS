@@ -19,7 +19,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHALLENGE, AUTH, WELCOME, REJECT = 0x01, 0x02, 0x03, 0x04
-CONFIG, FRAME, KEYFRAME, VIEW, DEC_FAIL = 0x10, 0x11, 0x12, 0x13, 0x14
+CONFIG, FRAME, KEYFRAME, VIEW, DEC_FAIL, FPS = 0x10, 0x11, 0x12, 0x13, 0x14, 0x15
 PING, PONG, BYE = 0x20, 0x21, 0x30
 
 
@@ -129,7 +129,7 @@ def main():
         return 1
     print("link-falso: conectado")
 
-    state = {"view": False, "key": True, "alive": True}
+    state = {"view": False, "key": True, "alive": True, "fps": 30}
 
     def reader():
         try:
@@ -142,6 +142,9 @@ def main():
                     print("link-falso: panel", "a la vista" if state["view"] else "escondido")
                 elif t == KEYFRAME:
                     state["key"] = True
+                elif t == FPS:
+                    state["fps"] = max(5, min(30, d[0])) if d else 30
+                    print("link-falso: la pantalla pide", state["fps"], "cuadros por segundo")
                 elif t == DEC_FAIL:
                     print("link-falso: la pantalla no pudo decodificar", struct.unpack(">HH", d))
                 elif t == BYE:
@@ -179,11 +182,11 @@ def main():
                 state["key"] = False
                 send(sock, lock, FRAME, bytes([1 if key else 0]) + struct.pack(">Q", pts) + fr)
                 idx = (idx + 1) % len(frames)
-                pts += 33333
+                pts += 1000000 // state["fps"]
         if time.time() - last_ping > 2:
             last_ping = time.time()
             send(sock, lock, PING, struct.pack(">Q", 0))
-        time.sleep(1 / 30)
+        time.sleep(1 / state["fps"])
     state["alive"] = False
     sock.close()
     print("link-falso: fin")

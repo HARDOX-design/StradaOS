@@ -817,6 +817,7 @@ public class Main extends Activity {
                 else if ("celular-cerrar".equals(v)) { if (ppanel != null) ppanel.closeNow(); }
                 else if (v.startsWith("celular-ampliar:")) { if (ppanel != null) ppanel.setExpanded(v.endsWith("1")); }
                 else if ("celular-ajustes".equals(v)) showSettings(C_CONN);
+                else if ("celular-lento".equals(v)) { LinkServer ls = LinkServer.get(); if (ls != null) ls.debugSlower(); }
                 else if (v.startsWith("fondo-raiz:")) {          // diagnóstico: quita/pone el fondo del tema premium
                     if (premBgHolder != null) {
                         if (v.endsWith("0")) premBgHolder.setBackgroundColor(BG);

@@ -35,6 +35,8 @@ import java.util.List;
  *   KEYFRAME  pantalla→celular: pide un cuadro clave (al abrir el panel o tras perder cuadros)
  *   VIEW      pantalla→celular: 1 = el panel está a la vista, 0 = escondido (el celular deja de mandar video)
  *   DEC_FAIL  pantalla→celular: ancho y alto (2+2) que el decodificador no aceptó; el celular baja la resolución
+ *   FPS       pantalla→celular (2.44 r8): cuadros por segundo (1) que la pantalla alcanza a mostrar; el celular manda
+ *             exactamente ese ritmo (30 al conectar). Las versiones que no lo conocen lo ignoran.
  *   PING/PONG en los dos sentidos: 8 bytes que se devuelven tal cual (para medir la demora)
  *   BYE       cualquiera de los dos: se termina la sesión
  */
@@ -47,7 +49,7 @@ final class Link {
     static final String MAGIC = "SOSL";
 
     static final int CHALLENGE = 0x01, AUTH = 0x02, WELCOME = 0x03, REJECT = 0x04;
-    static final int CONFIG = 0x10, FRAME = 0x11, KEYFRAME = 0x12, VIEW = 0x13, DEC_FAIL = 0x14;
+    static final int CONFIG = 0x10, FRAME = 0x11, KEYFRAME = 0x12, VIEW = 0x13, DEC_FAIL = 0x14, FPS = 0x15;
     static final int PING = 0x20, PONG = 0x21, BYE = 0x30;
 
     static final int R_SIGNATURE = 1, R_VERSION = 2, R_BUSY = 3;
