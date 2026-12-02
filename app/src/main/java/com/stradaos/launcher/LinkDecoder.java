@@ -124,7 +124,10 @@ final class LinkDecoder {
     void feed(byte[] d, int off, int len, long ptsUs, boolean key) {
         if (!running || dead) return;
         countFps();
-        if (!waitKey && backlog()) { catchUp(); return; }
+        if (!waitKey) {
+            int why = backlog();
+            if (why != 0) { catchUp(why == 1); return; }
+        }
         if (waitKey && !key) { dropped++; return; }
         if (needConfig) {
             if (!key) { dropped++; return; }
@@ -219,21 +222,35 @@ final class LinkDecoder {
     int fps() { return fps; }
 
     /**
-     * r6: ¿el decodificador se está atrasando? Cuenta solo los cuadros que SÍ salieron y salieron tarde (más de 350 ms
-     * desde que llegaron), tres seguidos. En la r5 se contaban también los que nunca salían (el Picanto se salta algunos
-     * con la pantalla quieta) y se vaciaba sin necesidad: «vac 11» con calidad Baja a 15 cuadros por segundo.
+     * ¿Hay que vaciar el decodificador? 0 = no, 1 = va lento (r6: tres cuadros seguidos que salieron a más de 350 ms),
+     * 2 = se quedó con cuadros guardados (r5: cuatro o más cuadros que entraron hace más de 300 ms y no han salido).
+     * r6 quitó el 2 creyendo que eran cuadros perdidos, pero eran los que el Picanto se guarda cuando llegan pocos
+     * cuadros por segundo: sin vaciarlos, con la pantalla quieta el dec subió a 166-384 ms y la imagen daba saltos.
      */
-    private boolean backlog() {
-        if (lateRun < 3) return false;
-        return android.os.SystemClock.uptimeMillis() - lastCatchUp >= 1500;
+    private int backlog() {
+        long now = android.os.SystemClock.uptimeMillis();
+        if (now - lastCatchUp < 1500) return 0;
+        if (lateRun >= 3) return 1;
+        if (delayAvg < 0) return 0;
+        int late = 0;
+        synchronized (inPts) {
+            for (int i = 0; i < inAt.length; i++) {
+                long at = inAt[i];
+                if (at <= 0) continue;
+                long age = now - at;
+                if (age > 2000) inAt[i] = 0;
+                else if (age > 300) late++;
+            }
+        }
+        return late >= 4 ? 2 : 0;
     }
 
     /** r5: tira lo atrasado (flush), espera un cuadro clave y vuelve a ver la imagen al día. */
-    private void catchUp() {
+    private void catchUp(boolean slow) {
         long now = android.os.SystemClock.uptimeMillis();
         lastCatchUp = now;
         catchUpCount++;
-        Guard.log("Link: el decodificador se atrasó, se vacía (" + catchUpCount + ")");
+        Guard.log("Link: " + (slow ? "el decodificador va lento" : "el decodificador se guardó cuadros") + ", se vacía (" + catchUpCount + ")");
         gen++;
         try {
             codec.flush();
@@ -250,7 +267,8 @@ final class LinkDecoder {
         needConfig = config != null;
         dropped++;
         events.needKeyframe();
-        // tres veces en 30 s: esta pantalla no alcanza con este tamaño
+        // tres veces en 30 s por lentitud (no por cuadros guardados): esta pantalla no alcanza con este tamaño
+        if (!slow) return;
         long first = catchUps[catchIdx];
         catchUps[catchIdx] = now;
         catchIdx = (catchIdx + 1) % catchUps.length;
