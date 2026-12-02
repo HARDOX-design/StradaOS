@@ -2040,3 +2040,5 @@ Tarjetas junto al celular	Карточки рядом с телефоном
 Clima, velocidad y accesos directos al lado del video	Погода, скорость и ярлыки рядом с видео
 Pasar el sonido al Bluetooth	Переключить звук на Bluetooth
 Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	При подключении телефона ненадолго открывает «Bluetooth-аудио», чтобы звук шёл через машину
+Empujar cada cuadro (prueba)	Проталкивать каждый кадр (тест)
+Marca el final de cada cuadro para que la pantalla lo muestre sin esperar el siguiente	Отмечает конец каждого кадра, чтобы экран показывал его, не дожидаясь следующего

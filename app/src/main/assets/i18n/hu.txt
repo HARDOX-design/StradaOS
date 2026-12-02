@@ -2050,3 +2050,5 @@ Tarjetas junto al celular	Kártyák a telefon mellett
 Clima, velocidad y accesos directos al lado del video	Időjárás, sebesség és parancsikonok a videó mellett
 Pasar el sonido al Bluetooth	Hang átváltása Bluetoothra
 Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	A telefon csatlakozásakor rövid időre megnyitja a „Bluetooth audio” alkalmazást, hogy a hang az autóból szóljon
+Empujar cada cuadro (prueba)	Minden képkocka azonnal (teszt)
+Marca el final de cada cuadro para que la pantalla lo muestre sin esperar el siguiente	Megjelöli minden képkocka végét, hogy a kijelző ne várja meg a következőt

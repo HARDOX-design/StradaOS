@@ -12377,6 +12377,10 @@ public class Main extends Activity {
             toggle(ph, "Pestaña en el borde", "Del lado contrario al panel del vehículo", prefs.getBoolean("link_handle", true), new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("link_handle", i == 1).apply(); attachPhone(); showSettings(C_CONN);
             }});
+            if (getPackageName().endsWith(".debug"))
+                toggle(ph, "Empujar cada cuadro (prueba)", "Marca el final de cada cuadro para que la pantalla lo muestre sin esperar el siguiente", prefs.getBoolean("link_push", true), new IntCb() { public void on(int i) {
+                    prefs.edit().putBoolean("link_push", i == 1).apply(); LinkDecoder.push = i == 1; showSettings(C_CONN);
+                }});
             toggle(ph, "Tarjetas junto al celular", "Clima, velocidad y accesos directos al lado del video", prefs.getBoolean("link_cards", true), new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("link_cards", i == 1).apply(); attachPhone(); showSettings(C_CONN);
             }});
@@ -15170,6 +15174,7 @@ public class Main extends Activity {
     /** Enciende, apaga o renombra el receptor según el ajuste. */
     private void syncLink() {
         try {
+            LinkDecoder.push = prefs.getBoolean("link_push", true);
             if (phoneOn()) LinkServer.start(this, linkName(), linkListener, getPackageName().endsWith(".debug"));
             else LinkServer.stop();
         } catch (Throwable e) { Guard.log("Link: " + e); }

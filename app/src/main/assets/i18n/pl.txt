@@ -2044,3 +2044,5 @@ Tarjetas junto al celular	Karty obok telefonu
 Clima, velocidad y accesos directos al lado del video	Pogoda, prędkość i skróty obok obrazu
 Pasar el sonido al Bluetooth	Przełącz dźwięk na Bluetooth
 Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	Po połączeniu telefonu na chwilę otwiera „Audio Bluetooth”, żeby dźwięk szedł przez auto
+Empujar cada cuadro (prueba)	Wypychaj każdą klatkę (test)
+Marca el final de cada cuadro para que la pantalla lo muestre sin esperar el siguiente	Oznacza koniec każdej klatki, żeby ekran pokazał ją bez czekania na następną

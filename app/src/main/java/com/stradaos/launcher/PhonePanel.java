@@ -262,7 +262,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
 
     private void layoutFor(boolean conn, int vw, int vh) {
         float W = boardW, H = boardH, m = expanded ? 0 : 14, pad = 12, head = 40, gap = 10;
-        float sw;
+        float sw, fitH = -1;
         body.removeAllViews();
         removeSurface();
         videoBox = null; waitTv = null; idleView = null;
@@ -305,6 +305,8 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
                 float maxH = cards ? availH - rowMin - gap : availH;
                 if (bh > maxH) { bh = maxH; bw = bh * a; }
                 bottom = cards && availH - bh - gap >= rowMin;
+                // r3: sin tarjetas debajo, el panel toma solo el alto del video (antes quedaba un hueco vacío abajo)
+                if (!bottom && !expanded) fitH = pad * 2 + head + gap + bh;
             }
             videoBox = new FrameLayout(getContext());
             videoBox.setBackgroundColor(0xFF000000);
@@ -332,8 +334,8 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
         }
         LayoutParams sl = (LayoutParams) sheet.getLayoutParams();
         sl.width = expanded ? -1 : px(sw);
-        sl.height = -1;
-        sl.gravity = left ? Gravity.LEFT : Gravity.RIGHT;
+        sl.height = fitH > 0 ? px(fitH) : -1;
+        sl.gravity = (left ? Gravity.LEFT : Gravity.RIGHT) | (fitH > 0 ? Gravity.CENTER_VERTICAL : 0);
         sl.topMargin = sl.bottomMargin = px(m);
         sl.leftMargin = left ? px(m) : 0;
         sl.rightMargin = left ? 0 : px(m);
@@ -442,7 +444,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
 
     private FrameLayout card(Context c) {
         FrameLayout f = new FrameLayout(c);
-        f.setBackground(round(Main.LIGHT ? 0x0A000000 : 0x0FFFFFFF, 16));
+        f.setBackground(round(Main.LIGHT ? 0x10000000 : 0x0FFFFFFF, 16));     // r3: más visible en el tema claro
         return f;
     }
 
@@ -543,7 +545,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
             final int slot = i;
             android.graphics.drawable.Drawable d = host.slotIcon(i);
             FrameLayout tile = new FrameLayout(c);
-            tile.setBackground(round(Main.LIGHT ? 0x0F000000 : 0x14FFFFFF, 12));
+            tile.setBackground(round(Main.LIGHT ? 0x14000000 : 0x14FFFFFF, 12));
             float isz = t * (d != null ? 0.66f : 0.4f);
             View iv;
             if (d != null) {

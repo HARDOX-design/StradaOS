@@ -2067,3 +2067,5 @@ Tarjetas junto al celular	Telefonun yanında kartlar
 Clima, velocidad y accesos directos al lado del video	Videonun yanında hava durumu, hız ve kısayollar
 Pasar el sonido al Bluetooth	Sesi Bluetooth'a geçir
 Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	Telefon bağlanınca sesin arabadan çıkması için «Bluetooth Ses» kısa süre açılır
+Empujar cada cuadro (prueba)	Her kareyi it (test)
+Marca el final de cada cuadro para que la pantalla lo muestre sin esperar el siguiente	Ekranın bir sonrakini beklemeden göstermesi için her karenin sonunu işaretler

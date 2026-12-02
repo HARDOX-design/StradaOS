@@ -2065,3 +2065,5 @@ Tarjetas junto al celular	بطاقات بجانب الهاتف
 Clima, velocidad y accesos directos al lado del video	الطقس والسرعة والاختصارات بجانب الفيديو
 Pasar el sonido al Bluetooth	تحويل الصوت إلى البلوتوث
 Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	عند توصيل الهاتف يفتح «صوت البلوتوث» لحظة ليخرج الصوت من السيارة
+Empujar cada cuadro (prueba)	دفع كل إطار (تجربة)
+Marca el final de cada cuadro para que la pantalla lo muestre sin esperar el siguiente	يعلّم نهاية كل إطار لتعرضه الشاشة دون انتظار التالي

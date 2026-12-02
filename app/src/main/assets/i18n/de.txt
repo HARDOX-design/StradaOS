@@ -2065,3 +2065,5 @@ Tarjetas junto al celular	Karten neben dem Handy
 Clima, velocidad y accesos directos al lado del video	Wetter, Geschwindigkeit und Verknüpfungen neben dem Video
 Pasar el sonido al Bluetooth	Ton auf Bluetooth umschalten
 Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	Beim Verbinden des Handys wird kurz „Bluetooth-Audio“ geöffnet, damit der Ton über das Auto läuft
+Empujar cada cuadro (prueba)	Jedes Bild sofort zeigen (Test)
+Marca el final de cada cuadro para que la pantalla lo muestre sin esperar el siguiente	Markiert das Ende jedes Bildes, damit der Bildschirm es zeigt, ohne auf das nächste zu warten
