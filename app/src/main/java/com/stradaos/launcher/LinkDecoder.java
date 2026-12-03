@@ -62,9 +62,10 @@ final class LinkDecoder {
     private int fullIdx;
     /** 2.44 r2: el SPS se ajustó para mostrar cada cuadro sin guardarlo (ver Sps). */
     final boolean spsFixed;
-    // demora del decodificador: cuándo entró cada cuadro (por su pts) y promedio de lo que tarda en salir
+    // demora del decodificador: cuándo entró cada cuadro (cola en orden de entrada) y promedio de lo que tarda en salir
     private final long[] inPts = new long[64], inAt = new long[64];
-    private int inIdx;
+    private int inHead, inCount, misses;
+    private boolean orderMode, missLogged;
     private volatile float delayAvg = -1;
 
     /** Lanza una excepción si el decodificador no acepta este tamaño (el celular baja la resolución y vuelve a probar). */
@@ -168,7 +169,11 @@ final class LinkDecoder {
             b.put(d, off, len);
             int n = len;
             if (len + AUD.length <= b.capacity()) { b.put(AUD); n += AUD.length; }
-            synchronized (inPts) { inPts[inIdx] = ptsUs; inAt[inIdx] = android.os.SystemClock.uptimeMillis(); inIdx = (inIdx + 1) % inPts.length; }
+            synchronized (inPts) {
+                if (inCount == inPts.length) { inHead = (inHead + 1) % inPts.length; inCount--; }
+                int t = (inHead + inCount) % inPts.length;
+                inPts[t] = ptsUs; inAt[t] = android.os.SystemClock.uptimeMillis(); inCount++;
+            }
             codec.queueInputBuffer(i, 0, n, ptsUs, 0);
             queued++;
             waitKey = false;
@@ -210,10 +215,33 @@ final class LinkDecoder {
         }
     }
 
+    /**
+     * r9: antes se buscaba el pts exacto, pero el decodificador del Picanto (Android 4.2) devuelve casi siempre un pts
+     * distinto al que entró con el ritmo fijo de Link 1.0.5 (fotos de la r8), así que «dec» salía «…» casi siempre. Ahora: los cuadros salen en el mismo
+     * orden en que entran (sin cuadros B), así que se toma el más viejo de la cola que esté a menos de 8 ms del pts de
+     * salida (los más viejos que él no salieron: se olvidan). Si 30 seguidos no coinciden, se cuenta solo por orden.
+     */
     private void measure(long pts) {
         long now = android.os.SystemClock.uptimeMillis(), at = -1;
         synchronized (inPts) {
-            for (int i = 0; i < inPts.length; i++) if (inPts[i] == pts && inAt[i] > 0) { at = inAt[i]; inAt[i] = 0; break; }
+            if (!orderMode) {
+                while (inCount > 0 && inPts[inHead] < pts - 8000) { inHead = (inHead + 1) % inPts.length; inCount--; }
+                if (inCount > 0 && Math.abs(inPts[inHead] - pts) <= 8000) misses = 0;
+                else if (++misses >= 30) {
+                    orderMode = true;
+                    Guard.log("Link: el pts de salida no coincide con el de entrada, la demora se mide por orden");
+                } else if (!missLogged && inCount > 0) {
+                    missLogged = true;
+                    Guard.log("Link: pts distinto a la salida (entró " + inPts[inHead] + ", salió " + pts + ")");
+                }
+            }
+            // por orden: los que el decodificador botó por dentro no se cuentan (la cola no puede ser más larga que lo que
+            // de verdad está adentro), así la demora no crece sola
+            if (orderMode) while (inCount > pending() + 1) { inHead = (inHead + 1) % inPts.length; inCount--; }
+            if (inCount > 0 && (orderMode || Math.abs(inPts[inHead] - pts) <= 8000)) {
+                at = inAt[inHead];
+                inHead = (inHead + 1) % inPts.length; inCount--;
+            }
         }
         if (at < 0) return;
         float d = now - at;
@@ -257,7 +285,8 @@ final class LinkDecoder {
         }
         if (p < 6 && (d < 0 || d <= 220)) {
             behindSince = 0;
-            if (p <= 2 && d >= 0 && d < 120) {
+            // r9: si la demora no se pudo medir, vale solo la cola (antes el ritmo nunca volvía a subir)
+            if (p <= 2 && d < 120) {
                 if (healthySince == 0) healthySince = now;
                 else if (now - healthySince >= 20000) { healthySince = 0; events.healthy(); }
             } else healthySince = 0;
@@ -298,7 +327,7 @@ final class LinkDecoder {
             events.restart();
             return;
         }
-        synchronized (inPts) { java.util.Arrays.fill(inAt, 0); }
+        synchronized (inPts) { inHead = inCount = 0; misses = 0; }
         delayAvg = -1;
         queued = outs = 0;
         behindSince = 0;
