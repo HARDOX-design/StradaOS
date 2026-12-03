@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+/* ---------- 2.44: pantalla del carro con contenido del celular encima ---------- */
+.scr{position:absolute;background:#050608;border-radius:24px;padding:11px;border:1px solid rgba(255,255,255,.13);
+  box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+.scr .in{position:relative;border-radius:14px;overflow:hidden}
+.scr .box{position:absolute;left:0;top:0;width:1024px;height:540px;transform-origin:0 0}
+.scr .box>img{position:absolute;left:0;top:0;width:1024px;height:540px}
+.scr .lab{position:absolute;left:22px;top:-17px;background:#1B1E25;border:1px solid var(--line);color:#E8EAED;font-weight:700;
+  font-size:17px;padding:6px 14px;border-radius:999px;white-space:nowrap;z-index:3}
+.scr .lab.a{background:var(--a);border-color:var(--a);color:#fff}
+.pt{position:absolute;font-family:R;white-space:nowrap;line-height:1}
+.vid{position:absolute;overflow:hidden;border-radius:10px;background:#1B2130}
+/* app de navegación (inventada) */
+.nav .sb{position:absolute;left:0;right:0;top:0;height:13px;display:flex;justify-content:space-between;align-items:center;padding:0 8px;
+  font:700 7px R;color:#fff;z-index:2;background:rgba(10,12,18,.55)}
+.nav .sb i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#fff;margin-left:3px;opacity:.85}
+.nav .man{position:absolute;left:6px;right:6px;top:18px;background:#13865A;border-radius:9px;padding:7px 9px;display:flex;gap:8px;align-items:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.4);z-index:2}
+.nav .man svg{flex:none}
+.nav .man b{display:block;font:900 17px R;color:#fff;letter-spacing:-.3px}
+.nav .man span{display:block;font:500 8.5px R;color:#E4FFF2;margin-top:2px;white-space:nowrap}
+.nav .then{position:absolute;left:6px;top:76px;background:#0E5E40;border-radius:0 0 7px 7px;padding:3px 7px;font:700 7.5px R;color:#DFFFEF;z-index:2}
+.nav .sheet{position:absolute;left:0;right:0;bottom:0;background:#12151C;border-radius:12px 12px 0 0;padding:9px 11px 12px;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;box-shadow:0 -4px 14px rgba(0,0,0,.4)}
+.nav .sheet b{display:block;font:900 17px R;color:#3DDC84;letter-spacing:-.3px}
+.nav .sheet span{display:block;font:500 8px R;color:#A2A8B2;margin-top:2px}
+.nav .sheet .x{width:26px;height:26px;border-radius:50%;background:#2A2E37;display:flex;align-items:center;justify-content:center;color:#fff;font:700 13px R}
+.nav .lim{position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #E0402A;color:#111;font:900 10px R;
+  display:flex;align-items:center;justify-content:center;z-index:2}
+.nav .side{position:absolute;left:12px;top:22px;width:270px;z-index:2}
+.nav .side .man{position:static}
+.nav .side .eta{margin-top:8px;background:#12151C;border-radius:10px;padding:10px 12px}
+.nav .side .eta b{display:block;font:900 22px R;color:#3DDC84}
+.nav .side .eta span{display:block;font:500 10px R;color:#A2A8B2;margin-top:3px}
+.nav .side .eta .bt{margin-top:9px;display:flex;gap:6px}
+.nav .side .eta .bt i{font-style:normal;flex:1;text-align:center;font:700 9px R;color:#fff;background:#2A2E37;border-radius:999px;padding:6px 0}
+.nav .side .eta .bt i.r{background:#E0402A}
+/* app de música (inventada) */
+.mus{background:linear-gradient(135deg,#1A1222,#0E1018 60%)}
+.mus .sb{position:absolute;left:0;right:0;top:0;height:16px;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font:700 9px R;color:#fff}
+.mus .art{position:absolute;left:34px;top:46px;width:246px;height:246px;border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.mus .r{position:absolute;left:316px;right:34px;top:52px}
+.mus small{font:700 10px R;letter-spacing:2px;text-transform:uppercase;color:#FF8A66}
+.mus h4{font:900 40px R;color:#fff;letter-spacing:-1px;margin-top:8px}
+.mus p{font:500 18px R;color:#B9BEC7;margin-top:6px}
+.mus .bar{margin-top:30px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);position:relative}
+.mus .bar i{position:absolute;left:0;top:0;bottom:0;width:33%;background:#FE3211;border-radius:3px}
+.mus .bar i:after{content:"";position:absolute;right:-6px;top:-4px;width:13px;height:13px;border-radius:50%;background:#fff}
+.mus .tm{display:flex;justify-content:space-between;font:500 11px R;color:#8E949E;margin-top:8px}
+.mus .ctl{display:flex;align-items:center;justify-content:center;gap:34px;margin-top:14px}
+.mus .ctl .pl{width:62px;height:62px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+/* teléfono con StradaOS Link */
+.phone{position:absolute;border-radius:44px;background:#0B0C10;padding:10px;border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 0 0 2px #1d1f26}
+.phone .scrn{position:relative;border-radius:35px;overflow:hidden;background:#FE3211;height:100%}
+.phone .isl{position:absolute;left:50%;top:12px;width:84px;height:24px;margin-left:-42px;border-radius:14px;background:#000;z-index:3}
+.lk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(circle at 50% 38%,#FF5A2C,#FE3211 45%,#E02A0C)}
+.lk img{width:96px;height:96px;border-radius:24px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.lk b{font:900 27px R;color:#fff;margin-top:20px;letter-spacing:-.4px}
+.lk span{font:500 14px R;color:rgba(255,255,255,.88);margin-top:6px;padding:0 20px}
+.lk .sl{position:absolute;left:18px;right:18px;bottom:64px;height:54px;border-radius:999px;background:rgba(255,255,255,.22);
+  display:flex;align-items:center;justify-content:center;font:700 16px R;color:#fff}
+.lk .sl i{position:absolute;left:6px;top:6px;width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.lk .ft{position:absolute;left:0;right:0;bottom:28px;font:500 12px R;color:rgba(255,255,255,.75)}
+/* extras de diseño */
+.step{display:flex;gap:18px;align-items:flex-start}
+.step .n{flex:none;width:48px;height:48px;border-radius:14px;background:var(--a);color:#fff;font:900 24px R;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(254,50,17,.35)}
+.step .t{font-size:24px;font-weight:700;line-height:1.2}
+.step .d{font-size:18px;color:#B9BEC7;margin-top:5px;line-height:1.35}
+.port .step .t{font-size:27px}.port .step .d{font-size:21px}
+.stat{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+.stat b{display:block;font:900 40px R;color:#fff;letter-spacing:-1px}
+.stat b em{font-style:normal;color:var(--a)}
+.stat span{display:block;font-size:16px;color:var(--m);margin-top:4px;line-height:1.3}
+.port .stat b{font-size:46px}.port .stat span{font-size:18px}
+.links{display:flex;flex-direction:column;gap:14px}
+.lnk{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.lnk .ico{width:44px;height:44px}
+.lnk b{display:block;font-size:22px;font-weight:700;color:#fff}
+.lnk span{display:block;font-size:16px;color:var(--m);margin-top:2px}
+.lnk.k{border-color:rgba(254,50,17,.45);background:rgba(254,50,17,.10)}
+.port .lnk b{font-size:25px}.port .lnk span{font-size:18px}
+.note{font-size:16px;color:#8E949E;line-height:1.4}
+.port .note{font-size:19px}
+.ok{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:#3DDC84;background:rgba(61,220,132,.10);
+  border:1px solid rgba(61,220,132,.35);padding:8px 14px;border-radius:999px}
+</style></head>
+<body><div id="s"><div class="glow"></div><div class="beams"></div><div class="grain"></div><div class="card"></div><div class="c" id="c"></div></div>
+<script>
+const Q=new URLSearchParams(location.search);
+const L=Q.get('lang')||'es', F=Q.get('fmt')||'land', N=+(Q.get('n')||1);
+document.body.className=F;
+const T=(es,en)=>L==='es'?es:en;
+const brand=`<div class="brand"><img src="logo-512.png">StradaOS</div>`;
+const total=5;
+const dots=()=>`<div class="dots">${Array.from({length:total},(_,i)=>`<i class="${i+1===N?'on':''}"></i>`).join('')}</div>`;
+const foot=()=>`<div class="foot"><span>${T('Gratis · Sin anuncios · Sin root','Free · No ads · No root')} — <b>github.com/lordnordic-debug/StradaOS</b></span>${dots()}</div>`;
+const ico=(n,s)=>`<div class="ico"><span style="--u:url(ic/${n}.png)${s?';width:'+s+'px;height:'+s+'px':''}"></span></div>`;
+const badges=`<div class="badges">
+ <div class="bd"><b>${T('versión','release')}</b><i style="background:#3B6FE0">v2.44</i></div>
+ <div class="bd"><b>android</b><i style="background:#2FA84F">4.1+</i></div>
+ <div class="bd"><b>${T('licencia','license')}</b><i style="background:#E0402A">GPL-3.0</i></div>
+ <div class="bd"><b>StradaOS Link</b><i style="background:#2FA84F">${T('gratis','free')}</i></div></div>`;
+const topb=(k)=>`<div class="top">${brand}<span class="pill">${k||T('Nuevo en la 2.44','New in 2.44')}</span></div>`;
+
+/* ---------- mapa inventado (SVG) ---------- */
+const MAP=`<svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%">
+<rect width="1000" height="1000" fill="#1B2130"/>
+<g transform="rotate(9 500 500)">
+<rect x="560" y="610" width="170" height="130" rx="10" fill="#1E3529"/><rect x="180" y="150" width="150" height="190" rx="10" fill="#1E3529"/>
+<path d="M-100 860 C 200 800, 300 900, 620 820 S 1000 700, 1150 760" stroke="#1D3B5E" stroke-width="44" fill="none"/>
+${Array.from({length:14},(_,i)=>`<line x1="${-150+i*95}" y1="-150" x2="${-150+i*95}" y2="1150" stroke="#2A3242" stroke-width="9"/>`).join('')}
+${Array.from({length:14},(_,i)=>`<line x1="-150" y1="${-120+i*90}" x2="1150" y2="${-120+i*90}" stroke="#2A3242" stroke-width="9"/>`).join('')}
+<line x1="-150" y1="510" x2="1150" y2="510" stroke="#3B4559" stroke-width="20"/>
+<line x1="485" y1="-150" x2="485" y2="1150" stroke="#3B4559" stroke-width="20"/>
+<line x1="-150" y1="150" x2="1150" y2="150" stroke="#353E51" stroke-width="15"/>
+</g>
+<path d="M 470 1100 L 470 470 L 760 470 L 760 -100" stroke="#0B3A8A" stroke-width="30" fill="none" stroke-linejoin="round"/>
+<path d="M 470 1100 L 470 470 L 760 470 L 760 -100" stroke="#3D8BFF" stroke-width="18" fill="none" stroke-linejoin="round"/>
+<g transform="translate(470 690)"><circle r="34" fill="rgba(61,139,255,.25)"/><circle r="19" fill="#fff"/><path d="M0 -12 L 9 9 L 0 4 L -9 9 Z" fill="#2F7BFF"/></g>
+</svg>`;
+const arrowR=(s)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M6 21V11a4 4 0 0 1 4-4h7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 3l4 4-4 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const navV=()=>`<div class="vid nav" style="left:24px;top:69px;width:205px;height:447px">${MAP}
+ <div class="sb"><span>6:42</span><span><i></i><i></i><i></i></span></div>
+ <div class="man">${arrowR(26)}<div><b>300 m</b><span>${T('Gira a la derecha','Turn right')}</span></div></div>
+ <div class="then">${T('Luego: izquierda · 1,2 km','Then: left · 0.7 mi')}</div>
+ <div class="lim" style="left:8px;bottom:62px">60</div>
+ <div class="sheet"><div><b>14 min</b><span>${T('5,2 km · llegas 6:56 p. m.','3.2 mi · arrive 6:56 PM')}</span></div><div class="x">✕</div></div></div>`;
+const navH=()=>`<div class="vid nav" style="left:11px;top:63px;width:1002px;height:459px">${MAP}
+ <div class="side"><div class="man">${arrowR(34)}<div><b style="font-size:24px">300 m</b><span style="font-size:11px">${T('Gira a la derecha · luego sigue derecho','Turn right · then continue straight')}</span></div></div>
+ <div class="eta"><b>14 min</b><span>${T('5,2 km · llegas a las 6:56 p. m.','3.2 mi · arrive at 6:56 PM')}</span><div class="bt"><i>${T('Ruta','Route')}</i><i class="r">${T('Salir','Exit')}</i></div></div></div>
+ <div class="lim" style="left:16px;bottom:16px;width:40px;height:40px;font-size:15px;border-width:4px">60</div></div>`;
+const ART=`<svg viewBox="0 0 100 100" style="width:100%;height:100%"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A2C"/><stop offset=".55" stop-color="#8E1E6E"/><stop offset="1" stop-color="#1A1B3A"/></linearGradient></defs>
+<rect width="100" height="100" fill="url(#g)"/><circle cx="50" cy="44" r="18" fill="#FFB36B" opacity=".9"/><rect x="0" y="52" width="100" height="48" fill="#14102A" opacity=".85"/>
+<path d="M50 52 L 20 100 M50 52 L 80 100" stroke="#FF6A3D" stroke-width="1.6"/><path d="M50 52 L 50 100" stroke="#fff" stroke-width="1" stroke-dasharray="4 4" opacity=".7"/></svg>`;
+const ic=(d,s,c)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c||'#fff'}"><path d="${d}"/></svg>`;
+const musH=()=>`<div class="vid mus" style="left:43px;top:69px;width:738px;height:338px">
+ <div class="sb"><span>6:42</span><span>●●●</span></div>
+ <div class="art">${ART}</div>
+ <div class="r"><small>${T('Reproduciendo','Now playing')}</small><h4>Night Drive</h4><p>Neon Avenue</p>
+ <div class="bar"><i></i></div><div class="tm"><span>1:12</span><span>3:41</span></div>
+ <div class="ctl">${ic('M6 6h2v12H6zm3.5 6 8.5 6V6z',30)}<div class="pl">${ic('M8 5v14l11-7z',30,'#111')}</div>${ic('M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z',30)}</div></div></div>`;
+/* parches del texto de la pantalla: datos reales del Picanto y, en inglés, la interfaz en inglés */
+const subN=T('Conectado · Samsung SM-S918B · 5 ms · dec 67 ms · 30/3…','Connected · Samsung SM-S918B · 5 ms · dec 67 ms · 30/30…');
+const subH=T('Conectado · Samsung SM-S918B · 5 ms · dec 67 ms · 30/30 fps · cola 1','Connected · Samsung SM-S918B · 5 ms · dec 67 ms · 30/30 fps · queue 1');
+const P=(x,y,w,h,bg,txt,css)=>`<div class="pt" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${bg};${css||''}">${txt}</div>`;
+const pv=()=>{let s=P(64,44,272,15,'#1E2128',`<span style="position:absolute;left:1px;top:2px;font:400 10.4px R;color:#34C759">${subN}</span>`);
+ if(L==='es') s+=P(313,276,26,11,'#2B2E35',`<span style="position:absolute;left:0;right:0;top:1px;text-align:center;font:500 8.2px R;color:#D9483A">km/h</span>`);
+ if(L!=='es'){s+=P(64,25,60,17,'#1E2128',`<span style="position:absolute;left:1px;top:2px;font:700 12.5px R;color:#F2F3F5">Phone</span>`);
+  s+=P(248,120,60,15,'#2B2E35',`<span style="position:absolute;left:1px;top:2px;font:400 9.5px R;color:#8E949E">Cloudy</span>`);
+  s+=P(248,138,130,13,'#2B2E35',`<span style="position:absolute;left:1px;top:1px;font:400 8.6px R;color:#D2D5DA">Wind 3 km/h · Humidity 80%</span>`);
+  s+=P(248,159,26,13,'#2B2E35',`<span style="position:absolute;left:1px;top:1px;font:400 9.5px R;color:#8E949E">Fri</span>`);
+  s+=P(248,176,26,13,'#2B2E35',`<span style="position:absolute;left:1px;top:1px;font:400 9.5px R;color:#8E949E">Sat</span>`);}
+ return s};
+const ph=()=>{let s=P(64,44,400,15,'#1E2128',`<span style="position:absolute;left:1px;top:2px;font:400 10.4px R;color:#34C759">${subH}</span>`);
+ if(L==='es') s+=P(576,448,17,9,'#2B2E35',`<span style="position:absolute;left:0;right:0;top:1px;text-align:center;font:500 4.8px R;color:#D9483A">km/h</span>`);
+ if(L!=='es'){s+=P(64,25,60,17,'#1E2128',`<span style="position:absolute;left:1px;top:2px;font:700 12.5px R;color:#F2F3F5">Phone</span>`);
+  s+=P(34,455,60,15,'#2B2E35',`<span style="position:absolute;left:1px;top:2px;font:400 9.5px R;color:#8E949E">Cloudy</span>`);
+  s+=P(34,490,135,14,'#2B2E35',`<span style="position:absolute;left:1px;top:2px;font:400 8.6px R;color:#D2D5DA">Wind 3 km/h · Humidity 80%</span>`);
+  ['Fri','Sat','Sun'].forEach((d,i)=>{s+=P(271,426+i*17,30,14,'#2B2E35',`<span style="position:absolute;left:1px;top:2px;font:400 9.5px R;color:#8E949E">${d}</span>`)});}
+ return s};
+const pa=()=>{let s=P(51,31,330,15,'#000',`<span style="position:absolute;left:1px;top:2px;font:400 10.4px R;color:#34C759">${subH}</span>`);
+ if(L!=='es') s+=P(51,13,60,17,'#000',`<span style="position:absolute;left:1px;top:2px;font:700 12.5px R;color:#F2F3F5">Phone</span>`);
+ return s};
+const KIND={v:{img:'cap/v.png',ov:()=>navV()+pv()},h:{img:'cap/h.png',ov:()=>musH()+ph()},ha:{img:'cap/ha.png',ov:()=>navH()+pa()},
+  aviso:{img:'cap/aviso.png',ov:()=>{
+   let o=navV()+P(64,44,272,15,'#1E2128',`<span style="position:absolute;left:1px;top:2px;font:400 10.4px R;color:#34C759">${subN}</span>`);
+   if(L!=='es') o+=P(64,25,60,17,'#1E2128',`<span style="position:absolute;left:1px;top:2px;font:700 12.5px R;color:#F2F3F5">Phone</span>`);
+   o+=`<div style="position:absolute;left:24px;top:69px;width:205px;height:447px;border-radius:10px;background:rgba(0,0,0,.6)"></div>`;
+   o+=`<div style="position:absolute;left:64px;top:44px;width:272px;height:15px;background:rgba(0,0,0,.6)"></div>`;
+   if(L!=='es'){
+    o+=P(248,120,60,15,'#2B2E35',`<span style="position:absolute;left:1px;top:2px;font:400 9.5px R;color:#8E949E">Cloudy</span>`);
+    o+=P(248,138,130,13,'#2B2E35',`<span style="position:absolute;left:1px;top:1px;font:400 8.6px R;color:#D2D5DA">Wind 3 km/h · Humidity 80%</span>`);
+    o+=P(248,159,19,13,'#2B2E35',`<span style="position:absolute;left:1px;top:1px;font:400 9.5px R;color:#8E949E">Fri</span>`);
+    o+=`<div style="position:absolute;left:64px;top:25px;width:60px;height:17px;background:rgba(0,0,0,.6)"></div><div style="position:absolute;left:248px;top:120px;width:130px;height:31px;background:rgba(0,0,0,.6)"></div><div style="position:absolute;left:248px;top:159px;width:19px;height:13px;background:rgba(0,0,0,.6)"></div>`;
+    o+=P(300,184,424,30,'#1E2128',`<span style="position:absolute;left:0;right:0;top:5px;text-align:center;font:700 17px R;color:#F2F3F5">Careful while driving</span>`);
+    o+=P(282,228,460,76,'#1E2128',`<div style="position:absolute;left:0;right:0;top:6px;text-align:center;font:400 12.6px R;line-height:20px;color:#C9CDD4;white-space:normal;padding:0 6px">While driving, use the phone screen only for maps, music and calls. Don't watch videos or play games: it's dangerous and illegal in many countries.</div>`);
+    o+=P(440,328,144,22,'#FE3211',`<span style="position:absolute;left:0;right:0;top:4px;text-align:center;font:700 12.6px R;color:#fff">Got it</span>`);}
+   return o}}};
+const scr=(k,x,y,w,lab,a,cw)=>{cw=cw||1024;const s=(w-22)/cw;const K=KIND[k];
+ return `<div class="scr" style="left:${x}px;top:${y}px;width:${w}px">${lab?`<div class="lab ${a?'a':''}">${lab}</div>`:''}
+ <div class="in" style="height:${Math.round(540*s)}px"><div class="box" style="transform:scale(${s})"><img src="${K.img}">${K.ov()}</div></div></div>`};
+const phone=(x,y,w,rot)=>{const h=Math.round(w*2.12);const z=w/300;
+ return `<div class="phone" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${rot?`transform:rotate(${rot}deg)`:''}"><div class="scrn"><div class="isl"></div>
+ <div style="position:absolute;left:0;top:0;width:280px;height:${Math.round(280*(h-20)/(w-20))}px;transform:scale(${(w-20)/280});transform-origin:0 0"><div class="lk">
+ <img src="logo-512.png"><b>StradaOS Link</b><span>${T('Tu celular en la pantalla del carro','Your phone on the car screen')}</span>
+ <div class="sl"><i>${ic('M12 4l-1.4 1.4L16.2 11H4v2h12.2l-5.6 5.6L12 20l8-8z',22,'#FE3211')}</i>${T('Comenzar','Get started')}</div>
+ <div class="ft">${T('Gratis · sin publicidad','Free · no ads')}</div></div></div></div></div>`};
+
+const S={};
+/* 1 · gancho */
+S[1]=()=>{const h=T('Tu celular, <em>en la pantalla</em> de tu carro.','Your phone, <em>on your car’s</em> screen.');
+ const p=T('Mapas, música y tus apps en un panel encima de StradaOS. Sin cables, sin comprar adaptadores y sin gastar datos.','Maps, music and your apps in a panel on top of StradaOS. No cables, no adapters to buy and no mobile data used.');
+ const bul=`<div class="bul">
+   <div>${ico('phone_iphone')}${T('App gratis StradaOS Link para el celular','Free StradaOS Link app for your phone')}</div>
+   <div>${ico('autorenew')}${T('Se adapta al celular en vertical u horizontal','Adapts to your phone in portrait or landscape')}</div>
+   <div>${ico('speed')}${T('Fluido incluso en pantallas de Android 4','Smooth even on Android 4 screens')}</div></div>`;
+ return F==='land'?`${topb()}
+  <div class="abs" style="left:60px;top:140px;width:640px">
+   <h1 class="xl">${h}</h1><p class="sub" style="margin-top:22px">${p}</p>
+   <div style="margin-top:28px">${badges}</div><div style="margin-top:34px">${bul}</div></div>
+  ${scr('v',700,150,840,T('Pantalla del celular','Phone screen'),1)}
+  ${phone(1300,330,190,6)}
+  ${foot()}`
+ :`${topb()}
+  <div style="margin-top:50px"><h1>${h}</h1><p class="sub" style="margin-top:22px">${p}</p><div style="margin-top:26px">${badges}</div></div>
+  ${scr('v',30,560,960,T('Pantalla del celular','Phone screen'),1)}
+  ${phone(800,700,200,6)}
+  ${foot()}`};
+/* 2 · cómo se conecta */
+S[2]=()=>{const h=T('Tres pasos. <em>Cero cables.</em>','Three steps. <em>Zero cables.</em>');
+ const st=`<div style="display:flex;flex-direction:column;gap:${F==='land'?24:30}px">
+  <div class="step"><div class="n">1</div><div><div class="t">${T('Instala StradaOS Link en tu celular','Install StradaOS Link on your phone')}</div><div class="d">${T('Gratis, para Android 5 o más nuevo.','Free, for Android 5 or newer.')}</div></div></div>
+  <div class="step"><div class="n">2</div><div><div class="t">${T('Conecta la pantalla al Wi-Fi del celular','Connect the screen to your phone’s Wi-Fi')}</div><div class="d">${T('Con el punto de acceso. No necesita internet: la imagen va directo entre los dos.','Using its hotspot. No internet needed: the picture goes straight between them.')}</div></div></div>
+  <div class="step"><div class="n">3</div><div><div class="t">${T('Desliza «Comenzar»','Slide “Get started”')}</div><div class="d">${T('En StradaOS, el panel se abre solo. El sonido sigue saliendo por el Bluetooth del carro.','StradaOS opens the panel by itself. Sound keeps playing through the car’s Bluetooth.')}</div></div></div></div>`;
+ return F==='land'?`${topb(T('Así de fácil','That easy'))}
+  <div class="abs" style="left:60px;top:150px;width:780px"><div class="kick">StradaOS Link</div><h1 style="margin-top:14px">${h}</h1>
+   <div style="margin-top:36px">${st}</div></div>
+  ${phone(900,150,280,-4)}
+  <div class="abs" style="left:1240px;top:330px;display:flex;flex-direction:column;align-items:flex-start;gap:14px"><div class="ok">● ${T('Sin internet','No internet')}</div><div class="ok">● ${T('Sin cables','No cables')}</div><div class="ok">● ${T('Sin cuentas','No accounts')}</div></div>
+  ${foot()}`
+ :`${topb(T('Así de fácil','That easy'))}
+  <div style="margin-top:50px"><div class="kick">StradaOS Link</div><h1 style="margin-top:14px">${h}</h1></div>
+  <div class="abs" style="left:58px;top:330px;width:560px">${st}</div>
+  ${phone(660,360,300,-4)}
+  <div class="abs" style="left:58px;top:860px;width:560px;display:flex;gap:12px;flex-wrap:wrap"><div class="ok">● ${T('Sin internet','No internet')}</div><div class="ok">● ${T('Sin cables','No cables')}</div><div class="ok">● ${T('Sin cuentas','No accounts')}</div></div>
+  ${foot()}`};
+/* 3 · vertical u horizontal */
+S[3]=()=>{const h=T('Gira el celular <em>y la pantalla lo sigue.</em>','Turn your phone, <em>the screen follows.</em>');
+ const p=T('En vertical, el clima, la velocidad y tus accesos van al lado. En horizontal, debajo. Funciona encima de cualquier tema.','In portrait, weather, speed and your shortcuts sit beside it. In landscape, below it. Works on top of any theme.');
+ const ch=`<div class="chips"><div class="chip">${T('Vertical','Portrait')}</div><div class="chip">${T('Horizontal','Landscape')}</div><div class="chip">${T('Clima y velocidad al lado','Weather and speed alongside')}</div></div>`;
+ return F==='land'?`${topb()}
+  <div class="abs" style="left:60px;top:160px;width:520px"><div class="kick">${T('Se adapta solo','Adapts by itself')}</div>
+  <h1 style="margin-top:14px">${h}</h1><p class="sub" style="margin-top:22px">${p}</p><div style="margin-top:30px">${ch}</div></div>
+  ${scr('v',660,130,420,T('Vertical · navegando','Portrait · navigating'),0,480)}
+  ${scr('h',865,400,640,T('Horizontal · música','Landscape · music'),1,935)}
+  ${foot()}`
+ :`${topb()}
+  <div style="margin-top:50px"><div class="kick">${T('Se adapta solo','Adapts by itself')}</div><h1 style="margin-top:14px">${h}</h1>
+  <p class="sub" style="margin-top:22px">${p}</p><div style="margin-top:26px">${ch}</div></div>
+  ${scr('v',40,560,440,T('Vertical · navegando','Portrait · navigating'),0,480)}
+  ${scr('h',360,830,660,T('Horizontal · música','Landscape · music'),1,935)}
+  ${foot()}`};
+/* 4 · pantalla completa y fluidez */
+S[4]=()=>{const h=T('Pantalla completa <em>con un toque.</em>','Full screen,<br><em>one tap away.</em>');
+ const p=T('Amplía el panel y el mapa del celular ocupa toda la pantalla del carro. Probado en la pantalla barata de mi Picanto, que por dentro es Android 4.2:','Expand the panel and your phone’s map fills the whole car screen. Tested on the cheap screen in my Picanto, which is Android 4.2 inside:');
+ const stats=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+  <div class="stat"><b>30<em>/</em>30</b><span>${T('cuadros por segundo','frames per second')}</span></div>
+  <div class="stat"><b>≈70<em> ms</em></b><span>${T('de demora en la imagen','picture delay')}</span></div>
+  <div class="stat"><b>4.1<em>→</em>14</b><span>${T('versiones de Android','Android versions')}</span></div></div>`;
+ return F==='land'?`${topb()}
+  <div class="abs" style="left:60px;top:150px;width:560px"><div class="kick">${T('Ampliado','Expanded')}</div>
+  <h1 style="margin-top:14px">${h}</h1><p class="sub" style="margin-top:22px">${p}</p><div style="margin-top:28px">${stats}</div></div>
+  ${scr('ha',670,170,860,T('Ampliado · horizontal','Expanded · landscape'),1)}
+  ${foot()}`
+ :`${topb()}
+  <div style="margin-top:50px"><div class="kick">${T('Ampliado','Expanded')}</div><h1 style="margin-top:14px">${h}</h1>
+  <p class="sub" style="margin-top:22px">${p}</p><div style="margin-top:26px">${stats}</div></div>
+  ${scr('ha',60,700,900,T('Ampliado · horizontal','Expanded · landscape'),1)}
+  ${foot()}`};
+/* 5 · descarga, actualización y apoyo */
+S[5]=()=>{const h=T('¿Ya tienes StradaOS? <em>Actualiza gratis.</em>','Already on StradaOS? <em>Update for free.</em>');
+ const p=T('La app te avisa sola de la 2.44. ¿Primera vez? Descárgalo solo de los enlaces oficiales: StradaOS es gratis y nadie lo vende.','The app tells you about 2.44 by itself. First time? Download it only from the official links: StradaOS is free and nobody sells it.');
+ const ln=`<div class="links">
+  <div class="lnk">${ico('download')}<div><b>github.com/lordnordic-debug/StradaOS</b><span>${T('StradaOS y StradaOS Link · APK firmado','StradaOS and StradaOS Link · signed APK')}</span></div></div>
+  <div class="lnk">${ico('public')}<div><b>lordnordic-debug.github.io/StradaOS</b><span>${T('Página oficial, guía e instalación con QR','Official page, guide and QR install')}</span></div></div>
+  <div class="lnk k">${ico('favorite')}<div><b>ko-fi.com/stradaos</b><span>${T('Si te sirve, invítame un café ☕','If it helps you, buy me a coffee ☕')}</span></div></div></div>`;
+ const nt=`<p class="note">${T('Por ahora la pantalla del celular solo se ve; el control táctil y el tapado de videos en movimiento llegan pronto. Mientras manejas, solo mapas, música y llamadas.','For now the phone screen is view-only; touch control and covering videos while moving are coming soon. While driving, only maps, music and calls.')}</p>`;
+ return F==='land'?`${topb(T('Disponible hoy','Available today'))}
+  <div class="abs" style="left:60px;top:140px;width:760px"><h1>${h}</h1><p class="sub" style="margin-top:20px">${p}</p>
+   <div style="margin-top:28px">${ln}</div></div>
+  ${scr('aviso',880,180,640,T('Aviso al conectar','Notice on connect'))}
+  <div class="abs" style="left:900px;top:560px;width:600px">${nt}</div>
+  ${foot()}`
+ :`${topb(T('Disponible hoy','Available today'))}
+  <div style="margin-top:46px"><h1>${h}</h1><p class="sub" style="margin-top:20px">${p}</p></div>
+  <div class="abs" style="left:58px;top:480px;right:58px">${ln}</div>
+  ${scr('aviso',58,860,540,T('Aviso al conectar','Notice on connect'))}
+  <div class="abs" style="left:630px;top:880px;width:370px">${nt}</div>
+  ${foot()}`};
+document.getElementById('c').innerHTML=S[N]();
+</script></body></html>
