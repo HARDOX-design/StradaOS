@@ -2031,3 +2031,38 @@ Debajo del carro, como en Waze. Con el mapa sin conexión sale del archivo .map;
 Mapa en 3D (inclinado) y nombre de la calle	خريطة ثلاثية الأبعاد (مائلة) واسم الشارع
 nombre de la calle desde el mapa sin conexión	اسم الشارع من الخريطة بلا اتصال
 nombre de la calle por internet (Photon)	اسم الشارع عبر الإنترنت (Photon)
+# 2.44: pantalla del celular (StradaOS Link)
+Pantalla del celular	شاشة الهاتف
+Ampliar	تكبير
+Ajustes de la pantalla del celular	إعدادات شاشة الهاتف
+Apagada en Ajustes → Conexión	متوقفة في الإعدادات ← الاتصال
+Buscando celulares en la red…	جارٍ البحث عن هواتف في الشبكة…
+Esta pantalla: %s	هذه الشاشة: %s
+Mira y usa tu celular aquí: mapas, música o la app que quieras	شاهد هاتفك واستخدمه هنا: الخرائط أو الموسيقى أو أي تطبيق تريده
+Sin red: conecta la pantalla al Wi-Fi	لا توجد شبكة: وصّل الشاشة بشبكة Wi-Fi
+iPhone: por ahora no. Con iPhone usa CarPlay (adaptador); con Android también puedes usar Android Auto.	iPhone: ليس الآن. مع iPhone استخدم CarPlay (محوّل)؛ ومع Android يمكنك أيضًا استخدام Android Auto.
+Instala StradaOS Link	ثبّت StradaOS Link
+En tu celular Android (5 o más nuevo): escanea el código o entra a la página de StradaOS.	على هاتف Android لديك (الإصدار 5 أو أحدث): امسح الرمز أو ادخل إلى صفحة StradaOS.
+Conecta los dos a la misma red	وصّل الجهازين بالشبكة نفسها
+Lo más fácil: la pantalla se conecta al punto de acceso (hotspot) del celular.	الأسهل: تتصل الشاشة بنقطة الاتصال (hotspot) في الهاتف.
+Toca «Transmitir» en el celular	اضغط «بث» على الهاتف
+Android te pide permiso cada vez. El sonido sigue por el Bluetooth del carro.	يطلب Android الإذن في كل مرة. ويستمر الصوت عبر بلوتوث السيارة.
+Versión de StradaOS Link distinta: actualiza las dos apps	إصدار StradaOS Link مختلف: حدّث التطبيقين
+Esa app no es StradaOS Link oficial	هذا التطبيق ليس StradaOS Link الرسمي
+Mira tu celular Android aquí con la app StradaOS Link, por Wi-Fi	شاهد هاتف Android هنا عبر تطبيق StradaOS Link، عبر Wi-Fi
+Abrir el panel del celular	فتح لوحة الهاتف
+También con la pestaña del borde o un botón «Celular» en la barra	أيضًا من اللسان على الحافة أو زر «الهاتف» في الشريط
+Del lado contrario al panel del vehículo	في الجهة المقابلة للوحة المركبة
+Dirección de esta pantalla	عنوان هذه الشاشة
+Por si el celular no la encuentra solo: escríbela en StradaOS Link	إذا لم يجدها الهاتف تلقائيًا: اكتبها في StradaOS Link
+Sin red	لا توجد شبكة
+Descargar StradaOS Link	تنزيل StradaOS Link
+La app gratis para el celular (Android 5 o más nuevo)	التطبيق المجاني للهاتف (Android 5 أو أحدث)
+Instala StradaOS Link en tu celular Android para ver su pantalla aquí.	ثبّت StradaOS Link على هاتف Android لترى شاشته هنا.
+Celular conectado: ábrelo con la pestaña del borde	الهاتف متصل: افتحه من اللسان على الحافة
+Enciende «Pantalla del celular» para usar StradaOS Link	شغّل «شاشة الهاتف» لاستخدام StradaOS Link
+Tarjetas junto al celular	بطاقات بجانب الهاتف
+Clima, velocidad y accesos directos al lado del video	الطقس والسرعة والاختصارات بجانب الفيديو
+Pasar el sonido al Bluetooth	تحويل الصوت إلى البلوتوث
+Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	عند توصيل الهاتف يفتح «صوت البلوتوث» لحظة ليخرج الصوت من السيارة
+Mientras manejas, usa la pantalla del celular solo para mapas, música y llamadas. No veas videos ni juegues: es peligroso y en muchos países está prohibido.	أثناء القيادة، استخدم شاشة الهاتف للخرائط والموسيقى والمكالمات فقط. لا تشاهد مقاطع الفيديو ولا تلعب الألعاب: فهذا خطير وممنوع في كثير من الدول.

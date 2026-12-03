@@ -2016,3 +2016,38 @@ Debajo del carro, como en Waze. Con el mapa sin conexión sale del archivo .map;
 Mapa en 3D (inclinado) y nombre de la calle	3D (döntött) térkép és utcanév
 nombre de la calle desde el mapa sin conexión	utcanév az offline térképből
 nombre de la calle por internet (Photon)	utcanév interneten (Photon)
+# 2.44: pantalla del celular (StradaOS Link)
+Pantalla del celular	Telefon képernyője
+Ampliar	Nagyítás
+Ajustes de la pantalla del celular	Telefon képernyő beállításai
+Apagada en Ajustes → Conexión	Kikapcsolva: Beállítások → Kapcsolat
+Buscando celulares en la red…	Telefonok keresése a hálózaton…
+Esta pantalla: %s	Ez a képernyő: %s
+Mira y usa tu celular aquí: mapas, música o la app que quieras	Lásd és használd itt a telefonodat: térkép, zene vagy bármely alkalmazás
+Sin red: conecta la pantalla al Wi-Fi	Nincs hálózat: csatlakoztasd a képernyőt Wi-Fi-hez
+iPhone: por ahora no. Con iPhone usa CarPlay (adaptador); con Android también puedes usar Android Auto.	iPhone: egyelőre nem. iPhone-nal használd a CarPlayt (adapter); Androiddal az Android Auto is jó.
+Instala StradaOS Link	Telepítsd a StradaOS Linket
+En tu celular Android (5 o más nuevo): escanea el código o entra a la página de StradaOS.	Android telefonodon (5 vagy újabb): olvasd be a kódot, vagy nyisd meg a StradaOS oldalát.
+Conecta los dos a la misma red	Csatlakoztasd mindkettőt ugyanahhoz a hálózathoz
+Lo más fácil: la pantalla se conecta al punto de acceso (hotspot) del celular.	A legegyszerűbb: a képernyő a telefon hotspotjára csatlakozik.
+Toca «Transmitir» en el celular	Koppints a telefonon a „Küldés” gombra
+Android te pide permiso cada vez. El sonido sigue por el Bluetooth del carro.	Az Android minden alkalommal engedélyt kér. A hang továbbra is az autó Bluetooth-án szól.
+Versión de StradaOS Link distinta: actualiza las dos apps	Eltérő StradaOS Link-verzió: frissítsd mindkét alkalmazást
+Esa app no es StradaOS Link oficial	Ez az alkalmazás nem a hivatalos StradaOS Link
+Mira tu celular Android aquí con la app StradaOS Link, por Wi-Fi	Lásd itt Android telefonodat a StradaOS Link alkalmazással, Wi-Fin keresztül
+Abrir el panel del celular	Telefonpanel megnyitása
+También con la pestaña del borde o un botón «Celular» en la barra	A szélen lévő füllel vagy a sáv „Telefon” gombjával is
+Del lado contrario al panel del vehículo	A jármű panellel ellentétes oldalon
+Dirección de esta pantalla	A képernyő címe
+Por si el celular no la encuentra solo: escríbela en StradaOS Link	Ha a telefon nem találja meg magától: írd be a StradaOS Linkben
+Sin red	Nincs hálózat
+Descargar StradaOS Link	StradaOS Link letöltése
+La app gratis para el celular (Android 5 o más nuevo)	Ingyenes alkalmazás a telefonra (Android 5 vagy újabb)
+Instala StradaOS Link en tu celular Android para ver su pantalla aquí.	Telepítsd a StradaOS Linket Android telefonodra, hogy itt lásd a képernyőjét.
+Celular conectado: ábrelo con la pestaña del borde	Telefon csatlakoztatva: nyisd meg a széli füllel
+Enciende «Pantalla del celular» para usar StradaOS Link	Kapcsold be a „Telefon képernyője” opciót a StradaOS Linkhez
+Tarjetas junto al celular	Kártyák a telefon mellett
+Clima, velocidad y accesos directos al lado del video	Időjárás, sebesség és parancsikonok a videó mellett
+Pasar el sonido al Bluetooth	Hang átváltása Bluetoothra
+Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	A telefon csatlakozásakor rövid időre megnyitja a „Bluetooth audio” alkalmazást, hogy a hang az autóból szóljon
+Mientras manejas, usa la pantalla del celular solo para mapas, música y llamadas. No veas videos ni juegues: es peligroso y en muchos países está prohibido.	Vezetés közben a telefon képernyőjét csak térképhez, zenéhez és hívásokhoz használd. Ne nézz videót és ne játssz: veszélyes, és sok országban tilos.

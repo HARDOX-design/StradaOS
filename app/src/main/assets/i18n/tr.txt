@@ -2033,3 +2033,38 @@ Debajo del carro, como en Waze. Con el mapa sin conexión sale del archivo .map;
 Mapa en 3D (inclinado) y nombre de la calle	3D (eğik) harita ve sokak adı
 nombre de la calle desde el mapa sin conexión	çevrimdışı haritadan sokak adı
 nombre de la calle por internet (Photon)	internetten sokak adı (Photon)
+# 2.44: pantalla del celular (StradaOS Link)
+Pantalla del celular	Telefon ekranı
+Ampliar	Büyüt
+Ajustes de la pantalla del celular	Telefon ekranı ayarları
+Apagada en Ajustes → Conexión	Ayarlar → Bağlantı'da kapalı
+Buscando celulares en la red…	Ağda telefon aranıyor…
+Esta pantalla: %s	Bu ekran: %s
+Mira y usa tu celular aquí: mapas, música o la app que quieras	Telefonunu burada gör ve kullan: harita, müzik ya da istediğin uygulama
+Sin red: conecta la pantalla al Wi-Fi	Ağ yok: ekranı Wi-Fi'ye bağla
+iPhone: por ahora no. Con iPhone usa CarPlay (adaptador); con Android también puedes usar Android Auto.	iPhone: şimdilik hayır. iPhone ile CarPlay (adaptör) kullan; Android ile Android Auto da kullanabilirsin.
+Instala StradaOS Link	StradaOS Link'i yükle
+En tu celular Android (5 o más nuevo): escanea el código o entra a la página de StradaOS.	Android telefonunda (5 veya daha yeni): kodu tara ya da StradaOS sayfasına gir.
+Conecta los dos a la misma red	İkisini aynı ağa bağla
+Lo más fácil: la pantalla se conecta al punto de acceso (hotspot) del celular.	En kolayı: ekran telefonun erişim noktasına (hotspot) bağlanır.
+Toca «Transmitir» en el celular	Telefonda «Yansıt»a dokun
+Android te pide permiso cada vez. El sonido sigue por el Bluetooth del carro.	Android her seferinde izin ister. Ses arabanın Bluetooth'undan gelmeye devam eder.
+Versión de StradaOS Link distinta: actualiza las dos apps	Farklı StradaOS Link sürümü: iki uygulamayı da güncelle
+Esa app no es StradaOS Link oficial	Bu uygulama resmi StradaOS Link değil
+Mira tu celular Android aquí con la app StradaOS Link, por Wi-Fi	Android telefonunu burada StradaOS Link uygulamasıyla Wi-Fi üzerinden gör
+Abrir el panel del celular	Telefon panelini aç
+También con la pestaña del borde o un botón «Celular» en la barra	Kenardaki sekmeyle ya da çubuktaki «Telefon» düğmesiyle de olur
+Del lado contrario al panel del vehículo	Araç panelinin karşı tarafında
+Dirección de esta pantalla	Bu ekranın adresi
+Por si el celular no la encuentra solo: escríbela en StradaOS Link	Telefon kendi bulamazsa: StradaOS Link'e yaz
+Sin red	Ağ yok
+Descargar StradaOS Link	StradaOS Link'i indir
+La app gratis para el celular (Android 5 o más nuevo)	Telefon için ücretsiz uygulama (Android 5 veya daha yeni)
+Instala StradaOS Link en tu celular Android para ver su pantalla aquí.	Ekranını burada görmek için Android telefonuna StradaOS Link'i yükle.
+Celular conectado: ábrelo con la pestaña del borde	Telefon bağlandı: kenar sekmesiyle aç
+Enciende «Pantalla del celular» para usar StradaOS Link	StradaOS Link'i kullanmak için «Telefon ekranı»nı aç
+Tarjetas junto al celular	Telefonun yanında kartlar
+Clima, velocidad y accesos directos al lado del video	Videonun yanında hava durumu, hız ve kısayollar
+Pasar el sonido al Bluetooth	Sesi Bluetooth'a geçir
+Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	Telefon bağlanınca sesin arabadan çıkması için «Bluetooth Ses» kısa süre açılır
+Mientras manejas, usa la pantalla del celular solo para mapas, música y llamadas. No veas videos ni juegues: es peligroso y en muchos países está prohibido.	Araç kullanırken telefon ekranını yalnızca harita, müzik ve aramalar için kullanın. Video izlemeyin ve oyun oynamayın: tehlikelidir ve birçok ülkede yasaktır.

@@ -2010,3 +2010,38 @@ Debajo del carro, como en Waze. Con el mapa sin conexión sale del archivo .map;
 Mapa en 3D (inclinado) y nombre de la calle	Mapa 3D (pochylona) i nazwa ulicy
 nombre de la calle desde el mapa sin conexión	nazwa ulicy z mapy offline
 nombre de la calle por internet (Photon)	nazwa ulicy z internetu (Photon)
+# 2.44: pantalla del celular (StradaOS Link)
+Pantalla del celular	Ekran telefonu
+Ampliar	Powiększ
+Ajustes de la pantalla del celular	Ustawienia ekranu telefonu
+Apagada en Ajustes → Conexión	Wyłączone w Ustawienia → Połączenie
+Buscando celulares en la red…	Szukanie telefonów w sieci…
+Esta pantalla: %s	Ten ekran: %s
+Mira y usa tu celular aquí: mapas, música o la app que quieras	Oglądaj i używaj telefonu tutaj: mapy, muzyka lub dowolna aplikacja
+Sin red: conecta la pantalla al Wi-Fi	Brak sieci: połącz ekran z Wi-Fi
+iPhone: por ahora no. Con iPhone usa CarPlay (adaptador); con Android también puedes usar Android Auto.	iPhone: na razie nie. Z iPhone'em użyj CarPlay (adapter); z Androidem możesz też użyć Android Auto.
+Instala StradaOS Link	Zainstaluj StradaOS Link
+En tu celular Android (5 o más nuevo): escanea el código o entra a la página de StradaOS.	Na telefonie z Androidem (5 lub nowszym): zeskanuj kod lub wejdź na stronę StradaOS.
+Conecta los dos a la misma red	Połącz oba z tą samą siecią
+Lo más fácil: la pantalla se conecta al punto de acceso (hotspot) del celular.	Najprościej: ekran łączy się z hotspotem telefonu.
+Toca «Transmitir» en el celular	Stuknij „Przesyłaj” w telefonie
+Android te pide permiso cada vez. El sonido sigue por el Bluetooth del carro.	Android za każdym razem prosi o zgodę. Dźwięk dalej idzie przez Bluetooth samochodu.
+Versión de StradaOS Link distinta: actualiza las dos apps	Inna wersja StradaOS Link: zaktualizuj obie aplikacje
+Esa app no es StradaOS Link oficial	Ta aplikacja to nie oficjalny StradaOS Link
+Mira tu celular Android aquí con la app StradaOS Link, por Wi-Fi	Oglądaj tu swój telefon z Androidem przez Wi-Fi w aplikacji StradaOS Link
+Abrir el panel del celular	Otwórz panel telefonu
+También con la pestaña del borde o un botón «Celular» en la barra	Także kartą przy krawędzi lub przyciskiem „Telefon” na pasku
+Del lado contrario al panel del vehículo	Po przeciwnej stronie niż panel pojazdu
+Dirección de esta pantalla	Adres tego ekranu
+Por si el celular no la encuentra solo: escríbela en StradaOS Link	Jeśli telefon sam go nie znajdzie: wpisz go w StradaOS Link
+Sin red	Brak sieci
+Descargar StradaOS Link	Pobierz StradaOS Link
+La app gratis para el celular (Android 5 o más nuevo)	Darmowa aplikacja na telefon (Android 5 lub nowszy)
+Instala StradaOS Link en tu celular Android para ver su pantalla aquí.	Zainstaluj StradaOS Link na telefonie z Androidem, aby widzieć tu jego ekran.
+Celular conectado: ábrelo con la pestaña del borde	Telefon połączony: otwórz go kartą przy krawędzi
+Enciende «Pantalla del celular» para usar StradaOS Link	Włącz „Ekran telefonu”, aby używać StradaOS Link
+Tarjetas junto al celular	Karty obok telefonu
+Clima, velocidad y accesos directos al lado del video	Pogoda, prędkość i skróty obok obrazu
+Pasar el sonido al Bluetooth	Przełącz dźwięk na Bluetooth
+Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	Po połączeniu telefonu na chwilę otwiera „Audio Bluetooth”, żeby dźwięk szedł przez auto
+Mientras manejas, usa la pantalla del celular solo para mapas, música y llamadas. No veas videos ni juegues: es peligroso y en muchos países está prohibido.	Podczas jazdy używaj ekranu telefonu tylko do map, muzyki i połączeń. Nie oglądaj filmów i nie graj: to niebezpieczne i w wielu krajach zabronione.

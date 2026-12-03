@@ -19,6 +19,7 @@ StradaOS **no tiene cuentas, anuncios, rastreadores ni analíticas**, y no enví
 - **Mapa sin conexión:** solo si eliges *Descargar un mapa*, el archivo del país se baja de `download.mapsforge.org`. Después el mapa se dibuja en el equipo, sin conexión.
 - **IA para códigos de falla (opcional):** solo si pones tu API key en *Vehículo → ⚙ → Inteligencia artificial*: `api.anthropic.com` o la dirección que escribas.
 - **Carátulas (opcional):** solo si activas *Buscar carátulas en internet*: `musicbrainz.org` (título y artista) y `coverartarchive.org` / `archive.org` (la imagen); si ahí no está, `itunes.apple.com` (título y artista) y `mzstatic.com` (la imagen), y si tampoco, `api.deezer.com` (título y artista) y `dzcdn.net` (la imagen). Las carátulas se guardan en el equipo. En Android 4.x, si la pantalla no logra la conexión segura con esos servidores, esa consulta se repite sin cifrar (http): viajan los mismos datos, el título y el artista o la imagen.
+- **Pantalla del celular (opcional, StradaOS Link):** solo si la enciendes en *Ajustes → Conexión*. StradaOS avisa en la red local (Wi-Fi) que está ahí y recibe el video de la pantalla del celular que tú conectas con la app StradaOS Link. Todo queda dentro de tu red: no pasa por internet ni por servidores, y no se guarda nada.
 - **Actualizaciones:** GitHub (`api.github.com`, `raw.githubusercontent.com`) y jsDelivr, para saber si hay una versión nueva. Se puede desactivar en *Ajustes → Acerca de*.
 
 ## Permisos
