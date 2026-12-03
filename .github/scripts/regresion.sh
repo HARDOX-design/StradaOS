@@ -399,6 +399,8 @@ if part 3; then
   python3 "$(dirname "$0")/link-falso.py" 127.0.0.1 47322 /tmp/link-ctl > $OUT/link-falso.txt 2>&1 &
   LF=$!
   sleep 10
+  # 2.44 r10: aviso de manejo la primera vez que se ve el celular conectado (atrás lo cierra)
+  step celular-aviso celular-panel 4 1
   step celular-vertical celular-panel 6
   step celular-vertical-ampliado celular-ampliar:1 5
   step celular-vertical-normal celular-ampliar:0 5

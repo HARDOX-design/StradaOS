@@ -2068,3 +2068,4 @@ Tarjetas junto al celular	Cartões ao lado do celular
 Clima, velocidad y accesos directos al lado del video	Clima, velocidade e atalhos ao lado do vídeo
 Pasar el sonido al Bluetooth	Passar o som para o Bluetooth
 Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	Ao conectar o celular, abre por um instante o «Áudio Bluetooth» para o som sair pelo carro
+Mientras manejas, usa la pantalla del celular solo para mapas, música y llamadas. No veas videos ni juegues: es peligroso y en muchos países está prohibido.	Enquanto dirige, use a tela do celular só para mapas, música e chamadas. Não assista vídeos nem jogue: é perigoso e proibido em muitos países.

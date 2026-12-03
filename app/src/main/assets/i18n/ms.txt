@@ -2065,3 +2065,4 @@ Tarjetas junto al celular	Kad di sebelah telefon
 Clima, velocidad y accesos directos al lado del video	Cuaca, kelajuan dan pintasan di sebelah video
 Pasar el sonido al Bluetooth	Tukar bunyi ke Bluetooth
 Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	Apabila telefon bersambung, buka «Audio Bluetooth» sebentar supaya bunyi keluar melalui kereta
+Mientras manejas, usa la pantalla del celular solo para mapas, música y llamadas. No veas videos ni juegues: es peligroso y en muchos países está prohibido.	Semasa memandu, gunakan skrin telefon hanya untuk peta, muzik dan panggilan. Jangan tonton video atau bermain permainan: ia berbahaya dan dilarang di banyak negara.

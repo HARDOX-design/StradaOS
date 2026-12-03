@@ -15196,6 +15196,7 @@ public class Main extends Activity {
             boolean conn = srv != null && srv.state == LinkServer.CONNECTED;
             if (phandle != null) phandle.setConnected(conn);
             if (!conn) linkBtTried = false;
+            else if (ppanel != null && ppanel.isOpen()) linkWarn();
         }
         public void onLinkConnected() {
             if (isFinishing()) return;
@@ -15343,6 +15344,26 @@ public class Main extends Activity {
         syncLink();
         if (ppanel == null) attachPhone();
         if (ppanel != null) ppanel.open();
+        LinkServer srv = LinkServer.get();
+        if (srv != null && srv.state == LinkServer.CONNECTED) linkWarn();
+    }
+
+    /** El aviso de manejo ya salió desde que se abrió StradaOS. */
+    private static boolean linkWarned;
+
+    /**
+     * 2.44 r10: la fase 1 no tapa video ni juegos en movimiento (llega con la fase 2), así que la primera vez que se ve un
+     * celular conectado desde que se abrió StradaOS sale un aviso de manejo (Andrés, 2 dic.). Una vez por arranque.
+     */
+    private void linkWarn() {
+        if (linkWarned) return;
+        linkWarned = true;
+        h.postDelayed(new Runnable() { public void run() {
+            if (isFinishing() || ppanel == null || !ppanel.isOpen()) { linkWarned = false; return; }
+            new TB(Main.this, dlg()).setTitle("Cuidado al manejar")
+                .setMessage("Mientras manejas, usa la pantalla del celular solo para mapas, música y llamadas. No veas videos ni juegues: es peligroso y en muchos países está prohibido.")
+                .setPositiveButton("Entendido", null).show();
+        } }, 600);
     }
 
     // ───────────────────────── Escáner OBD-II (2.26) ─────────────────────────

@@ -2050,3 +2050,4 @@ Tarjetas junto al celular	Kártyák a telefon mellett
 Clima, velocidad y accesos directos al lado del video	Időjárás, sebesség és parancsikonok a videó mellett
 Pasar el sonido al Bluetooth	Hang átváltása Bluetoothra
 Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	A telefon csatlakozásakor rövid időre megnyitja a „Bluetooth audio” alkalmazást, hogy a hang az autóból szóljon
+Mientras manejas, usa la pantalla del celular solo para mapas, música y llamadas. No veas videos ni juegues: es peligroso y en muchos países está prohibido.	Vezetés közben a telefon képernyőjét csak térképhez, zenéhez és hívásokhoz használd. Ne nézz videót és ne játssz: veszélyes, és sok országban tilos.

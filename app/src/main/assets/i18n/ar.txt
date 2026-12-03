@@ -2065,3 +2065,4 @@ Tarjetas junto al celular	بطاقات بجانب الهاتف
 Clima, velocidad y accesos directos al lado del video	الطقس والسرعة والاختصارات بجانب الفيديو
 Pasar el sonido al Bluetooth	تحويل الصوت إلى البلوتوث
 Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	عند توصيل الهاتف يفتح «صوت البلوتوث» لحظة ليخرج الصوت من السيارة
+Mientras manejas, usa la pantalla del celular solo para mapas, música y llamadas. No veas videos ni juegues: es peligroso y en muchos países está prohibido.	أثناء القيادة، استخدم شاشة الهاتف للخرائط والموسيقى والمكالمات فقط. لا تشاهد مقاطع الفيديو ولا تلعب الألعاب: فهذا خطير وممنوع في كثير من الدول.

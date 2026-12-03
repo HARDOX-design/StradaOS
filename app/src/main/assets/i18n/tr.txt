@@ -2067,3 +2067,4 @@ Tarjetas junto al celular	Telefonun yanında kartlar
 Clima, velocidad y accesos directos al lado del video	Videonun yanında hava durumu, hız ve kısayollar
 Pasar el sonido al Bluetooth	Sesi Bluetooth'a geçir
 Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	Telefon bağlanınca sesin arabadan çıkması için «Bluetooth Ses» kısa süre açılır
+Mientras manejas, usa la pantalla del celular solo para mapas, música y llamadas. No veas videos ni juegues: es peligroso y en muchos países está prohibido.	Araç kullanırken telefon ekranını yalnızca harita, müzik ve aramalar için kullanın. Video izlemeyin ve oyun oynamayın: tehlikelidir ve birçok ülkede yasaktır.

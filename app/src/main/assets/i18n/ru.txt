@@ -2040,3 +2040,4 @@ Tarjetas junto al celular	Карточки рядом с телефоном
 Clima, velocidad y accesos directos al lado del video	Погода, скорость и ярлыки рядом с видео
 Pasar el sonido al Bluetooth	Переключить звук на Bluetooth
 Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	При подключении телефона ненадолго открывает «Bluetooth-аудио», чтобы звук шёл через машину
+Mientras manejas, usa la pantalla del celular solo para mapas, música y llamadas. No veas videos ni juegues: es peligroso y en muchos países está prohibido.	Во время вождения используйте экран телефона только для карт, музыки и звонков. Не смотрите видео и не играйте: это опасно и во многих странах запрещено.
