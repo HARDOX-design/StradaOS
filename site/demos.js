@@ -2,7 +2,7 @@
 (function(){
 var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function L(){var l=window.I18N?I18N.lang():'es';return l==='ms'?'es':l==='fr'?'en':l}
+function L(){var l=window.I18N?I18N.lang():'es';return l==='ms'?'es':l==='fr'||l==='tr'?'en':l}
 function T(s){return window.I18N?I18N.T(s):s}
 /* escala un lienzo de 1024×600 al ancho de su pantalla */
 function fitter(screen,stage){function f(){var s=screen.clientWidth/1024;stage.style.transform='scale('+s+')'}addEventListener('resize',f);f();return f}
