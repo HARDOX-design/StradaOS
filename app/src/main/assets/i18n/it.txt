@@ -2072,3 +2072,7 @@ Recientes	Recenti
 Actualiza StradaOS Link para tocar el celular desde aquí	Aggiorna StradaOS Link per toccare il telefono da qui
 Tu celular necesita Android 7 o más nuevo para tocarlo desde aquí	Il telefono deve avere Android 7 o più recente per essere toccato da qui
 Para tocar el celular desde aquí, activa el control táctil en StradaOS Link	Per toccare il telefono da qui, attiva il controllo touch in StradaOS Link
+Girar el celular	Ruota il telefono
+Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en StradaOS Link	Per ruotare il telefono da qui, consenti «Mostra sopra altre app» in StradaOS Link
+Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Telefono in orizzontale: le app che funzionano solo in verticale possono apparire strane
+Celular como estaba	Telefono come prima

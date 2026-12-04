@@ -2057,3 +2057,7 @@ Recientes	Legutóbbiak
 Actualiza StradaOS Link para tocar el celular desde aquí	Frissítsd a StradaOS Linket, hogy innen vezérelhesd a telefont
 Tu celular necesita Android 7 o más nuevo para tocarlo desde aquí	A telefonnak Android 7 vagy újabb kell ahhoz, hogy innen vezérelhető legyen
 Para tocar el celular desde aquí, activa el control táctil en StradaOS Link	Ha innen szeretnéd vezérelni a telefont, kapcsold be az érintéses vezérlést a StradaOS Linkben
+Girar el celular	Telefon elforgatása
+Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en StradaOS Link	Ha innen szeretnéd elforgatni a telefont, engedélyezd a StradaOS Linkben a „Megjelenítés más alkalmazások felett” lehetőséget
+Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Fekvő telefon: a csak álló módban működő appok furcsán nézhetnek ki
+Celular como estaba	Telefon az eredeti állásban

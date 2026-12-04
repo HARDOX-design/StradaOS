@@ -46,6 +46,10 @@ import java.util.List;
  *   TOUCH     pantalla→celular (2.45): acción (1: T_DOWN, T_MOVE, T_UP, T_CANCEL), x e y (2+2, de 0 a 65535 dentro del
  *             cuadro de video), ancho y alto del video que se tocó (2+2; si el celular ya giró, el toque se descarta)
  *   KEY       pantalla→celular (2.45): botón del sistema (1: K_BACK, K_HOME, K_RECENTS)
+ *   ROTATE    pantalla→celular (2.45 r2, si el celular anunció CAP_ROTATE): 1 = poner el celular en horizontal,
+ *             0 = dejarlo como el usuario lo tenga (vertical o girando solo)
+ *   ORIENT    celular→pantalla (2.45 r2): bandera (1): ORIENT_CAN = puede girar (tiene el permiso «Mostrar sobre otras
+ *             apps»), ORIENT_LAND = está forzado a horizontal. Al conectar y cada vez que cambia.
  *   PING/PONG en los dos sentidos: 8 bytes que se devuelven tal cual (para medir la demora)
  *   BYE       cualquiera de los dos: se termina la sesión
  */
@@ -59,11 +63,12 @@ final class Link {
 
     static final int CHALLENGE = 0x01, AUTH = 0x02, WELCOME = 0x03, REJECT = 0x04;
     static final int CONFIG = 0x10, FRAME = 0x11, KEYFRAME = 0x12, VIEW = 0x13, DEC_FAIL = 0x14, FPS = 0x15;
-    static final int CTRL = 0x16, TOUCH = 0x17, KEY = 0x18;
+    static final int CTRL = 0x16, TOUCH = 0x17, KEY = 0x18, ROTATE = 0x19, ORIENT = 0x1A;
     static final int PING = 0x20, PONG = 0x21, BYE = 0x30;
 
     /** 2.45: capacidades que se anuncian en el saludo (CHALLENGE / AUTH). */
-    static final int CAP_TOUCH = 1;
+    static final int CAP_TOUCH = 1, CAP_ROTATE = 2;
+    static final int ORIENT_CAN = 1, ORIENT_LAND = 2;
     static final int CTRL_OFF = 0, CTRL_ON = 1, CTRL_NO = 2;
     static final int T_DOWN = 0, T_MOVE = 1, T_UP = 2, T_CANCEL = 3;
     static final int K_BACK = 1, K_HOME = 2, K_RECENTS = 3;

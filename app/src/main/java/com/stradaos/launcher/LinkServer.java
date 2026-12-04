@@ -68,6 +68,9 @@ final class LinkServer {
     volatile boolean touchCapable;
     /** 2.45: estado del control táctil que manda el celular (Link.CTRL_*; -1 = aún no lo dijo). */
     volatile int control = -1;
+    /** 2.45 r2: el celular sabe girar a horizontal (Link 1.1+) y su estado (Link.ORIENT_*; -1 = aún no lo dijo). */
+    volatile boolean rotateCapable;
+    volatile int orient = -1;
     /** 2.45: toques y botones que se mandaron en esta conexión (diagnóstico de StradaOS Prueba y regresión). */
     volatile int touchesSent;
 
@@ -242,7 +245,7 @@ final class LinkServer {
                 int[] wh = screenPx();
                 ch.write(Link.u16pair(wh[0], wh[1]));
                 Link.utf(ch, name);
-                ch.write(Link.u32(Link.CAP_TOUCH));          // 2.45: Link 1.0.x ignora lo que sobra
+                ch.write(Link.u32(Link.CAP_TOUCH | Link.CAP_ROTATE));   // 2.45: Link 1.0.x ignora lo que sobra
                 Link.write(out, Link.CHALLENGE, ch.toByteArray());
                 // 2) la firma de la app oficial
                 Link.Msg a = Link.read(in);
@@ -266,7 +269,9 @@ final class LinkServer {
                 lastSlower = lastFaster = 0;
                 rateLocked = false;
                 touchCapable = (caps & Link.CAP_TOUCH) != 0;
+                rotateCapable = (caps & Link.CAP_ROTATE) != 0;
                 control = -1;
+                orient = -1;
                 touchesSent = 0;
                 synchronized (tlock) { pendingMove = null; }
                 state = CONNECTED;
@@ -288,6 +293,13 @@ final class LinkServer {
                             if (m.data.length > 0 && (m.data[0] & 255) != control) {
                                 control = m.data[0] & 255;
                                 Guard.log("Link: control táctil " + (control == Link.CTRL_ON ? "listo" : control == Link.CTRL_NO ? "no disponible en este celular" : "sin activar en el celular"));
+                                changed();
+                            }
+                            break;
+                        case Link.ORIENT:
+                            if (m.data.length > 0 && (m.data[0] & 255) != orient) {
+                                orient = m.data[0] & 255;
+                                Guard.log("Link: giro " + ((orient & Link.ORIENT_CAN) == 0 ? "sin permiso en el celular" : (orient & Link.ORIENT_LAND) != 0 ? "horizontal" : "normal"));
                                 changed();
                             }
                             break;
@@ -333,7 +345,9 @@ final class LinkServer {
         boolean was = state == CONNECTED;
         if (running) state = WAITING;
         touchCapable = false;
+        rotateCapable = false;
         control = -1;
+        orient = -1;
         synchronized (tlock) { pendingMove = null; }
         videoW = videoH = 0;
         rttMs = -1;
@@ -553,6 +567,19 @@ final class LinkServer {
         final byte[] msg = {(byte) k};
         Handler hh = ctlHandler();
         if (hh != null) hh.post(new Runnable() { public void run() { send(Link.KEY, msg); } });
+    }
+
+    /** 2.45 r2: ¿se puede girar el celular desde aquí? (Link 1.1+ con el permiso «Mostrar sobre otras apps») */
+    boolean canRotate() { return state == CONNECTED && rotateCapable && orient >= 0 && (orient & Link.ORIENT_CAN) != 0; }
+
+    boolean landscape() { return orient >= 0 && (orient & Link.ORIENT_LAND) != 0; }
+
+    /** Pide poner el celular en horizontal (true) o dejarlo normal (false). */
+    void rotate(boolean land) {
+        if (!canRotate()) return;
+        final byte[] msg = {(byte) (land ? 1 : 0)};
+        Handler hh = ctlHandler();
+        if (hh != null) hh.post(new Runnable() { public void run() { send(Link.ROTATE, msg); } });
     }
 
     private final Runnable sendMove = new Runnable() { public void run() {

@@ -2072,3 +2072,7 @@ Recientes	Terkini
 Actualiza StradaOS Link para tocar el celular desde aquí	Kemas kini StradaOS Link untuk mengawal telefon dari sini
 Tu celular necesita Android 7 o más nuevo para tocarlo desde aquí	Telefon anda perlu Android 7 atau lebih baharu untuk dikawal dari sini
 Para tocar el celular desde aquí, activa el control táctil en StradaOS Link	Untuk mengawal telefon dari sini, hidupkan kawalan sentuh dalam StradaOS Link
+Girar el celular	Putar telefon
+Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en StradaOS Link	Untuk memutar telefon dari sini, benarkan «Papar di atas apl lain» dalam StradaOS Link
+Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Telefon dalam landskap: apl yang hanya berfungsi dalam potret mungkin kelihatan pelik
+Celular como estaba	Telefon seperti tadi

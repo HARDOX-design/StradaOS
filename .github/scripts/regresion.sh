@@ -397,7 +397,8 @@ if part 3; then
   adb forward tcp:47322 tcp:47322
   echo v > /tmp/link-ctl
   echo 1 > /tmp/link-toque
-  python3 -u "$(dirname "$0")/link-falso.py" 127.0.0.1 47322 /tmp/link-ctl /tmp/link-toque > $OUT/link-falso.txt 2>&1 &
+  echo 1 > /tmp/link-giro
+  python3 -u "$(dirname "$0")/link-falso.py" 127.0.0.1 47322 /tmp/link-ctl /tmp/link-toque /tmp/link-giro > $OUT/link-falso.txt 2>&1 &
   LF=$!
   sleep 10
   # 2.44 r10: aviso de manejo la primera vez que se ve el celular conectado (atrás lo cierra)
@@ -412,6 +413,13 @@ if part 3; then
   step celular-tecla-atras celular-tecla:0 2
   step celular-tecla-inicio celular-tecla:1 2
   step celular-tecla-recientes celular-tecla:2 2
+  # r2: girar el celular a horizontal y volverlo (el Link simulado anota «girar»); sin permiso solo sale el aviso
+  step celular-girar celular-tecla:3 3
+  step celular-girado-boton celular-panel 3
+  step celular-girar-normal celular-tecla:3 3
+  echo 0 > /tmp/link-giro; sleep 3
+  step celular-girar-sin-permiso celular-tecla:3 2
+  echo 1 > /tmp/link-giro; sleep 3
   step celular-botones-ampliado celular-ampliar:1 5
   step celular-tocar-ampliado celular-tocar:0.8,0.2 3
   step celular-botones-normal celular-ampliar:0 5
@@ -459,9 +467,10 @@ if part 3; then
   kill $LF 2>/dev/null; adb forward --remove tcp:47322 2>/dev/null
   # 2.45: el control táctil tiene que haber llegado al Link simulado (toques con el control listo, ninguno sin él)
   TA=$(grep -c "toque abajo" $OUT/link-falso.txt); TU=$(grep -c "toque arriba" $OUT/link-falso.txt); TK=$(grep -c "tecla" $OUT/link-falso.txt)
-  echo "control táctil: $TA abajo, $TU arriba, $TK teclas" | tee $OUT/toques.txt
-  if [ "$TA" -ne 4 ] || [ "$TU" -ne 4 ] || [ "$TK" -ne 3 ]; then
-    echo "FALLO control táctil: se esperaban 4 toques abajo, 4 arriba y 3 teclas (ver link-falso.txt)" | tee -a $OUT/CIERRES.txt
+  TH=$(grep -c "girar horizontal" $OUT/link-falso.txt); TN=$(grep -c "girar normal" $OUT/link-falso.txt)
+  echo "control táctil: $TA abajo, $TU arriba, $TK teclas, giro $TH horizontal / $TN normal" | tee $OUT/toques.txt
+  if [ "$TA" -ne 4 ] || [ "$TU" -ne 4 ] || [ "$TK" -ne 3 ] || [ "$TH" -ne 1 ] || [ "$TN" -ne 1 ]; then
+    echo "FALLO control táctil: se esperaban 4 toques abajo, 4 arriba, 3 teclas y 1 giro de ida y vuelta (ver link-falso.txt)" | tee -a $OUT/CIERRES.txt
   fi
   # ── temas de pago: desbloqueo, código y paquete ──
   step lic-prueba lic-prueba:1 3

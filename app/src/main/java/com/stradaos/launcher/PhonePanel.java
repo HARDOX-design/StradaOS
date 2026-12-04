@@ -87,6 +87,8 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
     private float wxW, wxH, appsW, appsH;
     // control táctil (2.45)
     private LinearLayout navRow;
+    private Glyph rotBtn;
+    private boolean rotLand;
     private TextView hintTv;
     private int touchId = -1;
     private float lastX, lastY;
@@ -264,7 +266,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
         LinkServer srv = LinkServer.get();
         boolean conn = srv != null && srv.state == LinkServer.CONNECTED;
         int vw = conn ? srv.videoW : 0, vh = conn ? srv.videoH : 0;
-        boolean nav = conn && srv.touchCapable;
+        boolean nav = conn && (srv.touchCapable || srv.rotateCapable);
         String sh = (conn ? "c" + vw + "x" + vh : "i") + expanded + Main.LIGHT + host.cardsOn() + nav;
         if (!sh.equals(shape)) { shape = sh; layoutFor(conn, vw, vh); }
         if (conn) {
@@ -286,7 +288,19 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
             boolean pic = srv.hasPicture();
             if (waitTv != null) waitTv.setVisibility(pic ? GONE : VISIBLE);
             if (surface == null && !animating && vw > 0) addSurface(vw, vh);
-            if (navRow != null) navRow.setAlpha(srv.canTouch() ? 1f : 0.4f);
+            if (navRow != null) {
+                float a = srv.canTouch() ? 1f : 0.4f;
+                for (int i = 0; i < navRow.getChildCount(); i++) {
+                    View b = navRow.getChildAt(i);
+                    b.setAlpha(b == rotBtn ? (srv.canRotate() ? 1f : 0.4f) : a);
+                }
+                boolean land = srv.landscape();
+                if (rotBtn != null && land != rotLand) {
+                    rotLand = land;
+                    rotBtn.setBackground(round(land ? Main.RED : (expanded ? 0xFF2A2E37 : Main.BTN), 12));
+                    rotBtn.setColor(land ? 0xFFFFFFFF : (expanded ? 0xFFF2F3F5 : Main.TEXT));
+                }
+            }
         } else {
             removeSurface();
             title.setText(I18n.t("Pantalla del celular"));
@@ -305,7 +319,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
         removeSurface();
         videoBox = null; waitTv = null; idleView = null;
         gauge = null; wxCard = appsCard = null;
-        navRow = null; hintTv = null;
+        navRow = null; hintTv = null; rotBtn = null; rotLand = false;
         cancelTouch();
         if (!conn) {
             sw = narrow ? W * 0.92f : Math.min(620, W * 0.64f);
@@ -315,7 +329,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
             float bodyH = H - m * 2 - pad * 2 - head - gap;
             // 2.45: con StradaOS Link 1.1+ va debajo del video la fila Atrás · Inicio · Recientes
             LinkServer srv0 = LinkServer.get();
-            boolean nav = srv0 != null && srv0.touchCapable;
+            boolean nav = srv0 != null && (srv0.touchCapable || srv0.rotateCapable);
             float navH = nav ? NAV_H + NAV_GAP : 0;
             float availH = bodyH - navH;
             float a = vw > 0 && vh > 0 ? vw / (float) vh : 9 / 19.5f;
@@ -381,8 +395,9 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
             vl.topMargin = px(top);
             body.addView(videoBox, vl);
             if (nav) {
-                navRow = buildNav();
-                LayoutParams nl = new LayoutParams(px(Math.max(bw, 180)), px(NAV_H));
+                float nw = Math.max(bw, 180);
+                navRow = buildNav(nw, srv0.touchCapable, srv0.rotateCapable);
+                LayoutParams nl = new LayoutParams(px(nw), px(NAV_H));
                 nl.gravity = Gravity.TOP | (side ? (left ? Gravity.LEFT : Gravity.RIGHT) : Gravity.CENTER_HORIZONTAL);
                 nl.topMargin = px(top + bh + NAV_GAP);
                 body.addView(navRow, nl);
@@ -556,26 +571,51 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
         if (t != null) t.animate().alpha(0f).setDuration(250).withEndAction(new Runnable() { public void run() { t.setVisibility(GONE); } }).start();
     }};
 
-    /** Fila de botones del celular: Atrás · Inicio · Recientes. */
-    private LinearLayout buildNav() {
+    /** Fila de botones del celular: Atrás · Inicio · Recientes (con el control táctil) y Girar (r2). */
+    private LinearLayout buildNav(float w, boolean keysOn, boolean rotOn) {
         Context c = getContext();
         LinearLayout row = new LinearLayout(c);
         row.setGravity(Gravity.CENTER);
+        int n = (keysOn ? 3 : 0) + (rotOn ? 1 : 0);
+        float gap = 10, bw = Math.max(38, Math.min(56, (w - gap * (n - 1)) / n));
+        if (bw * n + gap * (n - 1) > w) gap = 6;
+        int col = expanded ? 0xFFF2F3F5 : Main.TEXT;
         int[] types = {Glyph.BACK, Glyph.HOME, Glyph.RECENTS};
         final int[] keys = {Link.K_BACK, Link.K_HOME, Link.K_RECENTS};
         String[] names = {"Atrás", "Inicio", "Recientes"};
-        int col = expanded ? 0xFFF2F3F5 : Main.TEXT;
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; keysOn && i < 3; i++) {
             final int key = keys[i];
             Glyph g = new Glyph(c, types[i], col);
             g.setBackground(round(expanded ? 0xFF2A2E37 : Main.BTN, 12));
             g.setContentDescription(I18n.t(names[i]));
             g.setOnClickListener(new OnClickListener() { public void onClick(View v) { navKey(key); } });
-            LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(px(56), px(NAV_H));
-            if (i > 0) l.leftMargin = px(10);
+            LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(px(bw), px(NAV_H));
+            if (row.getChildCount() > 0) l.leftMargin = px(gap);
             row.addView(g, l);
         }
+        if (rotOn) {
+            rotBtn = new Glyph(c, Glyph.ROTATE, col);
+            rotBtn.setBackground(round(expanded ? 0xFF2A2E37 : Main.BTN, 12));
+            rotBtn.setContentDescription(I18n.t("Girar el celular"));
+            rotBtn.setOnClickListener(new OnClickListener() { public void onClick(View v) { rotateTap(); } });
+            LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(px(bw), px(NAV_H));
+            if (row.getChildCount() > 0) l.leftMargin = px(gap);
+            row.addView(rotBtn, l);
+        }
         return row;
+    }
+
+    /** r2: pone el celular en horizontal (se ve más grande) o lo deja como estaba. */
+    private void rotateTap() {
+        LinkServer srv = LinkServer.get();
+        if (srv == null || srv.state != LinkServer.CONNECTED) return;
+        if (!srv.canRotate()) {
+            showHint(I18n.t("Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en StradaOS Link"));
+            return;
+        }
+        boolean land = !srv.landscape();
+        srv.rotate(land);
+        showHint(I18n.t(land ? "Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras" : "Celular como estaba"));
     }
 
     private void navKey(int key) {
@@ -610,7 +650,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
         }
     }
 
-    /** Pruebas: toca el botón n de la fila (0 Atrás, 1 Inicio, 2 Recientes). */
+    /** Pruebas: toca el botón n de la fila (0 Atrás, 1 Inicio, 2 Recientes, 3 Girar). */
     void debugNav(int n) {
         if (navRow != null && n >= 0 && n < navRow.getChildCount()) navRow.getChildAt(n).performClick();
     }
@@ -955,7 +995,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
 
     /** Íconos dibujados (celular, ampliar, achicar, cerrar): nítidos en cualquier tamaño, sin imágenes. */
     static class Glyph extends View {
-        static final int PHONE = 0, EXPAND = 1, SHRINK = 2, CLOSE = 3, BACK = 4, HOME = 5, RECENTS = 6;
+        static final int PHONE = 0, EXPAND = 1, SHRINK = 2, CLOSE = 3, BACK = 4, HOME = 5, RECENTS = 6, ROTATE = 7;
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private int type;
         Glyph(Context c, int type, int color) {
@@ -967,6 +1007,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
             p.setStrokeJoin(Paint.Join.ROUND);
         }
         void setType(int t) { if (t != type) { type = t; invalidate(); } }
+        void setColor(int c) { p.setColor(c); invalidate(); }
         @Override protected void onDraw(Canvas c) {
             float w = getWidth(), h = getHeight(), s = Math.min(w, h), cx = w / 2, cy = h / 2, u = s / 24f;
             p.setStrokeWidth(2 * u);
@@ -980,6 +1021,14 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
                 t.lineTo(cx + 4.5f * u, cy + 6 * u);
                 t.close();
                 c.drawPath(t, p);
+            } else if (type == ROTATE) {                // celular acostado con una flecha que gira
+                c.drawRoundRect(new RectF(cx - 7.5f * u, cy - 1 * u, cx + 4.5f * u, cy + 6.5f * u), 1.6f * u, 1.6f * u, p);
+                RectF arc = new RectF(cx - 3 * u, cy - 9 * u, cx + 7 * u, cy + 1 * u);
+                c.drawArc(arc, 200, 150, false, p);
+                // punta de la flecha al final del arco (lado derecho)
+                float ex = cx + 7 * u, ey = cy - 4 * u;
+                c.drawLine(ex, ey, ex - 2.4f * u, ey - 1.6f * u, p);
+                c.drawLine(ex, ey, ex + 1.6f * u, ey - 2.4f * u, p);
             } else if (type == HOME) {
                 c.drawCircle(cx, cy, 6 * u, p);
             } else if (type == RECENTS) {

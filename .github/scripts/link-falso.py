@@ -22,9 +22,9 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHALLENGE, AUTH, WELCOME, REJECT = 0x01, 0x02, 0x03, 0x04
 CONFIG, FRAME, KEYFRAME, VIEW, DEC_FAIL, FPS = 0x10, 0x11, 0x12, 0x13, 0x14, 0x15
-CTRL, TOUCH, KEY = 0x16, 0x17, 0x18
+CTRL, TOUCH, KEY, ROTATE, ORIENT = 0x16, 0x17, 0x18, 0x19, 0x1A
 PING, PONG, BYE = 0x20, 0x21, 0x30
-CAP_TOUCH = 1
+CAP_TOUCH, CAP_ROTATE = 1, 2
 ACTIONS = {0: "abajo", 1: "mover", 2: "arriba", 3: "cancelar"}
 KEYS = {1: "atrás", 2: "inicio", 3: "recientes"}
 
@@ -104,6 +104,13 @@ def sign(msg):
 def main():
     host, port, ctl = sys.argv[1], int(sys.argv[2]), sys.argv[3]
     touch_file = sys.argv[4] if len(sys.argv) > 4 else None
+    rot_file = sys.argv[5] if len(sys.argv) > 5 else None     # r2: «1» puede girar (o sin archivo), «0» sin permiso
+
+    def rot_can():
+        try:
+            return (open(rot_file).read().strip() or "1") != "0" if rot_file else True
+        except OSError:
+            return True
 
     def ctrl_state():
         try:
@@ -137,7 +144,7 @@ def main():
     print("link-falso: pantalla", d[39:end].decode("utf-8"), w, "x", h, "capacidades", caps)
     device = "Celular de prueba"
     sig = sign(b"SOSL1" + nonce + device.encode("utf-8"))
-    send(sock, lock, AUTH, bytes([1]) + utf("prueba") + utf(device) + struct.pack(">H", len(sig)) + sig + struct.pack(">I", CAP_TOUCH))
+    send(sock, lock, AUTH, bytes([1]) + utf("prueba") + utf(device) + struct.pack(">H", len(sig)) + sig + struct.pack(">I", CAP_TOUCH | CAP_ROTATE))
     t, d = read_msg(sock)
     if t != WELCOME:
         print("link-falso: rechazado", t, d)
@@ -148,6 +155,15 @@ def main():
         ctrl = ctrl_state()
         send(sock, lock, CTRL, bytes([ctrl]))
         print("link-falso: control táctil", ctrl)
+    land = False
+
+    def orient_state():
+        return (1 if rot_can() else 0) | (2 if land else 0)
+    orient = None
+    if caps & CAP_ROTATE:
+        orient = orient_state()
+        send(sock, lock, ORIENT, bytes([orient]))
+        print("link-falso: giro", orient)
 
     state = {"view": False, "key": True, "alive": True, "fps": 30}
 
@@ -172,6 +188,9 @@ def main():
                     print("link-falso: toque %s %.3f %.3f (%dx%d)" % (ACTIONS.get(a, a), x / 65535, y / 65535, vw, vh), flush=True)
                 elif t == KEY and d:
                     print("link-falso: tecla", KEYS.get(d[0], d[0]), flush=True)
+                elif t == ROTATE and d:
+                    state["land"] = d[0] == 1
+                    print("link-falso: girar", "horizontal" if d[0] == 1 else "normal", flush=True)
                 elif t == BYE:
                     state["alive"] = False
         except Exception as e:
@@ -208,6 +227,12 @@ def main():
                 send(sock, lock, FRAME, bytes([1 if key else 0]) + struct.pack(">Q", pts) + fr)
                 idx = (idx + 1) % len(frames)
                 pts += 1000000 // state["fps"]
+        if orient is not None:
+            land = state.get("land", False) and rot_can()
+            if orient_state() != orient:
+                orient = orient_state()
+                send(sock, lock, ORIENT, bytes([orient]))
+                print("link-falso: giro", orient, flush=True)
         if ctrl is not None and ctrl_state() != ctrl:
             ctrl = ctrl_state()
             send(sock, lock, CTRL, bytes([ctrl]))

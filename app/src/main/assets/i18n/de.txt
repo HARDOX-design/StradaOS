@@ -2072,3 +2072,7 @@ Recientes	Letzte Apps
 Actualiza StradaOS Link para tocar el celular desde aquí	Aktualisiere StradaOS Link, um das Handy von hier aus zu bedienen
 Tu celular necesita Android 7 o más nuevo para tocarlo desde aquí	Dein Handy braucht Android 7 oder neuer, um von hier aus bedient zu werden
 Para tocar el celular desde aquí, activa el control táctil en StradaOS Link	Um das Handy von hier aus zu bedienen, schalte in StradaOS Link die Touch-Steuerung ein
+Girar el celular	Handy drehen
+Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en StradaOS Link	Um das Handy von hier aus zu drehen, erlaube in StradaOS Link „Über anderen Apps einblenden“
+Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Handy im Querformat: Apps, die nur im Hochformat funktionieren, können seltsam aussehen
+Celular como estaba	Handy wie vorher
