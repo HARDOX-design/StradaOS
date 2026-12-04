@@ -1021,14 +1021,13 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
                 t.lineTo(cx + 4.5f * u, cy + 6 * u);
                 t.close();
                 c.drawPath(t, p);
-            } else if (type == ROTATE) {                // celular acostado con una flecha que gira
-                c.drawRoundRect(new RectF(cx - 7.5f * u, cy - 1 * u, cx + 4.5f * u, cy + 6.5f * u), 1.6f * u, 1.6f * u, p);
-                RectF arc = new RectF(cx - 3 * u, cy - 9 * u, cx + 7 * u, cy + 1 * u);
-                c.drawArc(arc, 200, 150, false, p);
-                // punta de la flecha al final del arco (lado derecho)
-                float ex = cx + 7 * u, ey = cy - 4 * u;
-                c.drawLine(ex, ey, ex - 2.4f * u, ey - 1.6f * u, p);
-                c.drawLine(ex, ey, ex + 1.6f * u, ey - 2.4f * u, p);
+            } else if (type == ROTATE) {                // celular inclinado con dos flechas que giran (como el ícono de Android)
+                c.save();
+                c.rotate(-45, cx, cy);
+                c.drawRoundRect(new RectF(cx - 3.6f * u, cy - 6.5f * u, cx + 3.6f * u, cy + 6.5f * u), 1.4f * u, 1.4f * u, p);
+                c.restore();
+                arrowArc(c, cx, cy, 9.6f * u, 280, 55, u);
+                arrowArc(c, cx, cy, 9.6f * u, 100, 55, u);
             } else if (type == HOME) {
                 c.drawCircle(cx, cy, 6 * u, p);
             } else if (type == RECENTS) {
@@ -1048,6 +1047,17 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
                     c.drawLine(x, y, x + dx, y, p);
                     c.drawLine(x, y, x, y + dy, p);
                 }
+            }
+        }
+        /** Arco de start a start+sweep grados (sentido del reloj) con la punta de flecha al final. */
+        private void arrowArc(Canvas c, float cx, float cy, float r, float start, float sweep, float u) {
+            c.drawArc(new RectF(cx - r, cy - r, cx + r, cy + r), start, sweep, false, p);
+            double a = Math.toRadians(start + sweep);
+            float ex = cx + (float) (r * Math.cos(a)), ey = cy + (float) (r * Math.sin(a));
+            double back = a - Math.PI / 2;                      // hacia atrás por la tangente
+            for (int sgn = -1; sgn <= 1; sgn += 2) {
+                double d = back + sgn * Math.toRadians(40);
+                c.drawLine(ex, ey, ex + (float) (2.6f * u * Math.cos(d)), ey + (float) (2.6f * u * Math.sin(d)), p);
             }
         }
     }
