@@ -2069,3 +2069,9 @@ Clima, velocidad y accesos directos al lado del video	Clima, velocidade e atalho
 Pasar el sonido al Bluetooth	Passar o som para o Bluetooth
 Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	Ao conectar o celular, abre por um instante o «Áudio Bluetooth» para o som sair pelo carro
 Mientras manejas, usa la pantalla del celular solo para mapas, música y llamadas. No veas videos ni juegues: es peligroso y en muchos países está prohibido.	Enquanto dirige, use a tela do celular só para mapas, música e chamadas. Não assista vídeos nem jogue: é perigoso e proibido em muitos países.
+Atrás	Voltar
+Inicio	Início
+Recientes	Recentes
+Actualiza StradaOS Link para tocar el celular desde aquí	Atualize o StradaOS Link para tocar no celular por aqui
+Tu celular necesita Android 7 o más nuevo para tocarlo desde aquí	Seu celular precisa do Android 7 ou mais novo para ser tocado por aqui
+Para tocar el celular desde aquí, activa el control táctil en StradaOS Link	Para tocar no celular por aqui, ative o controle por toque no StradaOS Link

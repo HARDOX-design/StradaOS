@@ -2051,3 +2051,9 @@ Clima, velocidad y accesos directos al lado del video	Időjárás, sebesség és
 Pasar el sonido al Bluetooth	Hang átváltása Bluetoothra
 Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	A telefon csatlakozásakor rövid időre megnyitja a „Bluetooth audio” alkalmazást, hogy a hang az autóból szóljon
 Mientras manejas, usa la pantalla del celular solo para mapas, música y llamadas. No veas videos ni juegues: es peligroso y en muchos países está prohibido.	Vezetés közben a telefon képernyőjét csak térképhez, zenéhez és hívásokhoz használd. Ne nézz videót és ne játssz: veszélyes, és sok országban tilos.
+Atrás	Vissza
+Inicio	Kezdőképernyő
+Recientes	Legutóbbiak
+Actualiza StradaOS Link para tocar el celular desde aquí	Frissítsd a StradaOS Linket, hogy innen vezérelhesd a telefont
+Tu celular necesita Android 7 o más nuevo para tocarlo desde aquí	A telefonnak Android 7 vagy újabb kell ahhoz, hogy innen vezérelhető legyen
+Para tocar el celular desde aquí, activa el control táctil en StradaOS Link	Ha innen szeretnéd vezérelni a telefont, kapcsold be az érintéses vezérlést a StradaOS Linkben

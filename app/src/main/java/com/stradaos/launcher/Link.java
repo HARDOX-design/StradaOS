@@ -24,8 +24,11 @@ import java.util.List;
  *   pantalla → respuesta directa y aviso cada 2 s por difusión: «SOSL\n1\nHERE\n<puerto TCP>\n<nombre>\n<id>»
  *
  * Sesión (TCP 47322, la pantalla es el servidor). Cada mensaje: tipo (1 byte), largo (4 bytes, big endian), datos.
- *   CHALLENGE pantalla→celular: versión (1), número al azar (32), ancho y alto de la pantalla en píxeles (2+2), nombre (UTF)
- *   AUTH      celular→pantalla: versión (1), versión de la app (UTF), nombre del celular (UTF), firma (2 + bytes)
+ *   CHALLENGE pantalla→celular: versión (1), número al azar (32), ancho y alto de la pantalla en píxeles (2+2), nombre (UTF),
+ *             y desde la 2.45 las capacidades de la pantalla (4; CAP_TOUCH = acepta tocar el celular desde aquí)
+ *   AUTH      celular→pantalla: versión (1), versión de la app (UTF), nombre del celular (UTF), firma (2 + bytes),
+ *             y desde Link 1.1 las capacidades del celular (4). Los dos lados ignoran lo que sobra al final, así que
+ *             StradaOS 2.44 con Link 1.1 y StradaOS 2.45 con Link 1.0.x siguen funcionando (solo ver).
  *             La firma es SHA256withRSA sobre «SOSL1» + número al azar + nombre del celular (UTF-8), con la llave de
  *             StradaOS Link oficial: así StradaOS solo muestra la app oficial (la versión de prueba acepta además la
  *             llave de las pruebas automáticas).
@@ -37,6 +40,12 @@ import java.util.List;
  *   DEC_FAIL  pantalla→celular: ancho y alto (2+2) que el decodificador no aceptó; el celular baja la resolución
  *   FPS       pantalla→celular (2.44 r8): cuadros por segundo (1) que la pantalla alcanza a mostrar; el celular manda
  *             exactamente ese ritmo (30 al conectar). Las versiones que no lo conocen lo ignoran.
+ *   CTRL      celular→pantalla (2.45, solo si los dos anunciaron CAP_TOUCH): estado del control táctil (1):
+ *             CTRL_OFF = falta activar la accesibilidad de StradaOS Link, CTRL_ON = listo, CTRL_NO = el celular no
+ *             puede (Android 5-6). Se manda al conectar y cada vez que cambia.
+ *   TOUCH     pantalla→celular (2.45): acción (1: T_DOWN, T_MOVE, T_UP, T_CANCEL), x e y (2+2, de 0 a 65535 dentro del
+ *             cuadro de video), ancho y alto del video que se tocó (2+2; si el celular ya giró, el toque se descarta)
+ *   KEY       pantalla→celular (2.45): botón del sistema (1: K_BACK, K_HOME, K_RECENTS)
  *   PING/PONG en los dos sentidos: 8 bytes que se devuelven tal cual (para medir la demora)
  *   BYE       cualquiera de los dos: se termina la sesión
  */
@@ -50,7 +59,14 @@ final class Link {
 
     static final int CHALLENGE = 0x01, AUTH = 0x02, WELCOME = 0x03, REJECT = 0x04;
     static final int CONFIG = 0x10, FRAME = 0x11, KEYFRAME = 0x12, VIEW = 0x13, DEC_FAIL = 0x14, FPS = 0x15;
+    static final int CTRL = 0x16, TOUCH = 0x17, KEY = 0x18;
     static final int PING = 0x20, PONG = 0x21, BYE = 0x30;
+
+    /** 2.45: capacidades que se anuncian en el saludo (CHALLENGE / AUTH). */
+    static final int CAP_TOUCH = 1;
+    static final int CTRL_OFF = 0, CTRL_ON = 1, CTRL_NO = 2;
+    static final int T_DOWN = 0, T_MOVE = 1, T_UP = 2, T_CANCEL = 3;
+    static final int K_BACK = 1, K_HOME = 2, K_RECENTS = 3;
 
     static final int R_SIGNATURE = 1, R_VERSION = 2, R_BUSY = 3;
     static final int MAX_MSG = 4 * 1024 * 1024;
@@ -95,6 +111,10 @@ final class Link {
     }
 
     static int u16(byte[] d, int at) { return ((d[at] & 255) << 8) | (d[at + 1] & 255); }
+
+    static int u32(byte[] d, int at) { return (u16(d, at) << 16) | u16(d, at + 2); }
+
+    static byte[] u32(int v) { return new byte[]{(byte) (v >>> 24), (byte) (v >>> 16), (byte) (v >>> 8), (byte) v}; }
 
     static long u64(byte[] d, int at) {
         long v = 0;

@@ -396,7 +396,8 @@ if part 3; then
   step celular-esperando-horizontal sim:0 6
   adb forward tcp:47322 tcp:47322
   echo v > /tmp/link-ctl
-  python3 "$(dirname "$0")/link-falso.py" 127.0.0.1 47322 /tmp/link-ctl > $OUT/link-falso.txt 2>&1 &
+  echo 1 > /tmp/link-toque
+  python3 -u "$(dirname "$0")/link-falso.py" 127.0.0.1 47322 /tmp/link-ctl /tmp/link-toque > $OUT/link-falso.txt 2>&1 &
   LF=$!
   sleep 10
   # 2.44 r10: aviso de manejo la primera vez que se ve el celular conectado (atrás lo cierra)
@@ -405,8 +406,24 @@ if part 3; then
   step celular-vertical-ampliado celular-ampliar:1 5
   step celular-vertical-normal celular-ampliar:0 5
   step celular-lento celular-lento 5
+  # 2.45: control táctil (el Link simulado anota en link-falso.txt cada toque y botón que le llega)
+  step celular-tocar celular-tocar:0.5,0.4 3
+  step celular-arrastrar celular-arrastrar:0.5,0.75,0.5,0.25 3
+  step celular-tecla-atras celular-tecla:0 2
+  step celular-tecla-inicio celular-tecla:1 2
+  step celular-tecla-recientes celular-tecla:2 2
+  step celular-botones-ampliado celular-ampliar:1 5
+  step celular-tocar-ampliado celular-tocar:0.8,0.2 3
+  step celular-botones-normal celular-ampliar:0 5
+  echo 0 > /tmp/link-toque; sleep 3
+  step celular-toque-sin-activar celular-tocar:0.5,0.5 2
+  step celular-toque-sin-activar-boton celular-tecla:1 2
+  echo 2 > /tmp/link-toque; sleep 3
+  step celular-toque-no-puede celular-tocar:0.5,0.5 2
+  echo 1 > /tmp/link-toque; sleep 3
   echo h > /tmp/link-ctl; sleep 4
   step celular-horizontal celular-panel 6
+  step celular-horizontal-tocar celular-tocar:0.25,0.5 3
   step celular-horizontal-ampliado celular-ampliar:1 5
   step celular-horizontal-normal celular-ampliar:0 5
   # 2.44 r2: tarjetas (clima, velocidad, accesos), un acceso puesto, su menú, el selector y sin tarjetas
@@ -440,6 +457,12 @@ if part 3; then
   step celular-fin celular-cerrar 2
   step celular-apagar pref:link_on=false 4
   kill $LF 2>/dev/null; adb forward --remove tcp:47322 2>/dev/null
+  # 2.45: el control táctil tiene que haber llegado al Link simulado (toques con el control listo, ninguno sin él)
+  TA=$(grep -c "toque abajo" $OUT/link-falso.txt); TU=$(grep -c "toque arriba" $OUT/link-falso.txt); TK=$(grep -c "tecla" $OUT/link-falso.txt)
+  echo "control táctil: $TA abajo, $TU arriba, $TK teclas" | tee $OUT/toques.txt
+  if [ "$TA" -ne 4 ] || [ "$TU" -ne 4 ] || [ "$TK" -ne 3 ]; then
+    echo "FALLO control táctil: se esperaban 4 toques abajo, 4 arriba y 3 teclas (ver link-falso.txt)" | tee -a $OUT/CIERRES.txt
+  fi
   # ── temas de pago: desbloqueo, código y paquete ──
   step lic-prueba lic-prueba:1 3
   step desbloquear desbloquear:faro 5 1

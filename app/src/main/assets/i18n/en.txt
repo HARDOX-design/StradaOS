@@ -2070,3 +2070,9 @@ Clima, velocidad y accesos directos al lado del video	Weather, speed and shortcu
 Pasar el sonido al Bluetooth	Switch sound to Bluetooth
 Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	When the phone connects, briefly opens “Bluetooth Audio” so the sound plays through the car
 Mientras manejas, usa la pantalla del celular solo para mapas, música y llamadas. No veas videos ni juegues: es peligroso y en muchos países está prohibido.	While driving, use the phone screen only for maps, music and calls. Don't watch videos or play games: it's dangerous and illegal in many countries.
+Atrás	Back
+Inicio	Home
+Recientes	Recents
+Actualiza StradaOS Link para tocar el celular desde aquí	Update StradaOS Link to control your phone from here
+Tu celular necesita Android 7 o más nuevo para tocarlo desde aquí	Your phone needs Android 7 or newer to be controlled from here
+Para tocar el celular desde aquí, activa el control táctil en StradaOS Link	To control your phone from here, turn on touch control in StradaOS Link

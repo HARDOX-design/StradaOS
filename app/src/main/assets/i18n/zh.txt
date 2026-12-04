@@ -2066,3 +2066,9 @@ Clima, velocidad y accesos directos al lado del video	在视频旁显示天气�
 Pasar el sonido al Bluetooth	把声音切换到蓝牙
 Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	手机连接时短暂打开“蓝牙音频”，让声音从车上播放
 Mientras manejas, usa la pantalla del celular solo para mapas, música y llamadas. No veas videos ni juegues: es peligroso y en muchos países está prohibido.	驾驶时，手机画面只用于地图、音乐和通话。请勿观看视频或玩游戏：这很危险，而且在许多国家是违法的。
+Atrás	返回
+Inicio	主屏幕
+Recientes	最近
+Actualiza StradaOS Link para tocar el celular desde aquí	请更新 StradaOS Link 以便在这里操作手机
+Tu celular necesita Android 7 o más nuevo para tocarlo desde aquí	手机需要 Android 7 或更高版本才能在这里操作
+Para tocar el celular desde aquí, activa el control táctil en StradaOS Link	要在这里操作手机，请在 StradaOS Link 中开启触控

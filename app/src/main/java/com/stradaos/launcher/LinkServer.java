@@ -3,6 +3,7 @@ package com.stradaos.launcher;
 import android.content.Context;
 import android.net.wifi.WifiManager;
 import android.os.Handler;
+import android.os.HandlerThread;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.view.Surface;
@@ -63,6 +64,18 @@ final class LinkServer {
     volatile String decError;
     /** Ya se dibujó al menos un cuadro en el panel. */
     volatile boolean live;
+    /** 2.45: el celular sabe recibir toques (StradaOS Link 1.1+ anunció CAP_TOUCH). */
+    volatile boolean touchCapable;
+    /** 2.45: estado del control táctil que manda el celular (Link.CTRL_*; -1 = aún no lo dijo). */
+    volatile int control = -1;
+    /** 2.45: toques y botones que se mandaron en esta conexión (diagnóstico de StradaOS Prueba y regresión). */
+    volatile int touchesSent;
+
+    // 2.45: un solo hilo para los toques (llegan hasta 60 por segundo: un hilo por mensaje sería demasiado)
+    private HandlerThread ctlThread;
+    private Handler ctl;
+    private final Object tlock = new Object();
+    private byte[] pendingMove;
 
     // video
     private final Object lock = new Object();
@@ -122,6 +135,7 @@ final class LinkServer {
         try { if (server != null) server.close(); } catch (Throwable ignored) { }
         closeSession(true);
         try { if (mlock != null) mlock.release(); } catch (Throwable ignored) { }
+        synchronized (tlock) { if (ctlThread != null) { ctlThread.quit(); ctlThread = null; ctl = null; } }
         synchronized (lock) { if (dec != null) { dec.release(); dec = null; live = false; } }
     }
 
@@ -228,6 +242,7 @@ final class LinkServer {
                 int[] wh = screenPx();
                 ch.write(Link.u16pair(wh[0], wh[1]));
                 Link.utf(ch, name);
+                ch.write(Link.u32(Link.CAP_TOUCH));          // 2.45: Link 1.0.x ignora lo que sobra
                 Link.write(out, Link.CHALLENGE, ch.toByteArray());
                 // 2) la firma de la app oficial
                 Link.Msg a = Link.read(in);
@@ -239,6 +254,8 @@ final class LinkServer {
                 int sl = Link.u16(a.data, pos[0]);
                 byte[] sig = new byte[sl];
                 System.arraycopy(a.data, pos[0] + 2, sig, 0, sl);
+                int at = pos[0] + 2 + sl;                     // 2.45: capacidades del celular (Link 1.1+)
+                int caps = a.data.length >= at + 4 ? Link.u32(a.data, at) : 0;
                 if (ver != Link.VERSION) { Link.write(out, Link.REJECT, new byte[]{Link.R_VERSION}); fail("Versión de StradaOS Link distinta: actualiza las dos apps"); return; }
                 if (!Link.verify(nonce, dev, sig, allowTest)) { Link.write(out, Link.REJECT, new byte[]{Link.R_SIGNATURE}); fail("Esa app no es StradaOS Link oficial"); return; }
                 Link.write(out, Link.WELCOME, null);
@@ -248,8 +265,12 @@ final class LinkServer {
                 rateIdx = 0;                 // el celular arranca a 30
                 lastSlower = lastFaster = 0;
                 rateLocked = false;
+                touchCapable = (caps & Link.CAP_TOUCH) != 0;
+                control = -1;
+                touchesSent = 0;
+                synchronized (tlock) { pendingMove = null; }
                 state = CONNECTED;
-                Guard.log("Link: conectado " + device + " (" + appVer + ")");
+                Guard.log("Link: conectado " + device + " (" + appVer + ")" + (touchCapable ? " con control táctil" : ""));
                 main.post(new Runnable() { public void run() { if (listener != null) { listener.onLinkChanged(); listener.onLinkConnected(); } } });
                 sendView();
                 thread("StradaLinkPing", new Runnable() { public void run() { pingLoop(c); } });
@@ -262,6 +283,13 @@ final class LinkServer {
                         case Link.PING: Link.write(out, Link.PONG, m.data); break;
                         case Link.PONG:
                             if (m.data.length == 8) { rttMs = (int) Math.max(0, SystemClock.uptimeMillis() - Link.u64(m.data, 0)); changed(); }
+                            break;
+                        case Link.CTRL:
+                            if (m.data.length > 0 && (m.data[0] & 255) != control) {
+                                control = m.data[0] & 255;
+                                Guard.log("Link: control táctil " + (control == Link.CTRL_ON ? "listo" : control == Link.CTRL_NO ? "no disponible en este celular" : "sin activar en el celular"));
+                                changed();
+                            }
                             break;
                         case Link.BYE: throw new java.io.EOFException();
                         default: break;
@@ -304,6 +332,9 @@ final class LinkServer {
         }
         boolean was = state == CONNECTED;
         if (running) state = WAITING;
+        touchCapable = false;
+        control = -1;
+        synchronized (tlock) { pendingMove = null; }
         videoW = videoH = 0;
         rttMs = -1;
         if (was) changed();
@@ -486,6 +517,66 @@ final class LinkServer {
     }
 
     boolean hasPicture() { return live; }
+
+    // ───────────── 2.45: control táctil ─────────────
+
+    /** true si se puede tocar el celular desde la pantalla ahora mismo. */
+    boolean canTouch() { return state == CONNECTED && touchCapable && control == Link.CTRL_ON; }
+
+    /**
+     * Un toque sobre el video: x e y de 0 a 1 dentro del cuadro de video de vw×vh. Los movimientos se juntan: si el
+     * anterior aún no salió, se manda solo el último (con la red lenta no se hace cola).
+     */
+    void touch(int action, float x, float y, int vw, int vh) {
+        if (!canTouch() || vw <= 0 || vh <= 0) return;
+        int nx = Math.max(0, Math.min(65535, Math.round(x * 65535))), ny = Math.max(0, Math.min(65535, Math.round(y * 65535)));
+        byte[] d = {(byte) action, (byte) (nx >>> 8), (byte) nx, (byte) (ny >>> 8), (byte) ny,
+                    (byte) (vw >>> 8), (byte) vw, (byte) (vh >>> 8), (byte) vh};
+        Handler hh = ctlHandler();
+        if (hh == null) return;
+        if (action == Link.T_MOVE) {
+            boolean had;
+            synchronized (tlock) { had = pendingMove != null; pendingMove = d; }
+            if (!had) hh.post(sendMove);
+            return;
+        }
+        final byte[] msg = d;
+        hh.post(new Runnable() { public void run() {
+            sendMove.run();                       // el último movimiento sale antes que el «arriba»
+            send(Link.TOUCH, msg);
+        }});
+    }
+
+    /** Botón del sistema del celular (Link.K_BACK, K_HOME, K_RECENTS). */
+    void key(int k) {
+        if (!canTouch()) return;
+        final byte[] msg = {(byte) k};
+        Handler hh = ctlHandler();
+        if (hh != null) hh.post(new Runnable() { public void run() { send(Link.KEY, msg); } });
+    }
+
+    private final Runnable sendMove = new Runnable() { public void run() {
+        byte[] d;
+        synchronized (tlock) { d = pendingMove; pendingMove = null; }
+        if (d != null) send(Link.TOUCH, d);
+    }};
+
+    private void send(int type, byte[] d) {
+        OutputStream o = out;
+        if (o == null || state != CONNECTED) return;
+        try { Link.write(o, type, d); touchesSent++; } catch (Throwable ignored) { }
+    }
+
+    private Handler ctlHandler() {
+        synchronized (tlock) {
+            if (ctl == null && running) {
+                ctlThread = new HandlerThread("StradaLinkCtl", android.os.Process.THREAD_PRIORITY_DISPLAY);
+                ctlThread.start();
+                ctl = new Handler(ctlThread.getLooper());
+            }
+            return ctl;
+        }
+    }
 
     /** Demora del decodificador de la pantalla en ms (-1 = aún no se sabe), para el diagnóstico de StradaOS Prueba. */
     int decoderDelayMs() {

@@ -818,6 +818,17 @@ public class Main extends Activity {
                 else if (v.startsWith("celular-ampliar:")) { if (ppanel != null) ppanel.setExpanded(v.endsWith("1")); }
                 else if ("celular-ajustes".equals(v)) showSettings(C_CONN);
                 else if ("celular-lento".equals(v)) { LinkServer ls = LinkServer.get(); if (ls != null) ls.debugSlower(); }
+                // 2.45: control táctil: toque o arrastre sobre el video (fracciones 0-1) y botones Atrás/Inicio/Recientes (0-2)
+                else if (v.startsWith("celular-tocar:")) {
+                    String[] xy = v.substring(14).split(",");
+                    float x = Float.parseFloat(xy[0]), y = Float.parseFloat(xy[1]);
+                    if (ppanel != null) ppanel.debugTouch(x, y, x, y);
+                }
+                else if (v.startsWith("celular-arrastrar:")) {
+                    String[] q = v.substring(18).split(",");
+                    if (ppanel != null) ppanel.debugTouch(Float.parseFloat(q[0]), Float.parseFloat(q[1]), Float.parseFloat(q[2]), Float.parseFloat(q[3]));
+                }
+                else if (v.startsWith("celular-tecla:")) { if (ppanel != null) ppanel.debugNav(Integer.parseInt(v.substring(14))); }
                 else if (v.startsWith("fondo-raiz:")) {          // diagnóstico: quita/pone el fondo del tema premium
                     if (premBgHolder != null) {
                         if (v.endsWith("0")) premBgHolder.setBackgroundColor(BG);
