@@ -2076,3 +2076,9 @@ Con {} la ventana muestra el mapa o tu celular	В {} окно показывае
 Máx	Макс
 Mín	Мин
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Стеклянные карточки поверх выбранного фона (9 встроенных или ваше изображение). Окно телефона StradaOS Link сбоку, а без телефона в нём живая карта. Время, погода, спидометр в трёх стилях и плеер с обложкой за стеклом. Долго нажмите на свободное место фона, чтобы сменить его.
+Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de StradaOS siguen siendo gratis.	Aurora и Cobalto бесплатны. Остальные покупаются один раз в Google Play. Все функции StradaOS остаются бесплатными.
+Muy pronto podrás comprar este tema una sola vez con Google Play.	Скоро эту тему можно будет купить один раз через Google Play.
+StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	StradaOS бесплатен. Скачивайте его только из Google Play, GitHub или с нашего сайта
+Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	Единственные официальные источники StradaOS — Google Play, GitHub (github.com/lordnordic-debug/StradaOS) и наш сайт. Это StradaOS в Google Play:
+Si te gusta usar StradaOS, dale una estrella en GitHub.	Если вам нравится StradaOS, поставьте звезду на GitHub.
+Para instalarlo, abre «{}» con el administrador de archivos de la pantalla.	Чтобы установить, откройте «{}» в файловом менеджере экрана.

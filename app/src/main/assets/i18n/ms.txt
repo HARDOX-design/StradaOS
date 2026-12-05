@@ -2101,3 +2101,9 @@ Con {} la ventana muestra el mapa o tu celular	Dalam {} tetingkap menunjukkan pe
 Máx	Maks
 Mín	Min
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Kad kaca di atas kertas dinding pilihan anda (9 disertakan atau imej anda sendiri). Tetingkap telefon StradaOS Link berada di satu sisi dan, tanpa telefon, menunjukkan peta langsung. Masa, cuaca, meter kelajuan dalam tiga gaya dan pemain dengan kulit album di sebalik kaca. Tekan lama ruang kosong pada kertas dinding untuk menukarnya.
+Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de StradaOS siguen siendo gratis.	Aurora dan Cobalto percuma. Yang lain dibeli sekali sahaja di Google Play. Semua ciri StradaOS kekal percuma.
+Muy pronto podrás comprar este tema una sola vez con Google Play.	Tidak lama lagi anda boleh membeli tema ini sekali sahaja melalui Google Play.
+StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	StradaOS adalah percuma. Muat turun hanya dari Google Play, GitHub atau laman web kami
+Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	Sumber rasmi StradaOS hanyalah Google Play, GitHub (github.com/lordnordic-debug/StradaOS) dan laman web kami. Ini StradaOS di Google Play:
+Si te gusta usar StradaOS, dale una estrella en GitHub.	Jika anda suka StradaOS, beri bintang di GitHub.
+Para instalarlo, abre «{}» con el administrador de archivos de la pantalla.	Untuk memasangnya, buka «{}» dengan pengurus fail skrin.

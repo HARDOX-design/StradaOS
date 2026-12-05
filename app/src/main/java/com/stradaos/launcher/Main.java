@@ -233,6 +233,9 @@ public class Main extends Activity {
         };
         root.setBackgroundColor(BG);
         setContentView(root);
+        // Versión Play (targetSdk 36): desde Android 15 la ventana va siempre de borde a borde; el inicio no se mete
+        // debajo de la barra de navegación (si no se ocultó) ni del recorte de la cámara
+        if (Canal.PLAY && SDK >= 35) try { Bars.edgeToEdge(this); } catch (Throwable ignored) { }
         try {
             Location ll = lm.getLastKnownLocation(LocationManager.GPS_PROVIDER);
             if (!validLoc(ll)) ll = lm.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
@@ -9064,7 +9067,8 @@ public class Main extends Activity {
 
     /** Temas premium (2.42): en cuadrícula, 2 por fila (3 con la vista vertical, que es alta), una miniatura por tema. */
     private void premiumGallery(LinearLayout body, boolean portrait) {
-        TextView note = tv(Prem.bundle() ? "Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis."
+        TextView note = tv(Canal.PLAY ? "Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de StradaOS siguen siendo gratis."
+            : Prem.bundle() ? "Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis."
             : "Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.", 12, MUTED, false);
         multiLine(note);
         note.setPadding((int) (6 * s), 0, (int) (6 * s), (int) (10 * s));
@@ -9200,6 +9204,7 @@ public class Main extends Activity {
     // ── Desbloqueo con donación (Fase 3, 2.27): ID de la pantalla → donación en Ko-fi → código STRD-XXXX-XXXX ──
 
     private void unlockDialog(final String id) {
+        if (Canal.PLAY) { playUnlock(id); return; }
         String du = Updates.donateUrl(this);
         final String url = du.startsWith("https://ko-fi.com/") ? du : "https://ko-fi.com/stradaos";
         LinearLayout box = new LinearLayout(this);
@@ -9248,6 +9253,15 @@ public class Main extends Activity {
             .setNeutralButton("Archivo por USB", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) { importLicense(id); } })
             .setNegativeButton("Cerrar", null)
+            .show();
+    }
+
+    /** Versión de Google Play: el tema se compra con el cobro de Google (Play no deja ofrecer Ko-fi ni códigos). */
+    private void playUnlock(final String id) {
+        new TB(this, dlg())
+            .setTitle(I18n.t("Desbloquear {}").replace("{}", Prem.name(id)))
+            .setMessage("Muy pronto podrás comprar este tema una sola vez con Google Play.")
+            .setPositiveButton("OK", null)
             .show();
     }
 
@@ -13976,7 +13990,8 @@ public class Main extends Activity {
         row(ma, "App de música preferida", "Se abre al tocar el reproductor del inicio", autoLabel("music_app", MUSIC_PKGS, "Toca para elegir"),
             new Runnable() { public void run() { pickFor("music_app", "Música"); } });
         LinearLayout c = section(body, "Pista en reproducción");
-        row(c, "Carátula de Android Auto", "Lee la notificación de Open Headunit (accesibilidad)", NotifArt.running ? "Activada" : "Desactivada",
+        // Play pide que la accesibilidad sea solo para personas con discapacidad: en esa versión no va (manifiesto de Play)
+        if (!Canal.PLAY) row(c, "Carátula de Android Auto", "Lee la notificación de Open Headunit (accesibilidad)", NotifArt.running ? "Activada" : "Desactivada",
             new Runnable() { public void run() { openAccessibility(); } });
         if (SDK >= 18) row(c, "Música de cualquier app", "Spotify, YouTube Music y otras apps de la pantalla (acceso a notificaciones)",
             Modern.notificationAccess(this) ? "Activado" : "Desactivado",
@@ -14510,7 +14525,7 @@ public class Main extends Activity {
         compatLine(b, "Tema según las luces, batería y temperatura exterior", "Pantallas FYT (com.syu.ms)", fy,
             fy ? (Fyt.lights(this) >= 0 ? "luces detectadas" : "esta pantalla no informa las luces")
                : Fyt.detect(this) ? "pantalla FYT detectada: elígela en Tu vehículo → Equipo" : null);
-        compatLine(b, "Carátula de Android Auto (Open Headunit)", "Android 4.1+ · accesibilidad", true, NotifArt.running ? "activada" : "falta activar la accesibilidad");
+        if (!Canal.PLAY) compatLine(b, "Carátula de Android Auto (Open Headunit)", "Android 4.1+ · accesibilidad", true, NotifArt.running ? "activada" : "falta activar la accesibilidad");
         compatLine(b, "Música de cualquier app (Spotify, YouTube…)", "Android 5+", SDK >= 21, SDK >= 21 ? (MediaListener.connected ? "activada" : "falta dar acceso a notificaciones") : "no disponible en " + androidName(SDK));
         compatLine(b, "Android Auto con Open Headunit", "Android 4.1+ · cable USB", true, installed(PKG_HUR) ? "Open Headunit instalado" : "falta instalar Open Headunit");
         compatLine(b, "Android Auto / CarPlay de la pantalla", "Si la pantalla lo trae", nativeProjectionApp() != null, nativeProjectionApp() != null ? labelOf(nativeProjectionApp()) : "no detectado");
@@ -14576,7 +14591,9 @@ public class Main extends Activity {
         r.addView(logo, 0, new LinearLayout.LayoutParams((int) (56 * s), (int) (56 * s)));
         ((LinearLayout.LayoutParams) r.getChildAt(1).getLayoutParams()).leftMargin = (int) (14 * s);
         // 2.41: descarga oficial (por la página falsa stradaos.com)
-        row(c, "Descarga oficial", "StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página", null,
+        if (Canal.PLAY) row(c, "Descarga oficial", "StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página", null,
+            new Runnable() { public void run() { linkDialog("Descarga oficial", "Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:", Updates.PLAY_URL); } });
+        else row(c, "Descarga oficial", "StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página", null,
             new Runnable() { public void run() { linkDialog("Descarga oficial", "StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:", Updates.SITE_URL); } });
         row(c, "Versión", null, Updates.currentVersion(this), null);
         row(c, "Android de la pantalla", "Real: " + androidName(SDK) + " · ver qué funciona aquí", android.os.Build.VERSION.RELEASE + " (API " + SDK + ")", new Runnable() { public void run() { showCompat(); } });
@@ -14584,6 +14601,10 @@ public class Main extends Activity {
             new Runnable() { public void run() { showGuardLog(); } });
 
         LinearLayout u = section(body, "Actualizaciones");
+        if (Canal.PLAY) {   // las actualizaciones las entrega Google Play
+            row(u, "Instalado desde Google Play", "Las actualizaciones llegan por esa app", null, null);
+            row(u, "Canal de actualizaciones", null, "Google Play", null);
+        } else {
         final boolean fd = Updates.fromFdroid(this);
         if (fd) row(u, "Instalado desde " + Updates.storeName(this), "Las actualizaciones llegan por esa app", null, null);
         toggle(u, fd ? "Avisar también de versiones en GitHub" : "Comprobar actualizaciones automáticamente",
@@ -14605,11 +14626,12 @@ public class Main extends Activity {
         row(u, "Buscar actualizaciones", last == 0 ? "Aún no se ha comprobado"
                 : "Última comprobación: " + new SimpleDateFormat("yyyy-MM-dd HH:mm", ES).format(new Date(last)), null,
             new Runnable() { public void run() { checkUpdates(true); } });
+        }
 
         LinearLayout k = section(body, "Comunidad");
         row(k, "Dar una estrella en GitHub", "Ayuda a que más personas encuentren StradaOS", "★",
             new Runnable() { public void run() { linkDialog("Dar una estrella ⭐", "Abre el repositorio y toca «Star». ¡Gracias!", Updates.REPO_URL); } });
-        row(k, "Donar", "Si StradaOS revivió tu pantalla, invítame un café", "☕",
+        if (!Canal.PLAY) row(k, "Donar", "Si StradaOS revivió tu pantalla, invítame un café", "☕",
             new Runnable() { public void run() { linkDialog("Apoya el proyecto ☕", "StradaOS es gratis. Las donaciones ayudan a mantenerlo y a probarlo en más pantallas.", Updates.donateUrl(Main.this)); } });
         row(k, "Reportar un problema o sugerir algo", "Crea un «issue» en GitHub (adjunta el diagnóstico)", null,
             new Runnable() { public void run() { linkDialog("Reportar un problema", "Cuenta tu modelo de pantalla y su versión de Android. Puedes adjuntar la carpeta StradaDiag (Sistema → Exportar diagnóstico).", Updates.ISSUES_URL); } });
@@ -14640,6 +14662,7 @@ public class Main extends Activity {
         long now = System.currentTimeMillis();
         boolean auto = prefs.getBoolean("auto_update", !Updates.fromFdroid(this));
         if (getPackageName().endsWith(".debug")) auto = false;   // la versión de prueba no ofrece actualizar a la normal
+        if (Canal.PLAY) auto = false;                            // en Play actualiza la tienda
         if (auto && now - prefs.getLong("upd_last", 0) > 20L * 3600 * 1000) { checkUpdates(false); return; }
         // recuadro tipo SimpMusic: tras 5 días de uso y 15 aperturas, y luego cada 45 días si eligió «Más tarde»
         int opens = prefs.getInt("opens", 0) + 1;
@@ -14763,7 +14786,7 @@ public class Main extends Activity {
 
     /** Descarga el APK y abre el instalador; si esta pantalla no puede conectarse, muestra el código QR. */
     private void downloadUpdate(final Updates.Release r) {
-        if (!unknownSourcesOk()) return;
+        if (Canal.PLAY || !unknownSourcesOk()) return;   // en Play actualiza la tienda
         final ProgressDialogLite pd = new ProgressDialogLite("Descargando StradaOS " + r.version + "…");
         new Thread(new Runnable() { public void run() {
             File out = null;
@@ -14806,25 +14829,26 @@ public class Main extends Activity {
         t.setGravity(Gravity.CENTER);
         t.setPadding(0, (int) (14 * s), 0, (int) (8 * s));
         box.addView(t);
-        TextView m = tv("Si te gusta usar StradaOS, dale una estrella en GitHub. Y si revivió tu pantalla, considera invitarme un café ☕", 14, SOFT, false);
+        TextView m = tv(Canal.PLAY ? "Si te gusta usar StradaOS, dale una estrella en GitHub."
+            : "Si te gusta usar StradaOS, dale una estrella en GitHub. Y si revivió tu pantalla, considera invitarme un café ☕", 14, SOFT, false);
         m.setSingleLine(false);
         m.setGravity(Gravity.CENTER);
         box.addView(m);
-        new TB(this, dlg())
+        TB enjoy = new TB(this, dlg())
             .setView(box)
             .setPositiveButton("Dar una estrella", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
                     prefs.edit().putBoolean("enjoy_done", true).apply();
                     linkDialog("Dar una estrella ⭐", "Abre el repositorio y toca «Star». ¡Gracias!", Updates.REPO_URL);
                 }
-            })
-            .setNeutralButton("Donar", new DialogInterface.OnClickListener() {
+            });
+        if (!Canal.PLAY) enjoy.setNeutralButton("Donar", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
                     prefs.edit().putBoolean("enjoy_done", true).apply();
                     linkDialog("Apoya el proyecto ☕", "StradaOS es gratis. Las donaciones ayudan a mantenerlo.", Updates.donateUrl(Main.this));
                 }
-            })
-            .setNegativeButton("Más tarde", new DialogInterface.OnClickListener() {
+            });
+        enjoy.setNegativeButton("Más tarde", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
                     prefs.edit().putLong("enjoy_next", System.currentTimeMillis() + 45L * 24 * 3600 * 1000).apply();
                 }
@@ -15478,6 +15502,11 @@ public class Main extends Activity {
     }
 
     private void installFile(File f, String name) {
+        if (Canal.PLAY) {   // Play no deja que la app instale otras apps: se instala con el administrador de archivos
+            new TB(this, dlg()).setTitle(name)
+                .setMessage(I18n.t("Para instalarlo, abre «{}» con el administrador de archivos de la pantalla.").replace("{}", f.getAbsolutePath()))
+                .setPositiveButton("OK", null).show();
+        } else {
         if (!unknownSourcesOk()) return;
         try {
             Intent i = new Intent(Intent.ACTION_VIEW);
@@ -15491,6 +15520,7 @@ public class Main extends Activity {
             startActivity(i);
         } catch (Exception e) {
             toast("No se pudo abrir el instalador para " + name);
+        }
         }
     }
 

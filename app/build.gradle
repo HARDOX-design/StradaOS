@@ -6,16 +6,21 @@ plugins {
 // queda sin firmar (así lo necesita F-Droid, que firma con su propia clave).
 def ksPath = System.getenv('STRADAOS_KEYSTORE')
 
+// Versión de Google Play: se compila SOLO con -Pplay (play.yml: bundleRelease -Pplay para Play, assembleDebug -Pplay para la
+// «StradaOS Play Prueba»). Sin -Pplay todo queda exactamente como antes: GitHub, F-Droid y todos los workflows no cambian.
+// Play pide targetSdk 36 y la librería de cobro de Google (minSdk 23); las pantallas Android 4.x siguen con la versión de GitHub.
+def play = project.hasProperty('play')
+
 android {
     namespace 'com.stradaos.launcher'
-    compileSdk 35
+    compileSdk play ? 36 : 35
 
     defaultConfig {
         applicationId 'com.stradaos.launcher'
         // Android 4.1+: el objetivo del proyecto es revivir pantallas de carro antiguas.
-        minSdk 16
-        // 28 a propósito: mantiene el comportamiento probado en pantallas viejas y nuevas.
-        targetSdk 28
+        minSdk play ? 23 : 16
+        // 28 a propósito: mantiene el comportamiento probado en pantallas viejas y nuevas (Play exige 36).
+        targetSdk play ? 36 : 28
         versionCode 83
         versionName '2.46.0'
         manifestPlaceholders = [appLabel: 'StradaOS']
@@ -44,8 +49,18 @@ android {
         debug {
             applicationIdSuffix '.debug'
             versionNameSuffix '-prueba'
-            manifestPlaceholders = [appLabel: 'StradaOS Prueba']
+            manifestPlaceholders = [appLabel: play ? 'StradaOS Play Prueba' : 'StradaOS Prueba']
             if (ksPath) signingConfig signingConfigs.release
+        }
+    }
+
+    // Canal.java dice en qué versión se está (GitHub o Play); el manifiesto de Play se mezcla encima del principal
+    // (quita lo que Play no permite y agrega lo que pide targetSdk 36).
+    sourceSets {
+        main.java.srcDirs += play ? 'src/play/java' : 'src/github/java'
+        if (play) {
+            release.manifest.srcFile 'src/play/AndroidManifest.xml'
+            debug.manifest.srcFile 'src/play/AndroidManifest.xml'
         }
     }
 
@@ -67,7 +82,7 @@ android {
 
     applicationVariants.configureEach { variant ->
         variant.outputs.configureEach {
-            outputFileName = "StradaOS-${variant.versionName}.apk"
+            outputFileName = play ? "StradaOS-Play-${variant.versionName}.apk" : "StradaOS-${variant.versionName}.apk"
         }
     }
 }

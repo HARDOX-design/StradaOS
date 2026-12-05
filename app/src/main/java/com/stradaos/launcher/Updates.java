@@ -21,6 +21,8 @@ public class Updates {
     public static final String RELEASES_URL = REPO_URL + "/releases/latest";
     /** Página oficial (GitHub Pages). Con el repositorio, las únicas fuentes oficiales de StradaOS. */
     public static final String SITE_URL = "https://" + OWNER + ".github.io/" + REPO + "/";
+    /** Ficha de StradaOS en Google Play (mismo paquete que la de GitHub). */
+    public static final String PLAY_URL = "https://play.google.com/store/apps/details?id=com.stradaos.launcher";
 
     /**
      * 2.41: aviso contra estafas en la ventana de «Nueva versión» (stradaos.com se hizo pasar por el sitio oficial y

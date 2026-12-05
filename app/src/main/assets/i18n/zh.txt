@@ -2101,3 +2101,9 @@ Con {} la ventana muestra el mapa o tu celular	在 {} 中，窗口显示地图�
 Máx	最高
 Mín	最低
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	玻璃卡片悬浮在你选择的壁纸上（9 张内置或你自己的图片）。StradaOS Link 的手机窗口在一侧，未连接手机时显示实时地图。时间、天气、三种样式的速度表，以及玻璃后面带专辑封面的播放器。长按壁纸的空白处即可更换。
+Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de StradaOS siguen siendo gratis.	Aurora 和 Cobalto 免费。其他主题在 Google Play 一次性购买。StradaOS 的所有功能仍然免费。
+Muy pronto podrás comprar este tema una sola vez con Google Play.	很快你就可以通过 Google Play 一次性购买这个主题。
+StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	StradaOS 是免费的。请只从 Google Play、GitHub 或我们的网站下载
+Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	StradaOS 的官方来源只有 Google Play、GitHub（github.com/lordnordic-debug/StradaOS）和我们的网站。这是 Google Play 上的 StradaOS：
+Si te gusta usar StradaOS, dale una estrella en GitHub.	如果你喜欢 StradaOS，请在 GitHub 上给它一颗星。
+Para instalarlo, abre «{}» con el administrador de archivos de la pantalla.	要安装，请用屏幕的文件管理器打开“{}”。
