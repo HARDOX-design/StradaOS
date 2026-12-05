@@ -41,8 +41,13 @@ LF=$!
 sleep 12
 go celular-panel 4; adb shell input keyevent 4; sleep 2      # el aviso de manejo
 go celular-panel 6;  taps a-clasico-panel 130 300
+# r3: toque con temblor del dedo (se mueve 3 px en 120 ms, como una pantalla táctil fina): debe llegar solo abajo+arriba
+mark t-temblor-panel; for k in 1 2 3 4; do adb shell input swipe 130 300 133 302 120; sleep 2; done; mark t-temblor-panel-fin
+# y un deslizar de verdad (200 px): deben llegar los movimientos
+mark t-deslizar-panel; adb shell input swipe 130 420 130 200 300; sleep 3; mark t-deslizar-panel-fin
 go celular-cerrar 3; go tema-premium:cards 8; go celular-panel 6; taps b-cards-panel 130 300
 go celular-cerrar 3; go tema-premium:mirage 9; go celular-cerrar 4; taps c-mirage-ventana 150 300
+mark t-temblor-ventana; for k in 1 2 3 4; do adb shell input swipe 150 300 153 302 120; sleep 2; done; mark t-temblor-ventana-fin
 go celular-panel 6;  taps d-mirage-panel 130 300
 go celular-cerrar 3; go mirage-ampliar 6; taps e-mirage-ampliado 512 300
 go celular-cerrar 4; go tema-premium:faro 8; go celular-panel 6; taps f-faro-panel 130 300

@@ -93,6 +93,14 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
     private int touchId = -1;
     private float lastX, lastY;
     private boolean touchSent;
+    /**
+     * 2.46: un toque no manda movimientos hasta que el dedo se aleja más que el margen de Android (touch slop) del
+     * punto donde bajó. Las pantallas táctiles finas (la tablet Huawei: ~24 mensajes por toque) reportan temblores
+     * del dedo; cada tanda de movimientos es un tramo más del gesto en el celular y el «arriba» llegaba tarde: Android
+     * lo tomaba como pulsación larga. Así un toque llega como «abajo» + «arriba» en el mismo punto, como en el Picanto.
+     */
+    private float downX, downY;
+    private boolean dragging;
     private static final float NAV_H = 34, NAV_GAP = 8;
 
     PhonePanel(Context c, float scale, float boardW, float boardH, boolean left, Host host) {
@@ -489,7 +497,10 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
             // girando el celular: el video viejo y el recuadro nuevo no coinciden todavía
             if (!srv.hasPicture() || fixedW != srv.videoW || fixedH != srv.videoH || v.getWidth() <= 0) return true;
             touchId = e.getPointerId(0);
-            send(srv, v, Link.T_DOWN, e.getX(0), e.getY(0));
+            downX = e.getX(0);
+            downY = e.getY(0);
+            dragging = false;
+            send(srv, v, Link.T_DOWN, downX, downY);
             touchSent = true;
             removeCallbacks(hold);
             postDelayed(hold, 150);
@@ -499,13 +510,20 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
         int i = e.findPointerIndex(touchId);
         switch (act) {
             case MotionEvent.ACTION_MOVE:
-                if (i >= 0) send(srv, v, Link.T_MOVE, e.getX(i), e.getY(i));
+                if (i < 0) break;
+                if (!dragging) {
+                    float dx = e.getX(i) - downX, dy = e.getY(i) - downY;
+                    if (dx * dx + dy * dy < slop() * slop()) break;   // temblor del dedo: sigue siendo un toque
+                    dragging = true;
+                }
+                send(srv, v, Link.T_MOVE, e.getX(i), e.getY(i));
                 break;
             case MotionEvent.ACTION_POINTER_UP:
                 if (e.getPointerId(e.getActionIndex()) != touchId) break;
                 // fall through: se levantó el dedo que se seguía
             case MotionEvent.ACTION_UP:
-                send(srv, v, Link.T_UP, i >= 0 ? e.getX(i) : lastX * v.getWidth(), i >= 0 ? e.getY(i) : lastY * v.getHeight());
+                if (!dragging) send(srv, v, Link.T_UP, downX, downY);   // un toque: se suelta donde bajó
+                else send(srv, v, Link.T_UP, i >= 0 ? e.getX(i) : lastX * v.getWidth(), i >= 0 ? e.getY(i) : lastY * v.getHeight());
                 endTouch();
                 break;
             case MotionEvent.ACTION_CANCEL:
@@ -514,6 +532,12 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
             default: break;
         }
         return true;
+    }
+
+    private float slopPx = -1;
+    private float slop() {
+        if (slopPx < 0) slopPx = android.view.ViewConfiguration.get(getContext()).getScaledTouchSlop();
+        return slopPx;
     }
 
     private void send(LinkServer srv, View v, int action, float x, float y) {
