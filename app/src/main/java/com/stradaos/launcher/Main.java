@@ -7253,7 +7253,8 @@ public class Main extends Activity {
             final int k = i;
             final TextView b = tv(opts[i], 14, Mirage.text(LIGHT), true);
             b.setGravity(Gravity.CENTER);
-            b.setPadding((int) (16 * s), 0, (int) (16 * s), 0);
+            b.setEllipsize(null);
+            b.setPadding(0, 0, 0, 0);
             bs.add(b);
             bgs.add(new GradientDrawable[]{round(LIGHT ? 0x1F000000 : 0x29FFFFFF, 18), round(RED, 18)});
             b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
@@ -7261,7 +7262,9 @@ public class Main extends Activity {
                 for (int j = 0; j < bs.size(); j++) mgSegStyle(bs.get(j), bgs.get(j), j == k);
             }});
             mgSegStyle(b, bgs.get(i), i == val[0]);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, (int) (36 * s));
+            // ancho medido a mano: con el alto fijo y la letra media, Android 14 recortaba la última letra («Suav»)
+            int bw = (int) Math.ceil(b.getPaint().measureText(b.getText().toString()) + 34 * s);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(bw, (int) (36 * s));
             if (i > 0) lp.leftMargin = (int) (8 * s);
             r.addView(b, lp);
         }
