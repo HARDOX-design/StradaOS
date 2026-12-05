@@ -2076,3 +2076,28 @@ Girar el celular	Putar telefon
 Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en StradaOS Link	Untuk memutar telefon dari sini, benarkan «Papar di atas apl lain» dalam StradaOS Link
 Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Telefon dalam landskap: apl yang hanya berfungsi dalam potret mungkin kelihatan pelik
 Celular como estaba	Telefon seperti tadi
+Sin celular	Tiada telefon
+Fondo de Mirage Glass	Kertas dinding Mirage Glass
+Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	Ia kelihatan di sebalik kaca. Pilih yang disertakan atau imej anda sendiri.
+Líquido	Cecair
+Boreal	Boreal
+Océano	Lautan
+Dunas	Bukit pasir
+Neón	Neon
+Bosque	Hutan
+Tu imagen	Imej anda
+Memoria o USB	Memori atau USB
+Elegir imagen…	Pilih imej…
+Vidrio	Kaca
+Suave	Lembut
+Fuerte	Kuat
+Oscurecer el fondo	Gelapkan latar
+Un poco	Sedikit
+Fondo	Kertas dinding
+Detrás del vidrio. También tocando sostenido un espacio libre del inicio	Di sebalik kaca. Juga dengan menekan lama ruang kosong di skrin utama
+Ventana del celular	Tetingkap telefon
+Sin celular conectado muestra el mapa en vivo	Tanpa telefon disambung ia menunjukkan peta langsung
+Con {} la ventana muestra el mapa o tu celular	Dalam {} tetingkap menunjukkan peta atau telefon anda
+Máx	Maks
+Mín	Min
+Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Kad kaca di atas kertas dinding pilihan anda (9 disertakan atau imej anda sendiri). Tetingkap telefon StradaOS Link berada di satu sisi dan, tanpa telefon, menunjukkan peta langsung. Masa, cuaca, meter kelajuan dalam tiga gaya dan pemain dengan kulit album di sebalik kaca. Tekan lama ruang kosong pada kertas dinding untuk menukarnya.

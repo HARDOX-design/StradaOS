@@ -2061,3 +2061,28 @@ Girar el celular	Telefon elforgatása
 Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en StradaOS Link	Ha innen szeretnéd elforgatni a telefont, engedélyezd a StradaOS Linkben a „Megjelenítés más alkalmazások felett” lehetőséget
 Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Fekvő telefon: a csak álló módban működő appok furcsán nézhetnek ki
 Celular como estaba	Telefon az eredeti állásban
+Sin celular	Nincs telefon
+Fondo de Mirage Glass	Mirage Glass háttérkép
+Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	Az üveg mögött látszik. Válassz egy beépítettet vagy saját képet.
+Líquido	Folyékony
+Boreal	Sarki fény
+Océano	Óceán
+Dunas	Dűnék
+Neón	Neon
+Bosque	Erdő
+Tu imagen	Saját kép
+Memoria o USB	Tárhely vagy USB
+Elegir imagen…	Kép választása…
+Vidrio	Üveg
+Suave	Enyhe
+Fuerte	Erős
+Oscurecer el fondo	Háttér sötétítése
+Un poco	Kicsit
+Fondo	Háttérkép
+Detrás del vidrio. También tocando sostenido un espacio libre del inicio	Az üveg mögött. Hosszan nyomva a kezdőképernyő egy üres részét is
+Ventana del celular	Telefon ablaka
+Sin celular conectado muestra el mapa en vivo	Csatlakoztatott telefon nélkül az élő térképet mutatja
+Con {} la ventana muestra el mapa o tu celular	A(z) {} ablaka a térképet vagy a telefonodat mutatja
+Máx	Max
+Mín	Min
+Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Üvegkártyák a választott háttérképen (9 beépített vagy saját kép). A StradaOS Link telefonablaka oldalt van, telefon nélkül az élő térképet mutatja. Az idő, az időjárás, a sebességmérő három stílusban és a lejátszó a borítóval az üveg mögött. Hosszan nyomd meg a háttér egy üres részét a cseréjéhez.

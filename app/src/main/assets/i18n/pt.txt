@@ -2079,3 +2079,28 @@ Girar el celular	Girar o celular
 Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en StradaOS Link	Para girar o celular por aqui, permita «Sobrepor a outros apps» no StradaOS Link
 Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Celular na horizontal: apps que só funcionam na vertical podem ficar estranhos
 Celular como estaba	Celular como estava
+Sin celular	Sem celular
+Fondo de Mirage Glass	Fundo do Mirage Glass
+Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	Aparece atrás do vidro. Escolha um incluído ou uma imagem sua.
+Líquido	Líquido
+Boreal	Boreal
+Océano	Oceano
+Dunas	Dunas
+Neón	Néon
+Bosque	Floresta
+Tu imagen	Sua imagem
+Memoria o USB	Memória ou USB
+Elegir imagen…	Escolher imagem…
+Vidrio	Vidro
+Suave	Suave
+Fuerte	Forte
+Oscurecer el fondo	Escurecer o fundo
+Un poco	Um pouco
+Fondo	Fundo
+Detrás del vidrio. También tocando sostenido un espacio libre del inicio	Atrás do vidro. Também tocando e segurando um espaço livre do início
+Ventana del celular	Janela do celular
+Sin celular conectado muestra el mapa en vivo	Sem celular conectado mostra o mapa ao vivo
+Con {} la ventana muestra el mapa o tu celular	Com {} a janela mostra o mapa ou seu celular
+Máx	Máx
+Mín	Mín
+Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Cartões de vidro sobre o fundo que você escolher (9 incluídos ou uma imagem sua). A janela do celular do StradaOS Link fica de um lado e, sem celular, mostra o mapa ao vivo. A hora, o clima, o velocímetro nos três estilos e o player com a capa atrás do vidro. Toque e segure um espaço livre do fundo para trocá-lo.

@@ -2076,3 +2076,28 @@ Girar el celular	Handy drehen
 Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en StradaOS Link	Um das Handy von hier aus zu drehen, erlaube in StradaOS Link „Über anderen Apps einblenden“
 Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Handy im Querformat: Apps, die nur im Hochformat funktionieren, können seltsam aussehen
 Celular como estaba	Handy wie vorher
+Sin celular	Kein Handy
+Fondo de Mirage Glass	Hintergrund von Mirage Glass
+Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	Er erscheint hinter dem Glas. Wähle einen mitgelieferten oder ein eigenes Bild.
+Líquido	Flüssig
+Boreal	Nordlicht
+Océano	Ozean
+Dunas	Dünen
+Neón	Neon
+Bosque	Wald
+Tu imagen	Dein Bild
+Memoria o USB	Speicher oder USB
+Elegir imagen…	Bild wählen…
+Vidrio	Glas
+Suave	Leicht
+Fuerte	Stark
+Oscurecer el fondo	Hintergrund abdunkeln
+Un poco	Etwas
+Fondo	Hintergrund
+Detrás del vidrio. También tocando sostenido un espacio libre del inicio	Hinter dem Glas. Auch durch langes Drücken auf eine freie Stelle des Startbildschirms
+Ventana del celular	Handy-Fenster
+Sin celular conectado muestra el mapa en vivo	Ohne verbundenes Handy zeigt es die Live-Karte
+Con {} la ventana muestra el mapa o tu celular	Bei {} zeigt das Fenster die Karte oder dein Handy
+Máx	Max
+Mín	Min
+Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Glaskarten über dem Hintergrund deiner Wahl (9 mitgeliefert oder ein eigenes Bild). Das Handy-Fenster von StradaOS Link sitzt an einer Seite und zeigt ohne Handy die Live-Karte. Uhrzeit, Wetter, der Tacho in seinen drei Stilen und der Player mit dem Cover hinter dem Glas. Lange auf eine freie Stelle des Hintergrunds drücken, um ihn zu ändern.

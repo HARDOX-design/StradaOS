@@ -2076,3 +2076,28 @@ Girar el celular	旋转手机
 Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en StradaOS Link	要在这里旋转手机，请在 StradaOS Link 中允许“显示在其他应用上层”
 Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	手机已横屏：只支持竖屏的应用可能显示异常
 Celular como estaba	手机已恢复原样
+Sin celular	未连接手机
+Fondo de Mirage Glass	Mirage Glass 壁纸
+Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	显示在玻璃后面。可选择内置壁纸或你自己的图片。
+Líquido	流体
+Boreal	极光
+Océano	海洋
+Dunas	沙丘
+Neón	霓虹
+Bosque	森林
+Tu imagen	你的图片
+Memoria o USB	存储或 USB
+Elegir imagen…	选择图片…
+Vidrio	玻璃
+Suave	轻
+Fuerte	强
+Oscurecer el fondo	调暗壁纸
+Un poco	一点
+Fondo	壁纸
+Detrás del vidrio. También tocando sostenido un espacio libre del inicio	在玻璃后面。也可以长按主屏幕的空白处
+Ventana del celular	手机窗口
+Sin celular conectado muestra el mapa en vivo	未连接手机时显示实时地图
+Con {} la ventana muestra el mapa o tu celular	在 {} 中，窗口显示地图或你的手机
+Máx	最高
+Mín	最低
+Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	玻璃卡片悬浮在你选择的壁纸上（9 张内置或你自己的图片）。StradaOS Link 的手机窗口在一侧，未连接手机时显示实时地图。时间、天气、三种样式的速度表，以及玻璃后面带专辑封面的播放器。长按壁纸的空白处即可更换。

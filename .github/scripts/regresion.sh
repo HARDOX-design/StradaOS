@@ -92,6 +92,36 @@ if part 1; then
   step premium-cockpit-rep-izq pref:ck_player= 4
   step premium-cockpit-oscuro tema:oscuro 5
   step premium-cockpit-vuelve-cabina cabina:0 3
+  # ── 2.46: Mirage Glass (fondos, vidrio, los 3 velocímetros, ventana a la derecha, claro, sin barra ni reproductor,
+  # pantalla vertical y la ventana del fondo) ──
+  step premium-mirage tema-premium:mirage 7
+  step premium-mirage-pista pista-demo:Night_Drive 3
+  step premium-mirage-fondo mirage-fondo 4 1
+  step premium-mirage-neon pref:mg_wall=neon 6
+  step premium-mirage-analogico pref:speedo=1 5
+  step premium-mirage-digital pref:speedo=0 5
+  step premium-mirage-derecha pref:mg_win=right 5
+  step premium-mirage-fuerte pref:mg_glass=2 5
+  step premium-mirage-mas-oscuro pref:mg_dim=2 5
+  step premium-mirage-bosque pref:mg_wall=bosque 6
+  step premium-mirage-claro tema:claro 6
+  step premium-mirage-fondo-claro mirage-fondo 4 1
+  step premium-mirage-oscuro tema:oscuro 6
+  step premium-mirage-sin-barra pref:dock_mode=s:none 5
+  step premium-mirage-con-barra pref:dock_mode= 5
+  step premium-mirage-sin-rep pref:show_player=false 5
+  step premium-mirage-con-rep pref:show_player=true 5
+  step premium-mirage-sin-clima pref:weather_on=false 5
+  step premium-mirage-con-clima pref:weather_on=true 5
+  step premium-mirage-vertical sim:6 7
+  step premium-mirage-vertical-izq pref:mg_win= 6
+  step premium-mirage-horizontal sim:0 7
+  step premium-mirage-mixto pref:speedo= 5
+  step premium-mirage-suave pref:mg_glass=0 5
+  for w in atardecer liquido ciudad boreal oceano dunas grafito; do step "premium-mirage-$w" "pref:mg_wall=$w" 5; done
+  step premium-mirage-normal pref:mg_glass= 4
+  step premium-mirage-dim-normal pref:mg_dim= 4
+  step premium-mirage-wall-normal pref:mg_wall= 5
   for i in 0 1 2 3 4 5; do step "gratis-$i" "tema-gratis:$i" 5; done
   step gratis-1 tema-gratis:1 5
   # ── 2.41 (#86): modo del mapa aparte (interfaz oscura + mapa claro y al revés), en el clásico, Faro, Cockpit y Cards ──
@@ -140,13 +170,14 @@ if part 1; then
   step premium-cards-rep-barra-abajo pref:cards_dock= 4
   step premium-cards-rep-izquierda pref:cards_player= 4
   # ── 2.42: Ajustes según el tema (opciones atenuadas) y Personalización con pestañas ──
-  for t in aurora cobalto faro carbono cards cockpit; do
+  for t in aurora cobalto faro carbono cards cockpit mirage; do
     step "tema-$t" "tema-premium:$t" 6
     step "ajustes-inicio-$t" ajustes:3 4
     scroll; scroll; shot "$(printf %03d $N)-ajustes-inicio-$t-medio"
     step "ajustes-barra-$t" ajustes:4 4
     step "ajustes-mapa-$t" ajustes:7 4
   done
+  step ajustes-propios-mirage ajustes:11 4
   step personalizacion-premium pestana-temas:1 4
   scroll; scroll; shot "$(printf %03d $N)-personalizacion-premium-medio"
   step personalizacion-otro-modo pestana-temas:1:faro 4
@@ -217,7 +248,7 @@ if part 1; then
   step mapa-3d-abajo carro:abajo 4
   step mapa-3d-nav-salir nav-salir 3
   step mapa-3d-centro carro:centro 2
-  for t in faro carbono cards cockpit aurora cobalto; do step "mapa-3d-$t" "tema-premium:$t" 6; done
+  for t in faro carbono cards cockpit mirage aurora cobalto; do step "mapa-3d-$t" "tema-premium:$t" 6; done
   step mapa-3d-cockpit-mapa cabina:1 4
   step mapa-3d-cockpit-cabina cabina:0 3
   step mapa-3d-claro tema:claro 5
@@ -269,7 +300,7 @@ if part 1; then
   adb shell input swipe 330 200 700 200 250; sleep 3
   shot "$(printf %03d $N)-deslizar-mapa"
   # el carrusel en cada tema (página del video y del mapa)
-  for t in tema-premium:aurora tema-premium:cobalto tema-premium:faro tema-premium:carbono tema-premium:cards tema-premium:cockpit tema-premium: ; do
+  for t in tema-premium:aurora tema-premium:cobalto tema-premium:faro tema-premium:carbono tema-premium:cards tema-premium:cockpit tema-premium:mirage tema-premium: ; do
     n=${t#tema-premium:}; [ -z "$n" ] && n=clasico
     step "centro-$n" "$t" 6
     step "centro-$n-video" centro:video 6
@@ -456,6 +487,23 @@ if part 3; then
   step celular-cards-panel celular-panel 8
   step celular-cards-inicio celular-cerrar 3
   step celular-cards-panel-inicio celular-panel 8
+  # 2.46: Mirage Glass con el celular en su ventana (vertical, un toque, ampliado y de vuelta, horizontal, pantalla vertical)
+  step celular-mirage-cerrar celular-cerrar 3
+  step celular-mirage tema-premium:mirage 9
+  step celular-mirage-tocar mirage-tocar:0.5,0.5 3
+  step celular-mirage-ampliar mirage-ampliar 6
+  step celular-mirage-vuelve celular-cerrar 5
+  step celular-mirage-derecha pref:mg_win=right 8
+  echo h > /tmp/link-ctl; sleep 6
+  step celular-mirage-horizontal celular-cerrar 6
+  step celular-mirage-horizontal-izq pref:mg_win= 8
+  step celular-mirage-pantalla-vertical sim:6 8
+  step celular-mirage-pantalla-horizontal sim:0 8
+  echo v > /tmp/link-ctl; sleep 6
+  step celular-mirage-vertical-otra-vez celular-cerrar 6
+  step celular-mirage-claro tema:claro 7
+  step celular-mirage-oscuro tema:oscuro 6
+  step celular-cards-otra-vez tema-premium:cards 7
   step celular-pantalla-vertical sim:6 7
   step celular-pantalla-vertical-panel celular-panel 6
   step celular-pantalla-horizontal sim:0 7
@@ -469,8 +517,8 @@ if part 3; then
   TA=$(grep -c "toque abajo" $OUT/link-falso.txt); TU=$(grep -c "toque arriba" $OUT/link-falso.txt); TK=$(grep -c "tecla" $OUT/link-falso.txt)
   TH=$(grep -c "girar horizontal" $OUT/link-falso.txt); TN=$(grep -c "girar normal" $OUT/link-falso.txt)
   echo "control táctil: $TA abajo, $TU arriba, $TK teclas, giro $TH horizontal / $TN normal" | tee $OUT/toques.txt
-  if [ "$TA" -ne 4 ] || [ "$TU" -ne 4 ] || [ "$TK" -ne 3 ] || [ "$TH" -ne 1 ] || [ "$TN" -ne 1 ]; then
-    echo "FALLO control táctil: se esperaban 4 toques abajo, 4 arriba, 3 teclas y 1 giro de ida y vuelta (ver link-falso.txt)" | tee -a $OUT/CIERRES.txt
+  if [ "$TA" -ne 5 ] || [ "$TU" -ne 5 ] || [ "$TK" -ne 3 ] || [ "$TH" -ne 1 ] || [ "$TN" -ne 1 ]; then
+    echo "FALLO control táctil: se esperaban 5 toques abajo, 5 arriba, 3 teclas y 1 giro de ida y vuelta (ver link-falso.txt)" | tee -a $OUT/CIERRES.txt
   fi
   # ── temas de pago: desbloqueo, código y paquete ──
   step lic-prueba lic-prueba:1 3

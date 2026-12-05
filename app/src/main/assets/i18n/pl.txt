@@ -2055,3 +2055,28 @@ Girar el celular	Obróć telefon
 Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en StradaOS Link	Aby obracać telefon stąd, zezwól w StradaOS Link na „Wyświetlanie nad innymi aplikacjami”
 Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Telefon poziomo: aplikacje działające tylko w pionie mogą wyglądać dziwnie
 Celular como estaba	Telefon jak wcześniej
+Sin celular	Brak telefonu
+Fondo de Mirage Glass	Tapeta Mirage Glass
+Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	Widać ją za szkłem. Wybierz jedną z dołączonych lub własny obraz.
+Líquido	Płynny
+Boreal	Zorza
+Océano	Ocean
+Dunas	Wydmy
+Neón	Neon
+Bosque	Las
+Tu imagen	Twój obraz
+Memoria o USB	Pamięć lub USB
+Elegir imagen…	Wybierz obraz…
+Vidrio	Szkło
+Suave	Delikatne
+Fuerte	Mocne
+Oscurecer el fondo	Przyciemnij tło
+Un poco	Trochę
+Fondo	Tapeta
+Detrás del vidrio. También tocando sostenido un espacio libre del inicio	Za szkłem. Także przez dłuższe przytrzymanie wolnego miejsca na ekranie głównym
+Ventana del celular	Okno telefonu
+Sin celular conectado muestra el mapa en vivo	Bez podłączonego telefonu pokazuje mapę na żywo
+Con {} la ventana muestra el mapa o tu celular	W {} okno pokazuje mapę lub twój telefon
+Máx	Maks
+Mín	Min
+Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Szklane karty na wybranej tapecie (9 dołączonych lub własny obraz). Okno telefonu StradaOS Link jest z boku, a bez telefonu pokazuje mapę na żywo. Godzina, pogoda, prędkościomierz w trzech stylach i odtwarzacz z okładką za szkłem. Przytrzymaj wolne miejsce tapety, aby ją zmienić.

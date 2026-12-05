@@ -2080,3 +2080,28 @@ Girar el celular	Rotate phone
 Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en StradaOS Link	To rotate your phone from here, allow “Display over other apps” in StradaOS Link
 Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Phone in landscape: apps that only work in portrait may look odd
 Celular como estaba	Phone back to normal
+Sin celular	No phone
+Fondo de Mirage Glass	Mirage Glass wallpaper
+Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	It shows behind the glass. Pick one of ours or your own image.
+Líquido	Liquid
+Boreal	Boreal
+Océano	Ocean
+Dunas	Dunes
+Neón	Neon
+Bosque	Forest
+Tu imagen	Your image
+Memoria o USB	Storage or USB
+Elegir imagen…	Choose image…
+Vidrio	Glass
+Suave	Soft
+Fuerte	Strong
+Oscurecer el fondo	Darken the wallpaper
+Un poco	A little
+Fondo	Wallpaper
+Detrás del vidrio. También tocando sostenido un espacio libre del inicio	Behind the glass. Also by long-pressing an empty spot on the home screen
+Ventana del celular	Phone window
+Sin celular conectado muestra el mapa en vivo	With no phone connected it shows the live map
+Con {} la ventana muestra el mapa o tu celular	In {} the window shows the map or your phone
+Máx	High
+Mín	Low
+Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Glass cards over the wallpaper you choose (9 included or your own image). The StradaOS Link phone window sits on one side and, with no phone, shows the live map. The time, the weather, the speedometer in its three styles and the player with the album art behind the glass. Long-press an empty spot of the wallpaper to change it.

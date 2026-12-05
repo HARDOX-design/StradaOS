@@ -2078,3 +2078,28 @@ Girar el celular	Telefonu döndür
 Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en StradaOS Link	Telefonu buradan döndürmek için StradaOS Link'te «Diğer uygulamaların üzerinde göster» iznini verin
 Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Telefon yatay: yalnızca dikey çalışan uygulamalar tuhaf görünebilir
 Celular como estaba	Telefon eski hâlinde
+Sin celular	Telefon yok
+Fondo de Mirage Glass	Mirage Glass duvar kâğıdı
+Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	Camın arkasında görünür. Hazır olanlardan birini ya da kendi resmini seç.
+Líquido	Sıvı
+Boreal	Kutup ışığı
+Océano	Okyanus
+Dunas	Kumullar
+Neón	Neon
+Bosque	Orman
+Tu imagen	Senin resmin
+Memoria o USB	Bellek veya USB
+Elegir imagen…	Resim seç…
+Vidrio	Cam
+Suave	Hafif
+Fuerte	Güçlü
+Oscurecer el fondo	Arka planı karart
+Un poco	Biraz
+Fondo	Duvar kâğıdı
+Detrás del vidrio. También tocando sostenido un espacio libre del inicio	Camın arkasında. Ana ekranda boş bir yere uzun basarak da
+Ventana del celular	Telefon penceresi
+Sin celular conectado muestra el mapa en vivo	Bağlı telefon yokken canlı haritayı gösterir
+Con {} la ventana muestra el mapa o tu celular	{} temasında pencere haritayı veya telefonunu gösterir
+Máx	Maks
+Mín	Min
+Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Seçtiğin duvar kâğıdının üzerinde cam kartlar (9 hazır ya da kendi resmin). StradaOS Link telefon penceresi bir yanda durur ve telefon yokken canlı haritayı gösterir. Saat, hava durumu, üç stilde hız göstergesi ve camın arkasında kapak resmiyle oynatıcı. Değiştirmek için duvar kâğıdında boş bir yere uzun bas.

@@ -2076,3 +2076,28 @@ Girar el celular	Faire pivoter le téléphone
 Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en StradaOS Link	Pour faire pivoter le téléphone d'ici, autorisez « Superposition sur d'autres applis » dans StradaOS Link
 Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	Téléphone en paysage : les applis qui ne fonctionnent qu'en portrait peuvent sembler étranges
 Celular como estaba	Téléphone comme avant
+Sin celular	Pas de téléphone
+Fondo de Mirage Glass	Fond d’écran de Mirage Glass
+Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	Il s’affiche derrière le verre. Choisissez-en un inclus ou votre propre image.
+Líquido	Liquide
+Boreal	Boréal
+Océano	Océan
+Dunas	Dunes
+Neón	Néon
+Bosque	Forêt
+Tu imagen	Votre image
+Memoria o USB	Mémoire ou USB
+Elegir imagen…	Choisir une image…
+Vidrio	Verre
+Suave	Doux
+Fuerte	Fort
+Oscurecer el fondo	Assombrir le fond
+Un poco	Un peu
+Fondo	Fond d’écran
+Detrás del vidrio. También tocando sostenido un espacio libre del inicio	Derrière le verre. Aussi par un appui long sur un espace libre de l’accueil
+Ventana del celular	Fenêtre du téléphone
+Sin celular conectado muestra el mapa en vivo	Sans téléphone connecté, elle affiche la carte en direct
+Con {} la ventana muestra el mapa o tu celular	Avec {} la fenêtre affiche la carte ou votre téléphone
+Máx	Max
+Mín	Min
+Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Des cartes en verre sur le fond d’écran de votre choix (9 inclus ou votre propre image). La fenêtre du téléphone de StradaOS Link est sur un côté et, sans téléphone, affiche la carte en direct. L’heure, la météo, le compteur dans ses trois styles et le lecteur avec la pochette derrière le verre. Appuyez longuement sur un espace libre du fond pour le changer.
