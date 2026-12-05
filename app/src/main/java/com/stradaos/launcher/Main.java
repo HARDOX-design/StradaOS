@@ -1253,6 +1253,7 @@ public class Main extends Activity {
     @Override
     public void onBackPressed() {
         if (welcome != null) { welcome.skip(); return; }   // 2.38: Atrás salta la bienvenida
+        if (mirageWallOpen()) { closeMirageWall(); return; }   // 2.46: la ventana del fondo de Mirage Glass
         if (videoBig != null && videoCard != null) { videoMode(videoCard, 0); return; }
         if (liveMap != null && liveMap.isExploring()) { liveMap.follow(); return; }
         if (vpanel != null && vpanel.isOpen()) { vpanel.close(); return; }
@@ -6647,6 +6648,7 @@ public class Main extends Activity {
                 lp.leftMargin = (int) (6 * s);
                 mgNavRow.addView(g, lp);
             }
+            if (!narrowWin) mgNavRow.addView(mirageSwapBtn(ic, bg, b), mirageSwapLp(b));   // en la ventana ancha cabe
             PhonePanel.Glyph ex = new PhonePanel.Glyph(this, PhonePanel.Glyph.EXPAND, ic);
             ex.setBackground(round(bg, b / 2));
             ex.setContentDescription(I18n.t("Ampliar"));
@@ -6668,7 +6670,35 @@ public class Main extends Activity {
             go.addView(t);
             go.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openPhonePanel(); } });
             mgNavRow.addView(go, new LinearLayout.LayoutParams(-2, (int) (b * s)));
+            mgNavRow.addView(mirageSwapBtn(ic, bg, b), mirageSwapLp(b));
         }
+    }
+
+    /**
+     * 2.46 r4: ⇄ pasa la ventana del celular al otro lado (lo mismo que Ajustes → Personalización → Ajustes de Mirage
+     * Glass → Ventana del celular); sirve igual con el celular en vertical u horizontal. En pantallas verticales la
+     * ventana va a lo ancho y no se muestra.
+     */
+    private View mirageSwapBtn(int ic, int bg, float b) {
+        FrameLayout f = new FrameLayout(this);
+        f.setBackground(round(bg, b / 2));
+        f.setContentDescription(I18n.t("Ventana del celular"));
+        Mirage.Swap sw = new Mirage.Swap(this, ic);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (22 * s), (int) (22 * s));
+        lp.gravity = Gravity.CENTER;
+        f.addView(sw, lp);
+        if (vertical) f.setVisibility(View.GONE);
+        f.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            prefs.edit().putString("mg_win", Mirage.windowLeft() ? "right" : "left").apply();
+            rebuild();
+        }});
+        return f;
+    }
+
+    private LinearLayout.LayoutParams mirageSwapLp(float b) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams((int) (b * s), (int) (b * s));
+        lp.leftMargin = (int) (6 * s);
+        return lp;
     }
 
     private void mirageKey(int key) {
@@ -7055,124 +7085,192 @@ public class Main extends Activity {
         try { mirageWallDialogIn(); } finally { s = keep; }
     }
 
+    /** La ventana del fondo abierta (se pinta sobre todo, con el vidrio del tema). */
+    private FrameLayout mgWallOv;
+
+    private boolean mirageWallOpen() { return mgWallOv != null && mgWallOv.getParent() != null; }
+
+    private void closeMirageWall() {
+        if (mgWallOv != null && mgWallOv.getParent() != null) ((ViewGroup) mgWallOv.getParent()).removeView(mgWallOv);
+        mgWallOv = null;
+    }
+
+    /**
+     * 2.46 r4: la ventana del fondo con el mismo vidrio de las tarjetas (antes era la ventana común de StradaOS): el
+     * título y el texto alineados con su margen, los fondos en una cuadrícula, una línea, las tres filas de píldoras al
+     * lado de su nombre y Cancelar · Aplicar abajo a la derecha, como el diseño aprobado.
+     */
     private void mirageWallDialogIn() {
+        closeMirageWall();
         final String[] sel = {Mirage.wall()};
         final int[] glass = {Mirage.glassLevel()}, dim = {Mirage.dimLevel()};
         String tm = prefs.getString("theme", "dark");
         final int[] mode = {"light".equals(tm) ? 1 : "auto".equals(tm) ? 2 : "dark".equals(tm) ? 0 : -1};
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding((int) (4 * s), 0, (int) (4 * s), (int) (4 * s));
-        TextView sub = tv("Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.", 14, MUTED, false);
-        multiLine(sub);
-        box.addView(sub, new LinearLayout.LayoutParams(-1, -2));
-        final List<Mirage.Tile> tiles = new ArrayList<Mirage.Tile>();
+        final FrameLayout ov = new FrameLayout(this);
+        ov.setBackgroundColor(LIGHT ? 0x40000000 : 0x8C000000);
+        ov.setClickable(true);
+        ov.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { closeMirageWall(); } });
+        float W = root.getWidth() / s, H = root.getHeight() / s;
+        if (W <= 0 || H <= 0) { W = premW(); H = boardH; }
+        float cw = Math.min(W - 40, 820), pad = 28, gap = 14;
         final List<String> ids = new ArrayList<String>(java.util.Arrays.asList(Mirage.WALLS));
         if (Mirage.ownFile().exists()) ids.add(Mirage.OWN);
-        int per = 5;
-        LinearLayout grid = new LinearLayout(this);
-        grid.setOrientation(LinearLayout.VERTICAL);
+        int total = ids.size() + 1, per = cw >= 640 ? 5 : cw >= 480 ? 4 : 3, rows = (total + per - 1) / per;
+        float tw = (cw - 2 * pad - (per - 1) * gap) / per, th = tw * 0.6f;
+        float contentH = 26 + 6 + 18 + 16 + rows * (th + 26 + 10) + 22 + 3 * 46 + 18 + 46;
+        float ch = Math.min(H - 32, contentH + 2 * 24);
+        final Mirage.Card card = new Mirage.Card(this, s, 28, LIGHT, premBgHolder);
+        card.setClickable(true);   // un toque dentro no la cierra
+        place(ov, card, (W - cw) / 2, (H - ch) / 2, cw, ch);
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        sv.setVerticalScrollBarEnabled(false);
+        card.addView(sv, new FrameLayout.LayoutParams(-1, -1));
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setPadding((int) (pad * s), (int) (24 * s), (int) (pad * s), (int) (24 * s));
+        sv.addView(col, new FrameLayout.LayoutParams(-1, -2));
+        TextView title = mgTv("Fondo de Mirage Glass", 22, false, true);
+        col.addView(title, new LinearLayout.LayoutParams(-1, -2));
+        TextView sub = mgTv("Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.", 13.5f, true, false);
+        multiLine(sub);
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-1, -2);
+        slp.topMargin = (int) (4 * s);
+        col.addView(sub, slp);
+        final List<Mirage.Tile> tiles = new ArrayList<Mirage.Tile>();
         LinearLayout row = null;
-        int total = ids.size() + 1;
         for (int k = 0; k < total; k++) {
             if (k % per == 0) {
                 row = new LinearLayout(this);
                 LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-1, -2);
-                rl.topMargin = (int) (10 * s);
-                grid.addView(row, rl);
+                rl.topMargin = (int) ((k == 0 ? 16 : 10) * s);
+                col.addView(row, rl);
             }
             LinearLayout cell = new LinearLayout(this);
             cell.setOrientation(LinearLayout.VERTICAL);
             cell.setGravity(Gravity.CENTER_HORIZONTAL);
+            String name;
             if (k < ids.size()) {
                 final String id = ids.get(k);
                 final Mirage.Tile t = new Mirage.Tile(this, s, id);
                 t.selected = id.equals(sel[0]);
                 tiles.add(t);
-                cell.addView(t, new LinearLayout.LayoutParams((int) (112 * s), (int) (66 * s)));
-                TextView nm = tv(Mirage.wallName(id), 12, TEXT, false);
-                nm.setGravity(Gravity.CENTER);
-                nm.setPadding(0, (int) (4 * s), 0, 0);
-                cell.addView(nm, new LinearLayout.LayoutParams(-1, -2));
+                cell.addView(t, new LinearLayout.LayoutParams((int) (tw * s), (int) (th * s)));
+                name = Mirage.wallName(id);
                 cell.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
                     sel[0] = id;
                     for (Mirage.Tile o : tiles) { o.selected = o == t; o.invalidate(); }
                 }});
             } else {
                 // «Elegir imagen…»: de la memoria o una USB (con miniaturas) o de la galería
-                TextView add = tv("Memoria o USB", 11, TEXT, false);
+                LinearLayout add = new LinearLayout(this);
+                add.setOrientation(LinearLayout.VERTICAL);
                 add.setGravity(Gravity.CENTER);
                 GradientDrawable ad = new GradientDrawable();
                 ad.setCornerRadius(12 * s);
-                ad.setStroke(Math.max(1, (int) (2 * s)), LIGHT ? 0x66000000 : 0x8CFFFFFF, 6 * s, 4 * s);
+                ad.setColor(LIGHT ? 0x1AFFFFFF : 0x0FFFFFFF);
+                ad.setStroke(Math.max(1, (int) (1.5f * s)), LIGHT ? 0x80000000 : 0x8CFFFFFF, 6 * s, 4 * s);
                 add.setBackground(ad);
-                cell.addView(add, new LinearLayout.LayoutParams((int) (112 * s), (int) (66 * s)));
-                TextView nm = tv("Elegir imagen…", 12, TEXT, false);
-                nm.setGravity(Gravity.CENTER);
-                nm.setPadding(0, (int) (4 * s), 0, 0);
-                cell.addView(nm, new LinearLayout.LayoutParams(-1, -2));
+                ImageView fi = icon("folder", 22);
+                fi.setColorFilter(Mirage.text(LIGHT));
+                add.addView(fi, new LinearLayout.LayoutParams((int) (22 * s), (int) (22 * s)));
+                TextView at = mgTv("Memoria o USB", 11, false, true);
+                at.setGravity(Gravity.CENTER);
+                at.setPadding(0, (int) (5 * s), 0, 0);
+                add.addView(at, new LinearLayout.LayoutParams(-1, -2));
+                cell.addView(add, new LinearLayout.LayoutParams((int) (tw * s), (int) (th * s)));
+                name = "Elegir imagen…";
                 cell.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-                    if (mgDlg != null) mgDlg.dismiss();
+                    closeMirageWall();
                     mirageOwnImage();
                 }});
             }
-            row.addView(cell, new LinearLayout.LayoutParams(0, -2, 1f));
+            TextView nm = mgTv(name, 12, false, false);
+            nm.setGravity(Gravity.CENTER);
+            nm.setPadding(0, (int) (6 * s), 0, 0);
+            cell.addView(nm, new LinearLayout.LayoutParams(-1, -2));
+            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, -2, 1f);
+            if (k % per > 0) clp.leftMargin = (int) (gap * s);
+            row.addView(cell, clp);
         }
-        for (int k = total % per; k > 0 && k < per; k++) row.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
-        box.addView(grid, new LinearLayout.LayoutParams(-1, -2));
-        box.addView(mgSeg("Vidrio", new String[]{"Suave", "Medio", "Fuerte"}, glass), segLp());
-        box.addView(mgSeg("Oscurecer el fondo", new String[]{"No", "Un poco", "Más"}, dim), segLp());
-        box.addView(mgSeg("Modo", new String[]{"Oscuro", "Claro", "Automático"}, mode), segLp());
-        android.widget.ScrollView sv = new android.widget.ScrollView(this);
-        sv.addView(box);
-        mgDlg = new TB(this, dlg()).wide().setTitle("Fondo de Mirage Glass").setView(sv)
-            .setNegativeButton("Cancelar", null)
-            .setPositiveButton("Aplicar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
-                SharedPreferences.Editor e = prefs.edit().putString("mg_wall", sel[0]).putInt("mg_glass", glass[0]).putInt("mg_dim", dim[0]);
-                if (mode[0] >= 0) e.putString("theme", mode[0] == 1 ? "light" : mode[0] == 2 ? "auto" : "dark");
-                e.apply();
-                applyThemeNow(); applyAccent(); rebuild();
-                if (settingsView != null) showSettings(settingsCat);
-            }})
-            .show();
+        for (int k = total % per; k > 0 && k < per; k++) {
+            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, -2, 1f);
+            clp.leftMargin = (int) (gap * s);
+            row.addView(new View(this), clp);
+        }
+        View line = new View(this);
+        line.setBackgroundColor(LIGHT ? 0x26000000 : 0x24FFFFFF);
+        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(-1, Math.max(1, (int) s));
+        llp.topMargin = llp.bottomMargin = (int) (12 * s);
+        col.addView(line, llp);
+        col.addView(mgSeg("Vidrio", new String[]{"Suave", "Medio", "Fuerte"}, glass), segLp());
+        col.addView(mgSeg("Oscurecer el fondo", new String[]{"No", "Un poco", "Más"}, dim), segLp());
+        col.addView(mgSeg("Modo", new String[]{"Oscuro", "Claro", "Automático"}, mode), segLp());
+        LinearLayout btns = new LinearLayout(this);
+        btns.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        TextView cancel = mgTv("Cancelar", 15, false, true);
+        cancel.setGravity(Gravity.CENTER);
+        cancel.setPadding((int) (26 * s), 0, (int) (26 * s), 0);
+        cancel.setBackground(round(LIGHT ? 0x1F000000 : 0x29FFFFFF, 22));
+        cancel.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { closeMirageWall(); } });
+        btns.addView(cancel, new LinearLayout.LayoutParams(-2, (int) (44 * s)));
+        TextView ok = tv("Aplicar", 15, 0xFFFFFFFF, true);
+        ok.setGravity(Gravity.CENTER);
+        ok.setPadding((int) (30 * s), 0, (int) (30 * s), 0);
+        ok.setBackground(round(RED, 22));
+        LinearLayout.LayoutParams olp = new LinearLayout.LayoutParams(-2, (int) (44 * s));
+        olp.leftMargin = (int) (12 * s);
+        btns.addView(ok, olp);
+        ok.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            closeMirageWall();
+            SharedPreferences.Editor e = prefs.edit().putString("mg_wall", sel[0]).putInt("mg_glass", glass[0]).putInt("mg_dim", dim[0]);
+            if (mode[0] >= 0) e.putString("theme", mode[0] == 1 ? "light" : mode[0] == 2 ? "auto" : "dark");
+            e.apply();
+            applyThemeNow(); applyAccent(); rebuild();
+            if (settingsView != null) showSettings(settingsCat);
+        }});
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-1, -2);
+        blp.topMargin = (int) (18 * s);
+        col.addView(btns, blp);
+        root.addView(ov, new FrameLayout.LayoutParams(-1, -1));
+        mgWallOv = ov;
     }
-
-    private android.app.AlertDialog mgDlg;
 
     private LinearLayout.LayoutParams segLp() {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.topMargin = (int) (14 * s);
+        lp.topMargin = (int) (10 * s);
         return lp;
     }
 
-    /** Fila con el nombre y botones tipo píldora (el elegido con el color de acento). */
+    /** Fila con el nombre y, al lado, botones tipo píldora (el elegido con el color de acento). */
     private View mgSeg(String label, String[] opts, final int[] val) {
         LinearLayout r = new LinearLayout(this);
         r.setGravity(Gravity.CENTER_VERTICAL);
-        TextView l = tv(label, 15, TEXT, false);
-        r.addView(l, new LinearLayout.LayoutParams((int) (190 * s), -2));
+        TextView l = mgTv(label, 15, false, false);
+        r.addView(l, new LinearLayout.LayoutParams((int) (180 * s), -2));
         final List<TextView> bs = new ArrayList<TextView>();
+        final List<GradientDrawable[]> bgs = new ArrayList<GradientDrawable[]>();
         for (int i = 0; i < opts.length; i++) {
             final int k = i;
-            final TextView b = tv(opts[i], 14, TEXT, true);
+            final TextView b = tv(opts[i], 14, Mirage.text(LIGHT), true);
             b.setGravity(Gravity.CENTER);
-            b.setPadding((int) (16 * s), (int) (8 * s), (int) (16 * s), (int) (8 * s));
+            b.setPadding((int) (16 * s), 0, (int) (16 * s), 0);
             bs.add(b);
+            bgs.add(new GradientDrawable[]{round(LIGHT ? 0x1F000000 : 0x29FFFFFF, 18), round(RED, 18)});
             b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
                 val[0] = k;
-                for (int j = 0; j < bs.size(); j++) mgSegStyle(bs.get(j), j == k);
+                for (int j = 0; j < bs.size(); j++) mgSegStyle(bs.get(j), bgs.get(j), j == k);
             }});
-            mgSegStyle(b, i == val[0]);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
-            if (i > 0) lp.leftMargin = (int) (6 * s);
+            mgSegStyle(b, bgs.get(i), i == val[0]);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, (int) (36 * s));
+            if (i > 0) lp.leftMargin = (int) (8 * s);
             r.addView(b, lp);
         }
         return r;
     }
 
-    private void mgSegStyle(TextView b, boolean on) {
-        b.setBackground(round(on ? RED : (LIGHT ? 0x14000000 : 0x24FFFFFF), 18));
-        b.setTextColor(on ? 0xFFFFFFFF : TEXT);
+    private void mgSegStyle(TextView b, GradientDrawable[] bg, boolean on) {
+        b.setBackground(on ? bg[1] : bg[0]);
+        b.setTextColor(on ? 0xFFFFFFFF : Mirage.text(LIGHT));
     }
 
     /** «Elegir imagen…»: de la memoria o una USB (con miniaturas) o de la galería; se guarda una copia para el fondo. */
@@ -16076,7 +16174,7 @@ public class Main extends Activity {
             // Mirage Glass (2.46): la ventana muestra el celular; si cambió de forma (se conectó, se fue o giró), el
             // inicio se rearma (no con Ajustes o el panel abiertos: se hace en el próximo aviso, llegan cada ~2 s)
             if (premium && Prem.mirage() && board != null && !isFinishing()) {
-                boolean busy = settingsView != null || (ppanel != null && ppanel.isOpen());
+                boolean busy = settingsView != null || (ppanel != null && ppanel.isOpen()) || mirageWallOpen();
                 if (!mirageShape().equals(mgShape) && !busy) rebuild();
                 else renderMirageLink();
                 if (conn && resumed && !busy && mirageShowsPhone()) linkWarn();

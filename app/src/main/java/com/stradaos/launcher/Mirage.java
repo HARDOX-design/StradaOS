@@ -659,6 +659,32 @@ final class Mirage {
         }
     }
 
+    /** Ícono de dos flechas opuestas (⇄): pasa la ventana del celular al otro lado. */
+    static final class Swap extends View {
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Path path = new Path();
+
+        Swap(Context c, int color) {
+            super(c);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeCap(Paint.Cap.ROUND);
+            p.setStrokeJoin(Paint.Join.ROUND);
+            p.setColor(color);
+        }
+
+        @Override protected void onDraw(Canvas c) {
+            float w = getWidth(), h = getHeight(), u = Math.min(w, h), cx = w / 2, cy = h / 2;
+            float l = cx - u * 0.26f, r = cx + u * 0.26f, a = u * 0.1f, y1 = cy - u * 0.11f, y2 = cy + u * 0.11f;
+            p.setStrokeWidth(Math.max(1.5f, u * 0.065f));
+            path.reset();
+            path.moveTo(l, y1); path.lineTo(r, y1);
+            path.moveTo(r - a, y1 - a); path.lineTo(r, y1); path.lineTo(r - a, y1 + a);
+            path.moveTo(r, y2); path.lineTo(l, y2);
+            path.moveTo(l + a, y2 - a); path.lineTo(l, y2); path.lineTo(l + a, y2 + a);
+            c.drawPath(path, p);
+        }
+    }
+
     // ── miniatura para la galería de temas ──
 
     /** Miniatura con el fondo de verdad, la ventana del celular (con el mapa) y las tarjetas de vidrio. */

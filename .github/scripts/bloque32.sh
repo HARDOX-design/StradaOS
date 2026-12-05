@@ -1,8 +1,6 @@
 #!/bin/bash
-# Bloque 32 r2 (diagnóstico): un toque se vuelve «toque sostenido» en el celular con Mirage Glass. Toques REALES
-# (adb input tap: pasan por la cola de entrada y el hilo de la interfaz, como un dedo) sobre el video, con distintos
-# temas, y la hora a la que el Link simulado recibe «abajo» y «arriba» (t= en ms). Si con Mirage el «arriba» llega
-# mucho después que el «abajo», el hilo de la interfaz está atrasado. Uso: bloque32.sh API APK CARPETA
+# Bloque 32 r4: capturas de la ventana del fondo de vidrio (oscuro y claro) y del botón ⇄ de la ventana del celular.
+# Uso: bloque32.sh API APK CARPETA
 API=$1; APK=$2; OUT=$3; mkdir -p $OUT
 PKG=com.stradaos.launcher.debug
 ACT=$PKG/com.stradaos.launcher.Main
@@ -25,46 +23,14 @@ shot() {
   [ -s /tmp/shot.png ] && cp /tmp/shot.png "$OUT/$1.png" && echo "captura $1"
 }
 go() { adb shell am start -n $ACT --es prueba "$1" >/dev/null; sleep "${2:-5}"; }
-mark() { echo "== $1 t=$(date +%s%3N)" >> $OUT/link-falso.txt; }
-taps() {  # $1 nombre, $2 x, $3 y: 6 toques reales separados
-  mark "$1"; shot "$1"
-  for k in 1 2 3 4 5 6; do adb shell input tap $2 $3; sleep 2; done
-  sleep 2; mark "$1-fin"
-}
 adb shell am start -n $ACT --es prueba saltar >/dev/null; sleep 25
-go idioma:es 6; go tema:oscuro 6; go tema-gratis:1 6
-go pref:link_on=true 6
-adb forward tcp:47322 tcp:47322
-echo v > /tmp/link-ctl; echo 1 > /tmp/link-toque; echo 1 > /tmp/link-giro
-python3 -u .github/scripts/link-falso.py 127.0.0.1 47322 /tmp/link-ctl /tmp/link-toque /tmp/link-giro >> $OUT/link-falso.txt 2>&1 &
-LF=$!
-sleep 12
-go celular-panel 4; adb shell input keyevent 4; sleep 2      # el aviso de manejo
-go celular-panel 6;  taps a-clasico-panel 130 300
-# r3: toque con temblor del dedo (se mueve 3 px en 120 ms, como una pantalla táctil fina): debe llegar solo abajo+arriba
-mark t-temblor-panel; for k in 1 2 3 4; do adb shell input swipe 130 300 133 302 120; sleep 2; done; mark t-temblor-panel-fin
-# y un deslizar de verdad (200 px): deben llegar los movimientos
-mark t-deslizar-panel; adb shell input swipe 130 420 130 200 300; sleep 3; mark t-deslizar-panel-fin
-go celular-cerrar 3; go tema-premium:cards 8; go celular-panel 6; taps b-cards-panel 130 300
-go celular-cerrar 3; go tema-premium:mirage 9; go celular-cerrar 4; taps c-mirage-ventana 150 300
-mark t-temblor-ventana; for k in 1 2 3 4; do adb shell input swipe 150 300 153 302 120; sleep 2; done; mark t-temblor-ventana-fin
-go celular-panel 6;  taps d-mirage-panel 130 300
-go celular-cerrar 3; go mirage-ampliar 6; taps e-mirage-ampliado 512 300
-go celular-cerrar 4; go tema-premium:faro 8; go celular-panel 6; taps f-faro-panel 130 300
-kill $LF 2>/dev/null
-# resumen: por escenario, cuánto tardó cada «arriba» después de su «abajo»
-python3 - "$OUT/link-falso.txt" > $OUT/resumen.txt <<'PY'
-import re, sys
-cur, down, res = None, None, {}
-for l in open(sys.argv[1], encoding="utf-8", errors="replace"):
-    m = re.match(r"== (\S+) t=(\d+)", l)
-    if m: cur = m.group(1); down = None; res.setdefault(cur, []); continue
-    m = re.search(r"toque (\S+) .* t=(\d+)", l)
-    if not m or cur is None: continue
-    a, t = m.group(1), int(m.group(2))
-    if a == "abajo": down = t; res[cur].append(["abajo", 0])
-    elif down is not None: res[cur].append([a, t - down])
-for k, v in res.items():
-    if not k.endswith("-fin"): print(k, " ".join("%s+%d" % (a, d) for a, d in v))
-PY
-cat $OUT/resumen.txt
+go idioma:es 6; go tema:oscuro 6; go tema-premium:mirage 9; go pista-demo:Night_Drive 4
+shot a01-inicio
+go mirage-fondo 4; shot a02-fondo-oscuro
+adb shell input keyevent 4; sleep 3; shot a03-fondo-cerrado-atras
+go pref:mg_win=right 7; shot a04-derecha
+go tema:claro 7; go mirage-fondo 4; shot a05-fondo-claro
+adb shell input keyevent 4; sleep 2
+go tema:oscuro 7; go idioma:en 6; go mirage-fondo 4; shot a06-fondo-ingles
+adb shell input keyevent 4; sleep 2; go idioma:es 5
+adb shell run-as $PKG cat files/fallos.txt > $OUT/fallos.txt 2>/dev/null
