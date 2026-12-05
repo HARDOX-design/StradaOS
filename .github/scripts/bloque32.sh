@@ -1,5 +1,5 @@
 #!/bin/bash
-# Bloque 32 r4: capturas de la ventana del fondo de vidrio (oscuro y claro) y del botón ⇄ de la ventana del celular.
+# Bloque 32 r4 (píldoras medidas a mano): capturas de la ventana del fondo de vidrio (oscuro y claro) y del botón ⇄ de la ventana del celular.
 # Uso: bloque32.sh API APK CARPETA
 API=$1; APK=$2; OUT=$3; mkdir -p $OUT
 PKG=com.stradaos.launcher.debug
