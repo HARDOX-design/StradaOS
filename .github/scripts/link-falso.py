@@ -185,7 +185,7 @@ def main():
                     print("link-falso: la pantalla no pudo decodificar", struct.unpack(">HH", d))
                 elif t == TOUCH and len(d) >= 9:
                     a, x, y, vw, vh = struct.unpack(">BHHHH", d[:9])
-                    print("link-falso: toque %s %.3f %.3f (%dx%d)" % (ACTIONS.get(a, a), x / 65535, y / 65535, vw, vh), flush=True)
+                    print("link-falso: toque %s %.3f %.3f (%dx%d) t=%d" % (ACTIONS.get(a, a), x / 65535, y / 65535, vw, vh, int(time.time() * 1000)), flush=True)
                 elif t == KEY and d:
                     print("link-falso: tecla", KEYS.get(d[0], d[0]), flush=True)
                 elif t == ROTATE and d:
