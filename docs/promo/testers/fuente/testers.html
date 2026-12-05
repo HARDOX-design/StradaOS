@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+.story #s{width:1080px;height:1920px}
+.gp{display:inline-flex;align-items:center;gap:10px}
+.gp svg{flex:none}
+.need{font-weight:700;font-size:21px;letter-spacing:2.4px;text-transform:uppercase;color:#8E949E;margin-bottom:18px}
+.stats{display:flex;gap:14px;flex-wrap:wrap}
+.st{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:14px 20px}
+.st b{display:block;font-weight:900;font-size:34px;letter-spacing:-.6px;color:#fff;line-height:1}
+.st span{display:block;font-size:16px;color:#A2A8B2;margin-top:6px;font-weight:500}
+.cta{display:flex;align-items:center;gap:16px;background:var(--a);color:#fff;border-radius:22px;padding:20px 26px;
+  box-shadow:0 14px 40px rgba(254,50,17,.38);font-weight:700}
+.cta .big{font-size:28px;letter-spacing:-.3px;line-height:1.15}
+.cta .sm{font-size:18px;font-weight:500;opacity:.92;margin-top:4px}
+.cta .ar{flex:none;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
+.two{display:flex;gap:10px;align-items:center;font-size:19px;color:#C9CDD4;font-weight:500}
+.two i{width:8px;height:8px;border-radius:50%;background:var(--a);display:inline-block}
+.hl{color:#fff;font-weight:700}
+/* formato historia */
+.story .c{inset:26px;padding:0}
+</style></head>
+<body>
+<div id="s"><div class="glow"></div><div class="beams"></div><div class="grain"></div><div class="card"></div><div class="c" id="c"></div></div>
+<script>
+const q=new URLSearchParams(location.search), fmt=q.get('fmt')||'land', L=q.get('lang')||'es';
+document.body.className=fmt;
+const svg={
+ phone:"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5H7zm5 14.2a1 1 0 1 0 0 .01z'/></svg>",
+ user:"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-9 2.2-9 5.5V22h18v-2.5c0-3.3-4.6-5.5-9-5.5z'/></svg>",
+ cal:"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zM5 9h14v11H5V9zm2 2v2h2v-2H7zm4 0v2h2v-2h-2zm4 0v2h2v-2h-2zm-8 4v2h2v-2H7zm4 0v2h2v-2h-2z'/></svg>",
+ chat:"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 1-2zm3 5v2h10V8H7zm0 4v2h7v-2H7z'/></svg>"};
+const ic=k=>svg[k].replace("<svg ","<svg fill='#FF6A3D' width='60%' height='60%' ");
+const play=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path fill="#fff" d="M4 2.6v18.8c0 .6.6 1 1.1.7L21 13.1c.5-.3.5-1 0-1.3L5.1 1.9C4.6 1.6 4 2 4 2.6z"/></svg>`;
+const arrow=`<svg width="26" height="26" viewBox="0 0 24 24"><path fill="#fff" d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg>`;
+const T={
+ es:{pill:'Prueba cerrada en Google Play',kick:'StradaOS llega a Google Play',
+  h1:'Busco <em>15 testers</em> para StradaOS',
+  sub:'El launcher gratis y de código abierto para pantallas Android de carro va a Google Play. Google pide una prueba de 14 días con mínimo 12 personas.',
+  need:'Solo necesitas',
+  b:[['phone','Un Android 6 o más reciente: celular, tablet o pantalla con Play Store'],['user','Una cuenta de Google (Gmail)'],['cal','Dejar la app instalada <span class="hl">14 días</span> y abrirla de vez en cuando'],['chat','Contarme qué funciona y qué falla']],
+  stats:[['+20.000','descargas en GitHub'],['13','idiomas'],['0','anuncios']],
+  apps:'Pruebas las dos apps: <span class="hl">StradaOS</span> y <span class="hl">StradaOS Link</span>',
+  cta:'¿Te animas?',cta2:'El enlace para unirte está en la publicación',
+  foot:'Gratis · Código abierto · Sin anuncios', subS:'El launcher gratis y de código abierto para pantallas de carro va a Google Play, y Google pide una prueba de 14 días.', img:'img/tema-mirage-oscuro-es.webp', lab:'Tema Mirage Glass'},
+ en:{pill:'Google Play closed test',kick:'StradaOS is coming to Google Play',
+  h1:'Looking for <em>15 testers</em> for StradaOS',
+  sub:'The free, open-source launcher for Android car head units is heading to Google Play. Google requires a 14-day closed test with at least 12 people.',
+  need:'All you need',
+  b:[['phone','Android 6 or newer: phone, tablet or head unit with Play Store'],['user','A Google account (Gmail)'],['cal','Keep the app installed for <span class="hl">14 days</span> and open it now and then'],['chat','Tell me what works and what breaks']],
+  stats:[['20,000+','downloads on GitHub'],['13','languages'],['0','ads']],
+  apps:'You test both apps: <span class="hl">StradaOS</span> and <span class="hl">StradaOS Link</span>',
+  cta:'Want in?',cta2:'The join link is in the post',
+  foot:'Free · Open source · No ads', img:'img/tema-mirage-oscuro-en.webp', lab:'Mirage Glass theme'}}[L];
+const brand=`<div class="brand"><img src="img/logo-512.png">StradaOS</div>`;
+const pill=`<span class="pill gp">${play(18)}${T.pill}</span>`;
+const bul=T.b.map(([k,t])=>`<div><span class="ico">${ic(k)}</span><span>${t}</span></div>`).join('');
+const stats=T.stats.map(([a,b])=>`<div class="st"><b>${a}</b><span>${b}</span></div>`).join('');
+const cta=`<div class="cta"><div style="flex:1"><div class="big">${T.cta}</div><div class="sm">${T.cta2}</div></div><div class="ar">${arrow}</div></div>`;
+const dev=(x,y,w)=>`<div class="dev" style="left:${x}px;top:${y}px;width:${w}px"><span class="lab a">${T.lab}</span><img src="${T.img}"></div>`;
+let h='';
+if(fmt==='land'){ // Reddit 1600x900
+ h=`<div class="top">${brand}${pill}</div>
+ <div class="abs" style="left:60px;top:150px;width:700px">
+  <div class="kick">${T.kick}</div>
+  <h1 style="margin-top:16px;font-size:66px">${T.h1}</h1>
+  <p class="sub" style="margin-top:20px;font-size:22px">${T.sub}</p>
+  <div class="need" style="margin-top:30px">${T.need}</div>
+  <div class="bul" style="gap:14px">${bul}</div>
+ </div>
+ ${dev(805,140,690)}
+ <div class="abs" style="left:805px;top:584px;width:712px"><div class="stats">${stats}</div>
+  <div class="two" style="margin-top:16px"><i></i><span>${T.apps}</span></div>
+  <div style="margin-top:18px">${cta}</div></div>`;
+} else if(fmt==='port'){ // Facebook 1080x1350
+ h=`<div class="top">${brand}${pill.replace('font-size','')}</div>
+ <div class="kick" style="margin-top:38px">${T.kick}</div>
+ <h1 style="margin-top:14px;font-size:74px">${T.h1}</h1>
+ <p class="sub" style="margin-top:16px;font-size:25px">${T.sub}</p>
+ ${dev(58,490,820)}
+ <div class="abs" style="left:58px;right:58px;top:1000px">
+  <div class="need" style="margin-bottom:14px">${T.need}</div>
+  <div class="bul" style="gap:12px">${bul}</div></div>`;
+} else { // historia 1080x1920 (TikTok/Instagram): zona segura arriba 240 px, abajo 380 px, derecha 150 px
+ h=`<div class="abs" style="left:62px;right:150px;top:230px">
+  <div style="display:flex;align-items:center;justify-content:space-between">${brand}</div>
+  <div style="margin-top:20px">${pill}</div>
+  <h1 style="margin-top:34px;font-size:90px;line-height:1">${T.h1}</h1>
+  <p class="sub" style="margin-top:20px;font-size:28px">${T.subS||T.sub}</p>
+ </div>
+ ${dev(62,770,860)}
+ <div class="abs" style="left:62px;right:150px;top:1318px">
+  <div class="need" style="font-size:22px;margin-bottom:14px">${T.need}</div>
+  <div class="bul" style="gap:12px">${bul}</div>
+ </div>`;
+}
+document.getElementById('c').innerHTML=h;
+if(fmt==='port'){document.querySelectorAll('.bul div').forEach(d=>d.style.fontSize='25px');}
+if(fmt==='story'){const f=document.querySelector('.bul div span:last-child'); if(L==='es') f.innerHTML='Android 6 o más: celular, tablet o pantalla con Play Store';document.querySelectorAll('.bul div').forEach(d=>{d.style.fontSize='27px';d.style.gap='16px'});document.querySelectorAll('.ico').forEach(d=>{d.style.width='50px';d.style.height='50px'});}
+</script>
+</body></html>
