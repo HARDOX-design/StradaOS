@@ -6615,7 +6615,9 @@ public class Main extends Activity {
         mgNavRow.setTag(key);
         mgNavRow.removeAllViews();
         mgStatusTv = mgTv("", 13, !conn, true);
-        mgStatusTv.setText((conn ? "● " + I18n.t("Conectado") : "○ " + I18n.t("Sin celular")));
+        // en la ventana angosta (celular en vertical) los botones ocupan la fila: solo el punto verde
+        boolean narrowWin = mgWinW - 2 * MG_PAD < 400;
+        mgStatusTv.setText(conn ? (narrowWin ? "●" : "● " + I18n.t("Conectado")) : "○ " + I18n.t("Sin celular"));
         if (conn) mgStatusTv.setTextColor(LIGHT ? 0xFF1E8A4E : 0xFF7CF0AE);
         mgNavRow.addView(mgStatusTv, new LinearLayout.LayoutParams(0, -2, 1f));
         int ic = Mirage.text(LIGHT), bg = LIGHT ? 0x33FFFFFF : 0x29FFFFFF;
