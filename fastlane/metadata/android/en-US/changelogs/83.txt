@@ -1,0 +1,1 @@
+New premium theme “Mirage Glass”: glass cards over the wallpaper you choose (9 included or your own image), your phone screen from StradaOS Link in a side window (with no phone, the live map), a speedometer in 3 styles and a player with the album art behind the glass. Fix: taps arriving as long presses on very sensitive touchscreens.
