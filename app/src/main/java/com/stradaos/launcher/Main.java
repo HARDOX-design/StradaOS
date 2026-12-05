@@ -8986,7 +8986,9 @@ public class Main extends Activity {
         // la última fila incompleta: celdas vacías para que las tarjetas no se estiren
         int rest = Prem.IDS.length % perRow;
         if (rest > 0 && rowL != null) for (int k = rest; k < perRow; k++) {
-            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, 1, 1f);
+            // alto MATCH_PARENT como las tarjetas: si una celda de la fila tiene alto fijo, LinearLayout toma ese alto
+            // para toda la fila (1 px) y la última tarjeta queda cortada (2.46: Mirage Glass quedó sola en la fila 4)
+            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, -1, 1f);
             if (k != perRow - 1) clp.rightMargin = (int) (gap * s);
             rowL.addView(new View(this), clp);
         }

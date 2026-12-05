@@ -1,6 +1,6 @@
 #!/bin/bash
 # Bloque 32: capturas puntuales de Mirage Glass. Personalización → Temas premium hasta abajo (¿se ve la tarjeta de
-# Mirage Glass?), con un tema gratis y con Mirage puesto. Uso: bloque32.sh API APK CARPETA
+# Mirage Glass?, r2: la fila 4 quedaba de 1 px), con un tema gratis y con Mirage puesto. Uso: bloque32.sh API APK CARPETA
 API=$1; APK=$2; OUT=$3; mkdir -p $OUT
 PKG=com.stradaos.launcher.debug
 ACT=$PKG/com.stradaos.launcher.Main

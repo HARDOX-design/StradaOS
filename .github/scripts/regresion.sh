@@ -150,6 +150,7 @@ if part 1; then
   step ajustes-propios-mirage ajustes:11 4
   step personalizacion-premium pestana-temas:1 4
   scroll; scroll; shot "$(printf %03d $N)-personalizacion-premium-medio"
+  scroll; scroll; scroll; shot "$(printf %03d $N)-personalizacion-premium-abajo"   # 2.46: la última fila (Mirage Glass sola) completa
   step personalizacion-otro-modo pestana-temas:1:faro 4
   step personalizacion-vertical vista-temas:v 4
   step personalizacion-gratis pestana-temas:0 4
