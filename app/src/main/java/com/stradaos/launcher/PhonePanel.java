@@ -58,7 +58,8 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
 
     static final int SLOTS = 6;
 
-    static final String DOWNLOAD_URL = Updates.SITE_URL + "#link";
+    /** Dónde se baja StradaOS Link: en la versión de Play, su ficha de Play (la página tiene Ko-fi); si no, la página. */
+    static final String DOWNLOAD_URL = Canal.PLAY ? Updates.LINK_PLAY_URL : Updates.SITE_URL + "#link";
 
     private final float k, boardW, boardH;
     private final boolean left, narrow;
@@ -871,7 +872,8 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
         LinearLayout steps = new LinearLayout(c);
         steps.setOrientation(LinearLayout.VERTICAL);
         String[][] st = {
-            {"Instala StradaOS Link", "En tu celular Android (5 o más nuevo): escanea el código o entra a la página de StradaOS."},
+            {"Instala StradaOS Link", Canal.PLAY ? "En tu celular Android (5 o más nuevo): escanea el código o búscala en Google Play."
+                : "En tu celular Android (5 o más nuevo): escanea el código o entra a la página de StradaOS."},
             {"Conecta los dos a la misma red", "Lo más fácil: la pantalla se conecta al punto de acceso (hotspot) del celular."},
             {"Toca «Transmitir» en el celular", "Android te pide permiso cada vez. El sonido sigue por el Bluetooth del carro."},
         };

@@ -2132,3 +2132,4 @@ No hay conexión con Google Play. Revisa el internet e inténtalo de nuevo.	Goog
 Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play Store, inicia sesión y vuelve a intentarlo.	Google Play bu cihazda veya hesapta kullanılamıyor. Play Store'u açın, oturum açın ve tekrar deneyin.
 Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play satın alımı tamamlayamadı. Tekrar deneyin; sizden ücret alınmadı.
 Detalle	Ayrıntı
+En tu celular Android (5 o más nuevo): escanea el código o búscala en Google Play.	Android telefonunda (5 veya daha yeni): kodu tara ya da Google Play'de ara.

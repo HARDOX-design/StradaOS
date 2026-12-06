@@ -2130,3 +2130,4 @@ No hay conexión con Google Play. Revisa el internet e inténtalo de nuevo.	Ness
 Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play Store, inicia sesión y vuelve a intentarlo.	Google Play non è disponibile su questo dispositivo o account. Apri il Play Store, accedi e riprova.
 Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play non è riuscito a completare l'acquisto. Riprova; non ti è stato addebitato nulla.
 Detalle	Dettaglio
+En tu celular Android (5 o más nuevo): escanea el código o búscala en Google Play.	Sul tuo telefono Android (5 o successivo): scansiona il codice o cercala su Google Play.

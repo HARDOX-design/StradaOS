@@ -2130,3 +2130,4 @@ No hay conexión con Google Play. Revisa el internet e inténtalo de nuevo.	无�
 Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play Store, inicia sesión y vuelve a intentarlo.	此设备或账号无法使用 Google Play。请打开 Play 商店，登录后重试。
 Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play 未能完成购买。请重试；没有扣费。
 Detalle	详情
+En tu celular Android (5 o más nuevo): escanea el código o búscala en Google Play.	在你的 Android 手机上（5 或更新）：扫描二维码或在 Google Play 搜索。

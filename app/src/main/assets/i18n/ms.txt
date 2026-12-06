@@ -2130,3 +2130,4 @@ No hay conexión con Google Play. Revisa el internet e inténtalo de nuevo.	Tiad
 Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play Store, inicia sesión y vuelve a intentarlo.	Google Play tidak tersedia pada peranti atau akaun ini. Buka Play Store, log masuk dan cuba lagi.
 Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play tidak dapat melengkapkan pembelian. Cuba lagi; anda tidak dicaj.
 Detalle	Butiran
+En tu celular Android (5 o más nuevo): escanea el código o búscala en Google Play.	Pada telefon Android anda (5 atau lebih baharu): imbas kod atau cari di Google Play.
