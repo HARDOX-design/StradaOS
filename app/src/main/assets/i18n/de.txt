@@ -93,7 +93,7 @@ Quitar la foto	Foto entfernen
 Elegir foto	Foto wählen
 Foto del vehículo	Fahrzeugfoto
 ¿De dónde sacamos la foto?	Woher nehmen wir das Foto?
-Consejo: usa una foto del carro de lado o de frente con fondo liso (blanco, gris o cielo). El fondo se quita solo.	Tipp: Nimm ein Foto des Autos von der Seite oder von vorn vor einfarbigem Hintergrund (weiß, grau oder Himmel). Der Hintergrund wird automatisch entfernt.
+Consejo: usa una foto del carro de lado o de frente. Se usa tal cual, así que se ve mejor recortada (PNG sin fondo) o con un fondo liso.	Tipp: Nimm ein Foto des Autos von der Seite oder von vorn. Es wird so verwendet, wie es ist – am besten freigestellt (PNG ohne Hintergrund) oder vor einfarbigem Hintergrund.
 Memoria / USB	Speicher / USB
 Galería	Galerie
 Elige la foto	Wähle das Foto
@@ -2131,3 +2131,10 @@ Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play 
 Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play konnte den Kauf nicht abschließen. Versuche es erneut; dir wurde nichts berechnet.
 Detalle	Details
 En tu celular Android (5 o más nuevo): escanea el código o búscala en Google Play.	Auf deinem Android-Handy (5 oder neuer): scanne den Code oder suche die App bei Google Play.
+Quitar una carpeta…	Ordner entfernen…
+StradaOS dejará de ver los videos de esta carpeta. Los videos no se borran.	StradaOS sieht die Videos in diesem Ordner nicht mehr. Die Videos werden nicht gelöscht.
+Esta pantalla no trae Android Auto integrado.\n\nInstala la app «Open Headunit»: está en Google Play y también gratis en su página de GitHub. Luego conecta el celular por cable USB.	Dieser Bildschirm hat kein eingebautes Android Auto.\n\nInstalliere die App „Open Headunit“: Sie ist bei Google Play und auch kostenlos auf ihrer GitHub-Seite. Verbinde dann das Handy per USB-Kabel.
+Ver la página	Seite ansehen
+Descárgala e instálala en esta pantalla.	Lade sie herunter und installiere sie auf diesem Bildschirm.
+Guarda información de las apps de audio en la carpeta Download	Speichert Informationen über die Audio-Apps im Ordner Download
+Cada vez que cambias algo se actualiza una copia en la carpeta Download/StradaOS	Bei jeder Änderung wird eine Kopie im Ordner Download/StradaOS aktualisiert

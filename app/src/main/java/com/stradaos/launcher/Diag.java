@@ -56,6 +56,8 @@ public class Diag {
                     if (pi.receivers != null) for (ActivityInfo ri : pi.receivers) w.println("      receiver " + ri.name + (ri.exported ? " (exported)" : ""));
                     if (pi.providers != null) for (android.content.pm.ProviderInfo pr : pi.providers) w.println("      provider " + pr.name + " auth=" + pr.authority);
                 } catch (Throwable ignored) { }
+                // versión Play: solo la lista (no se copian APK de otras apps: en un celular eran cientos de MB)
+                if (Canal.PLAY) { copied++; continue; }
                 File src = new File(ai.sourceDir);
                 if (src.length() > 40L * 1024 * 1024) continue;
                 bytes += copy(src, new File(out, ai.packageName + ".apk"));
@@ -93,7 +95,7 @@ public class Diag {
         } finally {
             if (bw != null) bw.close();
         }
-        return out.getAbsolutePath() + "  (" + copied + " apps, " + (bytes / 1024 / 1024) + " MB)";
+        return out.getAbsolutePath() + "  (" + copied + " apps" + (Canal.PLAY ? ")" : ", " + (bytes / 1024 / 1024) + " MB)");
     }
 
     private static long copy(File a, File b) {

@@ -93,7 +93,7 @@ Quitar la foto	Fotoğrafı kaldır
 Elegir foto	Fotoğraf seç
 Foto del vehículo	Araç fotoğrafı
 ¿De dónde sacamos la foto?	Fotoğrafı nereden alalım?
-Consejo: usa una foto del carro de lado o de frente con fondo liso (blanco, gris o cielo). El fondo se quita solo.	İpucu: aracın yandan veya önden, düz fonlu (beyaz, gri veya gökyüzü) bir fotoğrafını kullanın. Fon kendiliğinden kaldırılır.
+Consejo: usa una foto del carro de lado o de frente. Se usa tal cual, así que se ve mejor recortada (PNG sin fondo) o con un fondo liso.	İpucu: aracın yandan veya önden bir fotoğrafını kullanın. Olduğu gibi kullanılır; en iyi kırpılmış (arka plansız PNG) ya da düz arka planlı görünür.
 Memoria / USB	Depolama / USB
 Galería	Galeri
 Elige la foto	Fotoğrafı seçin
@@ -2133,3 +2133,10 @@ Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play 
 Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play satın alımı tamamlayamadı. Tekrar deneyin; sizden ücret alınmadı.
 Detalle	Ayrıntı
 En tu celular Android (5 o más nuevo): escanea el código o búscala en Google Play.	Android telefonunda (5 veya daha yeni): kodu tara ya da Google Play'de ara.
+Quitar una carpeta…	Klasörü kaldır…
+StradaOS dejará de ver los videos de esta carpeta. Los videos no se borran.	StradaOS bu klasördeki videoları artık görmeyecek. Videolar silinmez.
+Esta pantalla no trae Android Auto integrado.\n\nInstala la app «Open Headunit»: está en Google Play y también gratis en su página de GitHub. Luego conecta el celular por cable USB.	Bu ekranda yerleşik Android Auto yok.\n\n«Open Headunit» uygulamasını kurun: Google Play'de ve GitHub sayfasında ücretsiz olarak da var. Ardından telefonu USB kablosuyla bağlayın.
+Ver la página	Sayfayı gör
+Descárgala e instálala en esta pantalla.	İndirip bu ekrana kurun.
+Guarda información de las apps de audio en la carpeta Download	Ses uygulamaları hakkındaki bilgileri Download klasörüne kaydeder
+Cada vez que cambias algo se actualiza una copia en la carpeta Download/StradaOS	Her değişiklikte Download/StradaOS klasöründeki kopya güncellenir

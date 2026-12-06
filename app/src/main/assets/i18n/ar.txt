@@ -93,7 +93,7 @@ Quitar la foto	إزالة الصورة
 Elegir foto	اختيار صورة
 Foto del vehículo	صورة المركبة
 ¿De dónde sacamos la foto?	من أين نأخذ الصورة؟
-Consejo: usa una foto del carro de lado o de frente con fondo liso (blanco, gris o cielo). El fondo se quita solo.	نصيحة: استخدم صورة للسيارة من الجانب أو من الأمام على خلفية سادة (بيضاء أو رمادية أو سماء). تُزال الخلفية تلقائياً.
+Consejo: usa una foto del carro de lado o de frente. Se usa tal cual, así que se ve mejor recortada (PNG sin fondo) o con un fondo liso.	نصيحة: استخدم صورة للسيارة من الجانب أو من الأمام. تُستخدم كما هي، لذا تبدو أفضل مقصوصة (PNG بلا خلفية) أو على خلفية سادة.
 Memoria / USB	الذاكرة / USB
 Galería	المعرض
 Elige la foto	اختر الصورة
@@ -2131,3 +2131,10 @@ Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play 
 Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	تعذّر على Google Play إتمام الشراء. حاول مرة أخرى؛ لم يتم خصم أي مبلغ.
 Detalle	التفاصيل
 En tu celular Android (5 o más nuevo): escanea el código o búscala en Google Play.	على هاتف Android لديك (الإصدار 5 أو أحدث): امسح الرمز أو ابحث عنه في Google Play.
+Quitar una carpeta…	إزالة مجلد…
+StradaOS dejará de ver los videos de esta carpeta. Los videos no se borran.	سيتوقف StradaOS عن رؤية الفيديوهات في هذا المجلد. لن تُحذف الفيديوهات.
+Esta pantalla no trae Android Auto integrado.\n\nInstala la app «Open Headunit»: está en Google Play y también gratis en su página de GitHub. Luego conecta el celular por cable USB.	هذه الشاشة لا تتضمن Android Auto مدمجاً.\n\nثبّت تطبيق «Open Headunit»: متوفر على Google Play ومجاناً أيضاً في صفحته على GitHub. ثم وصّل الهاتف بكابل USB.
+Ver la página	عرض الصفحة
+Descárgala e instálala en esta pantalla.	نزّله وثبّته على هذه الشاشة.
+Guarda información de las apps de audio en la carpeta Download	يحفظ معلومات تطبيقات الصوت في مجلد Download
+Cada vez que cambias algo se actualiza una copia en la carpeta Download/StradaOS	في كل مرة تغيّر شيئاً تُحدَّث نسخة في مجلد Download/StradaOS

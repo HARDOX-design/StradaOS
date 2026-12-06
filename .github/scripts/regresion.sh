@@ -613,6 +613,21 @@ if part 3; then
     adb shell run-as $PKG cat files/fallos.txt 2>/dev/null | grep -E "PRUEBA copia|SAF" >> $OUT/saf-archivos.txt
     step saf-copia-restaurar copia-restaurar 5 1
     step saf-centro-mapa centro:mapa 4
+    # P6: quitar la carpeta elegida (Ajustes → Carpeta de videos → «Quitar una carpeta…»): sin carpetas, abre el selector
+    step saf-carpeta carpeta-videos 9
+    ui_tap "quitar una carpeta…"; sleep 3; shot "$(printf %03d $N)-saf-quitar-lista"
+    ui_tap "movies"; sleep 3; shot "$(printf %03d $N)-saf-quitar-confirmar"
+    ui_tap "quitar"; sleep 5; shot "$(printf %03d $N)-saf-quitada"
+    step saf-carpeta-sin carpeta-videos 6
+    adb shell input keyevent 4; sleep 3
+    # P6: Android Auto sin app (Play 11+: no busca el APK; manda a la página de Open Headunit) y diagnóstico sin APK
+    step saf-aa "pref:conn_app=" 2
+    step saf-aa-dialogo abrir-aa 4
+    ui_tap "ver la página"; sleep 3; shot "$(printf %03d $N)-saf-aa-pagina"
+    adb shell input keyevent 4; sleep 2
+    step saf-diag diag-exportar 25
+    adb shell ls -l /sdcard/Download/StradaDiag/ > $OUT/saf-diag.txt 2>&1
+    adb shell input keyevent 4; sleep 2
   fi
 fi
 # el asistente va al final: su primer paso (idioma) no se cierra con «atrás» y taparía los pasos siguientes

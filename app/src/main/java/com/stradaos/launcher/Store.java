@@ -120,6 +120,19 @@ final class Store {
         return out;
     }
 
+    /**
+     * ¿La carpeta elegida es de una USB o una tarjeta? En el proveedor de almacenamiento de Android el id empieza por
+     * el volumen: «primary:Movies» es la memoria interna y «1A2B-3C4D:Videos» una USB o tarjeta. Otros proveedores
+     * (nube, apps) cuentan como carpeta normal.
+     */
+    static boolean isRemovable(File f) {
+        if (!(f instanceof DocFile)) return false;
+        Uri t = ((DocFile) f).tree;
+        if (t == null || !"com.android.externalstorage.documents".equals(t.getAuthority())) return false;
+        String id = ((DocFile) f).docId;
+        return id != null && id.indexOf(':') > 0 && !id.startsWith("primary:") && !id.startsWith("home:");
+    }
+
     /** ¿Hay alguna carpeta elegida? (sin preguntarle nada al proveedor: sirve en el hilo de la pantalla) */
     static boolean hasTrees() {
         try {

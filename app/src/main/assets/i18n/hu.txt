@@ -93,7 +93,7 @@ Quitar la foto	Fotó eltávolítása
 Elegir foto	Fotó választása
 Foto del vehículo	Jármű fotója
 ¿De dónde sacamos la foto?	Honnan vegyük a fotót?
-Consejo: usa una foto del carro de lado o de frente con fondo liso (blanco, gris o cielo). El fondo se quita solo.	Tipp: használj oldalról vagy elölről készült fotót az autóról, egyszínű háttérrel (fehér, szürke vagy ég). A háttér automatikusan eltávolításra kerül.
+Consejo: usa una foto del carro de lado o de frente. Se usa tal cual, así que se ve mejor recortada (PNG sin fondo) o con un fondo liso.	Tipp: használj oldalról vagy elölről készült fotót az autóról. Úgy kerül felhasználásra, ahogy van, ezért kivágva (háttér nélküli PNG) vagy egyszínű háttérrel mutat a legjobban.
 Memoria / USB	Tárhely / USB
 Galería	Galéria
 Elige la foto	Válaszd ki a fotót
@@ -2116,3 +2116,10 @@ Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play 
 Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	A Google Play nem tudta befejezni a vásárlást. Próbáld újra; nem lett terhelés.
 Detalle	Részletek
 En tu celular Android (5 o más nuevo): escanea el código o búscala en Google Play.	Android telefonodon (5 vagy újabb): olvasd be a kódot, vagy keresd meg a Google Playen.
+Quitar una carpeta…	Mappa eltávolítása…
+StradaOS dejará de ver los videos de esta carpeta. Los videos no se borran.	A StradaOS nem látja többé a mappában lévő videókat. A videók nem törlődnek.
+Esta pantalla no trae Android Auto integrado.\n\nInstala la app «Open Headunit»: está en Google Play y también gratis en su página de GitHub. Luego conecta el celular por cable USB.	Ennek a kijelzőnek nincs beépített Android Autója.\n\nTelepítsd az „Open Headunit” alkalmazást: megtalálod a Google Playen, és ingyen a GitHub-oldalán is. Utána csatlakoztasd a telefont USB-kábellel.
+Ver la página	Oldal megnyitása
+Descárgala e instálala en esta pantalla.	Töltsd le, és telepítsd erre a kijelzőre.
+Guarda información de las apps de audio en la carpeta Download	Információt ment az audióalkalmazásokról a Download mappába
+Cada vez que cambias algo se actualiza una copia en la carpeta Download/StradaOS	Minden változtatáskor frissül egy másolat a Download/StradaOS mappában

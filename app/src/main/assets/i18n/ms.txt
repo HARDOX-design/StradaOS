@@ -93,7 +93,7 @@ Quitar la foto	Buang gambar
 Elegir foto	Pilih gambar
 Foto del vehículo	Gambar kenderaan
 ¿De dónde sacamos la foto?	Dari mana ambil gambar?
-Consejo: usa una foto del carro de lado o de frente con fondo liso (blanco, gris o cielo). El fondo se quita solo.	Petua: guna gambar kereta dari sisi atau depan dengan latar polos (putih, kelabu atau langit). Latar akan dibuang sendiri.
+Consejo: usa una foto del carro de lado o de frente. Se usa tal cual, así que se ve mejor recortada (PNG sin fondo) o con un fondo liso.	Petua: guna gambar kereta dari sisi atau depan. Ia digunakan seadanya, jadi lebih cantik jika dipotong (PNG tanpa latar) atau berlatar polos.
 Memoria / USB	Storan / USB
 Galería	Galeri
 Elige la foto	Pilih gambar
@@ -2131,3 +2131,10 @@ Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play 
 Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play tidak dapat melengkapkan pembelian. Cuba lagi; anda tidak dicaj.
 Detalle	Butiran
 En tu celular Android (5 o más nuevo): escanea el código o búscala en Google Play.	Pada telefon Android anda (5 atau lebih baharu): imbas kod atau cari di Google Play.
+Quitar una carpeta…	Buang folder…
+StradaOS dejará de ver los videos de esta carpeta. Los videos no se borran.	StradaOS tidak akan melihat video dalam folder ini lagi. Video tidak dipadam.
+Esta pantalla no trae Android Auto integrado.\n\nInstala la app «Open Headunit»: está en Google Play y también gratis en su página de GitHub. Luego conecta el celular por cable USB.	Skrin ini tiada Android Auto terbina dalam.\n\nPasang aplikasi «Open Headunit»: ada di Google Play dan juga percuma di halaman GitHubnya. Kemudian sambungkan telefon dengan kabel USB.
+Ver la página	Lihat halaman
+Descárgala e instálala en esta pantalla.	Muat turun dan pasang pada skrin ini.
+Guarda información de las apps de audio en la carpeta Download	Menyimpan maklumat aplikasi audio dalam folder Download
+Cada vez que cambias algo se actualiza una copia en la carpeta Download/StradaOS	Setiap kali anda menukar sesuatu, satu salinan dikemas kini dalam folder Download/StradaOS

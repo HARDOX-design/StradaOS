@@ -93,7 +93,7 @@ Quitar la foto	Удалить фото
 Elegir foto	Выбрать фото
 Foto del vehículo	Фото автомобиля
 ¿De dónde sacamos la foto?	Откуда взять фото?
-Consejo: usa una foto del carro de lado o de frente con fondo liso (blanco, gris o cielo). El fondo se quita solo.	Совет: используйте фото автомобиля сбоку или спереди на однотонном фоне (белом, сером или небе). Фон удаляется автоматически.
+Consejo: usa una foto del carro de lado o de frente. Se usa tal cual, así que se ve mejor recortada (PNG sin fondo) o con un fondo liso.	Совет: используйте фото автомобиля сбоку или спереди. Оно используется как есть, поэтому лучше всего выглядит вырезанное фото (PNG без фона) или на однотонном фоне.
 Memoria / USB	Память / USB
 Galería	Галерея
 Elige la foto	Выберите фото
@@ -2106,3 +2106,10 @@ Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play 
 Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play не смог завершить покупку. Попробуйте снова; деньги не списаны.
 Detalle	Подробности
 En tu celular Android (5 o más nuevo): escanea el código o búscala en Google Play.	На телефоне Android (5 или новее): отсканируйте код или найдите приложение в Google Play.
+Quitar una carpeta…	Убрать папку…
+StradaOS dejará de ver los videos de esta carpeta. Los videos no se borran.	StradaOS перестанет видеть видео из этой папки. Сами видео не удаляются.
+Esta pantalla no trae Android Auto integrado.\n\nInstala la app «Open Headunit»: está en Google Play y también gratis en su página de GitHub. Luego conecta el celular por cable USB.	Этот экран не имеет встроенного Android Auto.\n\nУстановите приложение «Open Headunit»: оно есть в Google Play, а также бесплатно на его странице GitHub. Затем подключите телефон USB-кабелем.
+Ver la página	Открыть страницу
+Descárgala e instálala en esta pantalla.	Скачайте и установите его на этот экран.
+Guarda información de las apps de audio en la carpeta Download	Сохраняет сведения об аудиоприложениях в папку Download
+Cada vez que cambias algo se actualiza una copia en la carpeta Download/StradaOS	При каждом изменении обновляется копия в папке Download/StradaOS

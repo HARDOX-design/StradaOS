@@ -94,7 +94,7 @@ Quitar la foto	Usuń zdjęcie
 Elegir foto	Wybierz zdjęcie
 Foto del vehículo	Zdjęcie pojazdu
 ¿De dónde sacamos la foto?	Skąd pobrać zdjęcie?
-Consejo: usa una foto del carro de lado o de frente con fondo liso (blanco, gris o cielo). El fondo se quita solo.	Wskazówka: użyj zdjęcia samochodu z boku lub z przodu na jednolitym tle (białym, szarym lub niebie). Tło jest usuwane automatycznie.
+Consejo: usa una foto del carro de lado o de frente. Se usa tal cual, así que se ve mejor recortada (PNG sin fondo) o con un fondo liso.	Wskazówka: użyj zdjęcia samochodu z boku lub z przodu. Jest używane bez zmian, więc najlepiej wygląda wycięte (PNG bez tła) lub na jednolitym tle.
 Memoria / USB	Pamięć / USB
 Galería	Galeria
 Elige la foto	Wybierz zdjęcie
@@ -2110,3 +2110,10 @@ Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play 
 Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play nie dokończył zakupu. Spróbuj ponownie; nic nie zostało pobrane.
 Detalle	Szczegóły
 En tu celular Android (5 o más nuevo): escanea el código o búscala en Google Play.	Na telefonie z Androidem (5 lub nowszym): zeskanuj kod lub wyszukaj aplikację w Google Play.
+Quitar una carpeta…	Usuń folder…
+StradaOS dejará de ver los videos de esta carpeta. Los videos no se borran.	StradaOS przestanie widzieć filmy z tego folderu. Filmy nie zostaną usunięte.
+Esta pantalla no trae Android Auto integrado.\n\nInstala la app «Open Headunit»: está en Google Play y también gratis en su página de GitHub. Luego conecta el celular por cable USB.	Ten ekran nie ma wbudowanego Android Auto.\n\nZainstaluj aplikację „Open Headunit”: jest w Google Play, a także za darmo na jej stronie GitHub. Potem podłącz telefon kablem USB.
+Ver la página	Zobacz stronę
+Descárgala e instálala en esta pantalla.	Pobierz ją i zainstaluj na tym ekranie.
+Guarda información de las apps de audio en la carpeta Download	Zapisuje informacje o aplikacjach audio w folderze Download
+Cada vez que cambias algo se actualiza una copia en la carpeta Download/StradaOS	Przy każdej zmianie aktualizowana jest kopia w folderze Download/StradaOS

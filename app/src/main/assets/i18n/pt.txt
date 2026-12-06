@@ -93,7 +93,7 @@ Quitar la foto	Remover a foto
 Elegir foto	Escolher foto
 Foto del vehículo	Foto do veículo
 ¿De dónde sacamos la foto?	De onde pegamos a foto?
-Consejo: usa una foto del carro de lado o de frente con fondo liso (blanco, gris o cielo). El fondo se quita solo.	Dica: use uma foto do carro de lado ou de frente com fundo liso (branco, cinza ou céu). O fundo é removido sozinho.
+Consejo: usa una foto del carro de lado o de frente. Se usa tal cual, así que se ve mejor recortada (PNG sin fondo) o con un fondo liso.	Dica: use uma foto do carro de lado ou de frente. Ela é usada como está, então fica melhor recortada (PNG sem fundo) ou com fundo liso.
 Memoria / USB	Memória / USB
 Galería	Galeria
 Elige la foto	Escolha a foto
@@ -2134,3 +2134,10 @@ Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play 
 Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	O Google Play não conseguiu concluir a compra. Tente de novo; nada foi cobrado.
 Detalle	Detalhe
 En tu celular Android (5 o más nuevo): escanea el código o búscala en Google Play.	No seu celular Android (5 ou mais recente): escaneie o código ou procure o app no Google Play.
+Quitar una carpeta…	Remover uma pasta…
+StradaOS dejará de ver los videos de esta carpeta. Los videos no se borran.	O StradaOS deixará de ver os vídeos desta pasta. Os vídeos não são apagados.
+Esta pantalla no trae Android Auto integrado.\n\nInstala la app «Open Headunit»: está en Google Play y también gratis en su página de GitHub. Luego conecta el celular por cable USB.	Esta tela não tem Android Auto integrado.\n\nInstale o app “Open Headunit”: ele está no Google Play e também grátis na página dele no GitHub. Depois conecte o celular com um cabo USB.
+Ver la página	Ver a página
+Descárgala e instálala en esta pantalla.	Baixe e instale nesta tela.
+Guarda información de las apps de audio en la carpeta Download	Salva informações dos apps de áudio na pasta Download
+Cada vez que cambias algo se actualiza una copia en la carpeta Download/StradaOS	Toda vez que você muda algo, uma cópia é atualizada na pasta Download/StradaOS

@@ -93,7 +93,7 @@ Quitar la foto	移除照片
 Elegir foto	选择照片
 Foto del vehículo	车辆照片
 ¿De dónde sacamos la foto?	照片从哪里获取？
-Consejo: usa una foto del carro de lado o de frente con fondo liso (blanco, gris o cielo). El fondo se quita solo.	提示：请使用车辆侧面或正面的照片，背景要简洁（白色、灰色或天空）。背景会自动去除。
+Consejo: usa una foto del carro de lado o de frente. Se usa tal cual, así que se ve mejor recortada (PNG sin fondo) o con un fondo liso.	提示：请使用车辆侧面或正面的照片。照片会按原样使用，所以抠图后的照片（无背景 PNG）或纯色背景效果最好。
 Memoria / USB	存储 / USB
 Galería	相册
 Elige la foto	选择照片
@@ -2131,3 +2131,10 @@ Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play 
 Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play 未能完成购买。请重试；没有扣费。
 Detalle	详情
 En tu celular Android (5 o más nuevo): escanea el código o búscala en Google Play.	在你的 Android 手机上（5 或更新）：扫描二维码或在 Google Play 搜索。
+Quitar una carpeta…	移除文件夹…
+StradaOS dejará de ver los videos de esta carpeta. Los videos no se borran.	StradaOS 将不再看到此文件夹中的视频。视频不会被删除。
+Esta pantalla no trae Android Auto integrado.\n\nInstala la app «Open Headunit»: está en Google Play y también gratis en su página de GitHub. Luego conecta el celular por cable USB.	本车机没有内置 Android Auto。\n\n请安装“Open Headunit”应用：Google Play 上有，也可以在它的 GitHub 页面免费下载。然后用 USB 线连接手机。
+Ver la página	查看页面
+Descárgala e instálala en esta pantalla.	下载并安装到这台车机上。
+Guarda información de las apps de audio en la carpeta Download	将音频应用的信息保存到 Download 文件夹
+Cada vez que cambias algo se actualiza una copia en la carpeta Download/StradaOS	每次更改设置时，都会更新 Download/StradaOS 文件夹中的副本
