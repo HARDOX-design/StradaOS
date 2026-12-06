@@ -74,18 +74,19 @@ public class LiveMapView extends View {
 
     /** Abre (o cierra) el mapa sin conexión según el ajuste «map_file». */
     static void loadFile(Context c) {
+        if (Canal.PLAY) Store.init(c);
         String p = c.getSharedPreferences("launcher", 0).getString("map_file", "");
         if (p.length() == 0) {
             if (fileMap != null) { fileMap.close(); mem.evictAll(); }
             fileMap = null; fileErr = null;
             return;
         }
-        if (fileMap != null && fileMap.file.getAbsolutePath().equals(p)) return;
+        if (fileMap != null && fileMap.id.equals(p)) return;
         if (fileMap != null) fileMap.close();
         mem.evictAll();   // otro archivo: lo ya dibujado no sirve
         fileMap = null;
         try {
-            fileMap = OfflineMap.open(new File(p));
+            fileMap = Canal.PLAY && Store.isContent(p) ? OfflineMap.open(android.net.Uri.parse(p)) : OfflineMap.open(new File(p));
             fileErr = null;
         } catch (Throwable e) {
             fileErr = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();

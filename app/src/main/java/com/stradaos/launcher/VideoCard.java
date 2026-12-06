@@ -462,7 +462,7 @@ public class VideoCard extends FrameLayout {
             // lo que decodifica la pantalla, una sola vez y antes del primer video (en Android 4.x leerlo abre los
             // decodificadores: con un video sonando podría trabarlo)
             try { VideoLog.ensureDecoders(); } catch (Throwable ignored) { }
-            List<File> f0 = flat ? folder(new File(dir)) : find(dir);
+            List<File> f0 = flat ? folder(Canal.PLAY ? Store.file(dir) : new File(dir)) : find(dir);
             // la carpeta elegida en «Elegir video» ya no está (USB quitada): se buscan todos
             if (flat && f0.isEmpty()) f0 = find("");
             final List<File> found = f0;
@@ -470,7 +470,10 @@ public class VideoCard extends FrameLayout {
                 scanning = false;
                 list = found;
                 if (list.isEmpty()) {
-                    empty.setText(I18n.t("No hay videos. Copia videos (MP4 o MKV) a la memoria o a una USB, o elige la carpeta en Ajustes → Mapa y clima."));
+                    // versión Play en Android 11+: sin una carpeta elegida con el selector de Android no se ve ningún video
+                    if (Canal.PLAY && Store.saf() && !Store.hasTrees())
+                        empty.setText(I18n.t("Elige la carpeta de tus videos (en la memoria o en una USB) en Ajustes → Mapa y clima → Carpeta de videos."));
+                    else empty.setText(I18n.t("No hay videos. Copia videos (MP4 o MKV) a la memoria o a una USB, o elige la carpeta en Ajustes → Mapa y clima."));
                     empty.setVisibility(VISIBLE);
                     title.setText("");
                     h.removeCallbacks(hideControls);
@@ -493,7 +496,10 @@ public class VideoCard extends FrameLayout {
     static List<File> find(String dir) {
         java.util.LinkedHashSet<String> roots = new java.util.LinkedHashSet<String>();
         if (dir != null && dir.length() > 0) roots.add(dir);
-        else {
+        else if (Canal.PLAY && Store.saf()) {
+            // versión Play en Android 11+: las carpetas elegidas con el selector de Android
+            for (File t : Store.trees()) roots.add(t.getPath());
+        } else {
             roots.add(android.os.Environment.getExternalStorageDirectory().getAbsolutePath());
             String sec = System.getenv("SECONDARY_STORAGE");
             if (sec != null) for (String r : sec.split(":")) if (r.length() > 0) roots.add(r);
@@ -503,7 +509,7 @@ public class VideoCard extends FrameLayout {
         List<File> out = new ArrayList<File>();
         java.util.HashSet<String> seen = new java.util.HashSet<String>();
         int[] budget = {6000};
-        for (String r : roots) scan(new File(r), 0, out, seen, budget);
+        for (String r : roots) scan(Canal.PLAY ? Store.file(r) : new File(r), 0, out, seen, budget);
         Collections.sort(out, new Comparator<File>() { public int compare(File a, File b) { return a.getAbsolutePath().compareToIgnoreCase(b.getAbsolutePath()); } });
         return out;
     }
@@ -592,9 +598,10 @@ public class VideoCard extends FrameLayout {
         VideoLog.log(I18n.t("Abrir") + " " + f.getName() + " · " + (f.length() / 1024) + " KB" + (tries > 0 ? " · " + I18n.t("reintento") + " " + tries : "") + (tries == 1 ? " · fd" : ""));
         // 2.35 r6: el primer reintento abre el archivo y le pasa el descriptor (FileDescriptor) en vez de la ruta: algunas
         // radios MediaTek leen distinto por la ruta (nombres con espacios, extensión) y por el archivo abierto
-        final boolean byFd = tries == 1;
+        // versión Play (carpeta elegida con el selector de Android): siempre por el descriptor, no tiene ruta de verdad
+        final boolean byFd = tries == 1 || (Canal.PLAY && f instanceof DocFile);
         try {
-            if (byFd) { fdStream = new java.io.FileInputStream(f); m.setDataSource(fdStream.getFD()); }
+            if (byFd) { fdStream = Canal.PLAY ? Store.in(f) : new java.io.FileInputStream(f); m.setDataSource(fdStream.getFD()); }
             else m.setDataSource(f.getAbsolutePath());
             m.setSurface(surface);
             m.setOnPreparedListener(new MediaPlayer.OnPreparedListener() { public void onPrepared(MediaPlayer p) {

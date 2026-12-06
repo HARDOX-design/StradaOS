@@ -2107,3 +2107,7 @@ StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página
 Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	Die einzigen offiziellen Quellen für StradaOS sind Google Play, GitHub (github.com/lordnordic-debug/StradaOS) und unsere Website. Das ist StradaOS bei Google Play:
 Si te gusta usar StradaOS, dale una estrella en GitHub.	Wenn dir StradaOS gefällt, gib ihm einen Stern auf GitHub.
 Para instalarlo, abre «{}» con el administrador de archivos de la pantalla.	Zum Installieren öffne „{}“ mit dem Dateimanager des Bildschirms.
+Agregar carpeta…	Ordner hinzufügen…
+Elige la carpeta de tus videos (en la memoria o en una USB) en Ajustes → Mapa y clima → Carpeta de videos.	Wähle den Ordner mit deinen Videos (im Speicher oder auf einem USB-Stick) unter Einstellungen → Karte & Wetter → Videoordner.
+Toca para elegir la carpeta de tus videos (en la memoria o en una USB)	Tippen, um den Ordner mit deinen Videos zu wählen (im Speicher oder auf einem USB-Stick)
+No se pudo abrir la carpeta	Der Ordner konnte nicht geöffnet werden

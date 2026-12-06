@@ -197,6 +197,7 @@ public class Main extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         Guard.install(this);
+        if (Canal.PLAY) Store.init(this);
         Guard.startWatchdog();
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
@@ -1141,6 +1142,10 @@ public class Main extends Activity {
                 }
                 else if (v.startsWith("mapa-zoom:")) { if (liveMap != null) liveMap.setZoom(Integer.parseInt(v.substring(10))); }
                 else if ("mapa-buscar".equals(v)) pickMapFile();
+                // P3 (versión Play, Android 11+): los selectores de Android para la carpeta de videos y el .map
+                else if (Canal.PLAY && "saf-videos".equals(v)) pickVideoTree(false);
+                else if (Canal.PLAY && "saf-mapa".equals(v)) pickMapDocument();
+                else if (Canal.PLAY && "saf-foto".equals(v)) browseImages();
                 else if ("mapa-diag".equals(v)) showMapDiag();
                 else if (v.startsWith("mapa-nombres:")) {
                     // registro (StradaMapas) con el nombre que la lista de descargas le da a cada archivo de una carpeta
@@ -7285,7 +7290,8 @@ public class Main extends Activity {
             .setTitle("Elegir imagen…")
             .setItems(new String[]{"Memoria / USB", "Galería"}, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
                 final ImageCb read = new ImageCb() { public void on(CarPhoto.Opener o) { mirageSaveOwn(o); } };
-                if (w == 0) {
+                if (w == 0 && Canal.PLAY && Store.saf()) pickImageDocument(REQ_ICON, read);
+                else if (w == 0) {
                     findImages(20000, "Buscando imágenes…", new FilesCb() { public void on(List<File> found) {
                         if (found.isEmpty()) { toast("No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download."); return; }
                         float keep = s;
@@ -11151,7 +11157,7 @@ public class Main extends Activity {
         new Thread(new Runnable() { public void run() {
             final String r = head + CoverFetch.test(Main.this, ar, ti);
             try {
-                java.io.File d = new java.io.File(android.os.Environment.getExternalStorageDirectory(), "StradaDiag");
+                java.io.File d = new java.io.File(Canal.PLAY ? Store.root() : android.os.Environment.getExternalStorageDirectory(), "StradaDiag");
                 d.mkdirs();
                 java.io.FileOutputStream o = new java.io.FileOutputStream(new java.io.File(d, "caratulas.txt"));
                 o.write(r.getBytes("UTF-8"));
@@ -11548,6 +11554,12 @@ public class Main extends Activity {
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
         if (req == REQ_HOME) { homeResult(); return; }
+        if (Canal.PLAY && (req == REQ_MAP_DOC || req == REQ_VIDEO_TREE)) {
+            if (res == RESULT_OK && data != null && data.getData() != null) {
+                if (req == REQ_MAP_DOC) mapDocumentPicked(data.getData()); else videoTreePicked(data.getData());
+            } else videoTreeFromPicker = false;
+            return;
+        }
         if (req == REQ_BTEXP_CREATE) {
             if (res == RESULT_OK && data != null && data.getData() != null) btExportDocument(data.getData());
             else btExportPending = null;
@@ -11576,6 +11588,8 @@ public class Main extends Activity {
     }
 
     private void browseImages() {
+        // versión Play en Android 11+: Android no deja buscar fotos en la memoria; se eligen con su selector
+        if (Canal.PLAY && Store.saf()) { pickImageDocument(REQ_PHOTO, null); return; }
         findImages(15000, "Buscando fotos…", new FilesCb() {
             public void on(final List<File> found) {
                 if (found.isEmpty()) {
@@ -11600,6 +11614,16 @@ public class Main extends Activity {
     }
 
     interface FilesCb { void on(List<File> found); }
+
+    /**
+     * Versión Play en Android 11+: «Memoria / USB» abre el selector de archivos de Android con imágenes (llega a las
+     * USB y no pide permisos). La foto vuelve por onActivityResult (REQ_PHOTO, o REQ_ICON con su ImageCb).
+     */
+    private void pickImageDocument(int req, ImageCb cb) {
+        if (req == REQ_ICON) iconWait = cb;
+        try { startActivityForResult(Store.openDocument("image/*"), req); }
+        catch (Throwable e) { iconWait = null; toast("No se pudo abrir el selector de archivos"); }
+    }
 
     /** Imágenes de la memoria y de las USB, las más nuevas primero (se buscan en segundo plano). */
     private void findImages(final long minBytes, String msg, final FilesCb cb) {
@@ -13515,14 +13539,17 @@ public class Main extends Activity {
         segmented(mo, "En la tarjeta del centro", "Mapa y video: desliza la tarjeta para pasar del mapa a los videos de la memoria y las USB", new String[]{"Mapa", "Mapa y video"}, vid ? 1 : 0,
             new IntCb() { public void on(int i) {
                 prefs.edit().putString("center_card", i == 1 ? "both" : "map").apply();
-                if (i == 1 && SDK >= 23 && checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED)
+                // versión Play en Android 11+: sin carpeta elegida, se abre el selector de carpetas de Android
+                if (i == 1 && Canal.PLAY && Store.saf() && !Store.hasTrees()) pickVideoTree(false);
+                else if (i == 1 && SDK >= 23 && checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED)
                     requestPermissions(new String[]{android.Manifest.permission.READ_EXTERNAL_STORAGE}, REQ_VIDEO);
                 rebuild(); showSettings(settingsCat);
             }});
         dimLast(mo, themeOff("center_card"));
         if (vid) {
             String vd = prefs.getString("video_dir", "");
-            row(mo, "Carpeta de videos", "Toca para elegir. Si no eliges una, busca en toda la memoria y en las USB", vd.length() > 0 ? new File(vd).getName() : I18n.t("Todas"),
+            row(mo, "Carpeta de videos", Canal.PLAY && Store.saf() ? "Toca para elegir la carpeta de tus videos (en la memoria o en una USB)" : "Toca para elegir. Si no eliges una, busca en toda la memoria y en las USB",
+                vd.length() == 0 ? I18n.t("Todas") : Canal.PLAY && DocFile.isDoc(vd) ? Store.pretty(vd) : new File(vd).getName(),
                 new Runnable() { public void run() { pickVideoDir(); } });
             segmented(mo, "Video en movimiento", "Sobre 5 km/h. La ley prohíbe ver video mientras se conduce",
                 new String[]{"Preguntar", "Tapar siempre"}, "cover".equals(prefs.getString("video_moving", "ask")) ? 1 : 0, new IntCb() { public void on(int i) {
@@ -13615,7 +13642,7 @@ public class Main extends Activity {
         LiveMapView.loadFile(this);
         String mf = prefs.getString("map_file", "");
         row(off, "Archivo del mapa", "Un archivo .map (p. ej. colombia.map) en la memoria de la pantalla o en una USB: el mapa se ve sin internet",
-            mf.length() == 0 ? "Ninguno" : LiveMapView.fileMap != null ? new File(mf).getName() : "Error",
+            mf.length() == 0 ? "Ninguno" : LiveMapView.fileMap != null ? LiveMapView.fileMap.name : "Error",
             new Runnable() { public void run() { pickMapFile(); } });
         if (mf.length() > 0) {
             row(off, LiveMapView.fileMap != null ? LiveMapView.fileMap.describe() : I18n.t("No se pudo abrir: " + LiveMapView.fileErr),
@@ -13766,14 +13793,18 @@ public class Main extends Activity {
 
     /** Mapa en uso: dejar de usarlo o, si lo descargó StradaOS, borrarlo. */
     private void mapFileOptions() {
-        final File f = new File(prefs.getString("map_file", ""));
+        final String mf = prefs.getString("map_file", "");
+        final boolean doc = Canal.PLAY && Store.isContent(mf);
+        final File f = new File(mf);
         File dir = MapDownload.folder(this);
-        boolean ours = f.getParentFile() != null && f.getParentFile().equals(dir);
-        android.app.AlertDialog.Builder b = new TB(this, dlg()).setTitle(f.getName())
+        boolean ours = !doc && f.getParentFile() != null && f.getParentFile().equals(dir);
+        String title = LiveMapView.fileMap != null ? LiveMapView.fileMap.name : doc ? Store.name(Uri.parse(mf)) : f.getName();
+        android.app.AlertDialog.Builder b = new TB(this, dlg()).setTitle(title)
             .setMessage(ours ? "Este mapa lo descargó StradaOS. Puedes dejar de usarlo o borrarlo para liberar espacio." : "Puedes dejar de usar este mapa (el archivo no se borra).")
             .setPositiveButton("Dejar de usarlo", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
                 prefs.edit().remove("map_file").apply();
                 LiveMapView.loadFile(Main.this);
+                if (doc) Store.release(Uri.parse(mf));
                 toast("Mapa sin conexión quitado");
                 rebuild(); showSettings(settingsCat);
             }})
@@ -13829,6 +13860,10 @@ public class Main extends Activity {
                 // después de elegir: así, al cerrarse, el video de antes no vuelve a abrirse (Android 4)
                 try { if (dd[0] != null) dd[0].dismiss(); } catch (Throwable ignored) { }
             }
+            public void addFolder() {
+                try { if (dd[0] != null) dd[0].dismiss(); } catch (Throwable ignored) { }
+                if (Canal.PLAY) pickVideoTree(true);
+            }
         });
         // 2.35 r6: Android 4 (un solo decodificador): el video suelta el decodificador mientras se elige, para las miniaturas
         if (SDK < 21) v.holdForPicker(true);
@@ -13876,6 +13911,8 @@ public class Main extends Activity {
 
     /** Elegir la carpeta de videos entre las que tienen videos (memoria y USB), o «Todas». */
     private void pickVideoDir() {
+        // versión Play en Android 11+: sin carpetas elegidas todavía, directo al selector de carpetas de Android
+        if (Canal.PLAY && Store.saf() && !Store.hasTrees()) { pickVideoTree(false); return; }
         toast("Buscando videos…");
         new Thread(new Runnable() { public void run() {
             final java.util.List<File> found = VideoCard.find("");
@@ -13884,11 +13921,15 @@ public class Main extends Activity {
                 final java.util.LinkedHashMap<String, Integer> dirs = new java.util.LinkedHashMap<String, Integer>();
                 for (File f : found) { String d = f.getParent(); dirs.put(d, dirs.containsKey(d) ? dirs.get(d) + 1 : 1); }
                 final java.util.List<String> keys = new java.util.ArrayList<String>(dirs.keySet());
-                String[] items = new String[keys.size() + 1];
+                final boolean saf = Canal.PLAY && Store.saf();
+                String[] items = new String[keys.size() + (saf ? 2 : 1)];
                 items[0] = I18n.t("Todas") + "  ·  " + found.size() + " " + I18n.t("videos");
-                for (int i = 0; i < keys.size(); i++) items[i + 1] = new File(keys.get(i)).getName() + "  ·  " + dirs.get(keys.get(i)) + " " + I18n.t("videos") + "\n" + keys.get(i);
+                for (int i = 0; i < keys.size(); i++) items[i + 1] = saf ? Store.pretty(keys.get(i)) + "  ·  " + dirs.get(keys.get(i)) + " " + I18n.t("videos")
+                    : new File(keys.get(i)).getName() + "  ·  " + dirs.get(keys.get(i)) + " " + I18n.t("videos") + "\n" + keys.get(i);
+                if (saf) items[items.length - 1] = I18n.t("Agregar carpeta…");
                 new TB(Main.this, dlg()).setTitle("Carpeta de videos")
                     .setItems(items, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                        if (saf && w == keys.size() + 1) { pickVideoTree(false); return; }
                         prefs.edit().putString("video_dir", w == 0 ? "" : keys.get(w - 1)).putBoolean("video_flat", false).putString("video_last", "").apply();
                         rebuild();
                         if (settingsView != null) showSettings(settingsCat);
@@ -13901,7 +13942,7 @@ public class Main extends Activity {
 
     /** Busca archivos .map en la memoria y en las USB, y deja elegir uno. */
     private void pickMapFile() {
-        if (SDK >= 23 && checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+        if (!(Canal.PLAY && Store.saf()) && SDK >= 23 && checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{android.Manifest.permission.READ_EXTERNAL_STORAGE}, REQ_STORAGE);
             return;
         }
@@ -13914,6 +13955,9 @@ public class Main extends Activity {
 
     private void showMapFiles(final java.util.List<File> found) {
         if (isFinishing()) return;
+        // versión Play en Android 11+: solo se ven los mapas que descargó StradaOS; los demás, con el selector de Android
+        final boolean saf = Canal.PLAY && Store.saf();
+        if (saf && found.isEmpty()) { pickMapDocument(); return; }
         if (found.isEmpty()) {
             new TB(this, dlg()).setTitle("No se encontró ningún mapa")
                 .setMessage("No hay archivos .map en la memoria de la pantalla ni en las USB conectadas. Toca «Cómo conseguirlo» para ver de dónde bajarlo.")
@@ -13921,38 +13965,103 @@ public class Main extends Activity {
                 .setNegativeButton("Cerrar", null).show();
             return;
         }
-        String[] items = new String[found.size()];
-        for (int i = 0; i < items.length; i++) {
+        String[] items = new String[found.size() + (saf ? 1 : 0)];
+        for (int i = 0; i < found.size(); i++) {
             File f = found.get(i);
             items[i] = f.getName() + "  ·  " + (f.length() / (1024 * 1024)) + " MB\n" + f.getParent();
         }
+        if (saf) items[items.length - 1] = I18n.t("Buscar el archivo…");
         new TB(this, dlg()).setTitle("Elige el mapa")
             .setItems(items, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                if (w >= found.size()) { pickMapDocument(); return; }
                 File f = found.get(w);
-                prefs.edit().putString("map_file", f.getAbsolutePath()).apply();
-                LiveMapView.loadFile(Main.this);
-                if (LiveMapView.fileMap == null) {
-                    prefs.edit().remove("map_file").apply();
-                    new TB(Main.this, dlg()).setTitle("No se pudo usar este archivo")
-                        .setMessage(LiveMapView.fileErr + "\n\n" + I18n.t("Debe ser un mapa de mapsforge (.map) copiado completo."))
-                        .setPositiveButton("OK", null).show();
-                    return;
-                }
-                toast("Mapa sin conexión listo: " + f.getName());
-                rebuild();
-                if (settingsView != null) showSettings(settingsCat);
+                useMapFile(f.getAbsolutePath(), f.getName());
             }})
             .setNegativeButton("Cancelar", null).show();
+    }
+
+    /** Pone ese .map (ruta o, en la versión Play, content://…) como mapa sin conexión; false si no sirve. */
+    private boolean useMapFile(String id, String name) {
+        String was = prefs.getString("map_file", "");
+        prefs.edit().putString("map_file", id).apply();
+        LiveMapView.loadFile(Main.this);
+        if (LiveMapView.fileMap == null) {
+            if (was.length() > 0) prefs.edit().putString("map_file", was).apply(); else prefs.edit().remove("map_file").apply();
+            String err = LiveMapView.fileErr;
+            LiveMapView.loadFile(Main.this);
+            new TB(Main.this, dlg()).setTitle("No se pudo usar este archivo")
+                .setMessage(err + "\n\n" + I18n.t("Debe ser un mapa de mapsforge (.map) copiado completo."))
+                .setPositiveButton("OK", null).show();
+            return false;
+        }
+        // versión Play: el permiso del mapa de antes (si era uno elegido con el selector) ya no hace falta
+        if (Canal.PLAY && Store.isContent(was) && !was.equals(id)) Store.release(Uri.parse(was));
+        toast("Mapa sin conexión listo: " + name);
+        rebuild();
+        if (settingsView != null) showSettings(settingsCat);
+        return true;
+    }
+
+    private static final int REQ_MAP_DOC = 88, REQ_VIDEO_TREE = 89;
+    /** «Agregar carpeta…» se pidió desde «Elegir video»: al volver, se abre otra vez en esa carpeta. */
+    private boolean videoTreeFromPicker;
+
+    /** Versión Play en Android 11+: el .map se elige con el selector de Android (memoria, USB, …). */
+    private void pickMapDocument() {
+        try { startActivityForResult(Store.openDocument("*/*"), REQ_MAP_DOC); }
+        catch (Throwable e) { toast("No se pudo abrir el selector de archivos"); }
+    }
+
+    private void mapDocumentPicked(final Uri u) {
+        final boolean kept = Store.keep(u);
+        final String name = Store.name(u);
+        if (!name.toLowerCase(ES).endsWith(".map")) {
+            if (kept) Store.release(u);
+            new TB(this, dlg()).setTitle("No se pudo usar este archivo")
+                .setMessage(I18n.t("Debe ser un mapa de mapsforge (.map) copiado completo.")).setPositiveButton("OK", null).show();
+            return;
+        }
+        if (!useMapFile(u.toString(), name) && kept) Store.release(u);
+    }
+
+    /** Versión Play en Android 11+: «Agregar carpeta…» de videos con el selector de carpetas de Android. */
+    private void pickVideoTree(boolean fromPicker) {
+        videoTreeFromPicker = fromPicker;
+        try { startActivityForResult(Store.openTree(), REQ_VIDEO_TREE); }
+        catch (Throwable e) { toast("No se pudo abrir el selector de archivos"); }
+    }
+
+    private void videoTreePicked(Uri u) {
+        if (!Store.keep(u)) { toast("No se pudo abrir la carpeta"); return; }
+        DocFile r = DocFile.root(u);
+        if (r == null) { toast("No se pudo abrir la carpeta"); return; }
+        // la carpeta nueva queda como lista de reproducción (con sus subcarpetas)
+        prefs.edit().putString("video_dir", r.getPath()).putBoolean("video_flat", false).putString("video_last", "").apply();
+        VideoPicker.forget();
+        rebuild();
+        if (settingsView != null) showSettings(settingsCat);
+        if (videoTreeFromPicker && videoCard != null) {
+            final VideoCard v = videoCard;
+            final String start = r.getPath();
+            h.postDelayed(new Runnable() { public void run() { if (videoCard == v) pickVideo(v, start); } }, 600);
+        }
+        videoTreeFromPicker = false;
     }
 
     /** Archivos .map de más de 1 MB en la memoria interna, tarjetas y USB (hasta 4 carpetas de profundidad). */
     private java.util.List<File> findMapFiles() {
         java.util.LinkedHashSet<String> roots = new java.util.LinkedHashSet<String>();
-        roots.add(android.os.Environment.getExternalStorageDirectory().getAbsolutePath());
-        String sec = System.getenv("SECONDARY_STORAGE");
-        if (sec != null) for (String r : sec.split(":")) if (r.length() > 0) roots.add(r);
-        roots.add("/storage");
-        roots.add("/mnt");
+        if (Canal.PLAY && Store.saf()) {
+            // versión Play en Android 11+: solo se pueden leer los mapas de StradaOS (los demás, con el selector)
+            roots.add(MapDownload.folder(this).getAbsolutePath());
+            roots.add(new File(Store.root(), "StradaOS").getAbsolutePath());
+        } else {
+            roots.add(android.os.Environment.getExternalStorageDirectory().getAbsolutePath());
+            String sec = System.getenv("SECONDARY_STORAGE");
+            if (sec != null) for (String r : sec.split(":")) if (r.length() > 0) roots.add(r);
+            roots.add("/storage");
+            roots.add("/mnt");
+        }
         java.util.ArrayList<File> out = new java.util.ArrayList<File>();
         java.util.HashSet<String> seen = new java.util.HashSet<String>();
         int[] budget = {4000};
@@ -14260,7 +14369,7 @@ public class Main extends Activity {
     }
 
     private void backupRestore() {
-        if (SDK >= 23 && !askedBackupRead && checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+        if (!(Canal.PLAY && Store.saf()) && SDK >= 23 && !askedBackupRead && checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
             askedBackupRead = true;
             requestPermissions(new String[]{android.Manifest.permission.READ_EXTERNAL_STORAGE}, REQ_BACKUP_R);
             return;
@@ -16042,6 +16151,7 @@ public class Main extends Activity {
 
     /** Las imágenes de la memoria y de las USB con su miniatura (también las pequeñas: un ícono pesa poco). */
     private void browseIconFiles(final ImageCb cb) {
+        if (Canal.PLAY && Store.saf()) { pickImageDocument(REQ_ICON, cb); return; }
         findImages(0, "Buscando imágenes…", new FilesCb() { public void on(List<File> found) {
             if (found.isEmpty()) { toast("No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download."); return; }
             float keep = s;

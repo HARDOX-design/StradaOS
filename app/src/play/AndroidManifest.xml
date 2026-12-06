@@ -9,6 +9,13 @@
     <!-- Play no deja que una app se actualice por fuera de la tienda (la de GitHub sí descarga e instala su APK) -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove"/>
 
+    <!-- Almacenamiento (bloque P3): en Android 11+ los mapas, las copias, los videos y las fotos se eligen con el
+         selector de Android (no pide permisos). Play no deja a un launcher los permisos de fotos y videos
+         (READ_MEDIA_IMAGES / READ_MEDIA_VIDEO). Android 6 a 10 sigue leyendo la memoria como antes. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:node="remove"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="29"
+        tools:replace="android:maxSdkVersion"/>
+
     <!-- Android 12+: el Bluetooth (música de la pantalla, escáner OBD-II) pide permiso en tiempo de ejecución -->
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" tools:replace="android:maxSdkVersion"/>
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" tools:replace="android:maxSdkVersion"/>

@@ -34,9 +34,12 @@ import java.util.PriorityQueue;
  */
 public class OfflineMap {
     // ── archivo ──
-    private final RandomAccessFile raf;
+    private final java.io.Closeable raf;
     private final FileChannel ch;
+    /** El archivo por su ruta; null si se abrió con el selector de Android (versión Play, Android 11+). */
     final File file;
+    /** Lo que quedó en el ajuste «map_file» (ruta o content://…) y el nombre que se muestra. */
+    final String id, name;
     final long fileSize, mapDate;
     final double minLat, minLon, maxLat, maxLon;
     private final boolean debug;
@@ -61,9 +64,15 @@ public class OfflineMap {
     volatile long renderMs;
 
     private OfflineMap(File f) throws IOException {
+        this(f, f.getAbsolutePath(), f.getName(), new RandomAccessFile(f, "r"));
+    }
+
+    private OfflineMap(File f, String id, String name, java.io.Closeable src) throws IOException {
         file = f;
-        raf = new RandomAccessFile(f, "r");
-        ch = raf.getChannel();
+        this.id = id;
+        this.name = name;
+        raf = src;
+        ch = src instanceof RandomAccessFile ? ((RandomAccessFile) src).getChannel() : ((java.io.FileInputStream) src).getChannel();
         fileSize = ch.size();
         try {
             byte[] head = read(0, 24);
@@ -121,6 +130,15 @@ public class OfflineMap {
         if (!f.isFile()) throw new IOException("no se encuentra el archivo");
         if (!f.canRead()) throw new IOException("sin permiso para leer el archivo");
         return new OfflineMap(f);
+    }
+
+    /** Versión Play (Android 11+): el .map elegido con el selector de Android (content://…, con permiso guardado). */
+    static OfflineMap open(android.net.Uri u) throws IOException {
+        java.io.FileInputStream in;
+        try { in = Store.open(u); }
+        catch (SecurityException e) { throw new IOException("sin permiso para leer el archivo"); }
+        catch (java.io.FileNotFoundException e) { throw new IOException("no se encuentra el archivo"); }
+        return new OfflineMap(null, u.toString(), Store.name(u), in);
     }
 
     void close() {
@@ -797,7 +815,7 @@ public class OfflineMap {
 
     String describe() {
         java.text.DateFormat df = I18n.latin(java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM, I18n.loc));
-        return file.getName() + " · " + (fileSize / (1024 * 1024)) + " MB · " + df.format(new java.util.Date(mapDate));
+        return name + " · " + (fileSize / (1024 * 1024)) + " MB · " + df.format(new java.util.Date(mapDate));
     }
 
     // ───────────────────────── lectura directa y utilidades ─────────────────────────

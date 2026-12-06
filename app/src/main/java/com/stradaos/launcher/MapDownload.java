@@ -200,6 +200,12 @@ public class MapDownload {
 
     /** Carpeta de los mapas: Download/StradaOS (se conserva al reinstalar y sirve para la versión de prueba). */
     static File folder(Context c) {
+        // versión Play en Android 11+: la carpeta propia (se lee sin permisos; Download/ solo se puede leer mientras el
+        // archivo sea de esta instalación)
+        if (Canal.PLAY && Store.saf()) {
+            File app = c.getExternalFilesDir(null);
+            return app != null ? new File(app, "mapas") : new File(c.getFilesDir(), "mapas");
+        }
         File d = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "StradaOS");
         if ((d.isDirectory() || d.mkdirs()) && d.canWrite()) return d;
         File app = c.getExternalFilesDir(null);
@@ -320,7 +326,7 @@ public class MapDownload {
                 finishedOk = fok;
                 if (fok) {
                     // si el mismo archivo ya estaba abierto, cerrarlo para leer el nuevo
-                    if (LiveMapView.fileMap != null && LiveMapView.fileMap.file.equals(dest)) { LiveMapView.fileMap.close(); LiveMapView.fileMap = null; }
+                    if (LiveMapView.fileMap != null && dest.equals(LiveMapView.fileMap.file)) { LiveMapView.fileMap.close(); LiveMapView.fileMap = null; }
                     LiveMapView.loadFile(c);
                 }
                 if (onFinish != null) onFinish.run();

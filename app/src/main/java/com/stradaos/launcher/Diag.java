@@ -27,7 +27,7 @@ public class Diag {
 
     /** Devuelve la carpeta donde quedó todo (o un mensaje de error). */
     public static String export(Context c) {
-        File out = new File(Environment.getExternalStorageDirectory(), "StradaDiag");
+        File out = new File(Canal.PLAY ? Store.root() : Environment.getExternalStorageDirectory(), "StradaDiag");
         out.mkdirs();
         PackageManager pm = c.getPackageManager();
         int copied = 0;

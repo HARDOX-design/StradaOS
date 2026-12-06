@@ -56,6 +56,27 @@ step() {
   if [ -z "$after" ]; then echo "APP CERRADA tras el paso $tag ($hook)" | tee -a $OUT/CIERRES.txt; adb shell am start -n $ACT >/dev/null; sleep 8; fi
 }
 scroll() { adb shell input swipe 600 520 600 120 400; sleep 1; }
+# toca el primer elemento de la pantalla cuyo texto (o descripción) coincide, sin importar mayúsculas (selectores de Android)
+ui_tap() {
+  adb shell uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1
+  adb pull /data/local/tmp/ui.xml /tmp/ui.xml >/dev/null 2>&1
+  local xy=$(python3 - "$1" <<'PY'
+import re, sys
+try: x = open('/tmp/ui.xml', encoding='utf-8').read()
+except Exception: sys.exit()
+pat = re.compile(sys.argv[1], re.I)
+for m in re.finditer(r'<node [^>]*>', x):
+    n = m.group(0)
+    t = re.search(r' text="([^"]*)"', n); d = re.search(r' content-desc="([^"]*)"', n)
+    if (t and pat.fullmatch(t.group(1).strip())) or (d and pat.fullmatch(d.group(1).strip())):
+        b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n)
+        if b:
+            x1, y1, x2, y2 = map(int, b.groups()); print((x1 + x2) // 2, (y1 + y2) // 2); break
+PY
+)
+  if [ -n "$xy" ]; then adb shell input tap $xy; echo "toque «$1» en $xy" >> $OUT/pasos.txt
+  else echo "NO SE ENCONTRÓ «$1» en la pantalla" | tee -a $OUT/pasos.txt; fi
+}
 adb shell am start -n $ACT --es prueba saltar >/dev/null; sleep 30
 step inicio idioma:es 6
 # ════ Parte 1: temas, ajustes y navegación ════
@@ -529,6 +550,47 @@ if part 3; then
   step desbloquear-paquete desbloquear:faro 5 1
   step paquete-off paquete:0 2
   step lic-prueba-off lic-prueba:0 3
+  # ── P3 (solo la versión de Google Play en Android 11+): selectores de Android para videos, el .map y las fotos ──
+  if [ "$API" -ge 30 ] && adb shell dumpsys package $PKG | tr -d '\r' | grep -q "targetSdk=36"; then
+    adb shell mkdir -p /sdcard/Movies/Viajes >/dev/null 2>&1
+    adb push "$(dirname "$0")/prueba-video.mp4" /sdcard/Movies/prueba-stradaos.mp4 >/dev/null 2>&1
+    adb push "$(dirname "$0")/prueba-video.mp4" /sdcard/Movies/Viajes/otro-stradaos.mp4 >/dev/null 2>&1
+    head -c 4096 /dev/urandom > /tmp/prueba-falso.map
+    adb push /tmp/prueba-falso.map /sdcard/Download/prueba-falso.map >/dev/null 2>&1
+    adb push "$(dirname "$0")/../../app/src/main/assets/logo.png" /sdcard/Download/foto-stradaos.png >/dev/null 2>&1
+    adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/foto-stradaos.png >/dev/null 2>&1
+    sleep 3
+    step saf-sin-carpeta "pref:video_dir=" 2
+    step saf-centro-vacio centro:video 5
+    # elegir la carpeta Movies con el selector de Android (abre en Movies) y darle permiso
+    step saf-videos saf-videos 6
+    ui_tap "use this folder|usar esta carpeta"; sleep 3; shot "$(printf %03d $N)-saf-permiso"
+    ui_tap "allow|permitir"; sleep 6; shot "$(printf %03d $N)-saf-videos-elegida"
+    step saf-centro-video centro:video 9
+    step saf-elegir video-elegir 6
+    step saf-elegir-viajes video-fila:0 5
+    step saf-elegir-video video-fila:0 6
+    step saf-ajustes ajustes:7 4
+    scroll; shot "$(printf %03d $N)-saf-ajustes-medio"
+    adb shell input keyevent 4; sleep 2
+    # el .map con el selector (es falso: debe decir «no es un mapa de mapsforge», no «sin permiso»)
+    step saf-mapa saf-mapa 6
+    ui_tap "prueba-falso.map"; sleep 4; shot "$(printf %03d $N)-saf-mapa-error"
+    adb shell input keyevent 4; sleep 2
+    step saf-mapa-buscar mapa-buscar 6
+    shot "$(printf %03d $N)-saf-mapa-buscar"
+    adb shell input keyevent 4; sleep 2; adb shell input keyevent 4; sleep 2
+    # foto del vehículo con el selector de archivos
+    step saf-foto saf-foto 6
+    ui_tap "foto-stradaos.png"; sleep 6; shot "$(printf %03d $N)-saf-foto"
+    adb shell input keyevent 4; sleep 2
+    # copia de seguridad en Download/StradaOS (ida y vuelta) y diagnóstico en Download/StradaDiag
+    step saf-copia copia-prueba 4
+    adb shell ls -l /sdcard/Download/StradaOS/ /sdcard/Download/StradaDiag/ >> $OUT/saf-archivos.txt 2>&1
+    adb shell run-as $PKG cat files/fallos.txt 2>/dev/null | grep -E "PRUEBA copia|SAF" >> $OUT/saf-archivos.txt
+    step saf-copia-restaurar copia-restaurar 5 1
+    step saf-centro-mapa centro:mapa 4
+  fi
 fi
 # el asistente va al final: su primer paso (idioma) no se cierra con «atrás» y taparía los pasos siguientes
 if part 2; then step asistente asistente 5; fi

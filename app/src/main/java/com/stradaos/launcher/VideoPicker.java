@@ -53,7 +53,11 @@ import java.util.TreeMap;
  */
 class VideoPicker extends LinearLayout {
 
-    interface Cb { void chosen(File folder, List<File> videos, int index); }
+    interface Cb {
+        void chosen(File folder, List<File> videos, int index);
+        /** Versión Play en Android 11+: «Agregar carpeta…» (el selector de carpetas de Android). */
+        void addFolder();
+    }
 
     /** Una carpeta (o un almacenamiento) con sus videos directos y las subcarpetas que llevan a videos. */
     static final class Node {
@@ -119,6 +123,21 @@ class VideoPicker extends LinearLayout {
         LayoutParams cl = new LayoutParams(0, -2, 1);
         cl.leftMargin = px(12);
         path.addView(crumb, cl);
+        // versión Play en Android 11+: solo se ven las carpetas elegidas con el selector de Android; aquí se agrega otra
+        if (Canal.PLAY && Store.saf()) {
+            TextView add = text(I18n.t("Agregar carpeta…"), 15, Main.TEXT, true);
+            add.setGravity(Gravity.CENTER);
+            android.graphics.drawable.GradientDrawable ab = new android.graphics.drawable.GradientDrawable();
+            ab.setColor(Main.BTN);
+            ab.setCornerRadius(px(14));
+            add.setBackground(ab);
+            add.setPadding(px(16), 0, px(16), 0);
+            add.setSingleLine(true);
+            add.setOnClickListener(new OnClickListener() { public void onClick(View v) { if (VideoPicker.this.cb != null) VideoPicker.this.cb.addFolder(); } });
+            LayoutParams al = new LayoutParams(-2, px(40));
+            al.leftMargin = px(10);
+            path.addView(add, al);
+        }
         addView(path, new LayoutParams(-1, -2));
 
         FrameLayout box = new FrameLayout(c);
@@ -186,6 +205,9 @@ class VideoPicker extends LinearLayout {
     private static volatile boolean building;
     /** Lo que Android ya sabe de cada video (MediaStore): ruta → {id, duración ms}. */
     static final java.util.HashMap<String, long[]> MS = new java.util.HashMap<String, long[]>();
+
+    /** Olvida la última búsqueda (versión Play: se agregó una carpeta con el selector de Android). */
+    static void forget() { synchronized (VideoPicker.class) { cache = null; cacheAt = 0; } }
 
     /** Arma la búsqueda en segundo plano (al cargar la tarjeta), para que «Elegir video» abra al instante. */
     static void prewarm(final Context c) {
@@ -288,10 +310,16 @@ class VideoPicker extends LinearLayout {
         Node top = new Node(null, "", 0, null);
         ArrayList<File> roots = new ArrayList<File>();
         ArrayList<Integer> kinds = new ArrayList<Integer>();
-        roots.add(Backup.primary()); kinds.add(1);
-        try { for (File u : Backup.removable(c)) { roots.add(u); kinds.add(2); } } catch (Throwable ignored) { }
+        final boolean saf = Canal.PLAY && Store.saf();
+        if (saf) {
+            // versión Play en Android 11+: las carpetas elegidas con el selector de Android (Android ya no deja buscar)
+            for (File t : Store.trees()) { roots.add(t); kinds.add(3); }
+        } else {
+            roots.add(Backup.primary()); kinds.add(1);
+            try { for (File u : Backup.removable(c)) { roots.add(u); kinds.add(2); } } catch (Throwable ignored) { }
+        }
         java.util.LinkedHashMap<String, File> all = new java.util.LinkedHashMap<String, File>();
-        for (File f : msVideos(c)) if (f.exists()) all.put(f.getAbsolutePath(), f);
+        if (!saf) for (File f : msVideos(c)) if (f.exists()) all.put(f.getAbsolutePath(), f);
         if (fs) {
             java.util.HashSet<String> seen = new java.util.HashSet<String>();
             int[] budget = {6000};
@@ -304,8 +332,8 @@ class VideoPicker extends LinearLayout {
         for (int i = 0; i < roots.size(); i++) {
             File r = roots.get(i);
             int kind = kinds.get(i);
-            String label = kind == 1 ? I18n.t("Memoria de la pantalla") : I18n.t("Memoria USB") + " · " + r.getName();
-            Node rn = new Node(r, label, kind, top);
+            String label = kind == 1 ? I18n.t("Memoria de la pantalla") : kind == 3 ? r.getName() : I18n.t("Memoria USB") + " · " + r.getName();
+            Node rn = new Node(r, label, kind == 3 ? 2 : kind, top);
             top.kids.put(String.format(Locale.US, "%03d", i), rn);
             String base = r.getAbsolutePath();
             for (File f : all.values()) {
@@ -849,12 +877,13 @@ class VideoPicker extends LinearLayout {
         }
 
         private static Object[] extract(File f, boolean frame, boolean fd) {
+            if (Canal.PLAY && f instanceof DocFile) fd = true;   // carpeta elegida con el selector de Android
             long d = -1;
             Bitmap out = null;
             MediaMetadataRetriever r = new MediaMetadataRetriever();
             java.io.FileInputStream is = null;
             try {
-                if (fd) { is = new java.io.FileInputStream(f); r.setDataSource(is.getFD()); }
+                if (fd) { is = Canal.PLAY ? Store.in(f) : new java.io.FileInputStream(f); r.setDataSource(is.getFD()); }
                 else r.setDataSource(f.getAbsolutePath());
                 try { d = Long.parseLong(r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)); } catch (Throwable ignored) { }
                 if (frame) {

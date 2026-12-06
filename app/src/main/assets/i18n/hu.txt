@@ -2092,3 +2092,7 @@ StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página
 Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	A StradaOS egyetlen hivatalos forrásai a Google Play, a GitHub (github.com/lordnordic-debug/StradaOS) és a weboldalunk. Ez a StradaOS a Google Playen:
 Si te gusta usar StradaOS, dale una estrella en GitHub.	Ha tetszik a StradaOS, adj neki egy csillagot a GitHubon.
 Para instalarlo, abre «{}» con el administrador de archivos de la pantalla.	A telepítéshez nyisd meg a(z) „{}” fájlt a kijelző fájlkezelőjével.
+Agregar carpeta…	Mappa hozzáadása…
+Elige la carpeta de tus videos (en la memoria o en una USB) en Ajustes → Mapa y clima → Carpeta de videos.	Válaszd ki a videóid mappáját (a memóriában vagy egy USB-n) itt: Beállítások → Térkép és időjárás → Videómappa.
+Toca para elegir la carpeta de tus videos (en la memoria o en una USB)	Koppints a videóid mappájának kiválasztásához (a memóriában vagy egy USB-n)
+No se pudo abrir la carpeta	Nem sikerült megnyitni a mappát
