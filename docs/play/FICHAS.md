@@ -228,3 +228,18 @@ Monetizar → Productos → Productos únicos. Precio: **5 USD** cada uno (Play 
 | tema_mirage | Tema Mirage Glass | Tema premium de vidrio con la ventana del celular. |
 
 Después: copiar la **clave de licencia** (Monetizar → Configuración de monetización → Licencias) a `PLAY_KEY` y agregar el correo de Andrés como **tester de licencias** (Configuración → Pruebas de licencias).
+
+---
+
+## 6. Paso a paso en Play Console (cuando Google apruebe la identidad)
+
+Se hace primero con **StradaOS** y después se repite con **StradaOS Link** (sin el paso 5).
+
+1. **Verificar el teléfono** (Inicio → «Verifica tus números de teléfono» → Ver detalles).
+2. **Crear app** → nombre (sección 1 o 2) · idioma predeterminado: Español (Latinoamérica) · App · Gratis · aceptar las declaraciones.
+3. **Subir el .aab a Prueba interna** (Pruebas → Prueba interna → Crear versión): Claude saca el .aab con `play.yml aab` y te lo entrega; Play App Signing con la llave de StradaOS (Claude te guía en ese paso). Testers: tu Gmail personal.
+4. **Panel → «Configura tu app»**, en este orden (respuestas en la sección 3): Política de privacidad → Acceso a la app → Anuncios → Clasificación de contenido → Público objetivo → App de noticias → Apps de salud → Funciones financieras → App del Gobierno → ID de publicidad → Seguridad de los datos → Categoría y datos de contacto → Ficha de Play Store principal (textos e imágenes de la sección 1 o 2; luego «Agregar traducción» → Inglés (EE. UU.)).
+5. **Solo StradaOS — productos** (Monetizar → Productos → Productos únicos): los 5 de la sección 5; después copiar la clave de licencias para `PLAY_KEY` y agregar tu Gmail en Configuración → Pruebas de licencias.
+6. **Declaraciones de permisos** (aparecen al revisar la versión): servicio en primer plano y Accesibilidad (sección 4, con los videos).
+7. **Prueba cerrada** (Pruebas → Prueba cerrada): lista de testers = el Grupo de Google; 12 o más testers durante 14 días seguidos.
+8. **Solicitar acceso a producción** (Panel), con el cuestionario de la prueba cerrada.
