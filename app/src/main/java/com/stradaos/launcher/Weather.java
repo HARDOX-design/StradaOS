@@ -47,7 +47,7 @@ public class Weather {
                 SharedPreferences p = c.getSharedPreferences("launcher", 0);
                 boolean f = "F".equals(p.getString("temp_unit", "C"));
                 Now n = null;
-                for (String scheme : new String[]{"https://", "http://"}) {
+                for (String scheme : Canal.PLAY ? new String[]{"https://"} : new String[]{"https://", "http://"}) {   // Play (Android 6+): solo cifrado
                     // sin cifrar (solo si falla https, en Android 4.x) se envía la posición redondeada a ~10 km
                     boolean plain = scheme.startsWith("http:");
                     String q = String.format(Locale.US,
@@ -206,7 +206,7 @@ public class Weather {
             }
         } catch (Throwable ignored) { }
         if (name == null) {
-            for (String scheme : new String[]{"https://", "http://"}) {
+            for (String scheme : Canal.PLAY ? new String[]{"https://"} : new String[]{"https://", "http://"}) {   // Play (Android 6+): solo cifrado
                 boolean plain = scheme.startsWith("http:");
                 String q = String.format(Locale.US,
                         "api.bigdatacloud.net/data/reverse-geocode-client?latitude=%s&longitude=%s&localityLanguage=%s",
