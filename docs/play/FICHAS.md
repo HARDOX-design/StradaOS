@@ -151,7 +151,7 @@ While driving, use the phone screen only for maps, music and calls. Don't watch 
 
 You need a car screen with StradaOS (free on Google Play and at github.com/lordnordic-debug/StradaOS). Sound keeps coming out through the car's Bluetooth.
 
-**Gráficos:** ícono `link/icon-512.png` · gráfico `link/feature-es.png` / `feature-en.png` · capturas `link/es/1-3.jpg` / `link/en/1-3.jpg` (las de español tienen la app en inglés: cambiarlas por capturas del S23 en español).
+**Gráficos:** ícono `link/icon-512.png` · gráfico `link/feature-es.png` / `feature-en.png` · capturas `link/es/1-3.jpg` (del S23 de Andrés, en español) / `link/en/1-3.jpg`.
 
 ---
 
