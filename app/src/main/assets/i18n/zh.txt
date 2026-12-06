@@ -2102,7 +2102,6 @@ Máx	最高
 Mín	最低
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	玻璃卡片悬浮在你选择的壁纸上（9 张内置或你自己的图片）。StradaOS Link 的手机窗口在一侧，未连接手机时显示实时地图。时间、天气、三种样式的速度表，以及玻璃后面带专辑封面的播放器。长按壁纸的空白处即可更换。
 Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de StradaOS siguen siendo gratis.	Aurora 和 Cobalto 免费。其他主题在 Google Play 一次性购买。StradaOS 的所有功能仍然免费。
-Muy pronto podrás comprar este tema una sola vez con Google Play.	很快你就可以通过 Google Play 一次性购买这个主题。
 StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	StradaOS 是免费的。请只从 Google Play、GitHub 或我们的网站下载
 Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	StradaOS 的官方来源只有 Google Play、GitHub（github.com/lordnordic-debug/StradaOS）和我们的网站。这是 Google Play 上的 StradaOS：
 Si te gusta usar StradaOS, dale una estrella en GitHub.	如果你喜欢 StradaOS，请在 GitHub 上给它一颗星。
@@ -2111,3 +2110,23 @@ Agregar carpeta…	添加文件夹…
 Elige la carpeta de tus videos (en la memoria o en una USB) en Ajustes → Mapa y clima → Carpeta de videos.	请在 设置 → 地图和天气 → 视频文件夹 中选择存放视频的文件夹（在内存或 U 盘中）。
 Toca para elegir la carpeta de tus videos (en la memoria o en una USB)	点按以选择存放视频的文件夹（在内存或 U 盘中）
 No se pudo abrir la carpeta	无法打开文件夹
+Restaurar compras de Google Play	恢复 Google Play 购买
+Tu pago está pendiente. Cuando Google lo confirme, el tema se desbloquea solo.	你的付款正在处理中。Google 确认后，主题会自动解锁。
+Revisar ahora	立即检查
+Conectando con Google Play…	正在连接 Google Play…
+Compra {} una sola vez con Google Play. Es tuyo para siempre en todas las pantallas y celulares con tu cuenta de Google.	通过 Google Play 一次性购买 {}。使用你的 Google 账号，在所有屏幕和手机上永久可用。
+Todas las funciones de StradaOS siguen siendo gratis.	StradaOS 的所有功能仍然免费。
+Comprar · {}	购买 · {}
+Comprar	购买
+Restaurar compras	恢复购买
+Pago pendiente	付款处理中
+{} es tuyo. Gracias por apoyar StradaOS.	{} 已归你所有。感谢支持 StradaOS。
+Buscando tus compras en Google Play…	正在 Google Play 中查找你的购买…
+No encontramos temas comprados con esta cuenta de Google.	此 Google 账号没有已购买的主题。
+Listo: tienes 1 tema comprado.	完成：你已购买 1 个主题。
+Listo: tienes {} temas comprados.	完成：你已购买 {} 个主题。
+Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	此主题尚未在 Google Play 上架。请稍后再试。
+No hay conexión con Google Play. Revisa el internet e inténtalo de nuevo.	无法连接 Google Play。请检查网络后重试。
+Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play Store, inicia sesión y vuelve a intentarlo.	此设备或账号无法使用 Google Play。请打开 Play 商店，登录后重试。
+Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play 未能完成购买。请重试；没有扣费。
+Detalle	详情

@@ -2102,7 +2102,6 @@ Máx	Max
 Mín	Min
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Glaskarten über dem Hintergrund deiner Wahl (9 mitgeliefert oder ein eigenes Bild). Das Handy-Fenster von StradaOS Link sitzt an einer Seite und zeigt ohne Handy die Live-Karte. Uhrzeit, Wetter, der Tacho in seinen drei Stilen und der Player mit dem Cover hinter dem Glas. Lange auf eine freie Stelle des Hintergrunds drücken, um ihn zu ändern.
 Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de StradaOS siguen siendo gratis.	Aurora und Cobalto sind kostenlos. Die anderen kaufst du einmalig bei Google Play. Alle Funktionen von StradaOS bleiben kostenlos.
-Muy pronto podrás comprar este tema una sola vez con Google Play.	Bald kannst du dieses Design einmalig über Google Play kaufen.
 StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	StradaOS ist kostenlos. Lade es nur von Google Play, GitHub oder unserer Website herunter
 Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	Die einzigen offiziellen Quellen für StradaOS sind Google Play, GitHub (github.com/lordnordic-debug/StradaOS) und unsere Website. Das ist StradaOS bei Google Play:
 Si te gusta usar StradaOS, dale una estrella en GitHub.	Wenn dir StradaOS gefällt, gib ihm einen Stern auf GitHub.
@@ -2111,3 +2110,23 @@ Agregar carpeta…	Ordner hinzufügen…
 Elige la carpeta de tus videos (en la memoria o en una USB) en Ajustes → Mapa y clima → Carpeta de videos.	Wähle den Ordner mit deinen Videos (im Speicher oder auf einem USB-Stick) unter Einstellungen → Karte & Wetter → Videoordner.
 Toca para elegir la carpeta de tus videos (en la memoria o en una USB)	Tippen, um den Ordner mit deinen Videos zu wählen (im Speicher oder auf einem USB-Stick)
 No se pudo abrir la carpeta	Der Ordner konnte nicht geöffnet werden
+Restaurar compras de Google Play	Google-Play-Käufe wiederherstellen
+Tu pago está pendiente. Cuando Google lo confirme, el tema se desbloquea solo.	Deine Zahlung ist ausstehend. Sobald Google sie bestätigt, wird das Design automatisch freigeschaltet.
+Revisar ahora	Jetzt prüfen
+Conectando con Google Play…	Verbindung zu Google Play…
+Compra {} una sola vez con Google Play. Es tuyo para siempre en todas las pantallas y celulares con tu cuenta de Google.	Kaufe {} einmalig über Google Play. Es gehört dir für immer auf allen Bildschirmen und Handys mit deinem Google-Konto.
+Todas las funciones de StradaOS siguen siendo gratis.	Alle Funktionen von StradaOS bleiben kostenlos.
+Comprar · {}	Kaufen · {}
+Comprar	Kaufen
+Restaurar compras	Käufe wiederherstellen
+Pago pendiente	Zahlung ausstehend
+{} es tuyo. Gracias por apoyar StradaOS.	{} gehört dir. Danke, dass du StradaOS unterstützt.
+Buscando tus compras en Google Play…	Suche deine Käufe bei Google Play…
+No encontramos temas comprados con esta cuenta de Google.	Mit diesem Google-Konto wurden keine Designs gekauft.
+Listo: tienes 1 tema comprado.	Fertig: Du hast 1 Design gekauft.
+Listo: tienes {} temas comprados.	Fertig: Du hast {} Designs gekauft.
+Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	Dieses Design ist noch nicht bei Google Play erhältlich. Versuche es später erneut.
+No hay conexión con Google Play. Revisa el internet e inténtalo de nuevo.	Keine Verbindung zu Google Play. Prüfe das Internet und versuche es erneut.
+Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play Store, inicia sesión y vuelve a intentarlo.	Google Play ist auf diesem Gerät oder Konto nicht verfügbar. Öffne den Play Store, melde dich an und versuche es erneut.
+Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play konnte den Kauf nicht abschließen. Versuche es erneut; dir wurde nichts berechnet.
+Detalle	Details

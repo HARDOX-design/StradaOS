@@ -2102,7 +2102,6 @@ Máx	Max
 Mín	Min
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Schede di vetro sullo sfondo che scegli (9 inclusi o una tua immagine). La finestra del telefono di StradaOS Link sta da un lato e, senza telefono, mostra la mappa dal vivo. L’ora, il meteo, il tachimetro nei suoi tre stili e il lettore con la copertina dietro il vetro. Tieni premuto uno spazio libero dello sfondo per cambiarlo.
 Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de StradaOS siguen siendo gratis.	Aurora e Cobalto sono gratuiti. Gli altri si acquistano una sola volta su Google Play. Tutte le funzioni di StradaOS restano gratuite.
-Muy pronto podrás comprar este tema una sola vez con Google Play.	Presto potrai acquistare questo tema una sola volta con Google Play.
 StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	StradaOS è gratuito. Scaricalo solo da Google Play, GitHub o dal nostro sito
 Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	Le uniche fonti ufficiali di StradaOS sono Google Play, GitHub (github.com/lordnordic-debug/StradaOS) e il nostro sito. Questo è StradaOS su Google Play:
 Si te gusta usar StradaOS, dale una estrella en GitHub.	Se ti piace StradaOS, dagli una stella su GitHub.
@@ -2111,3 +2110,23 @@ Agregar carpeta…	Aggiungi cartella…
 Elige la carpeta de tus videos (en la memoria o en una USB) en Ajustes → Mapa y clima → Carpeta de videos.	Scegli la cartella dei tuoi video (nella memoria o su una chiavetta USB) in Impostazioni → Mappa e meteo → Cartella dei video.
 Toca para elegir la carpeta de tus videos (en la memoria o en una USB)	Tocca per scegliere la cartella dei tuoi video (nella memoria o su una chiavetta USB)
 No se pudo abrir la carpeta	Impossibile aprire la cartella
+Restaurar compras de Google Play	Ripristina acquisti Google Play
+Tu pago está pendiente. Cuando Google lo confirme, el tema se desbloquea solo.	Il pagamento è in sospeso. Quando Google lo conferma, il tema si sblocca da solo.
+Revisar ahora	Controlla ora
+Conectando con Google Play…	Connessione a Google Play…
+Compra {} una sola vez con Google Play. Es tuyo para siempre en todas las pantallas y celulares con tu cuenta de Google.	Acquista {} una sola volta con Google Play. È tuo per sempre su tutti gli schermi e telefoni con il tuo account Google.
+Todas las funciones de StradaOS siguen siendo gratis.	Tutte le funzioni di StradaOS restano gratuite.
+Comprar · {}	Acquista · {}
+Comprar	Acquista
+Restaurar compras	Ripristina acquisti
+Pago pendiente	Pagamento in sospeso
+{} es tuyo. Gracias por apoyar StradaOS.	{} è tuo. Grazie per sostenere StradaOS.
+Buscando tus compras en Google Play…	Ricerca dei tuoi acquisti su Google Play…
+No encontramos temas comprados con esta cuenta de Google.	Non abbiamo trovato temi acquistati con questo account Google.
+Listo: tienes 1 tema comprado.	Fatto: hai 1 tema acquistato.
+Listo: tienes {} temas comprados.	Fatto: hai {} temi acquistati.
+Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	Questo tema non è ancora in vendita su Google Play. Riprova più tardi.
+No hay conexión con Google Play. Revisa el internet e inténtalo de nuevo.	Nessuna connessione a Google Play. Controlla Internet e riprova.
+Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play Store, inicia sesión y vuelve a intentarlo.	Google Play non è disponibile su questo dispositivo o account. Apri il Play Store, accedi e riprova.
+Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play non è riuscito a completare l'acquisto. Riprova; non ti è stato addebitato nulla.
+Detalle	Dettaglio

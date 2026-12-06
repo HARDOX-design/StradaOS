@@ -2106,7 +2106,6 @@ Máx	High
 Mín	Low
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Glass cards over the wallpaper you choose (9 included or your own image). The StradaOS Link phone window sits on one side and, with no phone, shows the live map. The time, the weather, the speedometer in its three styles and the player with the album art behind the glass. Long-press an empty spot of the wallpaper to change it.
 Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de StradaOS siguen siendo gratis.	Aurora and Cobalto are free. The others are a one-time purchase on Google Play. All StradaOS features stay free.
-Muy pronto podrás comprar este tema una sola vez con Google Play.	Soon you'll be able to buy this theme once with Google Play.
 StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	StradaOS is free. Download it only from Google Play, GitHub or our website
 Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	The only official sources of StradaOS are Google Play, GitHub (github.com/lordnordic-debug/StradaOS) and our website. This is StradaOS on Google Play:
 Si te gusta usar StradaOS, dale una estrella en GitHub.	If you enjoy StradaOS, give it a star on GitHub.
@@ -2115,3 +2114,23 @@ Agregar carpeta…	Add folder…
 Elige la carpeta de tus videos (en la memoria o en una USB) en Ajustes → Mapa y clima → Carpeta de videos.	Choose your videos folder (in the memory or on a USB drive) in Settings → Map & weather → Video folder.
 Toca para elegir la carpeta de tus videos (en la memoria o en una USB)	Tap to choose your videos folder (in the memory or on a USB drive)
 No se pudo abrir la carpeta	Couldn't open the folder
+Restaurar compras de Google Play	Restore Google Play purchases
+Tu pago está pendiente. Cuando Google lo confirme, el tema se desbloquea solo.	Your payment is pending. When Google confirms it, the theme unlocks by itself.
+Revisar ahora	Check now
+Conectando con Google Play…	Connecting to Google Play…
+Compra {} una sola vez con Google Play. Es tuyo para siempre en todas las pantallas y celulares con tu cuenta de Google.	Buy {} once with Google Play. It's yours forever on every screen and phone with your Google account.
+Todas las funciones de StradaOS siguen siendo gratis.	All StradaOS features are still free.
+Comprar · {}	Buy · {}
+Comprar	Buy
+Restaurar compras	Restore purchases
+Pago pendiente	Payment pending
+{} es tuyo. Gracias por apoyar StradaOS.	{} is yours. Thanks for supporting StradaOS.
+Buscando tus compras en Google Play…	Looking for your purchases on Google Play…
+No encontramos temas comprados con esta cuenta de Google.	We didn't find any themes bought with this Google account.
+Listo: tienes 1 tema comprado.	Done: you have 1 theme purchased.
+Listo: tienes {} temas comprados.	Done: you have {} themes purchased.
+Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	This theme isn't on sale on Google Play yet. Try again later.
+No hay conexión con Google Play. Revisa el internet e inténtalo de nuevo.	No connection to Google Play. Check the internet and try again.
+Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play Store, inicia sesión y vuelve a intentarlo.	Google Play isn't available on this device or account. Open Play Store, sign in and try again.
+Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play couldn't complete the purchase. Try again; you weren't charged.
+Detalle	Details

@@ -28,7 +28,7 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew --no-daemon -Pplay -Pandroid.suppressUnsupportedCompileSdk=36 assembleDebug
+      - run: ./gradlew --no-daemon -Pplay -Pandroid.suppressUnsupportedCompileSdk=36 -Pandroid.useAndroidX=true assembleDebug
       - run: cp app/build/outputs/apk/debug/*.apk app-prueba.apk
       - uses: actions/upload-artifact@v4
         with:

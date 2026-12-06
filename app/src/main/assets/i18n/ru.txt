@@ -2077,7 +2077,6 @@ Máx	Макс
 Mín	Мин
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Стеклянные карточки поверх выбранного фона (9 встроенных или ваше изображение). Окно телефона StradaOS Link сбоку, а без телефона в нём живая карта. Время, погода, спидометр в трёх стилях и плеер с обложкой за стеклом. Долго нажмите на свободное место фона, чтобы сменить его.
 Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de StradaOS siguen siendo gratis.	Aurora и Cobalto бесплатны. Остальные покупаются один раз в Google Play. Все функции StradaOS остаются бесплатными.
-Muy pronto podrás comprar este tema una sola vez con Google Play.	Скоро эту тему можно будет купить один раз через Google Play.
 StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	StradaOS бесплатен. Скачивайте его только из Google Play, GitHub или с нашего сайта
 Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	Единственные официальные источники StradaOS — Google Play, GitHub (github.com/lordnordic-debug/StradaOS) и наш сайт. Это StradaOS в Google Play:
 Si te gusta usar StradaOS, dale una estrella en GitHub.	Если вам нравится StradaOS, поставьте звезду на GitHub.
@@ -2086,3 +2085,23 @@ Agregar carpeta…	Добавить папку…
 Elige la carpeta de tus videos (en la memoria o en una USB) en Ajustes → Mapa y clima → Carpeta de videos.	Выберите папку с видео (в памяти или на USB-накопителе) в Настройки → Карта и погода → Папка с видео.
 Toca para elegir la carpeta de tus videos (en la memoria o en una USB)	Нажмите, чтобы выбрать папку с видео (в памяти или на USB-накопителе)
 No se pudo abrir la carpeta	Не удалось открыть папку
+Restaurar compras de Google Play	Восстановить покупки Google Play
+Tu pago está pendiente. Cuando Google lo confirme, el tema se desbloquea solo.	Оплата ожидает подтверждения. Когда Google её подтвердит, тема откроется сама.
+Revisar ahora	Проверить сейчас
+Conectando con Google Play…	Подключение к Google Play…
+Compra {} una sola vez con Google Play. Es tuyo para siempre en todas las pantallas y celulares con tu cuenta de Google.	Купите {} один раз через Google Play. Тема ваша навсегда на всех экранах и телефонах с вашим аккаунтом Google.
+Todas las funciones de StradaOS siguen siendo gratis.	Все функции StradaOS остаются бесплатными.
+Comprar · {}	Купить · {}
+Comprar	Купить
+Restaurar compras	Восстановить покупки
+Pago pendiente	Оплата ожидается
+{} es tuyo. Gracias por apoyar StradaOS.	{} теперь ваша. Спасибо за поддержку StradaOS.
+Buscando tus compras en Google Play…	Ищем ваши покупки в Google Play…
+No encontramos temas comprados con esta cuenta de Google.	С этим аккаунтом Google не куплено ни одной темы.
+Listo: tienes 1 tema comprado.	Готово: у вас 1 купленная тема.
+Listo: tienes {} temas comprados.	Готово: купленных тем: {}.
+Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	Эта тема пока не продаётся в Google Play. Попробуйте позже.
+No hay conexión con Google Play. Revisa el internet e inténtalo de nuevo.	Нет связи с Google Play. Проверьте интернет и попробуйте снова.
+Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play Store, inicia sesión y vuelve a intentarlo.	Google Play недоступен на этом устройстве или в этом аккаунте. Откройте Play Маркет, войдите и попробуйте снова.
+Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play не смог завершить покупку. Попробуйте снова; деньги не списаны.
+Detalle	Подробности

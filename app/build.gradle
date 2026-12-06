@@ -121,5 +121,8 @@ def legacyJar = tasks.register('legacyRcJar', Jar) {
 tasks.named('preBuild') { dependsOn legacyJar }
 
 dependencies {
+    // P4: cobro de Google para los temas de pago, SOLO en la versión de Play (la de GitHub sigue sin librerías).
+    // Necesita -Pandroid.useAndroidX=true (lo pasan play.yml y regresion-play.yml).
+    if (play) implementation 'com.android.billingclient:billing:9.1.0'
     implementation files(layout.buildDirectory.file('intermediates/hiddenapi/stradaos-legacy-rc.jar')).builtBy(legacyJar)
 }

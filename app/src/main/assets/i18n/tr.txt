@@ -2104,7 +2104,6 @@ Máx	Maks
 Mín	Min
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Seçtiğin duvar kâğıdının üzerinde cam kartlar (9 hazır ya da kendi resmin). StradaOS Link telefon penceresi bir yanda durur ve telefon yokken canlı haritayı gösterir. Saat, hava durumu, üç stilde hız göstergesi ve camın arkasında kapak resmiyle oynatıcı. Değiştirmek için duvar kâğıdında boş bir yere uzun bas.
 Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de StradaOS siguen siendo gratis.	Aurora ve Cobalto ücretsizdir. Diğerleri Google Play'den tek seferlik satın alınır. StradaOS'un tüm özellikleri ücretsiz kalır.
-Muy pronto podrás comprar este tema una sola vez con Google Play.	Yakında bu temayı Google Play ile tek seferlik satın alabileceksin.
 StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	StradaOS ücretsizdir. Yalnızca Google Play, GitHub veya web sitemizden indir
 Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	StradaOS'un tek resmi kaynakları Google Play, GitHub (github.com/lordnordic-debug/StradaOS) ve web sitemizdir. Google Play'deki StradaOS:
 Si te gusta usar StradaOS, dale una estrella en GitHub.	StradaOS'u beğendiysen GitHub'da yıldız ver.
@@ -2113,3 +2112,23 @@ Agregar carpeta…	Klasör ekle…
 Elige la carpeta de tus videos (en la memoria o en una USB) en Ajustes → Mapa y clima → Carpeta de videos.	Videolarının klasörünü (bellekte veya bir USB'de) Ayarlar → Harita ve hava durumu → Video klasörü bölümünden seç.
 Toca para elegir la carpeta de tus videos (en la memoria o en una USB)	Videolarının klasörünü seçmek için dokun (bellekte veya bir USB'de)
 No se pudo abrir la carpeta	Klasör açılamadı
+Restaurar compras de Google Play	Google Play satın alımlarını geri yükle
+Tu pago está pendiente. Cuando Google lo confirme, el tema se desbloquea solo.	Ödemeniz beklemede. Google onayladığında tema kendiliğinden açılır.
+Revisar ahora	Şimdi kontrol et
+Conectando con Google Play…	Google Play'e bağlanılıyor…
+Compra {} una sola vez con Google Play. Es tuyo para siempre en todas las pantallas y celulares con tu cuenta de Google.	{} temasını Google Play ile bir kez satın alın. Google hesabınızla tüm ekranlarda ve telefonlarda sonsuza dek sizindir.
+Todas las funciones de StradaOS siguen siendo gratis.	StradaOS'un tüm özellikleri ücretsiz kalmaya devam ediyor.
+Comprar · {}	Satın al · {}
+Comprar	Satın al
+Restaurar compras	Satın alımları geri yükle
+Pago pendiente	Ödeme beklemede
+{} es tuyo. Gracias por apoyar StradaOS.	{} artık sizin. StradaOS'u desteklediğiniz için teşekkürler.
+Buscando tus compras en Google Play…	Google Play'deki satın alımlarınız aranıyor…
+No encontramos temas comprados con esta cuenta de Google.	Bu Google hesabıyla satın alınmış tema bulunamadı.
+Listo: tienes 1 tema comprado.	Tamam: satın alınmış 1 temanız var.
+Listo: tienes {} temas comprados.	Tamam: satın alınmış {} temanız var.
+Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	Bu tema henüz Google Play'de satışta değil. Daha sonra tekrar deneyin.
+No hay conexión con Google Play. Revisa el internet e inténtalo de nuevo.	Google Play bağlantısı yok. İnterneti kontrol edip tekrar deneyin.
+Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play Store, inicia sesión y vuelve a intentarlo.	Google Play bu cihazda veya hesapta kullanılamıyor. Play Store'u açın, oturum açın ve tekrar deneyin.
+Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play satın alımı tamamlayamadı. Tekrar deneyin; sizden ücret alınmadı.
+Detalle	Ayrıntı
