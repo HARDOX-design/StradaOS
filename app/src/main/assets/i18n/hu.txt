@@ -2086,3 +2086,13 @@ Con {} la ventana muestra el mapa o tu celular	A(z) {} ablaka a térképet vagy 
 Máx	Max
 Mín	Min
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Üvegkártyák a választott háttérképen (9 beépített vagy saját kép). A StradaOS Link telefonablaka oldalt van, telefon nélkül az élő térképet mutatja. Az idő, az időjárás, a sebességmérő három stílusban és a lejátszó a borítóval az üveg mögött. Hosszan nyomd meg a háttér egy üres részét a cseréjéhez.
+Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de StradaOS siguen siendo gratis.	Az Aurora és a Cobalto ingyenes. A többit egyszer kell megvenni a Google Playen. A StradaOS minden funkciója ingyenes marad.
+Muy pronto podrás comprar este tema una sola vez con Google Play.	Hamarosan ezt a témát egyszeri vásárlással megveheted a Google Playen.
+StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	A StradaOS ingyenes. Csak a Google Playről, a GitHubról vagy a weboldalunkról töltsd le
+Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	A StradaOS egyetlen hivatalos forrásai a Google Play, a GitHub (github.com/lordnordic-debug/StradaOS) és a weboldalunk. Ez a StradaOS a Google Playen:
+Si te gusta usar StradaOS, dale una estrella en GitHub.	Ha tetszik a StradaOS, adj neki egy csillagot a GitHubon.
+Para instalarlo, abre «{}» con el administrador de archivos de la pantalla.	A telepítéshez nyisd meg a(z) „{}” fájlt a kijelző fájlkezelőjével.
+Agregar carpeta…	Mappa hozzáadása…
+Elige la carpeta de tus videos (en la memoria o en una USB) en Ajustes → Mapa y clima → Carpeta de videos.	Válaszd ki a videóid mappáját (a memóriában vagy egy USB-n) itt: Beállítások → Térkép és időjárás → Videómappa.
+Toca para elegir la carpeta de tus videos (en la memoria o en una USB)	Koppints a videóid mappájának kiválasztásához (a memóriában vagy egy USB-n)
+No se pudo abrir la carpeta	Nem sikerült megnyitni a mappát

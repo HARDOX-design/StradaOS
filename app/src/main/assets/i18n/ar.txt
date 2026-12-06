@@ -2101,3 +2101,13 @@ Con {} la ventana muestra el mapa o tu celular	في {} تعرض النافذة �
 Máx	العظمى
 Mín	الصغرى
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	بطاقات زجاجية فوق الخلفية التي تختارها (9 مضمّنة أو صورتك الخاصة). نافذة هاتف StradaOS Link على أحد الجانبين، وبدون هاتف تعرض الخريطة المباشرة. الساعة والطقس وعدّاد السرعة بأنماطه الثلاثة والمشغّل مع غلاف الألبوم خلف الزجاج. اضغط مطوّلًا على مساحة فارغة من الخلفية لتغييرها.
+Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de StradaOS siguen siendo gratis.	أورورا وكوبالتو مجانيان. أما الباقي فيُشترى مرة واحدة من Google Play. تبقى كل ميزات StradaOS مجانية.
+Muy pronto podrás comprar este tema una sola vez con Google Play.	قريبًا ستتمكن من شراء هذا المظهر مرة واحدة عبر Google Play.
+StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	StradaOS مجاني. نزّله فقط من Google Play أو GitHub أو موقعنا
+Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	المصادر الرسمية الوحيدة لـ StradaOS هي Google Play وGitHub (github.com/lordnordic-debug/StradaOS) وموقعنا. هذا StradaOS على Google Play:
+Si te gusta usar StradaOS, dale una estrella en GitHub.	إذا أعجبك StradaOS، امنحه نجمة على GitHub.
+Para instalarlo, abre «{}» con el administrador de archivos de la pantalla.	لتثبيته، افتح «{}» بمدير الملفات في الشاشة.
+Agregar carpeta…	إضافة مجلد…
+Elige la carpeta de tus videos (en la memoria o en una USB) en Ajustes → Mapa y clima → Carpeta de videos.	اختر مجلد مقاطع الفيديو (في الذاكرة أو على ذاكرة USB) من الإعدادات ← الخريطة والطقس ← مجلد الفيديوهات.
+Toca para elegir la carpeta de tus videos (en la memoria o en una USB)	المس لاختيار مجلد مقاطع الفيديو (في الذاكرة أو على ذاكرة USB)
+No se pudo abrir la carpeta	تعذّر فتح المجلد

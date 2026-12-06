@@ -86,7 +86,7 @@ final class VideoLog {
 
     private static void save(String line) {
         try {
-            File dir = new File(Environment.getExternalStorageDirectory(), "StradaDiag");
+            File dir = new File(Canal.PLAY ? Store.root() : Environment.getExternalStorageDirectory(), "StradaDiag");
             if (!dir.isDirectory() && !dir.mkdirs()) return;
             File f = new File(dir, "video.txt");
             boolean head = !f.exists();
@@ -240,11 +240,12 @@ final class VideoLog {
     }
 
     private static Info probeWith(File f, boolean fd) {
+        if (Canal.PLAY && f instanceof DocFile) fd = true;   // carpeta elegida con el selector de Android: sin ruta de verdad
         Info in = new Info();
         MediaExtractor ex = new MediaExtractor();
         java.io.FileInputStream is = null;
         try {
-            if (fd) { is = new java.io.FileInputStream(f); ex.setDataSource(is.getFD()); }
+            if (fd) { is = Canal.PLAY ? Store.in(f) : new java.io.FileInputStream(f); ex.setDataSource(is.getFD()); }
             else ex.setDataSource(f.getAbsolutePath());
             int videoTrack = -1;
             for (int i = 0; i < ex.getTrackCount(); i++) {

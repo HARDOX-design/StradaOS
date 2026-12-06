@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Solo para la versión de Google Play (se compila con -Pplay). Se mezcla encima de src/main/AndroidManifest.xml:
+  quita lo que Play no permite y agrega lo que pide targetSdk 36. La versión de GitHub no usa este archivo.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Play no deja que una app se actualice por fuera de la tienda (la de GitHub sí descarga e instala su APK) -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove"/>
+
+    <!-- Almacenamiento (bloque P3): en Android 11+ los mapas, las copias, los videos y las fotos se eligen con el
+         selector de Android (no pide permisos). Play no deja a un launcher los permisos de fotos y videos
+         (READ_MEDIA_IMAGES / READ_MEDIA_VIDEO). Android 6 a 10 sigue leyendo la memoria como antes. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:node="remove"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="29"
+        tools:replace="android:maxSdkVersion"/>
+
+    <!-- Android 12+: el Bluetooth (música de la pantalla, escáner OBD-II) pide permiso en tiempo de ejecución -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" tools:replace="android:maxSdkVersion"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" tools:replace="android:maxSdkVersion"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="31"/>
+    <!-- Android 13+: la notificación del monitor del vehículo (OBD-II) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Android 14+: el monitor OBD-II es un servicio en primer plano de tipo «dispositivo conectado» -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"/>
+
+    <!-- Android 11+: un launcher tiene que ver las apps instaladas. Solo se piden las que abre o con las que habla. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.HOME"/>
+        </intent>
+        <!-- paquetes de íconos -->
+        <intent><action android:name="org.adw.launcher.THEMES"/></intent>
+        <intent><action android:name="com.gau.go.launcherex.theme"/></intent>
+        <intent><action android:name="com.novalauncher.THEME"/></intent>
+        <intent><action android:name="com.anddoes.launcher.THEME"/></intent>
+        <intent><action android:name="com.teslacoilsw.launcher.THEME"/></intent>
+        <!-- apps de música (MediaSession) y navegadores para abrir enlaces -->
+        <intent><action android:name="android.media.browse.MediaBrowserService"/></intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+        <!-- servicios de las radios (Clinkway, FYT) que no tienen ícono propio -->
+        <package android:name="com.clw.btmusic"/>
+        <package android:name="com.clw.media"/>
+        <package android:name="com.clw.music"/>
+        <package android:name="com.syu.ms"/>
+        <package android:name="com.syu.ms.toolkit"/>
+        <package android:name="net.easyconn.carman"/>
+    </queries>
+
+    <!-- requestLegacyExternalStorage: Android 10 sigue leyendo la memoria como antes (los .map, la copia de seguridad).
+         enableOnBackInvokedCallback=false: con targetSdk 36 Android 16 ya no llama a onBackPressed (atrás predictivo);
+         StradaOS cierra sus paneles con onBackPressed, así que sigue con el atrás de siempre. -->
+    <application android:requestLegacyExternalStorage="true" android:enableOnBackInvokedCallback="false"
+        tools:targetApi="33">
+        <!-- targetSdk 31+: cada componente con intent-filter dice si es exportado (igual que antes: sí) -->
+        <activity android:name="com.stradaos.launcher.Main" android:exported="true"/>
+        <receiver android:name="com.stradaos.launcher.BootReceiver" android:exported="true"/>
+        <service android:name="com.stradaos.launcher.MediaListener" android:exported="true"/>
+        <service android:name="com.stradaos.launcher.ObdService" android:foregroundServiceType="connectedDevice"/>
+        <!-- Play pide que la accesibilidad sea solo para personas con discapacidad: la carátula de Open Headunit
+             (NotifArt) no va en Play; la música de cualquier app sigue por el acceso a notificaciones (MediaListener). -->
+        <service android:name="com.stradaos.launcher.NotifArt" tools:node="remove"/>
+    </application>
+</manifest>

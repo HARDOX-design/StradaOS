@@ -90,7 +90,13 @@ public class NowPlaying {
         for (String a : new String[]{AVRCP_MEDIA, AVRCP_PLAYBACK, CLW_INFO, CLW_STATE, CLW_TIME, CLW_IMAGE}) f.addAction(a);
         String[] extra = ctx.getSharedPreferences("launcher", 0).getString("extra_actions", "").split("[,\\s]+");
         for (String a : extra) if (a.trim().length() > 3) f.addAction(a.trim());
-        try { ctx.registerReceiver(receiver, f); registered = true; } catch (Throwable ignored) { }
+        // Versión Play (targetSdk 36): desde Android 14 hay que decir que el receptor escucha a otras apps (los avisos
+        // de música de la radio y de los reproductores no son del sistema); sin eso Android no lo registra
+        try {
+            if (Canal.PLAY && android.os.Build.VERSION.SDK_INT >= 33) ctx.registerReceiver(receiver, f, 2 /* RECEIVER_EXPORTED */);
+            else ctx.registerReceiver(receiver, f);
+            registered = true;
+        } catch (Throwable ignored) { }
         registerDisplay();
     }
 

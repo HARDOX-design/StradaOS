@@ -2105,3 +2105,13 @@ Con {} la ventana muestra el mapa o tu celular	In {} the window shows the map or
 Máx	High
 Mín	Low
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Glass cards over the wallpaper you choose (9 included or your own image). The StradaOS Link phone window sits on one side and, with no phone, shows the live map. The time, the weather, the speedometer in its three styles and the player with the album art behind the glass. Long-press an empty spot of the wallpaper to change it.
+Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de StradaOS siguen siendo gratis.	Aurora and Cobalto are free. The others are a one-time purchase on Google Play. All StradaOS features stay free.
+Muy pronto podrás comprar este tema una sola vez con Google Play.	Soon you'll be able to buy this theme once with Google Play.
+StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	StradaOS is free. Download it only from Google Play, GitHub or our website
+Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	The only official sources of StradaOS are Google Play, GitHub (github.com/lordnordic-debug/StradaOS) and our website. This is StradaOS on Google Play:
+Si te gusta usar StradaOS, dale una estrella en GitHub.	If you enjoy StradaOS, give it a star on GitHub.
+Para instalarlo, abre «{}» con el administrador de archivos de la pantalla.	To install it, open “{}” with the screen's file manager.
+Agregar carpeta…	Add folder…
+Elige la carpeta de tus videos (en la memoria o en una USB) en Ajustes → Mapa y clima → Carpeta de videos.	Choose your videos folder (in the memory or on a USB drive) in Settings → Map & weather → Video folder.
+Toca para elegir la carpeta de tus videos (en la memoria o en una USB)	Tap to choose your videos folder (in the memory or on a USB drive)
+No se pudo abrir la carpeta	Couldn't open the folder

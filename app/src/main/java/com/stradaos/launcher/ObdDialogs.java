@@ -159,9 +159,10 @@ class ObdDialogs {
             try { a.startActivity(new android.content.Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)); } catch (Throwable e) { toast("El Bluetooth está apagado"); }
             return;
         }
-        // Android 6+: buscar equipos Bluetooth pide el permiso de ubicación
-        if (!Modern.hasPermissions(a, android.Manifest.permission.ACCESS_FINE_LOCATION)) {
-            Modern.requestPermissions(a, REQ_BT_SCAN, android.Manifest.permission.ACCESS_FINE_LOCATION);
+        // Android 6+: buscar equipos Bluetooth pide el permiso de ubicación (versión Play en Android 12+: «Dispositivos cercanos»)
+        String scan = Canal.PLAY && android.os.Build.VERSION.SDK_INT >= 31 ? "android.permission.BLUETOOTH_SCAN" : android.Manifest.permission.ACCESS_FINE_LOCATION;
+        if (!Modern.hasPermissions(a, scan)) {
+            Modern.requestPermissions(a, REQ_BT_SCAN, scan);
             return;
         }
         found.clear();

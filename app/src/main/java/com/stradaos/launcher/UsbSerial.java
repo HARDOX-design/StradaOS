@@ -111,7 +111,10 @@ final class UsbSerial {
             if (m.hasPermission(d)) return;
             askedAt = SystemClock.elapsedRealtime();
             Intent i = new Intent(ACTION_PERMISSION).setPackage(c.getPackageName());
-            m.requestPermission(d, PendingIntent.getBroadcast(c, 0, i, 0));
+            // Versión Play (targetSdk 36): desde Android 12 el PendingIntent dice si es modificable; el del permiso USB
+            // tiene que serlo (Android le agrega el equipo y la respuesta)
+            int fl = Canal.PLAY && android.os.Build.VERSION.SDK_INT >= 31 ? 0x02000000 /* FLAG_MUTABLE */ : 0;
+            m.requestPermission(d, PendingIntent.getBroadcast(c, 0, i, fl));
         } catch (Throwable ignored) { }
     }
 
