@@ -560,6 +560,9 @@ if part 3; then
     adb push "$(dirname "$0")/../../app/src/main/assets/logo.png" /sdcard/Download/foto-stradaos.png >/dev/null 2>&1
     adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/foto-stradaos.png >/dev/null 2>&1
     sleep 3
+    # el inicio clásico con la tarjeta del centro de mapa y video (la parte 3 termina en un tema de pago sin carrusel)
+    step saf-clasico tema-premium: 6
+    step saf-carrusel pref:center_card=both 4
     step saf-sin-carpeta "pref:video_dir=" 2
     step saf-centro-vacio centro:video 5
     # elegir la carpeta Movies con el selector de Android (abre en Movies) y darle permiso
@@ -582,7 +585,7 @@ if part 3; then
     adb shell input keyevent 4; sleep 2; adb shell input keyevent 4; sleep 2
     # foto del vehículo con el selector de archivos
     step saf-foto saf-foto 6
-    ui_tap "foto-stradaos.png"; sleep 6; shot "$(printf %03d $N)-saf-foto"
+    ui_tap ".*foto-stradaos.*"; sleep 6; shot "$(printf %03d $N)-saf-foto"
     adb shell input keyevent 4; sleep 2
     # copia de seguridad en Download/StradaOS (ida y vuelta) y diagnóstico en Download/StradaDiag
     step saf-copia copia-prueba 4
