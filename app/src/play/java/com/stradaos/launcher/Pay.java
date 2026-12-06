@@ -206,6 +206,7 @@ final class Pay {
                                 details.put(t, d);
                                 notForSale.remove(t);
                             }
+                            if (details.isEmpty()) lastDebug = "0 · Play no tiene los productos tema_* para " + c.getPackageName();
                             done(cb, details.isEmpty() ? NOT_FOR_SALE : OK);
                         }});
                     }

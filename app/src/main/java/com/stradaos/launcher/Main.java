@@ -9278,6 +9278,18 @@ public class Main extends Activity {
     // ── Versión de Google Play (P4): cada tema de pago se compra una sola vez con el cobro de Google (Pay) ──
 
     private boolean playBusy;
+    private Toast playToast;
+
+    /** Aviso corto mientras se espera a Play: se quita apenas llega la respuesta (no queda encima del diálogo). */
+    private void playWait(String m) {
+        playWaitEnd();
+        try { playToast = Toast.makeText(this, I18n.t(m), Toast.LENGTH_SHORT); playToast.show(); } catch (Throwable ignored) { }
+    }
+
+    private void playWaitEnd() {
+        if (playToast != null) try { playToast.cancel(); } catch (Throwable ignored) { }
+        playToast = null;
+    }
 
     /** Desbloquear en la versión de Play: pide el precio a Play y abre la compra. */
     private void playUnlock(final String id) {
@@ -9299,14 +9311,16 @@ public class Main extends Activity {
             if (shown[0]) return;
             shown[0] = true;
             playBusy = false;
+            playWaitEnd();
             playBuyDialog(id);
         }};
-        toast("Conectando con Google Play…");
+        playWait("Conectando con Google Play…");
         h.postDelayed(late, 6000);
         Pay.prices(this, new Pay.Cb() { public void done(int code) {
             if (shown[0] || isFinishing()) return;
             shown[0] = true;
             playBusy = false;
+            playWaitEnd();
             h.removeCallbacks(late);
             if (code == Pay.OK && Pay.price(id) != null) playBuyDialog(id);
             else playError(code == Pay.OK ? Pay.NOT_FOR_SALE : code);
@@ -9362,9 +9376,10 @@ public class Main extends Activity {
     private void playRestore() {
         if (playBusy) return;
         playBusy = true;
-        toast("Buscando tus compras en Google Play…");
+        playWait("Buscando tus compras en Google Play…");
         Pay.refresh(this, new Pay.Cb() { public void done(int code) {
             playBusy = false;
+            playWaitEnd();
             if (isFinishing()) return;
             if (code != Pay.OK) { playError(code); return; }
             if (settingsView != null && settingsCat == C_STYLE) showSettings(C_STYLE);
