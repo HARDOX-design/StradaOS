@@ -2087,7 +2087,6 @@ Máx	Max
 Mín	Min
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Üvegkártyák a választott háttérképen (9 beépített vagy saját kép). A StradaOS Link telefonablaka oldalt van, telefon nélkül az élő térképet mutatja. Az idő, az időjárás, a sebességmérő három stílusban és a lejátszó a borítóval az üveg mögött. Hosszan nyomd meg a háttér egy üres részét a cseréjéhez.
 Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de StradaOS siguen siendo gratis.	Az Aurora és a Cobalto ingyenes. A többit egyszer kell megvenni a Google Playen. A StradaOS minden funkciója ingyenes marad.
-Muy pronto podrás comprar este tema una sola vez con Google Play.	Hamarosan ezt a témát egyszeri vásárlással megveheted a Google Playen.
 StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	A StradaOS ingyenes. Csak a Google Playről, a GitHubról vagy a weboldalunkról töltsd le
 Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	A StradaOS egyetlen hivatalos forrásai a Google Play, a GitHub (github.com/lordnordic-debug/StradaOS) és a weboldalunk. Ez a StradaOS a Google Playen:
 Si te gusta usar StradaOS, dale una estrella en GitHub.	Ha tetszik a StradaOS, adj neki egy csillagot a GitHubon.
@@ -2096,3 +2095,23 @@ Agregar carpeta…	Mappa hozzáadása…
 Elige la carpeta de tus videos (en la memoria o en una USB) en Ajustes → Mapa y clima → Carpeta de videos.	Válaszd ki a videóid mappáját (a memóriában vagy egy USB-n) itt: Beállítások → Térkép és időjárás → Videómappa.
 Toca para elegir la carpeta de tus videos (en la memoria o en una USB)	Koppints a videóid mappájának kiválasztásához (a memóriában vagy egy USB-n)
 No se pudo abrir la carpeta	Nem sikerült megnyitni a mappát
+Restaurar compras de Google Play	Google Play-vásárlások visszaállítása
+Tu pago está pendiente. Cuando Google lo confirme, el tema se desbloquea solo.	A fizetésed függőben van. Amikor a Google megerősíti, a téma magától feloldódik.
+Revisar ahora	Ellenőrzés most
+Conectando con Google Play…	Csatlakozás a Google Playhez…
+Compra {} una sola vez con Google Play. Es tuyo para siempre en todas las pantallas y celulares con tu cuenta de Google.	Vásárold meg egyszer a(z) {} témát a Google Playen. Örökre a tiéd minden kijelzőn és telefonon a Google-fiókoddal.
+Todas las funciones de StradaOS siguen siendo gratis.	A StradaOS minden funkciója továbbra is ingyenes.
+Comprar · {}	Vásárlás · {}
+Comprar	Vásárlás
+Restaurar compras	Vásárlások visszaállítása
+Pago pendiente	Függő fizetés
+{} es tuyo. Gracias por apoyar StradaOS.	A(z) {} a tiéd. Köszönjük, hogy támogatod a StradaOS-t.
+Buscando tus compras en Google Play…	Vásárlásaid keresése a Google Playen…
+No encontramos temas comprados con esta cuenta de Google.	Ezzel a Google-fiókkal nem vásároltál témát.
+Listo: tienes 1 tema comprado.	Kész: 1 megvásárolt témád van.
+Listo: tienes {} temas comprados.	Kész: {} megvásárolt témád van.
+Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	Ez a téma még nem kapható a Google Playen. Próbáld később.
+No hay conexión con Google Play. Revisa el internet e inténtalo de nuevo.	Nincs kapcsolat a Google Playjel. Ellenőrizd az internetet, és próbáld újra.
+Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play Store, inicia sesión y vuelve a intentarlo.	A Google Play nem érhető el ezen az eszközön vagy fiókban. Nyisd meg a Play Áruházat, jelentkezz be, és próbáld újra.
+Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	A Google Play nem tudta befejezni a vásárlást. Próbáld újra; nem lett terhelés.
+Detalle	Részletek

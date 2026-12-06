@@ -211,6 +211,7 @@ public class Main extends Activity {
         if (getPackageName().endsWith(".debug") && getIntent() != null && "saltar".equals(getIntent().getStringExtra("prueba")))
             prefs.edit().putBoolean("setup_done", true).apply();
         migrateOrSetup();
+        if (Canal.PLAY) Pay.init(this, new Runnable() { public void run() { playOwnedChanged(); } });
         testHook(getIntent());
         applyTheme();
         applyAccent();
@@ -471,6 +472,7 @@ public class Main extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (Canal.PLAY) Pay.end();
         removeWelcome();
         try { if (welcomeVoice != null) welcomeVoice.shutdown(); } catch (Throwable ignored) { }
         try { getContentResolver().unregisterContentObserver(brightObs); } catch (Throwable ignored) { }
@@ -954,6 +956,9 @@ public class Main extends Activity {
                 }
                 else if (v.startsWith("lic-prueba:")) prefs.edit().putBoolean("lic_test", v.endsWith("1")).apply();
                 else if (v.startsWith("desbloquear:")) unlockDialog(v.substring(12));
+                else if ("play-restaurar".equals(v)) playRestore();
+                else if (v.startsWith("play-comprado:")) playBought(v.substring(14));
+                else if (v.startsWith("play-error:")) playError(Integer.parseInt(v.substring(11)));
                 else if (v.startsWith("paquete:")) Prem.forceBundle = v.endsWith("1");
                 else if (v.startsWith("lic-codigo:")) checkCode(Faro.ID, v.substring(11));
                 else if ("lic-usb".equals(v)) importLicense(Faro.ID);
@@ -4603,7 +4608,7 @@ public class Main extends Activity {
     /** Aurora y Cobalto son gratis para todos desde la 2.24. Los temas siguientes: en StradaOS Prueba sin código
      *  y, en la versión normal, con el código atado al ID de la pantalla (Fase 3). */
     private boolean premiumUnlocked(String id) {
-        return Prem.known(id) && (Prem.free(id) || debugUnlock() || Lic.has(this, id));
+        return Prem.known(id) && (Prem.free(id) || debugUnlock() || Lic.has(this, id) || (Canal.PLAY && Pay.owns(this, id)));
     }
 
     /** StradaOS Prueba aplica los temas sin código, salvo que se quiera probar el desbloqueo como en la versión normal. */
@@ -9103,6 +9108,13 @@ public class Main extends Activity {
             if (k != perRow - 1) clp.rightMargin = (int) (gap * s);
             rowL.addView(new View(this), clp);
         }
+        if (Canal.PLAY) {
+            TextView rs = tv("Restaurar compras de Google Play", 13, RED, true);
+            rs.setGravity(Gravity.CENTER);
+            rs.setPadding((int) (8 * s), (int) (6 * s), (int) (8 * s), (int) (12 * s));
+            rs.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { playRestore(); } });
+            body.addView(rs, new LinearLayout.LayoutParams(-1, -2));
+        }
     }
 
     private View premiumThumb(String id, boolean portrait, boolean light, boolean sel) {
@@ -9263,12 +9275,138 @@ public class Main extends Activity {
     }
 
     /** Versión de Google Play: el tema se compra con el cobro de Google (Play no deja ofrecer Ko-fi ni códigos). */
+    // ── Versión de Google Play (P4): cada tema de pago se compra una sola vez con el cobro de Google (Pay) ──
+
+    private boolean playBusy;
+    private Toast playToast;
+
+    /** Aviso corto mientras se espera a Play: se quita apenas llega la respuesta (no queda encima del diálogo). */
+    private void playWait(String m) {
+        playWaitEnd();
+        try { playToast = Toast.makeText(this, I18n.t(m), Toast.LENGTH_SHORT); playToast.show(); } catch (Throwable ignored) { }
+    }
+
+    private void playWaitEnd() {
+        if (playToast != null) try { playToast.cancel(); } catch (Throwable ignored) { }
+        playToast = null;
+    }
+
+    /** Desbloquear en la versión de Play: pide el precio a Play y abre la compra. */
     private void playUnlock(final String id) {
-        new TB(this, dlg())
+        if (playBusy) return;
+        if (Pay.pending(this, id)) {
+            new TB(this, dlg()).setTitle(I18n.t("Desbloquear {}").replace("{}", Prem.name(id)))
+                .setMessage("Tu pago está pendiente. Cuando Google lo confirme, el tema se desbloquea solo.")
+                .setPositiveButton("OK", null)
+                .setNeutralButton("Revisar ahora", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) { playRestore(); } })
+                .show();
+            return;
+        }
+        if (Pay.price(id) != null) { playBuyDialog(id); return; }
+        playBusy = true;
+        final boolean[] shown = {false};
+        final Runnable late = new Runnable() { public void run() {
+            // Play no respondió a tiempo: el diálogo sale igual (sin precio) y la compra se intenta al tocar Comprar
+            if (shown[0]) return;
+            shown[0] = true;
+            playBusy = false;
+            playWaitEnd();
+            playBuyDialog(id);
+        }};
+        playWait("Conectando con Google Play…");
+        h.postDelayed(late, 6000);
+        Pay.prices(this, new Pay.Cb() { public void done(int code) {
+            if (shown[0] || isFinishing()) return;
+            shown[0] = true;
+            playBusy = false;
+            playWaitEnd();
+            h.removeCallbacks(late);
+            if (code == Pay.OK && Pay.price(id) != null) playBuyDialog(id);
+            else playError(code == Pay.OK ? Pay.NOT_FOR_SALE : code);
+        }});
+    }
+
+    private void playBuyDialog(final String id) {
+        String price = Pay.price(id);
+        boolean known = price != null;
+        String msg = I18n.t("Compra {} una sola vez con Google Play. Es tuyo para siempre en todas las pantallas y celulares con tu cuenta de Google.")
+            .replace("{}", Prem.name(id));
+        new TB(this, dlg()).raw()
             .setTitle(I18n.t("Desbloquear {}").replace("{}", Prem.name(id)))
-            .setMessage("Muy pronto podrás comprar este tema una sola vez con Google Play.")
-            .setPositiveButton("OK", null)
+            .setMessage(msg + "\n\n" + I18n.t("Todas las funciones de StradaOS siguen siendo gratis."))
+            .setPositiveButton(known ? I18n.t("Comprar · {}").replace("{}", price) : I18n.t("Comprar"), new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) { playBuy(id); } })
+            .setNeutralButton(I18n.t("Restaurar compras"), new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) { playRestore(); } })
+            .setNegativeButton(I18n.t("Cancelar"), null)
             .show();
+    }
+
+    private void playBuy(final String id) {
+        if (playBusy) return;
+        playBusy = true;
+        Pay.buy(this, id, new Pay.Cb() { public void done(int code) {
+            playBusy = false;
+            if (isFinishing()) return;
+            if (code == Pay.OK || Pay.owns(Main.this, id)) { playBought(id); return; }
+            if (code == Pay.CANCEL) return;
+            if (code == Pay.PENDING) {
+                new TB(Main.this, dlg()).setTitle("Pago pendiente")
+                    .setMessage("Tu pago está pendiente. Cuando Google lo confirme, el tema se desbloquea solo.")
+                    .setPositiveButton("OK", null).show();
+                if (settingsView != null && settingsCat == C_STYLE) showSettings(C_STYLE);
+                return;
+            }
+            playError(code);
+        }});
+    }
+
+    private void playBought(final String id) {
+        if (settingsView != null && settingsCat == C_STYLE) showSettings(C_STYLE);
+        new TB(this, dlg()).raw()
+            .setTitle(I18n.t("¡Listo!"))
+            .setMessage(I18n.t("{} es tuyo. Gracias por apoyar StradaOS.").replace("{}", Prem.name(id)))
+            .setPositiveButton(I18n.t("Aplicar ahora"), new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) { applyPremium(id); } })
+            .setNegativeButton(I18n.t("Después"), null)
+            .show();
+    }
+
+    private void playRestore() {
+        if (playBusy) return;
+        playBusy = true;
+        playWait("Buscando tus compras en Google Play…");
+        Pay.refresh(this, new Pay.Cb() { public void done(int code) {
+            playBusy = false;
+            playWaitEnd();
+            if (isFinishing()) return;
+            if (code != Pay.OK) { playError(code); return; }
+            if (settingsView != null && settingsCat == C_STYLE) showSettings(C_STYLE);
+            int n = Pay.ownedCount(Main.this);
+            toast(n == 0 ? I18n.t("No encontramos temas comprados con esta cuenta de Google.")
+                : n == 1 ? I18n.t("Listo: tienes 1 tema comprado.")
+                : I18n.t("Listo: tienes {} temas comprados.").replace("{}", String.valueOf(n)));
+        }});
+    }
+
+    private void playError(int code) {
+        String m = code == Pay.NOT_FOR_SALE ? "Este tema todavía no está a la venta en Google Play. Inténtalo más tarde."
+            : code == Pay.NET ? "No hay conexión con Google Play. Revisa el internet e inténtalo de nuevo."
+            : code == Pay.UNAVAILABLE ? "Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play Store, inicia sesión y vuelve a intentarlo."
+            : "Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.";
+        TB b = new TB(this, dlg()).setTitle("Google Play").setMessage(m).setPositiveButton("OK", null);
+        if (getPackageName().endsWith(".debug")) b.setNeutralButton(I18n.t("Detalle") + ": " + Pay.lastDebug, null);
+        b.show();
+    }
+
+    /** Play cambió los temas comprados (compra nueva, pago confirmado o reembolso): se repinta lo que dependa de eso. */
+    private void playOwnedChanged() {
+        h.post(new Runnable() { public void run() {
+            if (isFinishing()) return;
+            if (prefs.getString("premium_theme", null) != null) rebuild();
+            if (settingsView != null && settingsCat == C_STYLE) showSettings(C_STYLE);
+        }});
     }
 
     private void codeDialog(final String id) {

@@ -45,7 +45,7 @@ jobs:
           STRADAOS_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           STRADAOS_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          P="-Pplay -Pandroid.suppressUnsupportedCompileSdk=36"
+          P="-Pplay -Pandroid.suppressUnsupportedCompileSdk=36 -Pandroid.useAndroidX=true"
           if [ "${{ inputs.tipo }}" = aab ]; then
             ./gradlew --no-daemon $P bundleRelease assembleRelease
             ls -la app/build/outputs/bundle/release/ app/build/outputs/apk/release/
@@ -71,6 +71,9 @@ jobs:
           # P3: Play no deja a un launcher los permisos de fotos y videos; la lectura de la memoria solo hasta Android 10
           if $BT/aapt2 dump badging "$APK" | grep -qE "READ_MEDIA_(IMAGES|VIDEO)"; then echo "::error::READ_MEDIA_IMAGES/VIDEO sigue en el APK de Play"; exit 1; fi
           $BT/aapt2 dump badging "$APK" | grep "READ_EXTERNAL_STORAGE" | grep -q "maxSdkVersion='29'" || { echo "::error::READ_EXTERNAL_STORAGE sin maxSdkVersion 29"; exit 1; }
+          # P4: cobro de Google (Play Billing 9) para los temas de pago
+          $BT/aapt2 dump badging "$APK" | grep -q "com.android.vending.BILLING" || { echo "::error::Falta el permiso de cobro de Google Play"; exit 1; }
+          $BT/aapt2 dump xmltree "$APK" --file AndroidManifest.xml | grep -A2 "com.google.android.play.billingclient.version" | grep -oE '"[0-9][^"]*"' | head -1 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Publicar la Prueba Play
         if: inputs.tipo == 'prueba'
         env:

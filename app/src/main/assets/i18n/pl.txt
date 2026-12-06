@@ -2081,7 +2081,6 @@ Máx	Maks
 Mín	Min
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Szklane karty na wybranej tapecie (9 dołączonych lub własny obraz). Okno telefonu StradaOS Link jest z boku, a bez telefonu pokazuje mapę na żywo. Godzina, pogoda, prędkościomierz w trzech stylach i odtwarzacz z okładką za szkłem. Przytrzymaj wolne miejsce tapety, aby ją zmienić.
 Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de StradaOS siguen siendo gratis.	Aurora i Cobalto są darmowe. Pozostałe kupujesz jednorazowo w Google Play. Wszystkie funkcje StradaOS pozostają darmowe.
-Muy pronto podrás comprar este tema una sola vez con Google Play.	Wkrótce kupisz ten motyw jednorazowo przez Google Play.
 StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	StradaOS jest darmowy. Pobieraj go tylko z Google Play, GitHuba lub naszej strony
 Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	Jedyne oficjalne źródła StradaOS to Google Play, GitHub (github.com/lordnordic-debug/StradaOS) i nasza strona. Oto StradaOS w Google Play:
 Si te gusta usar StradaOS, dale una estrella en GitHub.	Jeśli lubisz StradaOS, daj mu gwiazdkę na GitHubie.
@@ -2090,3 +2089,23 @@ Agregar carpeta…	Dodaj folder…
 Elige la carpeta de tus videos (en la memoria o en una USB) en Ajustes → Mapa y clima → Carpeta de videos.	Wybierz folder z filmami (w pamięci lub na pendrivie) w Ustawienia → Mapa i pogoda → Folder z filmami.
 Toca para elegir la carpeta de tus videos (en la memoria o en una USB)	Dotknij, aby wybrać folder z filmami (w pamięci lub na pendrivie)
 No se pudo abrir la carpeta	Nie udało się otworzyć folderu
+Restaurar compras de Google Play	Przywróć zakupy z Google Play
+Tu pago está pendiente. Cuando Google lo confirme, el tema se desbloquea solo.	Płatność oczekuje. Gdy Google ją potwierdzi, motyw odblokuje się sam.
+Revisar ahora	Sprawdź teraz
+Conectando con Google Play…	Łączenie z Google Play…
+Compra {} una sola vez con Google Play. Es tuyo para siempre en todas las pantallas y celulares con tu cuenta de Google.	Kup {} raz w Google Play. Jest Twój na zawsze na wszystkich ekranach i telefonach z Twoim kontem Google.
+Todas las funciones de StradaOS siguen siendo gratis.	Wszystkie funkcje StradaOS pozostają bezpłatne.
+Comprar · {}	Kup · {}
+Comprar	Kup
+Restaurar compras	Przywróć zakupy
+Pago pendiente	Płatność oczekuje
+{} es tuyo. Gracias por apoyar StradaOS.	{} jest Twój. Dziękujemy za wsparcie StradaOS.
+Buscando tus compras en Google Play…	Szukam Twoich zakupów w Google Play…
+No encontramos temas comprados con esta cuenta de Google.	Nie znaleziono motywów kupionych na tym koncie Google.
+Listo: tienes 1 tema comprado.	Gotowe: masz 1 kupiony motyw.
+Listo: tienes {} temas comprados.	Gotowe: kupione motywy: {}.
+Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	Ten motyw nie jest jeszcze w sprzedaży w Google Play. Spróbuj później.
+No hay conexión con Google Play. Revisa el internet e inténtalo de nuevo.	Brak połączenia z Google Play. Sprawdź internet i spróbuj ponownie.
+Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play Store, inicia sesión y vuelve a intentarlo.	Google Play nie jest dostępny na tym urządzeniu lub koncie. Otwórz Sklep Play, zaloguj się i spróbuj ponownie.
+Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play nie dokończył zakupu. Spróbuj ponownie; nic nie zostało pobrane.
+Detalle	Szczegóły

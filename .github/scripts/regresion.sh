@@ -550,6 +550,26 @@ if part 3; then
   step desbloquear-paquete desbloquear:faro 5 1
   step paquete-off paquete:0 2
   step lic-prueba-off lic-prueba:0 3
+  # ── P4 (solo la versión de Google Play): cobro de Google para los temas de pago. El emulador no tiene Play Store:
+  #    la compra debe avisar «Google Play no está disponible», sin cerrarse; lo comprado se simula con play_owned ──
+  if adb shell dumpsys package $PKG | tr -d '\r' | grep -q "targetSdk=36"; then
+    step play-lic lic-prueba:1 3
+    step play-desbloquear desbloquear:mirage 9 1
+    step play-restaurar play-restaurar 8 1
+    step play-galeria pestana-temas:1 4
+    scroll; scroll; scroll; shot "$(printf %03d $N)-play-galeria-abajo"
+    adb shell input keyevent 4; sleep 2
+    step play-comprado-pref pref:play_owned=mirage 2
+    step play-comprado play-comprado:mirage 4
+    ui_tap "aplicar ahora|apply now"; sleep 5; shot "$(printf %03d $N)-play-aplicado"
+    step play-pendiente-pref "pref:play_owned=" 2
+    step play-pendiente-pref2 pref:play_pending=faro 2
+    step play-pendiente desbloquear:faro 4 1
+    for e in 3 4 5 6; do step "play-error-$e" "play-error:$e" 3 1; done
+    step play-limpio "pref:play_pending=" 2
+    step play-quitar tema-premium: 5
+    step play-lic-off lic-prueba:0 3
+  fi
   # ── P3 (solo la versión de Google Play en Android 11+): selectores de Android para videos, el .map y las fotos ──
   if [ "$API" -ge 30 ] && adb shell dumpsys package $PKG | tr -d '\r' | grep -q "targetSdk=36"; then
     adb shell mkdir -p /sdcard/Movies/Viajes >/dev/null 2>&1

@@ -2102,7 +2102,6 @@ Máx	Max
 Mín	Min
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Des cartes en verre sur le fond d’écran de votre choix (9 inclus ou votre propre image). La fenêtre du téléphone de StradaOS Link est sur un côté et, sans téléphone, affiche la carte en direct. L’heure, la météo, le compteur dans ses trois styles et le lecteur avec la pochette derrière le verre. Appuyez longuement sur un espace libre du fond pour le changer.
 Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de StradaOS siguen siendo gratis.	Aurora et Cobalto sont gratuits. Les autres s'achètent une seule fois sur Google Play. Toutes les fonctions de StradaOS restent gratuites.
-Muy pronto podrás comprar este tema una sola vez con Google Play.	Bientôt, tu pourras acheter ce thème une seule fois avec Google Play.
 StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	StradaOS est gratuit. Télécharge-le uniquement depuis Google Play, GitHub ou notre site
 Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	Les seules sources officielles de StradaOS sont Google Play, GitHub (github.com/lordnordic-debug/StradaOS) et notre site. Voici StradaOS sur Google Play :
 Si te gusta usar StradaOS, dale una estrella en GitHub.	Si tu aimes StradaOS, donne-lui une étoile sur GitHub.
@@ -2111,3 +2110,23 @@ Agregar carpeta…	Ajouter un dossier…
 Elige la carpeta de tus videos (en la memoria o en una USB) en Ajustes → Mapa y clima → Carpeta de videos.	Choisissez le dossier de vos vidéos (dans la mémoire ou sur une clé USB) dans Réglages → Carte et météo → Dossier des vidéos.
 Toca para elegir la carpeta de tus videos (en la memoria o en una USB)	Touchez pour choisir le dossier de vos vidéos (dans la mémoire ou sur une clé USB)
 No se pudo abrir la carpeta	Impossible d'ouvrir le dossier
+Restaurar compras de Google Play	Restaurer les achats Google Play
+Tu pago está pendiente. Cuando Google lo confirme, el tema se desbloquea solo.	Votre paiement est en attente. Dès que Google le confirme, le thème se débloque tout seul.
+Revisar ahora	Vérifier maintenant
+Conectando con Google Play…	Connexion à Google Play…
+Compra {} una sola vez con Google Play. Es tuyo para siempre en todas las pantallas y celulares con tu cuenta de Google.	Achetez {} une seule fois avec Google Play. Il est à vous pour toujours sur tous les écrans et téléphones avec votre compte Google.
+Todas las funciones de StradaOS siguen siendo gratis.	Toutes les fonctions de StradaOS restent gratuites.
+Comprar · {}	Acheter · {}
+Comprar	Acheter
+Restaurar compras	Restaurer les achats
+Pago pendiente	Paiement en attente
+{} es tuyo. Gracias por apoyar StradaOS.	{} est à vous. Merci de soutenir StradaOS.
+Buscando tus compras en Google Play…	Recherche de vos achats sur Google Play…
+No encontramos temas comprados con esta cuenta de Google.	Aucun thème acheté avec ce compte Google.
+Listo: tienes 1 tema comprado.	C'est fait : vous avez 1 thème acheté.
+Listo: tienes {} temas comprados.	C'est fait : vous avez {} thèmes achetés.
+Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	Ce thème n'est pas encore en vente sur Google Play. Réessayez plus tard.
+No hay conexión con Google Play. Revisa el internet e inténtalo de nuevo.	Pas de connexion à Google Play. Vérifiez Internet et réessayez.
+Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play Store, inicia sesión y vuelve a intentarlo.	Google Play n'est pas disponible sur cet appareil ou ce compte. Ouvrez le Play Store, connectez-vous et réessayez.
+Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play n'a pas pu terminer l'achat. Réessayez ; vous n'avez pas été débité.
+Detalle	Détail

@@ -2102,7 +2102,6 @@ Máx	Maks
 Mín	Min
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Kad kaca di atas kertas dinding pilihan anda (9 disertakan atau imej anda sendiri). Tetingkap telefon StradaOS Link berada di satu sisi dan, tanpa telefon, menunjukkan peta langsung. Masa, cuaca, meter kelajuan dalam tiga gaya dan pemain dengan kulit album di sebalik kaca. Tekan lama ruang kosong pada kertas dinding untuk menukarnya.
 Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de StradaOS siguen siendo gratis.	Aurora dan Cobalto percuma. Yang lain dibeli sekali sahaja di Google Play. Semua ciri StradaOS kekal percuma.
-Muy pronto podrás comprar este tema una sola vez con Google Play.	Tidak lama lagi anda boleh membeli tema ini sekali sahaja melalui Google Play.
 StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	StradaOS adalah percuma. Muat turun hanya dari Google Play, GitHub atau laman web kami
 Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	Sumber rasmi StradaOS hanyalah Google Play, GitHub (github.com/lordnordic-debug/StradaOS) dan laman web kami. Ini StradaOS di Google Play:
 Si te gusta usar StradaOS, dale una estrella en GitHub.	Jika anda suka StradaOS, beri bintang di GitHub.
@@ -2111,3 +2110,23 @@ Agregar carpeta…	Tambah folder…
 Elige la carpeta de tus videos (en la memoria o en una USB) en Ajustes → Mapa y clima → Carpeta de videos.	Pilih folder video anda (dalam memori atau pada USB) di Tetapan → Peta & cuaca → Folder video.
 Toca para elegir la carpeta de tus videos (en la memoria o en una USB)	Ketik untuk memilih folder video anda (dalam memori atau pada USB)
 No se pudo abrir la carpeta	Tidak dapat membuka folder
+Restaurar compras de Google Play	Pulihkan pembelian Google Play
+Tu pago está pendiente. Cuando Google lo confirme, el tema se desbloquea solo.	Pembayaran anda belum selesai. Apabila Google mengesahkannya, tema dibuka sendiri.
+Revisar ahora	Semak sekarang
+Conectando con Google Play…	Menyambung ke Google Play…
+Compra {} una sola vez con Google Play. Es tuyo para siempre en todas las pantallas y celulares con tu cuenta de Google.	Beli {} sekali sahaja dengan Google Play. Ia milik anda selamanya di semua skrin dan telefon dengan akaun Google anda.
+Todas las funciones de StradaOS siguen siendo gratis.	Semua ciri StradaOS kekal percuma.
+Comprar · {}	Beli · {}
+Comprar	Beli
+Restaurar compras	Pulihkan pembelian
+Pago pendiente	Pembayaran belum selesai
+{} es tuyo. Gracias por apoyar StradaOS.	{} milik anda. Terima kasih kerana menyokong StradaOS.
+Buscando tus compras en Google Play…	Mencari pembelian anda di Google Play…
+No encontramos temas comprados con esta cuenta de Google.	Tiada tema yang dibeli dengan akaun Google ini.
+Listo: tienes 1 tema comprado.	Selesai: anda ada 1 tema yang dibeli.
+Listo: tienes {} temas comprados.	Selesai: anda ada {} tema yang dibeli.
+Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	Tema ini belum dijual di Google Play. Cuba lagi nanti.
+No hay conexión con Google Play. Revisa el internet e inténtalo de nuevo.	Tiada sambungan ke Google Play. Semak internet dan cuba lagi.
+Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play Store, inicia sesión y vuelve a intentarlo.	Google Play tidak tersedia pada peranti atau akaun ini. Buka Play Store, log masuk dan cuba lagi.
+Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play tidak dapat melengkapkan pembelian. Cuba lagi; anda tidak dicaj.
+Detalle	Butiran

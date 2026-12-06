@@ -2105,7 +2105,6 @@ Máx	Máx
 Mín	Mín
 Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	Cartões de vidro sobre o fundo que você escolher (9 incluídos ou uma imagem sua). A janela do celular do StradaOS Link fica de um lado e, sem celular, mostra o mapa ao vivo. A hora, o clima, o velocímetro nos três estilos e o player com a capa atrás do vidro. Toque e segure um espaço livre do fundo para trocá-lo.
 Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de StradaOS siguen siendo gratis.	Aurora e Cobalto são grátis. Os outros são uma compra única no Google Play. Todas as funções do StradaOS continuam grátis.
-Muy pronto podrás comprar este tema una sola vez con Google Play.	Em breve você poderá comprar este tema uma única vez pelo Google Play.
 StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	O StradaOS é grátis. Baixe-o somente pelo Google Play, pelo GitHub ou pelo nosso site
 Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	As únicas fontes oficiais do StradaOS são o Google Play, o GitHub (github.com/lordnordic-debug/StradaOS) e o nosso site. Este é o StradaOS no Google Play:
 Si te gusta usar StradaOS, dale una estrella en GitHub.	Se você gosta do StradaOS, dê uma estrela no GitHub.
@@ -2114,3 +2113,23 @@ Agregar carpeta…	Adicionar pasta…
 Elige la carpeta de tus videos (en la memoria o en una USB) en Ajustes → Mapa y clima → Carpeta de videos.	Escolha a pasta dos seus vídeos (na memória ou em um pendrive) em Ajustes → Mapa e clima → Pasta de vídeos.
 Toca para elegir la carpeta de tus videos (en la memoria o en una USB)	Toque para escolher a pasta dos seus vídeos (na memória ou em um pendrive)
 No se pudo abrir la carpeta	Não foi possível abrir a pasta
+Restaurar compras de Google Play	Restaurar compras do Google Play
+Tu pago está pendiente. Cuando Google lo confirme, el tema se desbloquea solo.	Seu pagamento está pendente. Quando o Google confirmar, o tema é desbloqueado sozinho.
+Revisar ahora	Verificar agora
+Conectando con Google Play…	Conectando ao Google Play…
+Compra {} una sola vez con Google Play. Es tuyo para siempre en todas las pantallas y celulares con tu cuenta de Google.	Compre {} uma única vez com o Google Play. É seu para sempre em todas as telas e celulares com sua conta do Google.
+Todas las funciones de StradaOS siguen siendo gratis.	Todas as funções do StradaOS continuam gratuitas.
+Comprar · {}	Comprar · {}
+Comprar	Comprar
+Restaurar compras	Restaurar compras
+Pago pendiente	Pagamento pendente
+{} es tuyo. Gracias por apoyar StradaOS.	{} é seu. Obrigado por apoiar o StradaOS.
+Buscando tus compras en Google Play…	Procurando suas compras no Google Play…
+No encontramos temas comprados con esta cuenta de Google.	Não encontramos temas comprados com esta conta do Google.
+Listo: tienes 1 tema comprado.	Pronto: você tem 1 tema comprado.
+Listo: tienes {} temas comprados.	Pronto: você tem {} temas comprados.
+Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	Este tema ainda não está à venda no Google Play. Tente mais tarde.
+No hay conexión con Google Play. Revisa el internet e inténtalo de nuevo.	Sem conexão com o Google Play. Verifique a internet e tente de novo.
+Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play Store, inicia sesión y vuelve a intentarlo.	O Google Play não está disponível neste dispositivo ou nesta conta. Abra a Play Store, entre na conta e tente de novo.
+Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	O Google Play não conseguiu concluir a compra. Tente de novo; nada foi cobrado.
+Detalle	Detalhe
