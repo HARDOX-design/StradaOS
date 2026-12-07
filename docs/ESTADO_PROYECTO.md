@@ -41,6 +41,7 @@
     3. Elegir video: las carpetas elegidas de la memoria interna salen con ícono de USB; usar ícono de carpeta (USB solo si es una USB).
     4. Texto de «¿De dónde sacamos la foto?»: dice «El fondo se quita solo» y desde la 2.18 ya no se quita solo (las dos versiones).
     5. Exportar diagnóstico en un celular copió 96 apps (736 MB) a Download/StradaDiag: en Play limitarlo (solo apps de la radio/Bluetooth, o sin APK) y corregir el subtítulo «en la memoria interna» → Download.
+    9. (7 dic.) Funciones de hardware implícitas: ubicación, ubicación por red y Wi-Fi se declaran `required="false"` en el manifiesto (commit de este día, sin subir versión); salen con la próxima versión en GitHub y Play. Revisar en Play Console → Explorador de paquetes que «Funciones necesarias» no exija nada que una radio pueda no tener.
     6. ~~QR del panel del celular → ficha de StradaOS Link en Play~~ HECHO en P5 (`wip-play-p5`).
     7. Bloqueo de 12 s en `Main.onDestroy` al quitar el observador de brillo (Android 17): quitar los observadores fuera del hilo principal si se repite.
     8. Revisar todos los textos que hablan de «memoria USB / Download / copia el APK» con ojos de la versión Play.
