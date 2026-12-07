@@ -1,0 +1,1 @@
+StradaOS se prepara para Google Play: sale en GitHub y en la Play Store con el mismo código. En la Play Store ya no exige Wi-Fi ni ubicación por red para instalarse.

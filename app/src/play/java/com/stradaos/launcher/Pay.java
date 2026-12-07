@@ -22,6 +22,7 @@ import com.android.billingclient.api.PurchasesUpdatedListener;
 import com.android.billingclient.api.QueryProductDetailsParams;
 import com.android.billingclient.api.QueryProductDetailsResult;
 import com.android.billingclient.api.QueryPurchasesParams;
+import com.android.billingclient.api.UnfetchedProduct;
 
 import java.security.KeyFactory;
 import java.security.PublicKey;
@@ -211,7 +212,16 @@ final class Pay {
                                 details.put(t, d);
                                 notForSale.remove(t);
                             }
-                            if (details.isEmpty()) lastDebug = "0 · Play no tiene los productos tema_* para " + c.getPackageName();
+                            if (details.isEmpty()) {
+                                // Por qué no llegaron (Billing 8+): 3 = no existe para este paquete/cuenta, 4 = sin opción de compra válida, 2 = ID inválido.
+                                StringBuilder sb = new StringBuilder("0 · ").append(c.getPackageName());
+                                try {
+                                    List<UnfetchedProduct> miss = res.getUnfetchedProductList();
+                                    if (miss != null) for (UnfetchedProduct u : miss)
+                                        sb.append(" · ").append(u.getProductId()).append('=').append(u.getStatusCode());
+                                } catch (Throwable ignored) { }
+                                lastDebug = sb.toString();
+                            }
                             done(cb, details.isEmpty() ? NOT_FOR_SALE : OK);
                         }});
                     }

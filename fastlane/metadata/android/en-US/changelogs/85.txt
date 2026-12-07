@@ -1,0 +1,1 @@
+StradaOS gets ready for Google Play: it comes out on GitHub and the Play Store with the same code. On the Play Store it no longer requires Wi-Fi or network location to install.

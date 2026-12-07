@@ -9408,7 +9408,9 @@ public class Main extends Activity {
             : code == Pay.UNAVAILABLE ? "Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play Store, inicia sesión y vuelve a intentarlo."
             : "Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.";
         TB b = new TB(this, dlg()).setTitle("Google Play").setMessage(m).setPositiveButton("OK", null);
-        if (getPackageName().endsWith(".debug")) b.setNeutralButton(I18n.t("Detalle") + ": " + Pay.lastDebug, null);
+        // En Prueba siempre; en Play también cuando el tema no está a la venta o falla, para diagnosticar con una captura.
+        if (getPackageName().endsWith(".debug") || (Canal.PLAY && (code == Pay.NOT_FOR_SALE || code == Pay.ERROR) && Pay.lastDebug.length() > 0))
+            b.setNeutralButton(I18n.t("Detalle") + ": " + Pay.lastDebug, null);
         b.show();
     }
 
