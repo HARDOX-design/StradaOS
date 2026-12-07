@@ -1,6 +1,6 @@
 # Estado del proyecto StradaOS
 
-Última actualización: 2026-12-06 · Versión publicada: **2.46.0** (versionCode 83) + StradaOS Link 1.1.0
+Última actualización: 2026-12-07 · Versión publicada: **2.47.1** (versionCode 85) en GitHub y en la prueba interna de Google Play + StradaOS Link 1.1.0
 
 ## Publicado
 - Release v2.8.0 en GitHub, firmado con la llave de publicación (secretos de GitHub). La firma coincide con las versiones instaladas a mano, así que se instala encima sin perder la configuración.
@@ -9,6 +9,10 @@
 - Donaciones: Ko-fi activo (`ko-fi.com/stradaos`) en el README, `.github/FUNDING.yml` y el botón «Donar» de la app.
 
 ## Pendientes, en orden
+- **⚠️ TRABAJO LISTO SIN PUBLICAR — va en la PRÓXIMA versión, la saque el chat que la saque (decisión de Andrés, 7 dic. 2026).** Cualquier chat nuevo que vaya a lanzar una versión (un arreglo, una mejora o algo que se agregue a la app) incluye esto en ESA versión, sin esperar a otro chat:
+  - **Arreglo del «tambor» de la bienvenida** (reporte de Critical-Signal-6038, Reddit): la voz de bienvenida ya no pide el foco de audio. Está en la rama `wip-2.47.1`, commits `9368255` (Welcome.java) y `e37cabd` (estado), con regresiones verdes. Esa rama nació de la 2.47.1 antes de publicarla, así que **no entró en la v2.47.1**.
+  - Cómo meterlo: crear la rama de la nueva versión desde `main`, traer `9368255` (cherry-pick; NO el changelog ni los fastlane 85 de esa rama, que reescriben las notas ya publicadas de la 2.47.1), escribir sus notas en el changelog de la versión nueva junto con lo demás que lleve, versionCode siguiente (86 o más), y seguir el flujo normal (regresión → Prueba → Andrés prueba → publicar). En Google Play, subir el .aab de esa misma versión a la prueba interna (o a la pista que esté activa) al mismo tiempo que sale en GitHub.
+  - Después de publicarla: responderle a Critical-Signal-6038 (texto listo para que Andrés lo pegue) y borrar este punto. La rama `wip-2.47.1` la borra Andrés desde GitHub.
 - **En espera de respuesta (7 dic. 2026), reportes tras la 2.47.0:**
   - **Critical-Signal-6038 (Reddit, alemán):** desde la 2.47 suena un «tambor» de fondo que solo se calla al poner una emisora de radio y vuelve al quitarla. StradaOS no tiene ese sonido. Sospecha: el pedido de foco de audio (GAIN_TRANSIENT_MAY_DUCK) que la 2.47 agregó a la voz de bienvenida (`Welcome.Voice.say`, se suelta en `shutdown`, hasta 45 s): al soltarlo, algunos reproductores de fábrica arrancan solos. Se le preguntó si se quita apagando «Saludo por voz» y reiniciando, más una foto del Diagnóstico del reproductor con el sonido y el modelo. **Si se confirma (o no hay respuesta y Andrés lo decide): 2.47.1 quitando solo ese foco de audio** (se quedan la espera de 20 s y el reintento). Andrés decidió esperar su respuesta antes de hacerla.
   - **bigjjournalist (Reddit):** el OBD Bluetooth se desconecta cuando conecta CarPlay y el velocímetro pasa a GPS. `Obd.loop` reintenta sola (5 s, 15 s tras 6 fallos): lo más probable es que la app de CarPlay acapare el Bluetooth de la pantalla. Se le preguntó si CarPlay es por cable o inalámbrico, qué app, si vuelve al desconectar CarPlay y el «Registro de la conexión»; alternativa: ELM327 por cable USB (desde 2.31) o Wi-Fi si CarPlay es por cable.
