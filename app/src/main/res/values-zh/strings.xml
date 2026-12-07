@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="acc_desc">允许 StradaOS 通过读取 Open Headunit 的通知来显示 Android Auto 的专辑封面和曲目，不会读取其他内容。</string>
+    <string name="acc_desc">允许 StradaOS 通过读取 Open Headunit 的通知来显示 Android Auto 的专辑封面和曲目，不会读取其他内容。 如果开启「按主页键返回 StradaOS」，它还会查看打开了哪个应用，仅用于在出现原厂菜单时返回 StradaOS。不会保存或发送任何内容。</string>
     <string name="acc_label">Android Auto 专辑封面</string>
     <string name="obd_label">车辆</string>
 </resources>

@@ -2138,3 +2138,113 @@ Ver la página	عرض الصفحة
 Descárgala e instálala en esta pantalla.	نزّله وثبّته على هذه الشاشة.
 Guarda información de las apps de audio en la carpeta Download	يحفظ معلومات تطبيقات الصوت في مجلد Download
 Cada vez que cambias algo se actualiza una copia en la carpeta Download/StradaOS	في كل مرة تغيّر شيئاً تُحدَّث نسخة في مجلد Download/StradaOS
+Estado de la luz del motor y monitores	حالة لمبة المحرك والمراقبات
+Estado del sistema de combustible	حالة نظام الوقود
+Carga del motor (%)	حمل المحرك (%)
+Temperatura del refrigerante (°C)	حرارة سائل التبريد (°C)
+Corrección corta de mezcla, banco 1 (%)	تصحيح الخليط القصير، البنك 1 (%)
+Corrección larga de mezcla, banco 1 (%)	تصحيح الخليط الطويل، البنك 1 (%)
+Corrección corta de mezcla, banco 2 (%)	تصحيح الخليط القصير، البنك 2 (%)
+Corrección larga de mezcla, banco 2 (%)	تصحيح الخليط الطويل، البنك 2 (%)
+Presión de combustible (kPa)	ضغط الوقود (kPa)
+Presión del múltiple de admisión MAP (kPa)	ضغط مشعب السحب MAP (kPa)
+Velocidad (km/h)	السرعة (km/h)
+Avance del encendido (°)	تقديم الإشعال (°)
+Temperatura del aire de admisión (°C)	حرارة هواء السحب (°C)
+Flujo de aire MAF (g/s)	تدفق الهواء MAF (g/s)
+Posición del acelerador (%)	وضع دواسة الوقود (%)
+Sensores de oxígeno presentes	حساسات الأكسجين الموجودة
+Sensor de oxígeno 1 (banco 1)	حساس الأكسجين 1 (البنك 1)
+Sensor de oxígeno 2 (banco 1)	حساس الأكسجين 2 (البنك 1)
+Sensor de oxígeno 3	حساس الأكسجين 3
+Sensor de oxígeno 4	حساس الأكسجين 4
+Norma OBD del vehículo	معيار OBD للمركبة
+Tiempo desde el arranque (s)	الوقت منذ تشغيل المحرك (s)
+Distancia con la luz del motor encendida (km)	المسافة مع إضاءة لمبة المحرك (km)
+Presión del riel de combustible (kPa)	ضغط مجرى الوقود (kPa)
+Sensor de oxígeno de banda ancha 1	حساس الأكسجين واسع النطاق 1
+EGR comandada (%)	EGR المطلوب (%)
+Purga EVAP comandada (%)	تنظيف EVAP المطلوب (%)
+Nivel de combustible (%)	مستوى الوقود (%)
+Arranques desde que se borraron los códigos	مرات التشغيل منذ مسح الأكواد
+Distancia desde que se borraron los códigos (km)	المسافة منذ مسح الأكواد (km)
+Presión de vapor EVAP (Pa)	ضغط بخار EVAP (Pa)
+Presión barométrica (kPa)	الضغط الجوي (kPa)
+Sensor de oxígeno de banda ancha 1 (corriente)	حساس الأكسجين واسع النطاق 1 (التيار)
+Temperatura del catalizador, banco 1 (°C)	حرارة المحفز، البنك 1 (°C)
+Temperatura del catalizador, banco 1 sensor 2 (°C)	حرارة المحفز، البنك 1 الحساس 2 (°C)
+Estado de los monitores en este ciclo	حالة المراقبات في هذه الدورة
+Voltaje del computador (V)	جهد وحدة التحكم (V)
+Carga absoluta (%)	الحمل المطلق (%)
+Relación aire/combustible comandada	نسبة الهواء/الوقود المطلوبة
+Posición relativa del acelerador (%)	الوضع النسبي لدواسة الوقود (%)
+Temperatura exterior (°C)	درجة الحرارة الخارجية (°C)
+Posición absoluta del acelerador B (%)	الوضع المطلق لدواسة الوقود B (%)
+Posición del pedal D (%)	وضع الدواسة D (%)
+Posición del pedal E (%)	وضع الدواسة E (%)
+Acelerador comandado (%)	الخانق المطلوب (%)
+Tiempo con la luz del motor encendida (min)	الوقت مع إضاءة لمبة المحرك (min)
+Tiempo desde que se borraron los códigos (min)	الوقت منذ مسح الأكواد (min)
+Tipo de combustible	نوع الوقود
+Porcentaje de etanol (%)	نسبة الإيثانول (%)
+Corrección corta de la sonda O2 secundaria, banco 1 (%)	تصحيح قصير لحساس O2 الثانوي، البنك 1 (%)
+Corrección larga de la sonda O2 secundaria, banco 1 (%)	تصحيح طويل لحساس O2 الثانوي، البنك 1 (%)
+Posición relativa del pedal (%)	الوضع النسبي للدواسة (%)
+Batería híbrida (%)	البطارية الهجينة (%)
+Temperatura del aceite del motor (°C)	حرارة زيت المحرك (°C)
+Avance de inyección (°)	توقيت الحقن (°)
+Consumo de combustible (L/h)	استهلاك الوقود (L/h)
+Torque pedido (%)	عزم الدوران المطلوب (%)
+Torque real (%)	عزم الدوران الفعلي (%)
+Torque de referencia (Nm)	عزم الدوران المرجعي (Nm)
+Odómetro (km)	عداد المسافات (km)
+%d códigos	%d أكواد
+lazo abierto (motor frío)	حلقة مفتوحة (محرك بارد)
+lazo cerrado (normal)	حلقة مغلقة (طبيعي)
+lazo abierto (carga o freno motor)	حلقة مفتوحة (حمل أو فرملة بالمحرك)
+lazo abierto por falla	حلقة مفتوحة بسبب عطل
+lazo cerrado con falla de sensor	حلقة مغلقة مع عطل في حساس
+OBD y OBD-II	OBD و OBD-II
+EOBD (Europa)	EOBD (أوروبا)
+EOBD y OBD-II	EOBD و OBD-II
+EOBD, OBD y OBD-II	EOBD و OBD و OBD-II
+JOBD (Japón)	JOBD (اليابان)
+tipo	النوع
+Informe OBD-II de StradaOS	تقرير OBD-II من StradaOS
+Voltaje en el conector	الجهد في الموصل
+el auto no lo entrega	السيارة لا توفره
+Datos estándar que entrega el auto (modo 01)	البيانات القياسية التي توفرها السيارة (الوضع 01)
+sin respuesta	لا توجد استجابة
+%d datos estándar.	%d من البيانات القياسية.
+Monitores de emisiones (✓ listo, ✗ incompleto)	مراقبات الانبعاثات (✓ جاهز، ✗ غير مكتمل)
+Información (modo 09)	المعلومات (الوضع 09)
+PIDs disponibles	معرفات PID المتاحة
+Calibración	المعايرة
+Nombre del computador	اسم وحدة التحكم
+Datos propios de la marca (crudos)	بيانات خاصة بالشركة المصنعة (خام)
+Para encontrar un dato (por ejemplo la temperatura del aceite de la caja), compara estos bytes con lo que muestra Torque.	للعثور على قيمة (مثل حرارة زيت ناقل الحركة)، قارن هذه البايتات بما يعرضه Torque.
+(El auto no usa CAN: estas lecturas no se prueban en este protocolo.)	(السيارة لا تستخدم CAN: لا تُجرَّب هذه القراءات بهذا البروتوكول.)
+motor	المحرك
+caja automática	ناقل الحركة الأوتوماتيكي
+Falta el permiso «Mostrar sobre otras apps»: toca para darlo	ينقص إذن «الظهور فوق التطبيقات الأخرى»: المس لمنحه
+Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	للشاشات التي تبدأ دائمًا بقائمة المصنع. في Android 10 أو أحدث يطلب «الظهور فوق التطبيقات الأخرى»
+Para pantallas que siempre arrancan en su menú de fábrica	للشاشات التي تبدأ دائمًا بقائمة المصنع
+Volver a StradaOS al tocar Inicio	العودة إلى StradaOS عند الضغط على الرئيسية
+Falta activar la Accesibilidad de StradaOS: toca para abrirla	لم يتم تفعيل إمكانية الوصول لـ StradaOS بعد: المس لفتحها
+Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	للشاشات التي تعود إلى قائمة المصنع حتى لو كان StradaOS هو الواجهة. يستخدم إمكانية الوصول لـ StradaOS
+Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	منذ Android 10، لا يمكن لتطبيق أن يفتح تلقائيًا عند التشغيل إلا إذا كان لديه إذن «الظهور فوق التطبيقات الأخرى». يستخدمه StradaOS لذلك فقط.\n\nفي النافذة التي تُفتح، ابحث عن StradaOS وفعّله.
+Abrir el ajuste	فتح الإعداد
+Esta pantalla no tiene ese ajuste	هذه الشاشة لا تحتوي على هذا الإعداد
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaOS sea el launcher. Con esto, StradaOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	بعض الشاشات تفتح قائمة المصنع عند التشغيل أو عند الضغط على الرئيسية حتى لو كان StradaOS هو الواجهة. بهذا الخيار يعود StradaOS تلقائيًا عند ظهور تلك القائمة.\n\nلرؤية ذلك، يطلب Android تفعيل إمكانية الوصول لـ StradaOS («غلاف ألبوم Android Auto»). لا يقرأ ما تكتبه ولا يحفظ أو يرسل أي شيء. للدخول إلى قائمة المصنع: الإعدادات ← النظام ← فتح واجهة المصنع.
+Abrir Accesibilidad	فتح إمكانية الوصول
+Pantalla TW (com.tw.bt): no aplica	شاشة TW (com.tw.bt): لا ينطبق
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}	شاشة TW (com.tw.bt): طلبات {} · رسائل {}
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}, el último hace {} s: {}	شاشة TW (com.tw.bt): طلبات {} · رسائل {}، آخرها قبل {} ث: {}
+botones por el servicio del equipo: {}	الأزرار عبر خدمة الجهاز: {}
+no disponible	غير متاح
+sin permiso	بدون إذن
+TW: botón {} por el servicio del equipo	TW: زر {} عبر خدمة الجهاز
+siguiente	التالي
+anterior	السابق
+play/pausa	تشغيل/إيقاف مؤقت
+Inicio: apareció {} y se volvió a StradaOS	الرئيسية: ظهر {} وتمت العودة إلى StradaOS

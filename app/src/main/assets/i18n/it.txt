@@ -2138,3 +2138,113 @@ Ver la página	Vedi la pagina
 Descárgala e instálala en esta pantalla.	Scaricala e installala su questo schermo.
 Guarda información de las apps de audio en la carpeta Download	Salva informazioni sulle app audio nella cartella Download
 Cada vez que cambias algo se actualiza una copia en la carpeta Download/StradaOS	Ogni volta che cambi qualcosa si aggiorna una copia nella cartella Download/StradaOS
+Estado de la luz del motor y monitores	Stato della spia motore e dei monitor
+Estado del sistema de combustible	Stato del sistema di alimentazione
+Carga del motor (%)	Carico motore (%)
+Temperatura del refrigerante (°C)	Temperatura del liquido di raffreddamento (°C)
+Corrección corta de mezcla, banco 1 (%)	Correzione breve della miscela, bancata 1 (%)
+Corrección larga de mezcla, banco 1 (%)	Correzione lunga della miscela, bancata 1 (%)
+Corrección corta de mezcla, banco 2 (%)	Correzione breve della miscela, bancata 2 (%)
+Corrección larga de mezcla, banco 2 (%)	Correzione lunga della miscela, bancata 2 (%)
+Presión de combustible (kPa)	Pressione del carburante (kPa)
+Presión del múltiple de admisión MAP (kPa)	Pressione del collettore di aspirazione MAP (kPa)
+Velocidad (km/h)	Velocità (km/h)
+Avance del encendido (°)	Anticipo d'accensione (°)
+Temperatura del aire de admisión (°C)	Temperatura dell'aria aspirata (°C)
+Flujo de aire MAF (g/s)	Flusso d'aria MAF (g/s)
+Posición del acelerador (%)	Posizione della farfalla (%)
+Sensores de oxígeno presentes	Sonde lambda presenti
+Sensor de oxígeno 1 (banco 1)	Sonda lambda 1 (bancata 1)
+Sensor de oxígeno 2 (banco 1)	Sonda lambda 2 (bancata 1)
+Sensor de oxígeno 3	Sonda lambda 3
+Sensor de oxígeno 4	Sonda lambda 4
+Norma OBD del vehículo	Standard OBD del veicolo
+Tiempo desde el arranque (s)	Tempo dall'avviamento (s)
+Distancia con la luz del motor encendida (km)	Distanza con la spia motore accesa (km)
+Presión del riel de combustible (kPa)	Pressione del rail del carburante (kPa)
+Sensor de oxígeno de banda ancha 1	Sonda lambda a banda larga 1
+EGR comandada (%)	EGR comandata (%)
+Purga EVAP comandada (%)	Spurgo EVAP comandato (%)
+Nivel de combustible (%)	Livello del carburante (%)
+Arranques desde que se borraron los códigos	Avviamenti da quando sono stati cancellati i codici
+Distancia desde que se borraron los códigos (km)	Distanza da quando sono stati cancellati i codici (km)
+Presión de vapor EVAP (Pa)	Pressione del vapore EVAP (Pa)
+Presión barométrica (kPa)	Pressione barometrica (kPa)
+Sensor de oxígeno de banda ancha 1 (corriente)	Sonda lambda a banda larga 1 (corrente)
+Temperatura del catalizador, banco 1 (°C)	Temperatura del catalizzatore, bancata 1 (°C)
+Temperatura del catalizador, banco 1 sensor 2 (°C)	Temperatura del catalizzatore, bancata 1 sensore 2 (°C)
+Estado de los monitores en este ciclo	Stato dei monitor in questo ciclo
+Voltaje del computador (V)	Tensione della centralina (V)
+Carga absoluta (%)	Carico assoluto (%)
+Relación aire/combustible comandada	Rapporto aria/carburante comandato
+Posición relativa del acelerador (%)	Posizione relativa della farfalla (%)
+Temperatura exterior (°C)	Temperatura esterna (°C)
+Posición absoluta del acelerador B (%)	Posizione assoluta della farfalla B (%)
+Posición del pedal D (%)	Posizione del pedale D (%)
+Posición del pedal E (%)	Posizione del pedale E (%)
+Acelerador comandado (%)	Farfalla comandata (%)
+Tiempo con la luz del motor encendida (min)	Tempo con la spia motore accesa (min)
+Tiempo desde que se borraron los códigos (min)	Tempo da quando sono stati cancellati i codici (min)
+Tipo de combustible	Tipo di carburante
+Porcentaje de etanol (%)	Percentuale di etanolo (%)
+Corrección corta de la sonda O2 secundaria, banco 1 (%)	Correzione breve della sonda O2 secondaria, bancata 1 (%)
+Corrección larga de la sonda O2 secundaria, banco 1 (%)	Correzione lunga della sonda O2 secondaria, bancata 1 (%)
+Posición relativa del pedal (%)	Posizione relativa del pedale (%)
+Batería híbrida (%)	Batteria ibrida (%)
+Temperatura del aceite del motor (°C)	Temperatura dell'olio motore (°C)
+Avance de inyección (°)	Anticipo d'iniezione (°)
+Consumo de combustible (L/h)	Consumo di carburante (L/h)
+Torque pedido (%)	Coppia richiesta (%)
+Torque real (%)	Coppia reale (%)
+Torque de referencia (Nm)	Coppia di riferimento (Nm)
+Odómetro (km)	Contachilometri (km)
+%d códigos	%d codici
+lazo abierto (motor frío)	circuito aperto (motore freddo)
+lazo cerrado (normal)	circuito chiuso (normale)
+lazo abierto (carga o freno motor)	circuito aperto (carico o freno motore)
+lazo abierto por falla	circuito aperto per guasto
+lazo cerrado con falla de sensor	circuito chiuso con guasto del sensore
+OBD y OBD-II	OBD e OBD-II
+EOBD (Europa)	EOBD (Europa)
+EOBD y OBD-II	EOBD e OBD-II
+EOBD, OBD y OBD-II	EOBD, OBD e OBD-II
+JOBD (Japón)	JOBD (Giappone)
+tipo	tipo
+Informe OBD-II de StradaOS	Rapporto OBD-II di StradaOS
+Voltaje en el conector	Tensione al connettore
+el auto no lo entrega	l'auto non lo fornisce
+Datos estándar que entrega el auto (modo 01)	Dati standard forniti dall'auto (modo 01)
+sin respuesta	nessuna risposta
+%d datos estándar.	%d dati standard.
+Monitores de emisiones (✓ listo, ✗ incompleto)	Monitor delle emissioni (✓ pronto, ✗ incompleto)
+Información (modo 09)	Informazioni (modo 09)
+PIDs disponibles	PID disponibili
+Calibración	Calibrazione
+Nombre del computador	Nome della centralina
+Datos propios de la marca (crudos)	Dati specifici del costruttore (grezzi)
+Para encontrar un dato (por ejemplo la temperatura del aceite de la caja), compara estos bytes con lo que muestra Torque.	Per trovare un dato (per esempio la temperatura dell'olio del cambio), confronta questi byte con ciò che mostra Torque.
+(El auto no usa CAN: estas lecturas no se prueban en este protocolo.)	(L'auto non usa CAN: queste letture non vengono provate con questo protocollo.)
+motor	motore
+caja automática	cambio automatico
+Falta el permiso «Mostrar sobre otras apps»: toca para darlo	Manca il permesso «Mostra sopra altre app»: tocca per concederlo
+Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	Per schermi che si avviano sempre nel menu di fabbrica. Su Android 10 o più recente chiede «Mostra sopra altre app»
+Para pantallas que siempre arrancan en su menú de fábrica	Per schermi che si avviano sempre nel menu di fabbrica
+Volver a StradaOS al tocar Inicio	Torna a StradaOS con Home
+Falta activar la Accesibilidad de StradaOS: toca para abrirla	Manca l'Accessibilità di StradaOS: tocca per aprirla
+Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	Per schermi che tornano al menu di fabbrica anche se StradaOS è il launcher. Usa l'Accessibilità di StradaOS
+Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	Da Android 10, un'app può aprirsi da sola all'accensione solo se ha il permesso «Mostra sopra altre app». StradaOS lo usa solo per questo.\n\nNella finestra che si apre, cerca StradaOS e attivalo.
+Abrir el ajuste	Apri l'impostazione
+Esta pantalla no tiene ese ajuste	Questo schermo non ha questa impostazione
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaOS sea el launcher. Con esto, StradaOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Alcuni schermi aprono il menu di fabbrica all'accensione o quando tocchi Home, anche se StradaOS è il launcher. Con questo, StradaOS torna da solo quando compare quel menu.\n\nPer vederlo, Android chiede di attivare l'Accessibilità di StradaOS («Copertina di Android Auto»). Non legge ciò che scrivi e non salva né invia nulla. Per entrare nel menu di fabbrica: Impostazioni → Sistema → Apri il launcher di fabbrica.
+Abrir Accesibilidad	Apri Accessibilità
+Pantalla TW (com.tw.bt): no aplica	Schermo TW (com.tw.bt): non applicabile
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}	Schermo TW (com.tw.bt): richieste {} · avvisi {}
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}, el último hace {} s: {}	Schermo TW (com.tw.bt): richieste {} · avvisi {}, l'ultimo {} s fa: {}
+botones por el servicio del equipo: {}	pulsanti tramite il servizio dell'unità: {}
+no disponible	non disponibile
+sin permiso	senza permesso
+TW: botón {} por el servicio del equipo	TW: pulsante {} tramite il servizio dell'unità
+siguiente	successivo
+anterior	precedente
+play/pausa	play/pausa
+Inicio: apareció {} y se volvió a StradaOS	Home: è comparso {} e si è tornati a StradaOS

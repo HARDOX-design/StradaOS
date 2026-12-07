@@ -21,6 +21,8 @@
     <!-- Android 9+: «Desinstalar» desde el cajón (abre la confirmación de Android) -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- 2.47: «Abrir StradaOS al encender» en Android 10+ (sin «Mostrar sobre otras apps», Android no deja abrirse solo) -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-feature android:name="android.hardware.location.gps" android:required="false"/>
     <uses-feature android:name="android.hardware.bluetooth" android:required="false"/>

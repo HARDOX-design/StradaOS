@@ -2138,3 +2138,113 @@ Ver la página	查看页面
 Descárgala e instálala en esta pantalla.	下载并安装到这台车机上。
 Guarda información de las apps de audio en la carpeta Download	将音频应用的信息保存到 Download 文件夹
 Cada vez que cambias algo se actualiza una copia en la carpeta Download/StradaOS	每次更改设置时，都会更新 Download/StradaOS 文件夹中的副本
+Estado de la luz del motor y monitores	发动机故障灯和监测状态
+Estado del sistema de combustible	燃油系统状态
+Carga del motor (%)	发动机负荷 (%)
+Temperatura del refrigerante (°C)	冷却液温度 (°C)
+Corrección corta de mezcla, banco 1 (%)	短期燃油修正，第 1 列 (%)
+Corrección larga de mezcla, banco 1 (%)	长期燃油修正，第 1 列 (%)
+Corrección corta de mezcla, banco 2 (%)	短期燃油修正，第 2 列 (%)
+Corrección larga de mezcla, banco 2 (%)	长期燃油修正，第 2 列 (%)
+Presión de combustible (kPa)	燃油压力 (kPa)
+Presión del múltiple de admisión MAP (kPa)	进气歧管压力 MAP (kPa)
+Velocidad (km/h)	车速 (km/h)
+Avance del encendido (°)	点火提前角 (°)
+Temperatura del aire de admisión (°C)	进气温度 (°C)
+Flujo de aire MAF (g/s)	空气流量 MAF (g/s)
+Posición del acelerador (%)	节气门位置 (%)
+Sensores de oxígeno presentes	存在的氧传感器
+Sensor de oxígeno 1 (banco 1)	氧传感器 1（第 1 列）
+Sensor de oxígeno 2 (banco 1)	氧传感器 2（第 1 列）
+Sensor de oxígeno 3	氧传感器 3
+Sensor de oxígeno 4	氧传感器 4
+Norma OBD del vehículo	车辆 OBD 标准
+Tiempo desde el arranque (s)	启动后时间 (s)
+Distancia con la luz del motor encendida (km)	故障灯亮起后行驶距离 (km)
+Presión del riel de combustible (kPa)	燃油导轨压力 (kPa)
+Sensor de oxígeno de banda ancha 1	宽带氧传感器 1
+EGR comandada (%)	指令 EGR (%)
+Purga EVAP comandada (%)	指令 EVAP 净化 (%)
+Nivel de combustible (%)	燃油液位 (%)
+Arranques desde que se borraron los códigos	清除故障码后的启动次数
+Distancia desde que se borraron los códigos (km)	清除故障码后的行驶距离 (km)
+Presión de vapor EVAP (Pa)	EVAP 蒸气压力 (Pa)
+Presión barométrica (kPa)	大气压力 (kPa)
+Sensor de oxígeno de banda ancha 1 (corriente)	宽带氧传感器 1（电流）
+Temperatura del catalizador, banco 1 (°C)	催化器温度，第 1 列 (°C)
+Temperatura del catalizador, banco 1 sensor 2 (°C)	催化器温度，第 1 列传感器 2 (°C)
+Estado de los monitores en este ciclo	本次驾驶循环的监测状态
+Voltaje del computador (V)	控制模块电压 (V)
+Carga absoluta (%)	绝对负荷 (%)
+Relación aire/combustible comandada	指令空燃比
+Posición relativa del acelerador (%)	节气门相对位置 (%)
+Temperatura exterior (°C)	环境温度 (°C)
+Posición absoluta del acelerador B (%)	节气门绝对位置 B (%)
+Posición del pedal D (%)	踏板位置 D (%)
+Posición del pedal E (%)	踏板位置 E (%)
+Acelerador comandado (%)	指令节气门 (%)
+Tiempo con la luz del motor encendida (min)	故障灯亮起时间 (min)
+Tiempo desde que se borraron los códigos (min)	清除故障码后的时间 (min)
+Tipo de combustible	燃油类型
+Porcentaje de etanol (%)	乙醇比例 (%)
+Corrección corta de la sonda O2 secundaria, banco 1 (%)	后氧传感器短期修正，第 1 列 (%)
+Corrección larga de la sonda O2 secundaria, banco 1 (%)	后氧传感器长期修正，第 1 列 (%)
+Posición relativa del pedal (%)	踏板相对位置 (%)
+Batería híbrida (%)	混合动力电池 (%)
+Temperatura del aceite del motor (°C)	机油温度 (°C)
+Avance de inyección (°)	喷油提前角 (°)
+Consumo de combustible (L/h)	燃油消耗 (L/h)
+Torque pedido (%)	需求扭矩 (%)
+Torque real (%)	实际扭矩 (%)
+Torque de referencia (Nm)	参考扭矩 (Nm)
+Odómetro (km)	里程表 (km)
+%d códigos	%d 个故障码
+lazo abierto (motor frío)	开环（发动机冷机）
+lazo cerrado (normal)	闭环（正常）
+lazo abierto (carga o freno motor)	开环（负荷或发动机制动）
+lazo abierto por falla	因故障开环
+lazo cerrado con falla de sensor	闭环（传感器故障）
+OBD y OBD-II	OBD 和 OBD-II
+EOBD (Europa)	EOBD（欧洲）
+EOBD y OBD-II	EOBD 和 OBD-II
+EOBD, OBD y OBD-II	EOBD、OBD 和 OBD-II
+JOBD (Japón)	JOBD（日本）
+tipo	类型
+Informe OBD-II de StradaOS	StradaOS OBD-II 报告
+Voltaje en el conector	接口电压
+el auto no lo entrega	车辆不提供
+Datos estándar que entrega el auto (modo 01)	车辆提供的标准数据（模式 01）
+sin respuesta	无响应
+%d datos estándar.	%d 项标准数据。
+Monitores de emisiones (✓ listo, ✗ incompleto)	排放监测（✓ 就绪，✗ 未完成）
+Información (modo 09)	信息（模式 09）
+PIDs disponibles	可用 PID
+Calibración	标定
+Nombre del computador	ECU 名称
+Datos propios de la marca (crudos)	厂商专有数据（原始）
+Para encontrar un dato (por ejemplo la temperatura del aceite de la caja), compara estos bytes con lo que muestra Torque.	要找某个数据（例如变速箱油温），请将这些字节与 Torque 显示的内容对比。
+(El auto no usa CAN: estas lecturas no se prueban en este protocolo.)	（车辆不使用 CAN：此协议下不尝试这些读取。）
+motor	发动机
+caja automática	自动变速箱
+Falta el permiso «Mostrar sobre otras apps»: toca para darlo	缺少“显示在其他应用的上层”权限：点按以授予
+Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	适用于总是启动到原厂菜单的屏幕。Android 10 或更高版本需要“显示在其他应用的上层”
+Para pantallas que siempre arrancan en su menú de fábrica	适用于总是启动到原厂菜单的屏幕
+Volver a StradaOS al tocar Inicio	按主页键返回 StradaOS
+Falta activar la Accesibilidad de StradaOS: toca para abrirla	尚未开启 StradaOS 无障碍：点按以打开
+Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	适用于即使 StradaOS 是启动器也会回到原厂菜单的屏幕。使用 StradaOS 无障碍
+Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	从 Android 10 起，应用只有获得“显示在其他应用的上层”权限才能在开机时自动打开。StradaOS 仅为此使用该权限。\n\n在打开的窗口中找到 StradaOS 并开启。
+Abrir el ajuste	打开设置
+Esta pantalla no tiene ese ajuste	此屏幕没有该设置
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaOS sea el launcher. Con esto, StradaOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	有些屏幕即使 StradaOS 是启动器，开机或按主页键时也会打开原厂菜单。开启后，该菜单出现时 StradaOS 会自动返回。\n\n为此，Android 需要开启 StradaOS 无障碍（“Android Auto 专辑封面”）。它不会读取你输入的内容，也不会保存或发送任何信息。进入原厂菜单：设置 → 系统 → 打开原厂启动器。
+Abrir Accesibilidad	打开无障碍
+Pantalla TW (com.tw.bt): no aplica	TW 屏幕 (com.tw.bt)：不适用
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}	TW 屏幕 (com.tw.bt)：请求 {} · 消息 {}
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}, el último hace {} s: {}	TW 屏幕 (com.tw.bt)：请求 {} · 消息 {}，最后一条在 {} 秒前：{}
+botones por el servicio del equipo: {}	通过主机服务控制按键：{}
+no disponible	不可用
+sin permiso	无权限
+TW: botón {} por el servicio del equipo	TW：通过主机服务按下 {}
+siguiente	下一首
+anterior	上一首
+play/pausa	播放/暂停
+Inicio: apareció {} y se volvió a StradaOS	主页：出现了 {}，已返回 StradaOS

@@ -63,7 +63,7 @@ public class Scan {
         if (b == null || b.length == 0) return null;
         int a = b[0] & 0xFF, c = b.length > 1 ? b[1] & 0xFF : 0;
         switch (pid) {
-            case 0x01: return ((a & 0x80) != 0 ? "luz encendida" : "luz apagada") + ", " + (a & 0x7F) + " códigos";
+            case 0x01: return I18n.t((a & 0x80) != 0 ? "luz encendida" : "luz apagada") + ", " + I18n.f("%d códigos", a & 0x7F);
             case 0x04: case 0x11: case 0x2C: case 0x2E: case 0x2F: case 0x45: case 0x47: case 0x49: case 0x4A: case 0x4C: case 0x52: case 0x5A: case 0x5B:
                 return fmt(a * 100f / 255f) + " %";
             case 0x05: case 0x0F: case 0x46: case 0x5C: return (a - 40) + " °C";
@@ -85,11 +85,11 @@ public class Scan {
             case 0x4D: case 0x4E: return (a * 256 + c) + " min";
             case 0x55: case 0x56: return fmt((a - 128) * 100f / 128f) + " %";
             case 0x5E: return fmt((a * 256 + c) / 20f) + " L/h";
-            case 0x03: return a == 1 ? "lazo abierto (motor frío)" : a == 2 ? "lazo cerrado (normal)" : a == 4 ? "lazo abierto (carga o freno motor)"
-                : a == 8 ? "lazo abierto por falla" : a == 16 ? "lazo cerrado con falla de sensor" : "código " + a;
+            case 0x03: return a == 1 ? I18n.t("lazo abierto (motor frío)") : a == 2 ? I18n.t("lazo cerrado (normal)") : a == 4 ? I18n.t("lazo abierto (carga o freno motor)")
+                : a == 8 ? I18n.t("lazo abierto por falla") : a == 16 ? I18n.t("lazo cerrado con falla de sensor") : I18n.t("código") + " " + a;
             case 0x14: case 0x15: case 0x16: case 0x17: return fmt(a / 200f) + " V";
-            case 0x1C: return a == 1 ? "OBD-II (California)" : a == 2 ? "OBD (EPA)" : a == 3 ? "OBD y OBD-II" : a == 6 ? "EOBD (Europa)"
-                : a == 7 ? "EOBD y OBD-II" : a == 9 ? "EOBD, OBD y OBD-II" : a == 13 ? "JOBD (Japón)" : "tipo " + a;
+            case 0x1C: return a == 1 ? "OBD-II (California)" : a == 2 ? "OBD (EPA)" : a == 3 ? I18n.t("OBD y OBD-II") : a == 6 ? I18n.t("EOBD (Europa)")
+                : a == 7 ? I18n.t("EOBD y OBD-II") : a == 9 ? I18n.t("EOBD, OBD y OBD-II") : a == 13 ? I18n.t("JOBD (Japón)") : I18n.t("tipo") + " " + a;
             case 0x44: return fmt((a * 256 + c) / 32768f) + " λ";
             default: return null;
         }
@@ -124,43 +124,44 @@ public class Scan {
     /** Recorre todo y devuelve el informe. Tarda entre 20 s y 2 min según el auto. */
     static String run(Elm elm, Progress p) throws java.io.IOException {
         StringBuilder r = new StringBuilder();
-        r.append("Informe OBD-II de StradaOS · ")
+        // 2.47 (Reddit): el informe sale en el idioma elegido en StradaOS (antes, siempre en español)
+        r.append(I18n.t("Informe OBD-II de StradaOS")).append(" · ")
             .append(new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(new java.util.Date())).append('\n');
-        r.append("Escáner: ").append(elm.version).append('\n');
-        r.append("Protocolo: ").append(elm.protocol).append(elm.can ? " (CAN)" : "").append('\n');
-        r.append("Voltaje en el conector: ").append(elm.cmd("ATRV", 1500)).append('\n');
+        r.append(I18n.t("Escáner")).append(": ").append(elm.version).append('\n');
+        r.append(I18n.t("Protocolo")).append(": ").append(elm.protocol).append(elm.can ? " (CAN)" : "").append('\n');
+        r.append(I18n.t("Voltaje en el conector")).append(": ").append(elm.cmd("ATRV", 1500)).append('\n');
         String vin = null;
         try { vin = elm.vin(); } catch (Throwable ignored) { }
-        r.append("VIN: ").append(vin != null ? vin : "el auto no lo entrega").append("\n\n");
+        r.append("VIN: ").append(vin != null ? vin : I18n.t("el auto no lo entrega")).append("\n\n");
 
         // ── modo 01: datos en vivo estándar ──
         p.on("Datos estándar (modo 01)…");
-        r.append("== Datos estándar que entrega el auto (modo 01) ==\n");
+        r.append("== ").append(I18n.t("Datos estándar que entrega el auto (modo 01)")).append(" ==\n");
         int n = 0;
         for (int pid = 1; pid <= 0xE0; pid++) {
             if (pid % 0x20 == 0 || !elm.supports(pid)) continue;    // 20, 40… solo dicen qué PIDs hay
             p.on("Modo 01 · PID " + String.format(Locale.US, "%02X", pid));
             byte[] b = elm.pid(pid);
             String v = value(pid, b);
-            r.append(String.format(Locale.US, "01%02X  ", pid)).append(name(pid)).append(": ")
-                .append(b == null ? "sin respuesta" : (v != null ? v + "   [" + hex(b) + "]" : "[" + hex(b) + "]")).append('\n');
+            r.append(String.format(Locale.US, "01%02X  ", pid)).append(I18n.t(name(pid))).append(": ")
+                .append(b == null ? I18n.t("sin respuesta") : (v != null ? v + "   [" + hex(b) + "]" : "[" + hex(b) + "]")).append('\n');
             n++;
         }
-        r.append(n).append(" datos estándar.\n\n");
+        r.append(I18n.f("%d datos estándar.", n)).append("\n\n");
         String rd = readiness(elm.pid(0x01));
-        if (rd != null) r.append("== Monitores de emisiones (✓ listo, ✗ incompleto) ==\n").append(rd).append("\n\n");
+        if (rd != null) r.append("== ").append(I18n.t("Monitores de emisiones (✓ listo, ✗ incompleto)")).append(" ==\n").append(rd).append("\n\n");
 
         // ── modo 09: información del vehículo ──
         p.on("Información del vehículo (modo 09)…");
-        r.append("== Información (modo 09) ==\n");
+        r.append("== ").append(I18n.t("Información (modo 09)")).append(" ==\n");
         String m9 = clean(elm.cmd("0900", 3000));
-        r.append("0900 PIDs disponibles: ").append(m9.contains("NODATA") ? "el auto no lo entrega" : m9).append('\n');
-        r.append("0904 Calibración: ").append(ascii(elm.cmd("0904", 4000))).append('\n');
-        r.append("090A Nombre del computador: ").append(ascii(elm.cmd("090A", 4000))).append("\n\n");
+        r.append("0900 ").append(I18n.t("PIDs disponibles")).append(": ").append(m9.contains("NODATA") ? I18n.t("el auto no lo entrega") : m9).append('\n');
+        r.append("0904 ").append(I18n.t("Calibración")).append(": ").append(ascii(elm.cmd("0904", 4000))).append('\n');
+        r.append("090A ").append(I18n.t("Nombre del computador")).append(": ").append(ascii(elm.cmd("090A", 4000))).append("\n\n");
 
         // ── datos propios de la marca ──
-        r.append("== Datos propios de la marca (crudos) ==\n");
-        r.append("Para encontrar un dato (por ejemplo la temperatura del aceite de la caja), compara estos bytes con lo que muestra Torque.\n");
+        r.append("== ").append(I18n.t("Datos propios de la marca (crudos)")).append(" ==\n");
+        r.append(I18n.t("Para encontrar un dato (por ejemplo la temperatura del aceite de la caja), compara estos bytes con lo que muestra Torque.")).append('\n');
         String[][] heads = {{"7E0", "motor"}, {"7E1", "caja automática"}};
         if (elm.can) {
             for (String[] h : heads) {
@@ -170,7 +171,7 @@ public class Scan {
             }
             elm.cmd("ATSH7DF", 1500);             // de vuelta a la consulta general
         } else {
-            r.append("(El auto no usa CAN: estas lecturas no se prueban en este protocolo.)\n");
+            r.append(I18n.t("(El auto no usa CAN: estas lecturas no se prueban en este protocolo.)")).append('\n');
         }
         return r.toString();
     }
@@ -180,14 +181,14 @@ public class Scan {
         String resp = elm.cmd(cmd, 2000);
         String c = clean(resp);
         if (c.length() == 0 || c.contains("NODATA") || c.contains("ERROR") || c.contains("?") || c.startsWith("7F")) return;   // 7F = no lo soporta
-        r.append(h[0]).append(" (").append(h[1]).append(") ").append(cmd).append(": ").append(c).append('\n');
+        r.append(h[0]).append(" (").append(I18n.t(h[1])).append(") ").append(cmd).append(": ").append(c).append('\n');
     }
 
     private static String clean(String s) { return s.replace("\r", " | ").replaceAll("\\s+\\|\\s*$", "").trim(); }
 
     /** Respuesta del modo 09 con texto (calibración, nombre): deja solo letras y números. */
     private static String ascii(String resp) {
-        if (resp.contains("NODATA")) return "el auto no lo entrega";
+        if (resp.contains("NODATA")) return I18n.t("el auto no lo entrega");
         StringBuilder out = new StringBuilder();
         for (String line : resp.split("[\r\n]+")) {
             String l = (line.indexOf(':') > 0 ? line.substring(line.indexOf(':') + 1) : line).replaceAll("[^0-9A-F]", "");

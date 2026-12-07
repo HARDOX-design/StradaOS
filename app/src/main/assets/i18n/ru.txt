@@ -2113,3 +2113,113 @@ Ver la página	Открыть страницу
 Descárgala e instálala en esta pantalla.	Скачайте и установите его на этот экран.
 Guarda información de las apps de audio en la carpeta Download	Сохраняет сведения об аудиоприложениях в папку Download
 Cada vez que cambias algo se actualiza una copia en la carpeta Download/StradaOS	При каждом изменении обновляется копия в папке Download/StradaOS
+Estado de la luz del motor y monitores	Состояние лампы двигателя и мониторов
+Estado del sistema de combustible	Состояние топливной системы
+Carga del motor (%)	Нагрузка двигателя (%)
+Temperatura del refrigerante (°C)	Температура охлаждающей жидкости (°C)
+Corrección corta de mezcla, banco 1 (%)	Краткосрочная коррекция топлива, банк 1 (%)
+Corrección larga de mezcla, banco 1 (%)	Долгосрочная коррекция топлива, банк 1 (%)
+Corrección corta de mezcla, banco 2 (%)	Краткосрочная коррекция топлива, банк 2 (%)
+Corrección larga de mezcla, banco 2 (%)	Долгосрочная коррекция топлива, банк 2 (%)
+Presión de combustible (kPa)	Давление топлива (kPa)
+Presión del múltiple de admisión MAP (kPa)	Давление во впускном коллекторе MAP (kPa)
+Velocidad (km/h)	Скорость (km/h)
+Avance del encendido (°)	Угол опережения зажигания (°)
+Temperatura del aire de admisión (°C)	Температура впускного воздуха (°C)
+Flujo de aire MAF (g/s)	Расход воздуха MAF (g/s)
+Posición del acelerador (%)	Положение дроссельной заслонки (%)
+Sensores de oxígeno presentes	Имеющиеся датчики кислорода
+Sensor de oxígeno 1 (banco 1)	Датчик кислорода 1 (банк 1)
+Sensor de oxígeno 2 (banco 1)	Датчик кислорода 2 (банк 1)
+Sensor de oxígeno 3	Датчик кислорода 3
+Sensor de oxígeno 4	Датчик кислорода 4
+Norma OBD del vehículo	Стандарт OBD автомобиля
+Tiempo desde el arranque (s)	Время с запуска двигателя (s)
+Distancia con la luz del motor encendida (km)	Пробег с горящей лампой двигателя (km)
+Presión del riel de combustible (kPa)	Давление в топливной рампе (kPa)
+Sensor de oxígeno de banda ancha 1	Широкополосный датчик кислорода 1
+EGR comandada (%)	Заданная EGR (%)
+Purga EVAP comandada (%)	Заданная продувка EVAP (%)
+Nivel de combustible (%)	Уровень топлива (%)
+Arranques desde que se borraron los códigos	Запуски после сброса кодов
+Distancia desde que se borraron los códigos (km)	Пробег после сброса кодов (km)
+Presión de vapor EVAP (Pa)	Давление паров EVAP (Pa)
+Presión barométrica (kPa)	Барометрическое давление (kPa)
+Sensor de oxígeno de banda ancha 1 (corriente)	Широкополосный датчик кислорода 1 (ток)
+Temperatura del catalizador, banco 1 (°C)	Температура катализатора, банк 1 (°C)
+Temperatura del catalizador, banco 1 sensor 2 (°C)	Температура катализатора, банк 1 датчик 2 (°C)
+Estado de los monitores en este ciclo	Состояние мониторов в этом цикле
+Voltaje del computador (V)	Напряжение блока управления (V)
+Carga absoluta (%)	Абсолютная нагрузка (%)
+Relación aire/combustible comandada	Заданное соотношение воздух/топливо
+Posición relativa del acelerador (%)	Относительное положение дросселя (%)
+Temperatura exterior (°C)	Наружная температура (°C)
+Posición absoluta del acelerador B (%)	Абсолютное положение дросселя B (%)
+Posición del pedal D (%)	Положение педали D (%)
+Posición del pedal E (%)	Положение педали E (%)
+Acelerador comandado (%)	Заданный дроссель (%)
+Tiempo con la luz del motor encendida (min)	Время с горящей лампой двигателя (min)
+Tiempo desde que se borraron los códigos (min)	Время после сброса кодов (min)
+Tipo de combustible	Тип топлива
+Porcentaje de etanol (%)	Доля этанола (%)
+Corrección corta de la sonda O2 secundaria, banco 1 (%)	Краткосрочная коррекция второго датчика O2, банк 1 (%)
+Corrección larga de la sonda O2 secundaria, banco 1 (%)	Долгосрочная коррекция второго датчика O2, банк 1 (%)
+Posición relativa del pedal (%)	Относительное положение педали (%)
+Batería híbrida (%)	Гибридная батарея (%)
+Temperatura del aceite del motor (°C)	Температура моторного масла (°C)
+Avance de inyección (°)	Угол опережения впрыска (°)
+Consumo de combustible (L/h)	Расход топлива (L/h)
+Torque pedido (%)	Запрошенный крутящий момент (%)
+Torque real (%)	Фактический крутящий момент (%)
+Torque de referencia (Nm)	Опорный крутящий момент (Nm)
+Odómetro (km)	Одометр (km)
+%d códigos	кодов: %d
+lazo abierto (motor frío)	разомкнутый контур (холодный двигатель)
+lazo cerrado (normal)	замкнутый контур (норма)
+lazo abierto (carga o freno motor)	разомкнутый контур (нагрузка или торможение двигателем)
+lazo abierto por falla	разомкнутый контур из-за неисправности
+lazo cerrado con falla de sensor	замкнутый контур с неисправностью датчика
+OBD y OBD-II	OBD и OBD-II
+EOBD (Europa)	EOBD (Европа)
+EOBD y OBD-II	EOBD и OBD-II
+EOBD, OBD y OBD-II	EOBD, OBD и OBD-II
+JOBD (Japón)	JOBD (Япония)
+tipo	тип
+Informe OBD-II de StradaOS	Отчёт OBD-II StradaOS
+Voltaje en el conector	Напряжение на разъёме
+el auto no lo entrega	автомобиль не передаёт
+Datos estándar que entrega el auto (modo 01)	Стандартные данные автомобиля (режим 01)
+sin respuesta	нет ответа
+%d datos estándar.	Стандартных данных: %d.
+Monitores de emisiones (✓ listo, ✗ incompleto)	Мониторы выбросов (✓ готов, ✗ не завершён)
+Información (modo 09)	Информация (режим 09)
+PIDs disponibles	Доступные PID
+Calibración	Калибровка
+Nombre del computador	Название блока управления
+Datos propios de la marca (crudos)	Данные производителя (сырые)
+Para encontrar un dato (por ejemplo la temperatura del aceite de la caja), compara estos bytes con lo que muestra Torque.	Чтобы найти значение (например, температуру масла коробки), сравните эти байты с тем, что показывает Torque.
+(El auto no usa CAN: estas lecturas no se prueban en este protocolo.)	(Автомобиль не использует CAN: эти чтения в этом протоколе не проверяются.)
+motor	двигатель
+caja automática	автоматическая коробка
+Falta el permiso «Mostrar sobre otras apps»: toca para darlo	Нет разрешения «Поверх других приложений»: нажмите, чтобы дать его
+Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	Для экранов, которые всегда запускаются в заводском меню. На Android 10 и новее запрашивает «Поверх других приложений»
+Para pantallas que siempre arrancan en su menú de fábrica	Для экранов, которые всегда запускаются в заводском меню
+Volver a StradaOS al tocar Inicio	Возвращаться в StradaOS по кнопке Домой
+Falta activar la Accesibilidad de StradaOS: toca para abrirla	Спец. возможности StradaOS ещё не включены: нажмите, чтобы открыть
+Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	Для экранов, которые возвращаются в заводское меню, даже если StradaOS — лаунчер. Использует спец. возможности StradaOS
+Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	Начиная с Android 10 приложение может само открыться при включении, только если у него есть разрешение «Поверх других приложений». StradaOS использует его только для этого.\n\nВ открывшемся окне найдите StradaOS и включите.
+Abrir el ajuste	Открыть настройку
+Esta pantalla no tiene ese ajuste	На этом экране нет такой настройки
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaOS sea el launcher. Con esto, StradaOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Некоторые экраны открывают заводское меню при включении или по кнопке Домой, даже если StradaOS — лаунчер. С этой функцией StradaOS сам возвращается, когда появляется это меню.\n\nДля этого Android просит включить спец. возможности StradaOS («Обложка Android Auto»). Он не читает то, что вы вводите, и ничего не сохраняет и не отправляет. Чтобы войти в заводское меню: Настройки → Система → Открыть заводской лаунчер.
+Abrir Accesibilidad	Открыть спец. возможности
+Pantalla TW (com.tw.bt): no aplica	Экран TW (com.tw.bt): не применимо
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}	Экран TW (com.tw.bt): запросов {} · сообщений {}
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}, el último hace {} s: {}	Экран TW (com.tw.bt): запросов {} · сообщений {}, последнее {} с назад: {}
+botones por el servicio del equipo: {}	кнопки через службу устройства: {}
+no disponible	недоступно
+sin permiso	нет разрешения
+TW: botón {} por el servicio del equipo	TW: кнопка «{}» через службу устройства
+siguiente	следующий
+anterior	предыдущий
+play/pausa	воспроизведение/пауза
+Inicio: apareció {} y se volvió a StradaOS	Домой: появился {}, возврат в StradaOS

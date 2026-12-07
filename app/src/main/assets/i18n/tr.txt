@@ -2140,3 +2140,113 @@ Ver la página	Sayfayı gör
 Descárgala e instálala en esta pantalla.	İndirip bu ekrana kurun.
 Guarda información de las apps de audio en la carpeta Download	Ses uygulamaları hakkındaki bilgileri Download klasörüne kaydeder
 Cada vez que cambias algo se actualiza una copia en la carpeta Download/StradaOS	Her değişiklikte Download/StradaOS klasöründeki kopya güncellenir
+Estado de la luz del motor y monitores	Motor arıza lambası ve monitör durumu
+Estado del sistema de combustible	Yakıt sistemi durumu
+Carga del motor (%)	Motor yükü (%)
+Temperatura del refrigerante (°C)	Soğutma suyu sıcaklığı (°C)
+Corrección corta de mezcla, banco 1 (%)	Kısa süreli yakıt düzeltmesi, sıra 1 (%)
+Corrección larga de mezcla, banco 1 (%)	Uzun süreli yakıt düzeltmesi, sıra 1 (%)
+Corrección corta de mezcla, banco 2 (%)	Kısa süreli yakıt düzeltmesi, sıra 2 (%)
+Corrección larga de mezcla, banco 2 (%)	Uzun süreli yakıt düzeltmesi, sıra 2 (%)
+Presión de combustible (kPa)	Yakıt basıncı (kPa)
+Presión del múltiple de admisión MAP (kPa)	Emme manifoldu basıncı MAP (kPa)
+Velocidad (km/h)	Hız (km/h)
+Avance del encendido (°)	Ateşleme avansı (°)
+Temperatura del aire de admisión (°C)	Emme havası sıcaklığı (°C)
+Flujo de aire MAF (g/s)	MAF hava akışı (g/s)
+Posición del acelerador (%)	Gaz kelebeği konumu (%)
+Sensores de oxígeno presentes	Mevcut oksijen sensörleri
+Sensor de oxígeno 1 (banco 1)	Oksijen sensörü 1 (sıra 1)
+Sensor de oxígeno 2 (banco 1)	Oksijen sensörü 2 (sıra 1)
+Sensor de oxígeno 3	Oksijen sensörü 3
+Sensor de oxígeno 4	Oksijen sensörü 4
+Norma OBD del vehículo	Aracın OBD standardı
+Tiempo desde el arranque (s)	Motor çalıştırıldığından beri süre (s)
+Distancia con la luz del motor encendida (km)	Motor arıza lambası yanarken mesafe (km)
+Presión del riel de combustible (kPa)	Yakıt rampası basıncı (kPa)
+Sensor de oxígeno de banda ancha 1	Geniş bant oksijen sensörü 1
+EGR comandada (%)	Komut edilen EGR (%)
+Purga EVAP comandada (%)	Komut edilen EVAP tahliyesi (%)
+Nivel de combustible (%)	Yakıt seviyesi (%)
+Arranques desde que se borraron los códigos	Kodlar silindiğinden beri çalıştırmalar
+Distancia desde que se borraron los códigos (km)	Kodlar silindiğinden beri mesafe (km)
+Presión de vapor EVAP (Pa)	EVAP buhar basıncı (Pa)
+Presión barométrica (kPa)	Barometrik basınç (kPa)
+Sensor de oxígeno de banda ancha 1 (corriente)	Geniş bant oksijen sensörü 1 (akım)
+Temperatura del catalizador, banco 1 (°C)	Katalizör sıcaklığı, sıra 1 (°C)
+Temperatura del catalizador, banco 1 sensor 2 (°C)	Katalizör sıcaklığı, sıra 1 sensör 2 (°C)
+Estado de los monitores en este ciclo	Bu sürüş döngüsünde monitör durumu
+Voltaje del computador (V)	Kontrol modülü voltajı (V)
+Carga absoluta (%)	Mutlak yük (%)
+Relación aire/combustible comandada	Komut edilen hava/yakıt oranı
+Posición relativa del acelerador (%)	Göreli gaz kelebeği konumu (%)
+Temperatura exterior (°C)	Dış sıcaklık (°C)
+Posición absoluta del acelerador B (%)	Mutlak gaz kelebeği konumu B (%)
+Posición del pedal D (%)	Pedal konumu D (%)
+Posición del pedal E (%)	Pedal konumu E (%)
+Acelerador comandado (%)	Komut edilen gaz kelebeği (%)
+Tiempo con la luz del motor encendida (min)	Motor arıza lambası yanarken süre (min)
+Tiempo desde que se borraron los códigos (min)	Kodlar silindiğinden beri süre (min)
+Tipo de combustible	Yakıt türü
+Porcentaje de etanol (%)	Etanol yüzdesi (%)
+Corrección corta de la sonda O2 secundaria, banco 1 (%)	İkincil O2 sensörü kısa süreli düzeltmesi, sıra 1 (%)
+Corrección larga de la sonda O2 secundaria, banco 1 (%)	İkincil O2 sensörü uzun süreli düzeltmesi, sıra 1 (%)
+Posición relativa del pedal (%)	Göreli pedal konumu (%)
+Batería híbrida (%)	Hibrit batarya (%)
+Temperatura del aceite del motor (°C)	Motor yağı sıcaklığı (°C)
+Avance de inyección (°)	Enjeksiyon avansı (°)
+Consumo de combustible (L/h)	Yakıt tüketimi (L/h)
+Torque pedido (%)	İstenen tork (%)
+Torque real (%)	Gerçek tork (%)
+Torque de referencia (Nm)	Referans tork (Nm)
+Odómetro (km)	Kilometre sayacı (km)
+%d códigos	%d kod
+lazo abierto (motor frío)	açık döngü (soğuk motor)
+lazo cerrado (normal)	kapalı döngü (normal)
+lazo abierto (carga o freno motor)	açık döngü (yük veya motor freni)
+lazo abierto por falla	arıza nedeniyle açık döngü
+lazo cerrado con falla de sensor	sensör arızalı kapalı döngü
+OBD y OBD-II	OBD ve OBD-II
+EOBD (Europa)	EOBD (Avrupa)
+EOBD y OBD-II	EOBD ve OBD-II
+EOBD, OBD y OBD-II	EOBD, OBD ve OBD-II
+JOBD (Japón)	JOBD (Japonya)
+tipo	tür
+Informe OBD-II de StradaOS	StradaOS OBD-II raporu
+Voltaje en el conector	Konnektördeki voltaj
+el auto no lo entrega	araç bunu vermiyor
+Datos estándar que entrega el auto (modo 01)	Aracın verdiği standart veriler (mod 01)
+sin respuesta	yanıt yok
+%d datos estándar.	%d standart veri.
+Monitores de emisiones (✓ listo, ✗ incompleto)	Emisyon monitörleri (✓ hazır, ✗ tamamlanmadı)
+Información (modo 09)	Bilgi (mod 09)
+PIDs disponibles	Mevcut PID'ler
+Calibración	Kalibrasyon
+Nombre del computador	ECU adı
+Datos propios de la marca (crudos)	Üreticiye özel veriler (ham)
+Para encontrar un dato (por ejemplo la temperatura del aceite de la caja), compara estos bytes con lo que muestra Torque.	Bir değeri bulmak için (örneğin şanzıman yağı sıcaklığı), bu baytları Torque'un gösterdikleriyle karşılaştır.
+(El auto no usa CAN: estas lecturas no se prueban en este protocolo.)	(Araç CAN kullanmıyor: bu okumalar bu protokolde denenmez.)
+motor	motor
+caja automática	otomatik şanzıman
+Falta el permiso «Mostrar sobre otras apps»: toca para darlo	«Diğer uygulamaların üzerinde göster» izni eksik: vermek için dokun
+Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	Her zaman fabrika menüsüyle açılan ekranlar için. Android 10 veya üzerinde «Diğer uygulamaların üzerinde göster» izni ister
+Para pantallas que siempre arrancan en su menú de fábrica	Her zaman fabrika menüsüyle açılan ekranlar için
+Volver a StradaOS al tocar Inicio	Ana ekranda StradaOS'a dön
+Falta activar la Accesibilidad de StradaOS: toca para abrirla	StradaOS Erişilebilirlik henüz açık değil: açmak için dokun
+Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	StradaOS başlatıcı olsa bile fabrika menüsüne dönen ekranlar için. StradaOS Erişilebilirlik özelliğini kullanır
+Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	Android 10'dan beri bir uygulama açılışta kendiliğinden ancak «Diğer uygulamaların üzerinde göster» izni varsa açılabilir. StradaOS bunu yalnızca bunun için kullanır.\n\nAçılan pencerede StradaOS'u bul ve etkinleştir.
+Abrir el ajuste	Ayarı aç
+Esta pantalla no tiene ese ajuste	Bu ekranda o ayar yok
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaOS sea el launcher. Con esto, StradaOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Bazı ekranlar StradaOS başlatıcı olsa bile açılışta veya Ana ekrana dokunulduğunda fabrika menüsünü açar. Bununla, o menü göründüğünde StradaOS kendiliğinden geri gelir.\n\nBunu görmek için Android, StradaOS Erişilebilirlik özelliğini («Android Auto albüm kapağı») açmanı ister. Yazdıklarını okumaz, hiçbir şey kaydetmez veya göndermez. Fabrika menüsüne girmek için: Ayarlar → Sistem → Fabrika başlatıcısını aç.
+Abrir Accesibilidad	Erişilebilirliği aç
+Pantalla TW (com.tw.bt): no aplica	TW ekranı (com.tw.bt): geçerli değil
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}	TW ekranı (com.tw.bt): istek {} · bildirim {}
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}, el último hace {} s: {}	TW ekranı (com.tw.bt): istek {} · bildirim {}, sonuncusu {} sn önce: {}
+botones por el servicio del equipo: {}	cihaz hizmeti üzerinden düğmeler: {}
+no disponible	kullanılamıyor
+sin permiso	izin yok
+TW: botón {} por el servicio del equipo	TW: {} düğmesi cihaz hizmeti üzerinden
+siguiente	sonraki
+anterior	önceki
+play/pausa	oynat/duraklat
+Inicio: apareció {} y se volvió a StradaOS	Ana ekran: {} göründü ve StradaOS'a dönüldü

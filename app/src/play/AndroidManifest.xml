@@ -8,6 +8,8 @@
 
     <!-- Play no deja que una app se actualice por fuera de la tienda (la de GitHub sí descarga e instala su APK) -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove"/>
+    <!-- 2.47: abrirse solo al encender es de la versión de GitHub (pantallas del carro); Play no lo usa -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" tools:node="remove"/>
 
     <!-- Almacenamiento (bloque P3): en Android 11+ los mapas, las copias, los videos y las fotos se eligen con el
          selector de Android (no pide permisos). Play no deja a un launcher los permisos de fotos y videos

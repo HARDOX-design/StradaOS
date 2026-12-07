@@ -73,6 +73,12 @@ public class Modern {
         return s != null && s.contains(c.getPackageName());
     }
 
+    /** «Mostrar sobre otras apps» (Android 6+): en Android 10+ es lo que deja abrirse solo al encender (2.47). */
+    public static boolean canOverlay(Context c) {
+        try { return android.os.Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(c); }
+        catch (Throwable e) { return true; }
+    }
+
     /** Android 10+: ventana del sistema «¿Usar StradaOS como app de inicio?». Devuelve false si no se pudo pedir. */
     public static boolean requestHomeRole(Activity a, int req) {
         if (android.os.Build.VERSION.SDK_INT < 29) return false;

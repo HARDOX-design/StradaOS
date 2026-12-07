@@ -762,6 +762,9 @@ public class Main extends Activity {
                 // 2.38: bienvenida completa («bienvenida») o quieta en un instante («bienvenida:3500», en ms)
                 else if ("bienvenida".equals(v)) showWelcome(-1);
                 else if (v.startsWith("bienvenida:")) showWelcome(Long.parseLong(v.substring(11)));
+                // 2.47: avisos de «Abrir StradaOS al encender» (Android 10+) y de «Volver a StradaOS al tocar Inicio»
+                else if ("aviso-superponer".equals(v)) askOverlay();
+                else if ("aviso-inicio".equals(v)) askGuardAccess();
                 // 2.38 (#79): lista de apps para exportar, y exportar todas a la memoria de la pantalla
                 else if ("exportar-bt".equals(v)) btExport0();
                 else if ("exportar-bt-todas".equals(v)) {
@@ -10723,6 +10726,8 @@ public class Main extends Activity {
             h.postDelayed(new Runnable() { public void run() { if (bt != null) bt.refresh(); } }, 700);
             return true;
         }
+        // 2.47: pantallas TW / Topway (com.tw.bt): por el servicio de comandos del equipo
+        if (Tw.present && Tw.command(this, code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) return true;
         if (!clwBt) return false; // sin la app de Clinkway (issue #30)
         String a = code == KeyEvent.KEYCODE_MEDIA_NEXT ? "com.clw.btmusic.next"
                 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? "com.clw.btmusic.previous" : "com.clw.btmusic.togglepause";
@@ -11071,6 +11076,7 @@ public class Main extends Activity {
                     + "\nSonido de música en el sistema: " + (((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive() ? "sí" : "no")
                     + "\nSesiones multimedia: " + MediaWatcher.report())
                 + "\n\n" + Hcn.report()
+                + "\n" + Tw.report()
                 + "\nBluetooth del sistema (AVRCP): " + (NowPlaying.avrcpAt == 0 ? "ningún aviso"
                     : NowPlaying.avrcpCount + " avisos, el último hace " + ((SystemClock.elapsedRealtime() - NowPlaying.avrcpAt) / 1000)
                     + " s: " + NowPlaying.avrcpLast)
@@ -11211,6 +11217,32 @@ public class Main extends Activity {
         String msg = I18n.t("Se guardó en:") + "\n" + where + "\n" + r.apps + " apps · " + mb(size) + "\n\n"
             + I18n.t("Adjunta ese archivo .zip en tu reporte de GitHub (o en el mensaje donde te lo pidieron). Si pesa más de 25 MB, súbelo a Google Drive y comparte el enlace.");
         new TB(Main.this, dlg()).raw().setTitle(I18n.t("Exportación lista")).setMessage(msg).setPositiveButton("OK", null).show();
+    }
+
+    /** «Mostrar sobre otras apps» para abrirse solo al encender (Android 10+, versión de GitHub). */
+    private void askOverlay() {
+        new TB(this, dlg()).setTitle("Abrir StradaOS al encender")
+            .setMessage("Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.")
+            .setPositiveButton("Abrir el ajuste", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                try {
+                    startActivity(new Intent("android.settings.action.MANAGE_OVERLAY_PERMISSION", Uri.parse("package:" + getPackageName()))
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                } catch (Throwable e) {
+                    try { startActivity(new Intent("android.settings.action.MANAGE_OVERLAY_PERMISSION").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
+                    catch (Throwable e2) { toast("Esta pantalla no tiene ese ajuste"); }
+                }
+            }})
+            .setNegativeButton("Ahora no", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { showSettings(settingsCat); } })
+            .show();
+    }
+
+    /** La vuelta a StradaOS usa el servicio de Accesibilidad de StradaOS (el mismo de la carátula de Open Headunit). */
+    private void askGuardAccess() {
+        new TB(this, dlg()).setTitle("Volver a StradaOS al tocar Inicio")
+            .setMessage("Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaOS sea el launcher. Con esto, StradaOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.")
+            .setPositiveButton("Abrir Accesibilidad", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { openAccessibility(); } })
+            .setNegativeButton("Ahora no", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { showSettings(settingsCat); } })
+            .show();
     }
 
     private void openAccessibility() {
@@ -14378,9 +14410,28 @@ public class Main extends Activity {
         row(hm, "Launcher predeterminado", "La que aparece al encender y al tocar Inicio", def ? "StradaOS ✓" : "Otra · toca para cambiar", new Runnable() { public void run() {
             if (isDefaultHome()) homeHelp(); else makeDefaultHome();
         }});
-        toggle(hm, "Abrir StradaOS al encender", "Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)", prefs.getBoolean("boot_open", false), new IntCb() { public void on(int i) {
-            prefs.edit().putBoolean("boot_open", i == 1).apply(); showSettings(settingsCat);
-        }});
+        // 2.47 (Keishan_k, A18 con Android 13): desde Android 10, abrirse solo necesita «Mostrar sobre otras apps»
+        final boolean needOverlay = !Canal.PLAY && SDK >= 29 && !Modern.canOverlay(this);
+        toggle(hm, "Abrir StradaOS al encender", !Canal.PLAY && SDK >= 29
+                ? (prefs.getBoolean("boot_open", false) && needOverlay ? "Falta el permiso «Mostrar sobre otras apps»: toca para darlo"
+                    : "Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»")
+                : SDK >= 29 ? "Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)"
+                : "Para pantallas que siempre arrancan en su menú de fábrica",
+            prefs.getBoolean("boot_open", false), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("boot_open", i == 1).apply();
+                if (i == 1 && needOverlay) askOverlay(); else showSettings(settingsCat);
+            }});
+        if (!Canal.PLAY) {
+            final boolean gOn = prefs.getBoolean("home_guard", false);
+            toggle(hm, "Volver a StradaOS al tocar Inicio", gOn && !NotifArt.running
+                    ? "Falta activar la Accesibilidad de StradaOS: toca para abrirla"
+                    : "Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS",
+                gOn, new IntCb() { public void on(int i) {
+                    prefs.edit().putBoolean("home_guard", i == 1).apply();
+                    NotifArt.refresh();
+                    if (i == 1 && !NotifArt.running) askGuardAccess(); else showSettings(settingsCat);
+                }});
+        }
         // 2.21 (rvilonen-spec, #15): abrir una app al encender (la radio, para que empiece a sonar) y volver al inicio
         String bootApp = prefs.getString("boot_app", "");
         row(hm, "Abrir una app al encender", "StradaOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio",
@@ -15370,6 +15421,10 @@ public class Main extends Activity {
         });
     }
 
+    // 2.47: con «Volver a StradaOS al tocar Inicio», abrir el launcher de fábrica desde StradaOS sí se respeta
+    @Override public void startActivity(Intent intent) { NotifArt.noteLaunch(intent); super.startActivity(intent); }
+    @Override public void startActivity(Intent intent, Bundle options) { NotifArt.noteLaunch(intent); super.startActivity(intent, options); }
+
     private boolean launchPkg(String pkg) {
         Intent i = getPackageManager().getLaunchIntentForPackage(pkg);
         if (i == null) return false;
@@ -15486,6 +15541,8 @@ public class Main extends Activity {
      */
     private void disableSelf(ResolveInfo home) {
         PackageManager pm = getPackageManager();
+        prefs.edit().putBoolean("home_guard", false).putBoolean("boot_open", false).apply();
+        NotifArt.refresh();
         try { pm.clearPackagePreferredActivities(getPackageName()); } catch (Throwable ignored) { }
         goHome(home);
         for (Class<?> c : new Class<?>[]{BootReceiver.class, FakeHome.class, Main.class}) {
@@ -16965,7 +17022,8 @@ public class Main extends Activity {
                     new Runnable() { public void run() { d.showCode(code); } });
             }
             if (Obd.mil) row(c, "Luz del motor encendida", "El computador del motor confirmó una falla", null, null);
-            if (!Obd.dtcs.isEmpty()) {
+            // 2.47 (Reddit): también con códigos solo pendientes; el modo 04 borra los confirmados y los pendientes
+            if (!codes.isEmpty() || Obd.mil) {
                 LinearLayout b = section(body, "Borrar");
                 row(b, "Borrar códigos", "Con el motor apagado y el contacto puesto. Anota los códigos antes: no se puede deshacer", null,
                     new Runnable() { public void run() { d.confirmClear(); } });

@@ -339,6 +339,15 @@ if part 2; then
   adb logcat -d -s StradaBt 2>/dev/null | grep "Al encender" > $OUT/al-encender.txt
   step encender-limpiar pref:boot_app= 3
   step encender-play-off pref:boot_play= 3
+  # ── 2.47: «Abrir StradaOS al encender» (Android 10+ pide «Mostrar sobre otras apps») y «Volver a StradaOS al tocar
+  # Inicio» (Accesibilidad): interruptores encendidos en Ajustes → Sistema y sus dos avisos ──
+  step encender-abrir pref:boot_open=true 3
+  step encender-volver pref:home_guard=true 3
+  step ajustes-sistema-volver ajustes:9 4
+  step aviso-superponer aviso-superponer 3 1
+  step aviso-inicio aviso-inicio 3 1
+  step encender-abrir-off pref:boot_open= 3
+  step encender-volver-off pref:home_guard= 3
   # ── 2.38 (#80, #48): bienvenida. Ajustes → Sistema con los interruptores, la animación quieta en varios instantes
   # (la luz de atrás en sus dos pasadas, el final abriéndose y todo iluminado) y la animación completa (al final se quita)
   step bienvenida-nombre pref:user_name=Andres 2
@@ -365,6 +374,11 @@ if part 2; then
   step musica-hcn-off "hcn-sim:,stop,0,0" 3
   step musica-aa-off aa-simular:0 3
   step diag-final diag-reproductor 5 1
+  # ── 2.47: pantallas TW / Topway (com.tw.bt): la canción llega por com.unisound…SEND_ID3_INFO (si avanza el tiempo, suena) ──
+  for s in 10000 11000 12000; do adb shell am broadcast -a com.unisound.intent.action.SEND_ID3_INFO --es musicTitle Cancion_TW --es musicArtist StradaOS_TW --ei musicProgress $s --ei musicDuration 200000 >/dev/null 2>&1; sleep 1; done
+  step musica-tw diag-reproductor 5 1
+  adb shell am broadcast -a com.unisound.intent.action.SEND_ID3_INFO --ei musicProgress 0 >/dev/null 2>&1; sleep 1
+  step musica-tw-fin diag-reproductor 5 1
   # ── 2.36 (#76): carátula por internet: ajuste, prueba paso a paso (con red real del emulador) y búsqueda con una pista ──
   step caratulas-on pref:cover_online=true 3
   step ajustes-musica-caratulas ajustes:8 4

@@ -59,17 +59,98 @@ public class NotifArt extends AccessibilityService {
     @Override
     protected void onServiceConnected() {
         running = true;
+        self = this;
+        applyGuard();
+    }
+
+    // ───── 2.47: «Volver a StradaOS si aparece el menú de fábrica» (pantallas que no respetan el launcher elegido) ─────
+    private static NotifArt self;
+    /** true mientras el usuario abrió el launcher de fábrica desde StradaOS (Salir de StradaOS): no se le saca de ahí. */
+    static volatile boolean factoryAllowed;
+    static volatile long guardAt;
+    static volatile int guardCount;
+    /** «paquete/actividad» de las otras pantallas de inicio; solo esas ventanas cuentan (no sus otras pantallas ni ventanitas). */
+    static volatile java.util.HashSet<String> homes = new java.util.HashSet<String>();
+
+    /** StradaOS abre otra app: si es el launcher de fábrica (Salir de StradaOS, el cajón de apps), se deja ahí. */
+    static void noteLaunch(android.content.Intent i) {
+        if (i == null || homes.isEmpty()) return;
+        try {
+            String p = i.getComponent() != null ? i.getComponent().getPackageName() : i.getPackage();
+            if (p == null && i.getCategories() != null && i.getCategories().contains(android.content.Intent.CATEGORY_HOME)) { factoryAllowed = true; return; }
+            if (p != null) for (String h : homes) if (h.startsWith(p + "/")) { factoryAllowed = true; return; }
+        } catch (Throwable ignored) { }
+    }
+
+    static boolean guardOn(android.content.Context c) {
+        return !Canal.PLAY && c.getSharedPreferences("launcher", 0).getBoolean("home_guard", false);
+    }
+
+    /** Vuelve a leer el ajuste: con la vuelta activa escucha también las ventanas que se abren (de todas las apps). */
+    static void refresh() {
+        NotifArt s = self;
+        if (s != null && running) s.applyGuard();
+    }
+
+    private void applyGuard() {
+        try {
+            android.accessibilityservice.AccessibilityServiceInfo info = getServiceInfo();
+            if (info == null) return;
+            boolean on = guardOn(this);
+            if (on) {
+                info.eventTypes = AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED | AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED;
+                info.packageNames = null;
+                homes = otherHomes(this);
+            } else {
+                info.eventTypes = AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED;
+                info.packageNames = new String[]{"com.andrerinas.headunitrevived"};
+            }
+            setServiceInfo(info);
+        } catch (Throwable ignored) { }
+    }
+
+    /** Actividades («paquete/clase») de las otras pantallas de inicio (el launcher de fábrica). */
+    static java.util.HashSet<String> otherHomes(android.content.Context c) {
+        java.util.HashSet<String> out = new java.util.HashSet<String>();
+        try {
+            android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_MAIN).addCategory(android.content.Intent.CATEGORY_HOME);
+            for (android.content.pm.ResolveInfo r : c.getPackageManager().queryIntentActivities(i, 0)) {
+                String p = r.activityInfo.packageName, n = r.activityInfo.name;
+                if (c.getPackageName().equals(p) || p.startsWith("com.stradaos.") || n.endsWith("FallbackHome")
+                        || "com.android.provision".equals(p) || "com.android.settings".equals(p) || r.priority < 0) continue;
+                out.add(p + "/" + n);
+                if (r.activityInfo.targetActivity != null) out.add(p + "/" + r.activityInfo.targetActivity);
+            }
+        } catch (Throwable ignored) { }
+        return out;
+    }
+
+    private void onWindow(AccessibilityEvent e) {
+        String pkg = String.valueOf(e.getPackageName());
+        if (getPackageName().equals(pkg)) { factoryAllowed = false; return; }
+        if (factoryAllowed || !homes.contains(pkg + "/" + e.getClassName()) || !guardOn(this)) return;
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (now - guardAt < 1500) return;
+        guardAt = now;
+        guardCount++;
+        try {
+            startActivity(new android.content.Intent(this, Main.class)
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK | android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
+            BtBridge.log("Inicio: apareció " + pkg + " y se volvió a StradaOS");
+        } catch (Throwable ignored) { }
     }
 
     @Override
     public boolean onUnbind(android.content.Intent intent) {
         running = false;
+        self = null;
         return super.onUnbind(intent);
     }
 
     @Override
     public void onAccessibilityEvent(AccessibilityEvent e) {
         try {
+            if (e.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) { onWindow(e); return; }
             if (e.getEventType() != AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED) return;
             if (!"com.andrerinas.headunitrevived".equals(String.valueOf(e.getPackageName()))) return;
             Parcelable p = e.getParcelableData();

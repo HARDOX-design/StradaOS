@@ -2138,3 +2138,113 @@ Ver la página	Lihat halaman
 Descárgala e instálala en esta pantalla.	Muat turun dan pasang pada skrin ini.
 Guarda información de las apps de audio en la carpeta Download	Menyimpan maklumat aplikasi audio dalam folder Download
 Cada vez que cambias algo se actualiza una copia en la carpeta Download/StradaOS	Setiap kali anda menukar sesuatu, satu salinan dikemas kini dalam folder Download/StradaOS
+Estado de la luz del motor y monitores	Status lampu enjin dan monitor
+Estado del sistema de combustible	Status sistem bahan api
+Carga del motor (%)	Beban enjin (%)
+Temperatura del refrigerante (°C)	Suhu penyejuk (°C)
+Corrección corta de mezcla, banco 1 (%)	Pelarasan bahan api jangka pendek, bank 1 (%)
+Corrección larga de mezcla, banco 1 (%)	Pelarasan bahan api jangka panjang, bank 1 (%)
+Corrección corta de mezcla, banco 2 (%)	Pelarasan bahan api jangka pendek, bank 2 (%)
+Corrección larga de mezcla, banco 2 (%)	Pelarasan bahan api jangka panjang, bank 2 (%)
+Presión de combustible (kPa)	Tekanan bahan api (kPa)
+Presión del múltiple de admisión MAP (kPa)	Tekanan manifold masukan MAP (kPa)
+Velocidad (km/h)	Kelajuan (km/h)
+Avance del encendido (°)	Pendahuluan pencucuhan (°)
+Temperatura del aire de admisión (°C)	Suhu udara masukan (°C)
+Flujo de aire MAF (g/s)	Aliran udara MAF (g/s)
+Posición del acelerador (%)	Kedudukan pendikit (%)
+Sensores de oxígeno presentes	Sensor oksigen yang ada
+Sensor de oxígeno 1 (banco 1)	Sensor oksigen 1 (bank 1)
+Sensor de oxígeno 2 (banco 1)	Sensor oksigen 2 (bank 1)
+Sensor de oxígeno 3	Sensor oksigen 3
+Sensor de oxígeno 4	Sensor oksigen 4
+Norma OBD del vehículo	Piawaian OBD kenderaan
+Tiempo desde el arranque (s)	Masa sejak enjin dihidupkan (s)
+Distancia con la luz del motor encendida (km)	Jarak dengan lampu enjin menyala (km)
+Presión del riel de combustible (kPa)	Tekanan rel bahan api (kPa)
+Sensor de oxígeno de banda ancha 1	Sensor oksigen jalur lebar 1
+EGR comandada (%)	EGR yang diarahkan (%)
+Purga EVAP comandada (%)	Pembersihan EVAP yang diarahkan (%)
+Nivel de combustible (%)	Paras bahan api (%)
+Arranques desde que se borraron los códigos	Hidupan sejak kod dipadam
+Distancia desde que se borraron los códigos (km)	Jarak sejak kod dipadam (km)
+Presión de vapor EVAP (Pa)	Tekanan wap EVAP (Pa)
+Presión barométrica (kPa)	Tekanan barometrik (kPa)
+Sensor de oxígeno de banda ancha 1 (corriente)	Sensor oksigen jalur lebar 1 (arus)
+Temperatura del catalizador, banco 1 (°C)	Suhu pemangkin, bank 1 (°C)
+Temperatura del catalizador, banco 1 sensor 2 (°C)	Suhu pemangkin, bank 1 sensor 2 (°C)
+Estado de los monitores en este ciclo	Status monitor dalam kitaran ini
+Voltaje del computador (V)	Voltan modul kawalan (V)
+Carga absoluta (%)	Beban mutlak (%)
+Relación aire/combustible comandada	Nisbah udara/bahan api yang diarahkan
+Posición relativa del acelerador (%)	Kedudukan relatif pendikit (%)
+Temperatura exterior (°C)	Suhu luar (°C)
+Posición absoluta del acelerador B (%)	Kedudukan mutlak pendikit B (%)
+Posición del pedal D (%)	Kedudukan pedal D (%)
+Posición del pedal E (%)	Kedudukan pedal E (%)
+Acelerador comandado (%)	Pendikit yang diarahkan (%)
+Tiempo con la luz del motor encendida (min)	Masa dengan lampu enjin menyala (min)
+Tiempo desde que se borraron los códigos (min)	Masa sejak kod dipadam (min)
+Tipo de combustible	Jenis bahan api
+Porcentaje de etanol (%)	Peratusan etanol (%)
+Corrección corta de la sonda O2 secundaria, banco 1 (%)	Pelarasan jangka pendek sensor O2 sekunder, bank 1 (%)
+Corrección larga de la sonda O2 secundaria, banco 1 (%)	Pelarasan jangka panjang sensor O2 sekunder, bank 1 (%)
+Posición relativa del pedal (%)	Kedudukan relatif pedal (%)
+Batería híbrida (%)	Bateri hibrid (%)
+Temperatura del aceite del motor (°C)	Suhu minyak enjin (°C)
+Avance de inyección (°)	Masa suntikan bahan api (°)
+Consumo de combustible (L/h)	Penggunaan bahan api (L/h)
+Torque pedido (%)	Tork yang diminta (%)
+Torque real (%)	Tork sebenar (%)
+Torque de referencia (Nm)	Tork rujukan (Nm)
+Odómetro (km)	Odometer (km)
+%d códigos	%d kod
+lazo abierto (motor frío)	gelung terbuka (enjin sejuk)
+lazo cerrado (normal)	gelung tertutup (normal)
+lazo abierto (carga o freno motor)	gelung terbuka (beban atau brek enjin)
+lazo abierto por falla	gelung terbuka kerana kerosakan
+lazo cerrado con falla de sensor	gelung tertutup dengan kerosakan sensor
+OBD y OBD-II	OBD dan OBD-II
+EOBD (Europa)	EOBD (Eropah)
+EOBD y OBD-II	EOBD dan OBD-II
+EOBD, OBD y OBD-II	EOBD, OBD dan OBD-II
+JOBD (Japón)	JOBD (Jepun)
+tipo	jenis
+Informe OBD-II de StradaOS	Laporan OBD-II StradaOS
+Voltaje en el conector	Voltan pada penyambung
+el auto no lo entrega	kereta tidak memberikannya
+Datos estándar que entrega el auto (modo 01)	Data standard yang diberikan kereta (mod 01)
+sin respuesta	tiada respons
+%d datos estándar.	%d data standard.
+Monitores de emisiones (✓ listo, ✗ incompleto)	Monitor pelepasan (✓ sedia, ✗ belum selesai)
+Información (modo 09)	Maklumat (mod 09)
+PIDs disponibles	PID tersedia
+Calibración	Kalibrasi
+Nombre del computador	Nama ECU
+Datos propios de la marca (crudos)	Data khusus pengeluar (mentah)
+Para encontrar un dato (por ejemplo la temperatura del aceite de la caja), compara estos bytes con lo que muestra Torque.	Untuk mencari sesuatu nilai (contohnya suhu minyak gear), bandingkan bait ini dengan apa yang ditunjukkan Torque.
+(El auto no usa CAN: estas lecturas no se prueban en este protocolo.)	(Kereta tidak menggunakan CAN: bacaan ini tidak dicuba dalam protokol ini.)
+motor	enjin
+caja automática	gear automatik
+Falta el permiso «Mostrar sobre otras apps»: toca para darlo	Kebenaran «Paparkan di atas apl lain» tiada: ketik untuk memberikannya
+Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	Untuk skrin yang sentiasa bermula di menu kilang. Pada Android 10 atau lebih baharu ia meminta «Paparkan di atas apl lain»
+Para pantallas que siempre arrancan en su menú de fábrica	Untuk skrin yang sentiasa bermula di menu kilang
+Volver a StradaOS al tocar Inicio	Kembali ke StradaOS apabila menekan Utama
+Falta activar la Accesibilidad de StradaOS: toca para abrirla	Kebolehcapaian StradaOS belum dihidupkan: ketik untuk membukanya
+Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	Untuk skrin yang kembali ke menu kilang walaupun StradaOS ialah pelancar. Menggunakan Kebolehcapaian StradaOS
+Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	Sejak Android 10, apl hanya boleh dibuka sendiri semasa dihidupkan jika ia mempunyai kebenaran «Paparkan di atas apl lain». StradaOS menggunakannya hanya untuk itu.\n\nDalam tetingkap yang dibuka, cari StradaOS dan hidupkannya.
+Abrir el ajuste	Buka tetapan
+Esta pantalla no tiene ese ajuste	Skrin ini tiada tetapan itu
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaOS sea el launcher. Con esto, StradaOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Sesetengah skrin membuka menu kilang semasa dihidupkan atau apabila anda menekan Utama, walaupun StradaOS ialah pelancar. Dengan ini, StradaOS kembali sendiri apabila menu itu muncul.\n\nUntuk melihatnya, Android meminta anda menghidupkan Kebolehcapaian StradaOS («Kulit album Android Auto»). Ia tidak membaca apa yang anda taip dan tidak menyimpan atau menghantar apa-apa. Untuk masuk ke menu kilang: Tetapan → Sistem → Buka pelancar kilang.
+Abrir Accesibilidad	Buka Kebolehcapaian
+Pantalla TW (com.tw.bt): no aplica	Skrin TW (com.tw.bt): tidak berkenaan
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}	Skrin TW (com.tw.bt): permintaan {} · mesej {}
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}, el último hace {} s: {}	Skrin TW (com.tw.bt): permintaan {} · mesej {}, yang terakhir {} s lalu: {}
+botones por el servicio del equipo: {}	butang melalui perkhidmatan unit: {}
+no disponible	tidak tersedia
+sin permiso	tiada kebenaran
+TW: botón {} por el servicio del equipo	TW: butang {} melalui perkhidmatan unit
+siguiente	seterusnya
+anterior	sebelumnya
+play/pausa	main/jeda
+Inicio: apareció {} y se volvió a StradaOS	Utama: {} muncul dan kembali ke StradaOS

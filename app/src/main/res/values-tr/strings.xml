@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="acc_desc">StradaOS\'un Android Auto albüm kapağını ve parçayı Open Headunit bildirimini okuyarak göstermesini sağlar. Başka hiçbir şeyi okumaz.</string>
+    <string name="acc_desc">StradaOS\'un Android Auto albüm kapağını ve parçayı Open Headunit bildirimini okuyarak göstermesini sağlar. Başka hiçbir şeyi okumaz. «Ana ekranda StradaOS\'a dön» özelliğini açarsan, yalnızca fabrika menüsü göründüğünde StradaOS\'a dönmek için hangi uygulamanın açıldığını da görür. Hiçbir şey kaydetmez veya göndermez.</string>
     <string name="acc_label">Android Auto albüm kapağı</string>
     <string name="obd_label">Araç</string>
 </resources>

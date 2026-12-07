@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="acc_desc">Permette a StradaOS di mostrare la copertina e il brano di Android Auto leggendo la notifica di Open Headunit. Non legge nient\'altro.</string>
+    <string name="acc_desc">Permette a StradaOS di mostrare la copertina e il brano di Android Auto leggendo la notifica di Open Headunit. Non legge nient\'altro. Se attivi «Torna a StradaOS con Home», vede anche quale app si apre, solo per tornare a StradaOS quando compare il menu di fabbrica. Non salva né invia nulla.</string>
     <string name="acc_label">Copertina di Android Auto</string>
     <string name="obd_label">Veicolo</string>
 </resources>

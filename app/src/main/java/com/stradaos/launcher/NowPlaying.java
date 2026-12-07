@@ -90,6 +90,10 @@ public class NowPlaying {
         for (String a : new String[]{AVRCP_MEDIA, AVRCP_PLAYBACK, CLW_INFO, CLW_STATE, CLW_TIME, CLW_IMAGE}) f.addAction(a);
         String[] extra = ctx.getSharedPreferences("launcher", 0).getString("extra_actions", "").split("[,\\s]+");
         for (String a : extra) if (a.trim().length() > 3) f.addAction(a.trim());
+        // 2.47: pantallas TW / Topway (com.tw.bt): la canción solo llega si se le pide (ver Tw)
+        f.addAction(Tw.SEND_ID3);
+        boolean tw = Tw.check(ctx);
+        if (tw) f.addAction(Tw.BT_CONNECTED);
         // Versión Play (targetSdk 36): desde Android 14 hay que decir que el receptor escucha a otras apps (los avisos
         // de música de la radio y de los reproductores no son del sistema); sin eso Android no lo registra
         try {
@@ -98,9 +102,23 @@ public class NowPlaying {
             registered = true;
         } catch (Throwable ignored) { }
         registerDisplay();
+        if (tw) {
+            Tw.bind(ctx);
+            ui.removeCallbacks(twAsk);
+            ui.postDelayed(twAsk, 1500);
+        }
     }
 
+    /** Pide la canción a com.tw.bt al arrancar y cada 90 s (si su proceso se reinicia, deja de avisar). */
+    private final Runnable twAsk = new Runnable() { public void run() {
+        Tw.ask(ctx);
+        ui.removeCallbacks(this);
+        if (registered) ui.postDelayed(this, 90000);
+    }};
+
     public void stop() {
+        ui.removeCallbacks(twAsk);
+        ui.removeCallbacks(twPause);
         if (registered) { try { ctx.unregisterReceiver(receiver); } catch (Throwable ignored) { } registered = false; }
         unregisterDisplay();
     }
@@ -109,6 +127,7 @@ public class NowPlaying {
     private final BroadcastReceiver receiver = new BroadcastReceiver() {
         public void onReceive(Context c, Intent i) {
             try {
+                if (Tw.BT_CONNECTED.equals(i.getAction())) { handleVendor(Tw.BT_CONNECTED, null); return; }   // sin extras
                 Bundle x = i.getExtras();
                 if (x == null) return;
                 String a = i.getAction();
@@ -132,8 +151,65 @@ public class NowPlaying {
         }
     };
 
+    // ── pantallas TW (com.tw.bt) ──
+    private long twLastPos = -1, twMovedAt;
+    private boolean twPlaying;
+
+    /** El aviso de com.tw.bt no dice si suena: si el tiempo avanza, suena; si deja de avanzar 3 s, está en pausa. */
+    private final Runnable twPause = new Runnable() { public void run() {
+        if (!twPlaying || android.os.SystemClock.elapsedRealtime() - twMovedAt < 2900) return;
+        twPlaying = false;
+        Track t = new Track();
+        t.origin = "bt";
+        t.source = "Bluetooth";
+        t.title = btTitle;
+        t.artist = btArtist;
+        t.playing = false;
+        if (t.title != null || t.artist != null) emit(t);
+    }};
+
+    private boolean handleTw(Bundle x) {
+        Track t = new Track();
+        t.origin = "bt";
+        t.source = "Bluetooth";
+        t.title = str(x, "musicTitle");
+        t.artist = str(x, "musicArtist");
+        long pos = num(x, "musicProgress"), dur = num(x, "musicDuration");
+        boolean secs = dur > 0 && dur < 36000;            // en ms; si viniera en segundos
+        if (dur > 0) t.durationMs = secs ? dur * 1000 : dur;
+        if (pos >= 0) t.positionMs = secs ? pos * 1000 : pos;
+        Tw.noteReceived(t.title, t.artist, t.positionMs, t.durationMs);
+        boolean newSong = t.title != null && !t.title.equals(btTitle);
+        if (t.title != null) btTitle = t.title;
+        if (t.artist != null) btArtist = t.artist;
+        if (pos >= 0) {
+            if (twLastPos >= 0 && pos != twLastPos && !newSong) {
+                twPlaying = true;
+                twMovedAt = android.os.SystemClock.elapsedRealtime();
+                t.playing = true;
+                ui.removeCallbacks(twPause);
+                ui.postDelayed(twPause, 3000);
+            } else if (twPlaying) t.playing = true;
+            twLastPos = pos;
+        }
+        if (t.title == null && t.artist == null) {
+            // el celular se desconectó (com.tw.bt borra la canción): se deja de mostrar
+            if (btTitle == null && btArtist == null) return true;
+            btTitle = null; btArtist = null; twPlaying = false; twLastPos = -1;
+            t.clear = true;
+            t.playing = false;
+        }
+        emit(t);
+        return true;
+    }
+
     /** Avisos propios de la pantalla (Bluetooth Autochips y widget multimedia Clinkway). */
     private boolean handleVendor(String a, Bundle x) {
+        if (Tw.SEND_ID3.equals(a)) return handleTw(x);
+        if (Tw.BT_CONNECTED.equals(a)) {
+            ui.postDelayed(new Runnable() { public void run() { Tw.ask(ctx); } }, 1500);
+            return true;
+        }
         if (AVRCP_MEDIA.equals(a)) {
             Track t = new Track();
             t.origin = "bt";

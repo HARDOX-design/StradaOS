@@ -2117,3 +2117,113 @@ Ver la página	Zobacz stronę
 Descárgala e instálala en esta pantalla.	Pobierz ją i zainstaluj na tym ekranie.
 Guarda información de las apps de audio en la carpeta Download	Zapisuje informacje o aplikacjach audio w folderze Download
 Cada vez que cambias algo se actualiza una copia en la carpeta Download/StradaOS	Przy każdej zmianie aktualizowana jest kopia w folderze Download/StradaOS
+Estado de la luz del motor y monitores	Stan kontrolki silnika i monitorów
+Estado del sistema de combustible	Stan układu paliwowego
+Carga del motor (%)	Obciążenie silnika (%)
+Temperatura del refrigerante (°C)	Temperatura płynu chłodzącego (°C)
+Corrección corta de mezcla, banco 1 (%)	Krótkoterminowa korekta mieszanki, rząd 1 (%)
+Corrección larga de mezcla, banco 1 (%)	Długoterminowa korekta mieszanki, rząd 1 (%)
+Corrección corta de mezcla, banco 2 (%)	Krótkoterminowa korekta mieszanki, rząd 2 (%)
+Corrección larga de mezcla, banco 2 (%)	Długoterminowa korekta mieszanki, rząd 2 (%)
+Presión de combustible (kPa)	Ciśnienie paliwa (kPa)
+Presión del múltiple de admisión MAP (kPa)	Ciśnienie w kolektorze dolotowym MAP (kPa)
+Velocidad (km/h)	Prędkość (km/h)
+Avance del encendido (°)	Wyprzedzenie zapłonu (°)
+Temperatura del aire de admisión (°C)	Temperatura powietrza dolotowego (°C)
+Flujo de aire MAF (g/s)	Przepływ powietrza MAF (g/s)
+Posición del acelerador (%)	Położenie przepustnicy (%)
+Sensores de oxígeno presentes	Obecne czujniki tlenu
+Sensor de oxígeno 1 (banco 1)	Czujnik tlenu 1 (rząd 1)
+Sensor de oxígeno 2 (banco 1)	Czujnik tlenu 2 (rząd 1)
+Sensor de oxígeno 3	Czujnik tlenu 3
+Sensor de oxígeno 4	Czujnik tlenu 4
+Norma OBD del vehículo	Norma OBD pojazdu
+Tiempo desde el arranque (s)	Czas od uruchomienia (s)
+Distancia con la luz del motor encendida (km)	Dystans z włączoną kontrolką silnika (km)
+Presión del riel de combustible (kPa)	Ciśnienie w listwie paliwowej (kPa)
+Sensor de oxígeno de banda ancha 1	Szerokopasmowy czujnik tlenu 1
+EGR comandada (%)	Zadane EGR (%)
+Purga EVAP comandada (%)	Zadane przedmuchiwanie EVAP (%)
+Nivel de combustible (%)	Poziom paliwa (%)
+Arranques desde que se borraron los códigos	Rozruchy od skasowania kodów
+Distancia desde que se borraron los códigos (km)	Dystans od skasowania kodów (km)
+Presión de vapor EVAP (Pa)	Ciśnienie par EVAP (Pa)
+Presión barométrica (kPa)	Ciśnienie atmosferyczne (kPa)
+Sensor de oxígeno de banda ancha 1 (corriente)	Szerokopasmowy czujnik tlenu 1 (prąd)
+Temperatura del catalizador, banco 1 (°C)	Temperatura katalizatora, rząd 1 (°C)
+Temperatura del catalizador, banco 1 sensor 2 (°C)	Temperatura katalizatora, rząd 1 czujnik 2 (°C)
+Estado de los monitores en este ciclo	Stan monitorów w tym cyklu
+Voltaje del computador (V)	Napięcie sterownika (V)
+Carga absoluta (%)	Obciążenie bezwzględne (%)
+Relación aire/combustible comandada	Zadany stosunek powietrze/paliwo
+Posición relativa del acelerador (%)	Względne położenie przepustnicy (%)
+Temperatura exterior (°C)	Temperatura zewnętrzna (°C)
+Posición absoluta del acelerador B (%)	Bezwzględne położenie przepustnicy B (%)
+Posición del pedal D (%)	Położenie pedału D (%)
+Posición del pedal E (%)	Położenie pedału E (%)
+Acelerador comandado (%)	Zadana przepustnica (%)
+Tiempo con la luz del motor encendida (min)	Czas z włączoną kontrolką silnika (min)
+Tiempo desde que se borraron los códigos (min)	Czas od skasowania kodów (min)
+Tipo de combustible	Rodzaj paliwa
+Porcentaje de etanol (%)	Zawartość etanolu (%)
+Corrección corta de la sonda O2 secundaria, banco 1 (%)	Krótkoterminowa korekta wtórnej sondy O2, rząd 1 (%)
+Corrección larga de la sonda O2 secundaria, banco 1 (%)	Długoterminowa korekta wtórnej sondy O2, rząd 1 (%)
+Posición relativa del pedal (%)	Względne położenie pedału (%)
+Batería híbrida (%)	Akumulator hybrydowy (%)
+Temperatura del aceite del motor (°C)	Temperatura oleju silnikowego (°C)
+Avance de inyección (°)	Wyprzedzenie wtrysku (°)
+Consumo de combustible (L/h)	Zużycie paliwa (L/h)
+Torque pedido (%)	Żądany moment obrotowy (%)
+Torque real (%)	Rzeczywisty moment obrotowy (%)
+Torque de referencia (Nm)	Moment odniesienia (Nm)
+Odómetro (km)	Licznik przebiegu (km)
+%d códigos	%d kodów
+lazo abierto (motor frío)	pętla otwarta (zimny silnik)
+lazo cerrado (normal)	pętla zamknięta (normalnie)
+lazo abierto (carga o freno motor)	pętla otwarta (obciążenie lub hamowanie silnikiem)
+lazo abierto por falla	pętla otwarta z powodu usterki
+lazo cerrado con falla de sensor	pętla zamknięta z usterką czujnika
+OBD y OBD-II	OBD i OBD-II
+EOBD (Europa)	EOBD (Europa)
+EOBD y OBD-II	EOBD i OBD-II
+EOBD, OBD y OBD-II	EOBD, OBD i OBD-II
+JOBD (Japón)	JOBD (Japonia)
+tipo	typ
+Informe OBD-II de StradaOS	Raport OBD-II StradaOS
+Voltaje en el conector	Napięcie na złączu
+el auto no lo entrega	auto tego nie podaje
+Datos estándar que entrega el auto (modo 01)	Dane standardowe podawane przez auto (tryb 01)
+sin respuesta	brak odpowiedzi
+%d datos estándar.	%d danych standardowych.
+Monitores de emisiones (✓ listo, ✗ incompleto)	Monitory emisji (✓ gotowy, ✗ niezakończony)
+Información (modo 09)	Informacje (tryb 09)
+PIDs disponibles	Dostępne PID-y
+Calibración	Kalibracja
+Nombre del computador	Nazwa sterownika
+Datos propios de la marca (crudos)	Dane specyficzne dla producenta (surowe)
+Para encontrar un dato (por ejemplo la temperatura del aceite de la caja), compara estos bytes con lo que muestra Torque.	Aby znaleźć wartość (na przykład temperaturę oleju skrzyni), porównaj te bajty z tym, co pokazuje Torque.
+(El auto no usa CAN: estas lecturas no se prueban en este protocolo.)	(Auto nie używa CAN: tych odczytów nie próbuje się w tym protokole.)
+motor	silnik
+caja automática	skrzynia automatyczna
+Falta el permiso «Mostrar sobre otras apps»: toca para darlo	Brak uprawnienia „Wyświetlanie nad innymi aplikacjami”: dotknij, aby je nadać
+Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	Dla ekranów, które zawsze startują w menu fabrycznym. Na Androidzie 10 lub nowszym prosi o „Wyświetlanie nad innymi aplikacjami”
+Para pantallas que siempre arrancan en su menú de fábrica	Dla ekranów, które zawsze startują w menu fabrycznym
+Volver a StradaOS al tocar Inicio	Powrót do StradaOS przyciskiem Ekran główny
+Falta activar la Accesibilidad de StradaOS: toca para abrirla	Ułatwienia dostępu StradaOS nie są jeszcze włączone: dotknij, aby otworzyć
+Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	Dla ekranów, które wracają do menu fabrycznego, nawet gdy StradaOS jest launcherem. Używa ułatwień dostępu StradaOS
+Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	Od Androida 10 aplikacja może sama otworzyć się przy uruchomieniu tylko z uprawnieniem „Wyświetlanie nad innymi aplikacjami”. StradaOS używa go tylko do tego.\n\nW oknie, które się otworzy, znajdź StradaOS i włącz.
+Abrir el ajuste	Otwórz ustawienie
+Esta pantalla no tiene ese ajuste	Ten ekran nie ma tego ustawienia
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaOS sea el launcher. Con esto, StradaOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Niektóre ekrany otwierają menu fabryczne przy uruchomieniu lub po naciśnięciu Ekranu głównego, nawet gdy StradaOS jest launcherem. Dzięki temu StradaOS sam wraca, gdy to menu się pojawi.\n\nAby to widzieć, Android prosi o włączenie ułatwień dostępu StradaOS („Okładka albumu w Android Auto”). Nie czyta tego, co piszesz, i niczego nie zapisuje ani nie wysyła. Aby wejść do menu fabrycznego: Ustawienia → System → Otwórz fabryczny launcher.
+Abrir Accesibilidad	Otwórz ułatwienia dostępu
+Pantalla TW (com.tw.bt): no aplica	Ekran TW (com.tw.bt): nie dotyczy
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}	Ekran TW (com.tw.bt): prośby {} · komunikaty {}
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}, el último hace {} s: {}	Ekran TW (com.tw.bt): prośby {} · komunikaty {}, ostatni {} s temu: {}
+botones por el servicio del equipo: {}	przyciski przez usługę urządzenia: {}
+no disponible	niedostępne
+sin permiso	brak uprawnień
+TW: botón {} por el servicio del equipo	TW: przycisk {} przez usługę urządzenia
+siguiente	następny
+anterior	poprzedni
+play/pausa	odtwórz/pauza
+Inicio: apareció {} y se volvió a StradaOS	Ekran główny: pojawił się {} i wrócono do StradaOS

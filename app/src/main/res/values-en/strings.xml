@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="acc_desc">Lets StradaOS show the Android Auto album art and track by reading the Open Headunit notification. It reads nothing else.</string>
+    <string name="acc_desc">Lets StradaOS show the Android Auto album art and track by reading the Open Headunit notification. It reads nothing else. If you turn on «Return to StradaOS on Home», it also sees which app opens, only to return to StradaOS when the factory menu appears. It saves and sends nothing.</string>
     <string name="acc_label">Android Auto album art</string>
     <string name="obd_label">Vehicle</string>
 </resources>

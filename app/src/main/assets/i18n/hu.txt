@@ -2123,3 +2123,113 @@ Ver la página	Oldal megnyitása
 Descárgala e instálala en esta pantalla.	Töltsd le, és telepítsd erre a kijelzőre.
 Guarda información de las apps de audio en la carpeta Download	Információt ment az audióalkalmazásokról a Download mappába
 Cada vez que cambias algo se actualiza una copia en la carpeta Download/StradaOS	Minden változtatáskor frissül egy másolat a Download/StradaOS mappában
+Estado de la luz del motor y monitores	Motorhiba-lámpa és monitorok állapota
+Estado del sistema de combustible	Üzemanyag-rendszer állapota
+Carga del motor (%)	Motorterhelés (%)
+Temperatura del refrigerante (°C)	Hűtőfolyadék-hőmérséklet (°C)
+Corrección corta de mezcla, banco 1 (%)	Rövid távú keverékkorrekció, 1. hengersor (%)
+Corrección larga de mezcla, banco 1 (%)	Hosszú távú keverékkorrekció, 1. hengersor (%)
+Corrección corta de mezcla, banco 2 (%)	Rövid távú keverékkorrekció, 2. hengersor (%)
+Corrección larga de mezcla, banco 2 (%)	Hosszú távú keverékkorrekció, 2. hengersor (%)
+Presión de combustible (kPa)	Üzemanyagnyomás (kPa)
+Presión del múltiple de admisión MAP (kPa)	Szívócső-nyomás MAP (kPa)
+Velocidad (km/h)	Sebesség (km/h)
+Avance del encendido (°)	Gyújtási előgyújtás (°)
+Temperatura del aire de admisión (°C)	Beszívott levegő hőmérséklete (°C)
+Flujo de aire MAF (g/s)	MAF légtömegáram (g/s)
+Posición del acelerador (%)	Fojtószelep-állás (%)
+Sensores de oxígeno presentes	Meglévő oxigénszenzorok
+Sensor de oxígeno 1 (banco 1)	1. oxigénszenzor (1. hengersor)
+Sensor de oxígeno 2 (banco 1)	2. oxigénszenzor (1. hengersor)
+Sensor de oxígeno 3	3. oxigénszenzor
+Sensor de oxígeno 4	4. oxigénszenzor
+Norma OBD del vehículo	A jármű OBD-szabványa
+Tiempo desde el arranque (s)	Indítás óta eltelt idő (s)
+Distancia con la luz del motor encendida (km)	Megtett táv égő motorhiba-lámpával (km)
+Presión del riel de combustible (kPa)	Üzemanyag-elosztócső nyomása (kPa)
+Sensor de oxígeno de banda ancha 1	1. szélessávú oxigénszenzor
+EGR comandada (%)	Vezérelt EGR (%)
+Purga EVAP comandada (%)	Vezérelt EVAP-öblítés (%)
+Nivel de combustible (%)	Üzemanyagszint (%)
+Arranques desde que se borraron los códigos	Indítások a kódok törlése óta
+Distancia desde que se borraron los códigos (km)	Megtett táv a kódok törlése óta (km)
+Presión de vapor EVAP (Pa)	EVAP-gőznyomás (Pa)
+Presión barométrica (kPa)	Légnyomás (kPa)
+Sensor de oxígeno de banda ancha 1 (corriente)	1. szélessávú oxigénszenzor (áram)
+Temperatura del catalizador, banco 1 (°C)	Katalizátor-hőmérséklet, 1. hengersor (°C)
+Temperatura del catalizador, banco 1 sensor 2 (°C)	Katalizátor-hőmérséklet, 1. hengersor 2. szenzor (°C)
+Estado de los monitores en este ciclo	Monitorok állapota ebben a ciklusban
+Voltaje del computador (V)	Vezérlőegység feszültsége (V)
+Carga absoluta (%)	Abszolút terhelés (%)
+Relación aire/combustible comandada	Vezérelt levegő/üzemanyag arány
+Posición relativa del acelerador (%)	Relatív fojtószelep-állás (%)
+Temperatura exterior (°C)	Külső hőmérséklet (°C)
+Posición absoluta del acelerador B (%)	Abszolút fojtószelep-állás B (%)
+Posición del pedal D (%)	Pedálállás D (%)
+Posición del pedal E (%)	Pedálállás E (%)
+Acelerador comandado (%)	Vezérelt fojtószelep (%)
+Tiempo con la luz del motor encendida (min)	Égő motorhiba-lámpával eltelt idő (min)
+Tiempo desde que se borraron los códigos (min)	A kódok törlése óta eltelt idő (min)
+Tipo de combustible	Üzemanyag típusa
+Porcentaje de etanol (%)	Etanoltartalom (%)
+Corrección corta de la sonda O2 secundaria, banco 1 (%)	Másodlagos O2-szonda rövid távú korrekciója, 1. hengersor (%)
+Corrección larga de la sonda O2 secundaria, banco 1 (%)	Másodlagos O2-szonda hosszú távú korrekciója, 1. hengersor (%)
+Posición relativa del pedal (%)	Relatív pedálállás (%)
+Batería híbrida (%)	Hibrid akkumulátor (%)
+Temperatura del aceite del motor (°C)	Motorolaj-hőmérséklet (°C)
+Avance de inyección (°)	Befecskendezési előtolás (°)
+Consumo de combustible (L/h)	Üzemanyag-fogyasztás (L/h)
+Torque pedido (%)	Igényelt nyomaték (%)
+Torque real (%)	Tényleges nyomaték (%)
+Torque de referencia (Nm)	Referencianyomaték (Nm)
+Odómetro (km)	Kilométer-számláló (km)
+%d códigos	%d kód
+lazo abierto (motor frío)	nyitott hurok (hideg motor)
+lazo cerrado (normal)	zárt hurok (normál)
+lazo abierto (carga o freno motor)	nyitott hurok (terhelés vagy motorfék)
+lazo abierto por falla	nyitott hurok hiba miatt
+lazo cerrado con falla de sensor	zárt hurok szenzorhibával
+OBD y OBD-II	OBD és OBD-II
+EOBD (Europa)	EOBD (Európa)
+EOBD y OBD-II	EOBD és OBD-II
+EOBD, OBD y OBD-II	EOBD, OBD és OBD-II
+JOBD (Japón)	JOBD (Japán)
+tipo	típus
+Informe OBD-II de StradaOS	StradaOS OBD-II jelentés
+Voltaje en el conector	Feszültség a csatlakozón
+el auto no lo entrega	az autó nem adja meg
+Datos estándar que entrega el auto (modo 01)	Az autó szabványos adatai (01-es mód)
+sin respuesta	nincs válasz
+%d datos estándar.	%d szabványos adat.
+Monitores de emisiones (✓ listo, ✗ incompleto)	Károsanyag-monitorok (✓ kész, ✗ befejezetlen)
+Información (modo 09)	Információ (09-es mód)
+PIDs disponibles	Elérhető PID-ek
+Calibración	Kalibráció
+Nombre del computador	Vezérlőegység neve
+Datos propios de la marca (crudos)	Gyártóspecifikus adatok (nyers)
+Para encontrar un dato (por ejemplo la temperatura del aceite de la caja), compara estos bytes con lo que muestra Torque.	Egy adat megtalálásához (például a váltóolaj hőmérséklete) hasonlítsd össze ezeket a bájtokat azzal, amit a Torque mutat.
+(El auto no usa CAN: estas lecturas no se prueban en este protocolo.)	(Az autó nem CAN-t használ: ezeket a lekérdezéseket ezzel a protokollal nem próbáljuk.)
+motor	motor
+caja automática	automata váltó
+Falta el permiso «Mostrar sobre otras apps»: toca para darlo	Hiányzik a „Megjelenítés más alkalmazások fölött” engedély: koppints a megadásához
+Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	Olyan kijelzőkhöz, amelyek mindig a gyári menüvel indulnak. Android 10 vagy újabb esetén a „Megjelenítés más alkalmazások fölött” engedélyt kéri
+Para pantallas que siempre arrancan en su menú de fábrica	Olyan kijelzőkhöz, amelyek mindig a gyári menüvel indulnak
+Volver a StradaOS al tocar Inicio	Visszatérés a StradaOS-hez a Kezdőlap gombbal
+Falta activar la Accesibilidad de StradaOS: toca para abrirla	A StradaOS kisegítő lehetősége még nincs bekapcsolva: koppints a megnyitásához
+Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	Olyan kijelzőkhöz, amelyek akkor is a gyári menübe térnek vissza, ha a StradaOS a launcher. A StradaOS kisegítő lehetőségét használja
+Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	Android 10 óta egy alkalmazás csak akkor nyílhat meg magától bekapcsoláskor, ha megvan a „Megjelenítés más alkalmazások fölött” engedélye. A StradaOS csak erre használja.\n\nA megnyíló ablakban keresd meg a StradaOS-t, és kapcsold be.
+Abrir el ajuste	Beállítás megnyitása
+Esta pantalla no tiene ese ajuste	Ennek a kijelzőnek nincs ilyen beállítása
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaOS sea el launcher. Con esto, StradaOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Egyes kijelzők bekapcsoláskor vagy a Kezdőlap gombra a gyári menüt nyitják meg, akkor is, ha a StradaOS a launcher. Ezzel a StradaOS magától visszatér, amikor az a menü megjelenik.\n\nEhhez az Android kéri a StradaOS kisegítő lehetőségének („Android Auto albumborító”) bekapcsolását. Nem olvassa, amit beírsz, és semmit nem ment vagy küld el. A gyári menübe így jutsz: Beállítások → Rendszer → A gyári launcher megnyitása.
+Abrir Accesibilidad	Kisegítő lehetőségek megnyitása
+Pantalla TW (com.tw.bt): no aplica	TW kijelző (com.tw.bt): nem releváns
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}	TW kijelző (com.tw.bt): kérések {} · üzenetek {}
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}, el último hace {} s: {}	TW kijelző (com.tw.bt): kérések {} · üzenetek {}, az utolsó {} mp-e: {}
+botones por el servicio del equipo: {}	gombok a készülék szolgáltatásán át: {}
+no disponible	nem elérhető
+sin permiso	nincs engedély
+TW: botón {} por el servicio del equipo	TW: {} gomb a készülék szolgáltatásán át
+siguiente	következő
+anterior	előző
+play/pausa	lejátszás/szünet
+Inicio: apareció {} y se volvió a StradaOS	Kezdőlap: megjelent a(z) {}, és visszatért a StradaOS

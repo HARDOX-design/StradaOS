@@ -274,15 +274,28 @@ final class Welcome extends View {
         private final String text;
         private final Locale loc;
         private TextToSpeech tts;
-        private boolean ready, want, done;
+        private boolean ready, want, done, retried;
         private long wantAt, saidAt;
+        private final Context app;
+        private AudioManager.OnAudioFocusChangeListener focus;
+        /**
+         * 2.47 (#118, AC8227L con Android 8.1): al encender, el motor de voz puede tardar más de 6 s en cargar o fallar
+         * la primera vez porque el sistema aún no lo arrancó. Ahora espera hasta 20 s para hablar (aunque ya terminó la
+         * animación), reintenta una vez y pide el sonido (foco de audio) mientras habla.
+         */
+        private static final long WAIT_MS = 20000;
 
         Voice(Context c, String text, Locale loc) {
             this.text = text;
             this.loc = loc;
-            try { tts = new TextToSpeech(c.getApplicationContext(), this); }
+            this.app = c.getApplicationContext();
+            create();
+            h.postDelayed(new Runnable() { public void run() { shutdown(); } }, 45000);
+        }
+
+        private void create() {
+            try { tts = new TextToSpeech(app, this); }
             catch (Throwable e) { voiceNote = "No se encontró una voz en esta pantalla"; tts = null; }
-            h.postDelayed(new Runnable() { public void run() { shutdown(); } }, 30000);
         }
 
         public void onInit(final int status) {
@@ -292,7 +305,16 @@ final class Welcome extends View {
 
         private void init(int status) {
             if (done || tts == null) return;
-            if (status != TextToSpeech.SUCCESS) { voiceNote = "No se encontró una voz en esta pantalla"; shutdown(); return; }
+            if (status != TextToSpeech.SUCCESS) {
+                if (!retried) {      // al encender el motor aún no estaba listo: se prueba otra vez en 4 s
+                    retried = true;
+                    try { tts.shutdown(); } catch (Throwable ignored) { }
+                    tts = null;
+                    h.postDelayed(new Runnable() { public void run() { if (!done) create(); } }, 4000);
+                    return;
+                }
+                voiceNote = "No se encontró una voz en esta pantalla"; shutdown(); return;
+            }
             try {
                 Locale use = loc;
                 if (tts.isLanguageAvailable(use) < TextToSpeech.LANG_AVAILABLE) {
@@ -303,7 +325,7 @@ final class Welcome extends View {
                 tts.setLanguage(use);
                 ready = true;
                 voiceNote = null;
-                if (want && SystemClock.uptimeMillis() - wantAt < 6000) say();
+                if (want && SystemClock.uptimeMillis() - wantAt < WAIT_MS) say();
             } catch (Throwable e) { voiceNote = "No se encontró una voz en esta pantalla"; shutdown(); }
         }
 
@@ -317,6 +339,11 @@ final class Welcome extends View {
         private void say() {
             if (done || tts == null) return;
             try {
+                try {
+                    focus = new AudioManager.OnAudioFocusChangeListener() { public void onAudioFocusChange(int f) { } };
+                    ((AudioManager) app.getSystemService(Context.AUDIO_SERVICE)).requestAudioFocus(focus, AudioManager.STREAM_MUSIC,
+                        AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK);
+                } catch (Throwable ignored) { }
                 HashMap<String, String> p = new HashMap<String, String>();
                 p.put(TextToSpeech.Engine.KEY_PARAM_STREAM, String.valueOf(AudioManager.STREAM_MUSIC));
                 tts.speak(text, TextToSpeech.QUEUE_FLUSH, p);
@@ -332,7 +359,7 @@ final class Welcome extends View {
         boolean busy() {
             if (done || tts == null) return false;
             long now = SystemClock.uptimeMillis();
-            if (want) return now - wantAt < 6000;
+            if (want) return now - wantAt < WAIT_MS;
             if (saidAt > 0 && now - saidAt < 1500) return true;   // el motor tarda un momento en empezar
             try { return tts.isSpeaking(); } catch (Throwable e) { return false; }
         }
@@ -342,6 +369,8 @@ final class Welcome extends View {
             done = true;
             try { if (tts != null) tts.shutdown(); } catch (Throwable ignored) { }
             tts = null;
+            try { if (focus != null) ((AudioManager) app.getSystemService(Context.AUDIO_SERVICE)).abandonAudioFocus(focus); } catch (Throwable ignored) { }
+            focus = null;
         }
     }
 }
