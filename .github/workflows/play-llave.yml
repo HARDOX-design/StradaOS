@@ -1,0 +1,74 @@
+# Exporta la llave de firma de StradaOS para Play App Signing (PEPK), cifrada con la llave pública de Google.
+# Solo a mano:
+#   gh api -X POST repos/lordnordic-debug/StradaOS/actions/workflows/play-llave.yml/dispatches -f ref=main \
+#     -f inputs[clave]="$(cat encryption_public_key.pem)"
+#   inputs[clave]=prueba → genera una llave RSA de mentira para comprobar que pepk funciona (no publica nada).
+# El .zip resultante solo lo puede abrir Google (va cifrado con su llave pública). Queda como artifact
+# de Actions por 1 día; Andrés lo baja desde la página del run y lo sube en Play Console.
+name: Play (exportar llave)
+
+on:
+  workflow_dispatch:
+    inputs:
+      clave:
+        description: 'Llave pública de cifrado de Play Console (texto PEM) o «prueba»'
+        required: true
+
+jobs:
+  pepk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Llave de firma
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then echo "::error::Falta el secreto KEYSTORE_BASE64"; exit 1; fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+      - name: Llave pública de Google
+        env:
+          CLAVE: ${{ inputs.clave }}
+        run: |
+          if [ "$CLAVE" = prueba ]; then
+            openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out "$RUNNER_TEMP/falsa.key" 2>/dev/null
+            openssl pkey -in "$RUNNER_TEMP/falsa.key" -pubout -out "$RUNNER_TEMP/enc.pem"
+            echo "MODO=prueba" >> "$GITHUB_ENV"
+          else
+            printf '%s\n' "$CLAVE" > "$RUNNER_TEMP/enc.pem"
+            echo "MODO=real" >> "$GITHUB_ENV"
+          fi
+          openssl pkey -pubin -in "$RUNNER_TEMP/enc.pem" -noout -text | head -1 || { echo "::error::La llave pública no es un PEM válido"; exit 1; }
+      - name: Bajar pepk.jar
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/pepk.jar" https://www.gstatic.com/play-apps-publisher-rapid/signing-tool/prod/pepk.jar
+          ls -la "$RUNNER_TEMP/pepk.jar"
+          java -jar "$RUNNER_TEMP/pepk.jar" --help 2>&1 | head -40 || true
+      - name: Exportar (pepk)
+        env:
+          KSP: ${{ secrets.KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.KEY_ALIAS }}
+          KP: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          cd "$RUNNER_TEMP"
+          ARGS="--keystore=release.jks --alias=$ALIAS --output=llave-play.zip --include-cert --rsa-aes-encryption --encryption-key-path=enc.pem"
+          # 1º: contraseñas por variables de entorno (pepk nuevo); 2º: por la entrada estándar.
+          if ! java -jar pepk.jar $ARGS --keystore-pass=env:KSP --key-pass=env:KP 2>err1.txt; then
+            grep -v -i pass err1.txt | head -5 || true
+            printf '%s\n%s\n' "$KSP" "$KP" | java -jar pepk.jar $ARGS
+          fi
+          rm -f release.jks
+          ls -la llave-play.zip
+          unzip -l llave-play.zip
+          # El zip debe traer el certificado de StradaOS (SHA-256 1B:8B…5D:99) y la llave cifrada.
+          mkdir z && cd z && unzip -q ../llave-play.zip
+          for f in *; do echo "== $f"; openssl x509 -inform DER -in "$f" -noout -fingerprint -sha256 2>/dev/null || openssl x509 -in "$f" -noout -fingerprint -sha256 2>/dev/null || true; done
+      - name: Guardar el .zip (1 día)
+        if: env.MODO == 'real'
+        uses: actions/upload-artifact@v4
+        with:
+          name: llave-play
+          path: ${{ runner.temp }}/llave-play.zip
+          retention-days: 1
