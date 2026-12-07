@@ -2252,3 +2252,6 @@ siguiente	next
 anterior	previous
 play/pausa	play/pause
 Inicio: apareció {} y se volvió a StradaOS	Home: {} appeared and StradaOS came back
+luz encendida	light on
+luz apagada	light off
+1 código	1 code

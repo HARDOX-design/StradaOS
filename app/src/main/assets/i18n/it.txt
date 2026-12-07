@@ -2248,3 +2248,6 @@ siguiente	successivo
 anterior	precedente
 play/pausa	play/pausa
 Inicio: apareció {} y se volvió a StradaOS	Home: è comparso {} e si è tornati a StradaOS
+luz encendida	spia accesa
+luz apagada	spia spenta
+1 código	1 codice

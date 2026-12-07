@@ -2250,3 +2250,6 @@ siguiente	sonraki
 anterior	önceki
 play/pausa	oynat/duraklat
 Inicio: apareció {} y se volvió a StradaOS	Ana ekran: {} göründü ve StradaOS'a dönüldü
+luz encendida	lamba yanıyor
+luz apagada	lamba sönük
+1 código	1 kod

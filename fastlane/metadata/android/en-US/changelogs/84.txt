@@ -1,0 +1,1 @@
+Music on TW / Topway screens (com.tw.bt): song, artist, time and buttons over Bluetooth. "Open StradaOS at startup" works on Android 10+ (asks for "Display over other apps"). New: "Return to StradaOS on Home" for screens that keep going back to their factory menu. OBD report in your language and "Clear codes" with pending codes. More reliable voice greeting at startup.

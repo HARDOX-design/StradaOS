@@ -2223,3 +2223,6 @@ siguiente	следующий
 anterior	предыдущий
 play/pausa	воспроизведение/пауза
 Inicio: apareció {} y se volvió a StradaOS	Домой: появился {}, возврат в StradaOS
+luz encendida	лампа горит
+luz apagada	лампа не горит
+1 código	1 код

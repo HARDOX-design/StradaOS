@@ -2248,3 +2248,6 @@ siguiente	التالي
 anterior	السابق
 play/pausa	تشغيل/إيقاف مؤقت
 Inicio: apareció {} y se volvió a StradaOS	الرئيسية: ظهر {} وتمت العودة إلى StradaOS
+luz encendida	اللمبة مضاءة
+luz apagada	اللمبة مطفأة
+1 código	كود واحد

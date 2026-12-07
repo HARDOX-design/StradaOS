@@ -2248,3 +2248,6 @@ siguiente	下一首
 anterior	上一首
 play/pausa	播放/暂停
 Inicio: apareció {} y se volvió a StradaOS	主页：出现了 {}，已返回 StradaOS
+luz encendida	故障灯亮
+luz apagada	故障灯灭
+1 código	1 个故障码

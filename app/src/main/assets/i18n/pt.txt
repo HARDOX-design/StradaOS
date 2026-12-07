@@ -2251,3 +2251,6 @@ siguiente	próxima
 anterior	anterior
 play/pausa	play/pausa
 Inicio: apareció {} y se volvió a StradaOS	Início: apareceu {} e voltou ao StradaOS
+luz encendida	luz acesa
+luz apagada	luz apagada
+1 código	1 código

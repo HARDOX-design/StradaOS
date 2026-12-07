@@ -2248,3 +2248,6 @@ siguiente	weiter
 anterior	zurück
 play/pausa	Wiedergabe/Pause
 Inicio: apareció {} y se volvió a StradaOS	Home: {} erschien und StradaOS kam zurück
+luz encendida	Leuchte an
+luz apagada	Leuchte aus
+1 código	1 Code

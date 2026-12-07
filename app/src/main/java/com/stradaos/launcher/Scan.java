@@ -63,7 +63,7 @@ public class Scan {
         if (b == null || b.length == 0) return null;
         int a = b[0] & 0xFF, c = b.length > 1 ? b[1] & 0xFF : 0;
         switch (pid) {
-            case 0x01: return I18n.t((a & 0x80) != 0 ? "luz encendida" : "luz apagada") + ", " + I18n.f("%d códigos", a & 0x7F);
+            case 0x01: return I18n.t((a & 0x80) != 0 ? "luz encendida" : "luz apagada") + ", " + ((a & 0x7F) == 1 ? I18n.t("1 código") : I18n.f("%d códigos", a & 0x7F));
             case 0x04: case 0x11: case 0x2C: case 0x2E: case 0x2F: case 0x45: case 0x47: case 0x49: case 0x4A: case 0x4C: case 0x52: case 0x5A: case 0x5B:
                 return fmt(a * 100f / 255f) + " %";
             case 0x05: case 0x0F: case 0x46: case 0x5C: return (a - 40) + " °C";

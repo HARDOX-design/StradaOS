@@ -2233,3 +2233,6 @@ siguiente	következő
 anterior	előző
 play/pausa	lejátszás/szünet
 Inicio: apareció {} y se volvió a StradaOS	Kezdőlap: megjelent a(z) {}, és visszatért a StradaOS
+luz encendida	lámpa ég
+luz apagada	lámpa nem ég
+1 código	1 kód

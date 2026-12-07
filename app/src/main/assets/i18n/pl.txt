@@ -2227,3 +2227,6 @@ siguiente	następny
 anterior	poprzedni
 play/pausa	odtwórz/pauza
 Inicio: apareció {} y se volvió a StradaOS	Ekran główny: pojawił się {} i wrócono do StradaOS
+luz encendida	kontrolka włączona
+luz apagada	kontrolka wyłączona
+1 código	1 kod

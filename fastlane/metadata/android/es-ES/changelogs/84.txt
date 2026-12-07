@@ -1,0 +1,1 @@
+Música en pantallas TW / Topway (com.tw.bt): canción, artista, tiempo y botones por Bluetooth. «Abrir StradaOS al encender» funciona en Android 10+ (pide «Mostrar sobre otras apps»). Nuevo: «Volver a StradaOS al tocar Inicio» para pantallas que vuelven a su menú de fábrica. Informe OBD en tu idioma y «Borrar códigos» con códigos pendientes. Saludo por voz más fiable al encender.
