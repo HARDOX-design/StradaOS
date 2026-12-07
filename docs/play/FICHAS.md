@@ -217,15 +217,15 @@ Criterio: se declara de más antes que de menos («efímero: No» porque esos se
 
 ## 5. Productos de compra única (StradaOS)
 
-Monetizar → Productos → Productos únicos. Precio: **5 USD** cada uno (Play calcula el precio local).
+Monetizar → Productos → Productos únicos. Precio: **5 USD** cada uno (Play calcula el precio local). Descripción: mínimo 50 caracteres. Categoría fiscal: «Ventas de apps digitales». Opción de compra `compra` (Comprar), **compatible con versiones anteriores** (Pay.java usa `getOneTimePurchaseOfferDetails()`, que solo ve esa opción).
 
 | ID del producto | Nombre | Descripción |
 |---|---|---|
-| tema_faro | Tema Faro | Tema premium con la foto de tu carro en su color. |
-| tema_carbono | Tema Carbono | Tema premium de tarjetas sobre fondo carbón, con el carro y su velocímetro. |
-| tema_cards | Tema Premium Cards | Tema premium de tarjetas, claro y oscuro. |
-| tema_cockpit | Tema Sport Cockpit | Tema premium tipo cabina deportiva. |
-| tema_mirage | Tema Mirage Glass | Tema premium de vidrio con la ventana del celular. |
+| tema_faro | Tema Faro | Tema premium con la foto del prototipo de un carro al cual puedes cambiarle su color. |
+| tema_carbono | Tema Carbono | Tema premium de tarjetas sobre fondo carbón, con la foto de tu carro y su velocímetro. |
+| tema_cards | Tema Premium Cards | Tema premium de tarjetas limpias en versión clara y oscura, con tu color de acento. |
+| tema_cockpit | Tema Sport Cockpit | Tema premium tipo cabina deportiva, con tablero en píldora y reproductor a la izquierda. |
+| tema_mirage | Tema Mirage Glass | Tema premium de vidrio translúcido con la ventana del celular y fondos elegibles. |
 
 Después: copiar la **clave de licencia** (Monetizar → Configuración de monetización → Licencias) a `PLAY_KEY` y agregar el correo de Andrés como **tester de licencias** (Configuración → Pruebas de licencias).
 
