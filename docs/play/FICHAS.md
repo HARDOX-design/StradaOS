@@ -235,9 +235,9 @@ Después: copiar la **clave de licencia** (Monetizar → Configuración de monet
 
 Se hace primero con **StradaOS** y después se repite con **StradaOS Link** (sin el paso 5).
 
-1. **Verificar el teléfono** (Inicio → «Verifica tus números de teléfono» → Ver detalles).
+1. ✔ **Verificar el teléfono** (hecho 7 dic.; identidad aprobada por Google el 7 dic., 3:16 a. m.).
 2. **Crear app** → nombre (sección 1 o 2) · idioma predeterminado: Español (Latinoamérica) · App · Gratis · aceptar las declaraciones.
-3. **Subir el .aab a Prueba interna** (Pruebas → Prueba interna → Crear versión): Claude saca el .aab con `play.yml aab` y te lo entrega; Play App Signing con la llave de StradaOS (Claude te guía en ese paso). Testers: tu Gmail personal.
+3. **Subir el .aab a Prueba interna** (Pruebas → Prueba interna → Crear versión). Claude saca el .aab con `play.yml aab` (Release «play-aab») y lo entrega en el chat. **Llave de firma:** «Cambiar la llave de firma» → «Exportar y subir una llave de un almacén de claves Java» → descargar la *llave pública de cifrado* (.pem) y pasársela a Claude (es pública) → Claude lanza `play-llave.yml` con ella (`-f inputs[clave]="$(cat encryption_public_key.pem)"`; probado en seco el 7 dic.: el zip trae `encryptedPrivateKey` + `certificate.pem` con SHA-256 1B:8B…5D:99) → Andrés baja el artifact «llave-play» (1 día) de la página del run y sube `llave-play.zip`. NUNCA aceptar la llave generada por Google (rompería el Guard de Link, las licencias y el paso entre GitHub y Play). Testers: tu Gmail personal.
 4. **Panel → «Configura tu app»**, en este orden (respuestas en la sección 3): Política de privacidad → Acceso a la app → Anuncios → Clasificación de contenido → Público objetivo → App de noticias → Apps de salud → Funciones financieras → App del Gobierno → ID de publicidad → Seguridad de los datos → Categoría y datos de contacto → Ficha de Play Store principal (textos e imágenes de la sección 1 o 2; luego «Agregar traducción» → Inglés (EE. UU.)).
 5. **Solo StradaOS — productos** (Monetizar → Productos → Productos únicos): los 5 de la sección 5; después copiar la clave de licencias para `PLAY_KEY` y agregar tu Gmail en Configuración → Pruebas de licencias.
 6. **Declaraciones de permisos** (aparecen al revisar la versión): servicio en primer plano y Accesibilidad (sección 4, con los videos).
