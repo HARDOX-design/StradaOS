@@ -54,11 +54,8 @@ jobs:
         run: |
           cd "$RUNNER_TEMP"
           ARGS="--keystore=release.jks --alias=$ALIAS --output=llave-play.zip --include-cert --rsa-aes-encryption --encryption-key-path=enc.pem"
-          # 1º: contraseñas por variables de entorno (pepk nuevo); 2º: por la entrada estándar.
-          if ! java -jar pepk.jar $ARGS --keystore-pass=env:KSP --key-pass=env:KP 2>err1.txt; then
-            grep -v -i pass err1.txt | head -5 || true
-            printf '%s\n%s\n' "$KSP" "$KP" | java -jar pepk.jar $ARGS
-          fi
+          # pepk toma las contraseñas tal cual (Actions las enmascara en el registro).
+          java -jar pepk.jar $ARGS --keystore-pass="$KSP" --key-pass="$KP"
           rm -f release.jks
           ls -la llave-play.zip
           unzip -l llave-play.zip
