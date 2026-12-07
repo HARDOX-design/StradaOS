@@ -161,7 +161,7 @@ You need a car screen with StradaOS (free on Google Play and at github.com/lordn
 |---|---|
 | Política de privacidad | https://lordnordic-debug.github.io/StradaOS/privacidad.html |
 | Anuncios | No contiene anuncios |
-| Acceso a la app | Todas las funciones están disponibles sin acceso especial (sin cuentas). Los temas de pago se prueban con una cuenta de «tester de licencias». |
+| Detalles de acceso (antes «Acceso a la app») | StradaOS: **Sí** (temas de pago = productos únicos) → Agrega detalles → «Temas de pago», sin usuario ni contraseña, instrucciones en inglés: sin cuenta; 5 temas cosméticos de compra única por Google Play Billing; verlos en Ajustes → Personalización → Temas premium (vista previa + diálogo de compra). StradaOS Link: **No**. |
 | Clasificación de contenido (IARC) | Categoría «Utilidad, productividad, comunicación u otro»: todo «No» (sin violencia, sexo, lenguaje, drogas, apuestas, compras de artículos aleatorios; sin interacción entre usuarios; no comparte la ubicación con otros usuarios). StradaOS: «¿Permite compras digitales?» → Sí. Resultado esperado: Para todos / PEGI 3. |
 | Público objetivo | 18 años o más (no está dirigida a niños) |
 | App de noticias | No |
