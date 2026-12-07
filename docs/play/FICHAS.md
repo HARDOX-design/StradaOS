@@ -15,7 +15,7 @@ Política de privacidad: https://lordnordic-debug.github.io/StradaOS/privacidad.
 StradaOS: launcher para carro
 
 **Descripción breve (máx. 80):**
-Inicio moderno para la pantalla Android de tu carro. Gratis, sin anuncios.
+Inicio moderno para la pantalla Android de tu carro. Sin anuncios ni cuentas.
 
 **Descripción completa (máx. 4000):**
 StradaOS le da una nueva vida a la pantalla Android de tu carro: reemplaza el menú genérico de fábrica por una pantalla de inicio moderna, clara y fácil de usar, sin tocar el sistema.
@@ -52,7 +52,7 @@ Nota: StradaOS no está afiliado a Google, Apple ni a ningún fabricante de veh�
 StradaOS: Car Launcher
 
 **Short description (max 80):**
-A modern home screen for your Android car screen. Free, no ads.
+A modern home screen for your Android car screen. No ads, no accounts.
 
 **Full description (max 4000):**
 StradaOS gives your Android car screen a new life: it replaces the generic factory menu with a modern, clean and easy home screen, without touching the system.
