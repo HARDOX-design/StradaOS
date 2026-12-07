@@ -53,8 +53,13 @@ final class Pay {
     interface Cb { void done(int code); }
 
     /** Llave pública de licencias de la app en Play Console (Monetizar → Configuración de monetización). Es pública:
-     *  con ella se revisa la firma de cada compra. Vacía: no se revisa (hasta que la app exista en Play Console). */
-    private static final String PLAY_KEY = "";
+     *  con ella se revisa la firma de cada compra (copiada de Play Console el 7 dic. 2026). */
+    private static final String PLAY_KEY =
+            "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuG+z2wudJPLJS87L7mAIXFXSokI7S4Fg"
+            + "2biFHK76//1cqK1GaNIY0MVU8ZmdqTMrUmCPcBOXhQmS3YAQQjE1Nrw3O45nC9wyxqkGmT8tLlcL"
+            + "nn5A23KOsERLvzRIADiAugqkq4AMCvw4yfL6KJzVu0vXCPmyM+kqIzAOUTdcNjIEFCslb0G2s5nK"
+            + "2RcZVNPr60Y5BdkL2vUh5GROCKfWsfKWMuIr0/avlijWrGKdZJiprDBNVRZQXjBls1fME180netM"
+            + "/OLjksGLYzEpJ9yvhCWPlcF1RjWPTVt9njE43LGTM6jNqIaAplKBgrucY/i9Ukckw3s3wBFJG4hix6hqBwIDAQAB";
 
     private static final String PREF_OWNED = "play_owned", PREF_PENDING = "play_pending";
     private static final Handler H = new Handler(Looper.getMainLooper());
