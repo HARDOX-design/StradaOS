@@ -10594,8 +10594,10 @@ public class Main extends Activity {
         try {
             lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, gpsListener);
             try { lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 10000, 0, netListener); } catch (Throwable ignored) { }
-            try { lm.requestLocationUpdates("passive", 1000, 0, passiveListener); } catch (Throwable ignored) { }
-            Sats.start(lm);
+            // interruptores internos sin ajuste visible (diagnóstico): «gps_passive» y «gps_sats»
+            if (prefs.getBoolean("gps_passive", true))
+                try { lm.requestLocationUpdates("passive", 1000, 0, passiveListener); } catch (Throwable ignored) { }
+            if (prefs.getBoolean("gps_sats", true)) Sats.start(lm);
         } catch (Exception e) {
             setGps(false, 0);
         }
