@@ -1,32 +1,36 @@
 #!/bin/bash
-# TEMPORAL (rama wip-2.47.2): diagnóstico del reinicio de system_server en Android 14. Tres fases con muchos am start
-# (pausa/reanuda): sin pasivo ni satélites, solo satélites, solo pasivo. Cuenta reinicios de system_server en cada una.
+# Bloque 32 r4 (píldoras medidas a mano): capturas de la ventana del fondo de vidrio (oscuro y claro) y del botón ⇄ de la ventana del celular.
+# Uso: bloque32.sh API APK CARPETA
 API=$1; APK=$2; OUT=$3; mkdir -p $OUT
-PKG=com.stradaos.launcher.debug; ACT=$PKG/com.stradaos.launcher.Main
+PKG=com.stradaos.launcher.debug
+ACT=$PKG/com.stradaos.launcher.Main
 adb wait-for-device
 for i in $(seq 1 100); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break; sleep 3; done
-sleep 15; adb shell input keyevent 82 || true
-if [ "$API" -ge 18 ]; then adb shell wm size 1024x600; adb shell wm density 160; else adb shell am display-size 1024x600; adb shell am display-density 160; fi
+sleep 15
+adb shell input keyevent 82 || true
+if [ "$API" -ge 18 ]; then adb shell wm size 1024x600; adb shell wm density 160
+else adb shell am display-size 1024x600; adb shell am display-density 160; fi
 sleep 6
-if [ "$API" -ge 23 ]; then adb install -r -g "$APK"; else adb install -r "$APK"; fi
-( while true; do adb emu geo fix -74.0836 4.6533 >/dev/null 2>&1; sleep 2; done ) &
-adb logcat -v time > $OUT/logcat-todo.txt 2>&1 &
-ss() { adb shell pidof system_server 2>/dev/null | tr -d '\r'; }
-adb shell am start -n $ACT --es prueba saltar >/dev/null; sleep 30
-fase() {
-  local name=$1 passive=$2 sats=$3 rest=0 p0=$(ss) p
-  adb shell am start -n $ACT --es prueba "pref:gps_passive=$passive" >/dev/null 2>&1; sleep 4
-  adb shell am start -n $ACT --es prueba "pref:gps_sats=$sats" >/dev/null 2>&1; sleep 4
-  echo "== fase $name (pasivo=$passive satélites=$sats) system_server=$p0 $(date +%T)" | tee -a $OUT/resumen.txt
-  for i in $(seq 1 50); do
-    for hk in tema:claro tema:oscuro obd-ajustes:obd_conn inicio; do adb shell am start -n $ACT --es prueba $hk >/dev/null 2>&1; sleep 1; done
-    p=$(ss); if [ -n "$p" ] && [ "$p" != "$p0" ]; then rest=$((rest+1)); echo "  reinicio de system_server ($p0→$p) en la vuelta $i $(date +%T)" | tee -a $OUT/resumen.txt; p0=$p; sleep 40; adb shell am start -n $ACT >/dev/null; sleep 10; fi
-  done
-  echo "  fin fase $name: $rest reinicios $(date +%T)" | tee -a $OUT/resumen.txt
-  adb shell dumpsys location > $OUT/dumpsys-location-$name.txt 2>&1
+if [ "$API" -ge 23 ]; then adb install -r -g "$APK" | tail -1; else adb install -r "$APK" | tail -1; fi
+shot() {
+  rm -f /tmp/shot.png; rm -rf /tmp/emushot; mkdir -p /tmp/emushot
+  adb shell screencap -p /data/local/tmp/s.png >/dev/null 2>&1 && adb pull /data/local/tmp/s.png /tmp/shot.png >/dev/null 2>&1
+  if [ ! -s /tmp/shot.png ] || [ "$(stat -c %s /tmp/shot.png)" -lt 15000 ]; then
+    adb emu screenrecord screenshot /tmp/emushot >/dev/null 2>&1; sleep 2
+    f=$(ls -t /tmp/emushot/*.png 2>/dev/null | head -1)
+    [ -n "$f" ] && cp "$f" /tmp/shot.png
+  fi
+  [ -s /tmp/shot.png ] && cp /tmp/shot.png "$OUT/$1.png" && echo "captura $1"
 }
-fase ninguno false false
-fase satelites false true
-fase pasivo true false
-fase ambos true true
-grep -n "Watchdog\|WATCHDOG\|Blocked in\|GnssNative\|Gnss\|PassiveLocation" $OUT/logcat-todo.txt | head -300 > $OUT/logcat-claves.txt
+go() { adb shell am start -n $ACT --es prueba "$1" >/dev/null; sleep "${2:-5}"; }
+adb shell am start -n $ACT --es prueba saltar >/dev/null; sleep 25
+go idioma:es 6; go tema:oscuro 6; go tema-premium:mirage 9; go pista-demo:Night_Drive 4
+shot a01-inicio
+go mirage-fondo 4; shot a02-fondo-oscuro
+adb shell input keyevent 4; sleep 3; shot a03-fondo-cerrado-atras
+go pref:mg_win=right 7; shot a04-derecha
+go tema:claro 7; go mirage-fondo 4; shot a05-fondo-claro
+adb shell input keyevent 4; sleep 2
+go tema:oscuro 7; go idioma:en 6; go mirage-fondo 4; shot a06-fondo-ingles
+adb shell input keyevent 4; sleep 2; go idioma:es 5
+adb shell run-as $PKG cat files/fallos.txt > $OUT/fallos.txt 2>/dev/null

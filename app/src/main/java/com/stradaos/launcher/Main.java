@@ -472,6 +472,7 @@ public class Main extends Activity {
 
     @Override
     protected void onDestroy() {
+        try { stopGps(); } catch (Throwable ignored) { }   // 2.47.2: onPause ya no lo apaga al instante
         if (Canal.PLAY) Pay.end();
         removeWelcome();
         try { if (welcomeVoice != null) welcomeVoice.shutdown(); } catch (Throwable ignored) { }
@@ -704,7 +705,8 @@ public class Main extends Activity {
         Obd.removeListener(obdWatch);
         if (obdDlg != null) obdDlg.stopDiscovery();
         h.removeCallbacks(idleRun);
-        stopGps();
+        h.removeCallbacks(gpsStopRun);
+        h.postDelayed(gpsStopRun, 4000);   // 2.47.2: no se apaga al instante (ver startGps)
         h.removeCallbacks(ticker);
         h.removeCallbacks(progressTick);
     }
@@ -10589,7 +10591,18 @@ public class Main extends Activity {
         public void onProviderDisabled(String p) { }
     };
 
+    /**
+     * 2.47.2: al pausar, el GPS se apaga 4 s después (gpsStopRun); si StradaOS vuelve antes, sigue encendido y no se
+     * vuelve a pedir. Abrir y cerrar algo rápido ya no apaga y prende el GPS: en Android 14 hacerlo muy seguido puede
+     * trabar el servicio de ubicación del sistema (visto en el emulador).
+     */
+    private boolean gpsOn;
+    private final Runnable gpsStopRun = new Runnable() { public void run() { stopGps(); } };
+
     private void startGps() {
+        h.removeCallbacks(gpsStopRun);
+        if (gpsOn) return;
+        gpsOn = true;
         if (gpsStartAt == 0) gpsStartAt = SystemClock.elapsedRealtime();
         try {
             lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, gpsListener);
@@ -10604,6 +10617,8 @@ public class Main extends Activity {
     }
 
     private void stopGps() {
+        h.removeCallbacks(gpsStopRun);
+        gpsOn = false;
         try { lm.removeUpdates(gpsListener); } catch (Exception ignored) { }
         try { lm.removeUpdates(netListener); } catch (Exception ignored) { }
         try { lm.removeUpdates(passiveListener); } catch (Throwable ignored) { }
