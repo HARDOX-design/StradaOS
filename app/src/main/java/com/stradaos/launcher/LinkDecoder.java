@@ -129,7 +129,17 @@ final class LinkDecoder {
     }
 
     /** Un cuadro desde la red. Si el decodificador está lleno se descarta y se espera el próximo cuadro clave. */
+    /**
+     * 2.47.2: feed (hilo de la sesión) y release (pantalla, al cerrar el panel) no pueden ir a la vez: si no, un cuadro
+     * podía escribirse en el búfer de un decodificador recién liberado y la app se cerraba (visto en Android 4.1).
+     */
+    private final Object feedLock = new Object();
+
     void feed(byte[] d, int off, int len, long ptsUs, boolean key) {
+        synchronized (feedLock) { feed0(d, off, len, ptsUs, key); }
+    }
+
+    private void feed0(byte[] d, int off, int len, long ptsUs, boolean key) {
         if (!running || dead) return;
         countFps();
         if (!waitKey && check()) return;
@@ -369,7 +379,9 @@ final class LinkDecoder {
         if (!running) return;
         running = false;
         try { out.join(300); } catch (InterruptedException ignored) { }
-        try { codec.stop(); } catch (Throwable ignored) { }
-        try { codec.release(); } catch (Throwable ignored) { }
+        synchronized (feedLock) {   // espera a que termine el cuadro que se está escribiendo (máx. ~0,4 s)
+            try { codec.stop(); } catch (Throwable ignored) { }
+            try { codec.release(); } catch (Throwable ignored) { }
+        }
     }
 }
