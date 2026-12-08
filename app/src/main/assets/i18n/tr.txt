@@ -1933,7 +1933,6 @@ Se guarda en StradaDiag/caratulas.txt	StradaDiag/caratulas.txt dosyasına kayded
 # mapa: navegar hasta aquí y posición del carro (#68)
 Navegar hasta aquí	Buraya yol tarifi
 Posición del carro	Arabanın konumu
-Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	Aşağıda: navigasyon sırasında önünüzdeki yolu daha fazla görürsünüz (harita gidiş yönündeyken)
 Centro	Orta
 Abajo	Aşağıda
 # 2.38: bienvenida (#80, #48) y exportar la app Bluetooth de fábrica (#79)
@@ -2253,3 +2252,12 @@ Inicio: apareció {} y se volvió a StradaOS	Ana ekran: {} göründü ve StradaO
 luz encendida	lamba yanıyor
 luz apagada	lamba sönük
 1 código	1 kod
+Abajo: ves más camino por delante, con o sin ruta (con el mapa según tu dirección)	Aşağı: rotalı veya rotasız, ileride daha fazla yol görürsünüz (harita gidiş yönüne göre)
+Satélites: el GPS no ha informado ninguno	Uydular: GPS henüz hiçbirini bildirmedi
+Satélites: {} a la vista · {} en uso	Uydular: {} görünür · {} kullanımda
+Satélites: {} a la vista · {} en uso (hace {} s)	Uydular: {} görünür · {} kullanımda ({} sn önce)
+Alerta de velocidad	Hız uyarısı
+Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta	Bu hıza ulaştığınızda ekranda kırmızı uyarı, rotalı veya rotasız
+Sonido de la alerta	Uyarı sesi
+Un pitido al pasarla y cada 15 s mientras sigas por encima	Geçtiğinizde ve üzerinde kaldığınız sürece her 15 sn'de bir bip
+Más de {}	{} üstü

@@ -1916,7 +1916,6 @@ Se guarda en StradaDiag/caratulas.txt	Mentve ide: StradaDiag/caratulas.txt
 # mapa: navegar hasta aquí y posición del carro (#68)
 Navegar hasta aquí	Navigálás ide
 Posición del carro	Az autó helyzete
-Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	Lent: navigáció közben többet látsz az előtted lévő útból (haladási irányú térképpel)
 Centro	Középen
 Abajo	Lent
 # 2.38: bienvenida (#80, #48) y exportar la app Bluetooth de fábrica (#79)
@@ -2236,3 +2235,12 @@ Inicio: apareció {} y se volvió a StradaOS	Kezdőlap: megjelent a(z) {}, és v
 luz encendida	lámpa ég
 luz apagada	lámpa nem ég
 1 código	1 kód
+Abajo: ves más camino por delante, con o sin ruta (con el mapa según tu dirección)	Lent: több utat látsz magad előtt, útvonallal vagy anélkül (menetirányba forduló térképpel)
+Satélites: el GPS no ha informado ninguno	Műholdak: a GPS még egyet sem jelzett
+Satélites: {} a la vista · {} en uso	Műholdak: {} látható · {} használatban
+Satélites: {} a la vista · {} en uso (hace {} s)	Műholdak: {} látható · {} használatban ({} mp-e)
+Alerta de velocidad	Sebességriasztás
+Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta	Piros figyelmeztetés a képernyőn, amikor eléred ezt a sebességet, útvonallal vagy anélkül
+Sonido de la alerta	Riasztás hangja
+Un pitido al pasarla y cada 15 s mientras sigas por encima	Egy sípszó, amikor túlléped, és 15 mp-enként, amíg felette maradsz
+Más de {}	{} felett

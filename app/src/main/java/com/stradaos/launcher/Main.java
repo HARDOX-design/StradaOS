@@ -1191,6 +1191,14 @@ public class Main extends Activity {
                         }}, i * 1000L);
                     }
                 }
+                else if (v.startsWith("vel-alerta:")) {
+                    // «vel-alerta:100:110» = alerta a 100 km/h y velocidad simulada 110 (0 = quitar la simulación)
+                    String[] a = v.substring(11).split(":");
+                    prefs.edit().putFloat("speed_warn_kmh", Float.parseFloat(a[0])).putBoolean("speed_warn_sound", false).apply();
+                    float sim = a.length > 1 ? Float.parseFloat(a[1]) : 0;
+                    lastOk = sim > 0; lastKmh = sim;
+                    showSpeed();
+                }
                 else if (v.startsWith("unidad:")) { prefs.edit().putString("speed_unit", v.substring(7)).apply(); rebuild(); }
                 else if ("odo-sim".equals(v)) {
                     // 300 posiciones a 25 m una de otra, una por segundo (90 km/h): deben sumar 7,5 km
@@ -2175,10 +2183,10 @@ public class Main extends Activity {
             && !(getPackageName().endsWith(".debug") && prefs.getBoolean("obd_speed_demo", false));
     }
 
-    /** El escáner está entregando la velocidad ahora (lectura de hace menos de 3 s). */
+    /** El escáner está entregando la velocidad ahora (última lectura dentro de Obd.DIST_GAP_MS, #120). */
     private boolean obdDistOn() {
         return obdOn() && Obd.status == Obd.LIVE && Obd.SPEED.has()
-            && SystemClock.elapsedRealtime() - Obd.SPEED.at <= 3000 && !obdDemoAddr();
+            && SystemClock.elapsedRealtime() - Obd.SPEED.at <= Obd.DIST_GAP_MS && !obdDemoAddr();
     }
 
     /** El odómetro del auto llegó por el escáner hace poco (PID A6): el kilometraje es el del tablero, no estimado. */
@@ -3869,7 +3877,8 @@ public class Main extends Activity {
             + "\nGPS del equipo: " + (!hasGps ? "no encontrado" : gpsOn ? "encendido" : "apagado")
             + " · ubicación por red: " + (netOn ? "encendida" : "apagada")
             + "\nÚltima señal: " + (ago < 0 ? "ninguna desde que abrió StradaOS" : ago < 120 ? "hace " + ago + " s" : "hace " + (ago / 60) + " min")
-            + (gpsStartAt > 0 ? "\nBuscando desde hace " + ((SystemClock.elapsedRealtime() - gpsStartAt) / 60000) + " min" : "");
+            + (gpsStartAt > 0 ? "\nBuscando desde hace " + ((SystemClock.elapsedRealtime() - gpsStartAt) / 60000) + " min" : "")
+            + (hasGps ? "\n" + Sats.line() : "");
         return I18n.lines(head + "\n\n" + (liveMap != null ? liveMap.diag() : "Mapa en vivo apagado"));
     }
 
@@ -10560,11 +10569,33 @@ public class Main extends Activity {
         public void onProviderDisabled(String p) { }
     };
 
+    /**
+     * 2.47.2: ubicaciones que el sistema consiguió para otras apps (Google Maps, Waze…). Una del GPS que todavía no llegó
+     * por gpsListener cuenta como del GPS (algunas pantallas solo despiertan el GPS cuando lo pide otra app); las demás
+     * (red, la de Google) solo ubican el mapa mientras no hay GPS, igual que netListener.
+     */
+    private final LocationListener passiveListener = new LocationListener() {
+        public void onLocationChanged(Location l) {
+            try {
+                if (l == null) return;
+                if (LocationManager.GPS_PROVIDER.equals(l.getProvider())) {
+                    // solo si el pedido propio de StradaOS lleva rato callado: si no, sería la misma lectura dos veces
+                    if (lastFix == 0 || SystemClock.elapsedRealtime() - lastFix > 1500) gpsListener.onLocationChanged(l);
+                } else netListener.onLocationChanged(l);
+            } catch (Throwable ignored) { }
+        }
+        public void onStatusChanged(String p, int st, Bundle e) { }
+        public void onProviderEnabled(String p) { }
+        public void onProviderDisabled(String p) { }
+    };
+
     private void startGps() {
         if (gpsStartAt == 0) gpsStartAt = SystemClock.elapsedRealtime();
         try {
             lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, gpsListener);
             try { lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 10000, 0, netListener); } catch (Throwable ignored) { }
+            try { lm.requestLocationUpdates("passive", 1000, 0, passiveListener); } catch (Throwable ignored) { }
+            Sats.start(lm);
         } catch (Exception e) {
             setGps(false, 0);
         }
@@ -10573,6 +10604,8 @@ public class Main extends Activity {
     private void stopGps() {
         try { lm.removeUpdates(gpsListener); } catch (Exception ignored) { }
         try { lm.removeUpdates(netListener); } catch (Exception ignored) { }
+        try { lm.removeUpdates(passiveListener); } catch (Throwable ignored) { }
+        Sats.stop();
     }
 
     private float lastKmh;
@@ -10621,6 +10654,61 @@ public class Main extends Activity {
         if (carbRpm != null) carbRpm.set(r);
     }
 
+    // ── 2.47.2 (#121): alerta de velocidad ajustable ──
+    // El usuario elige una velocidad (Tu vehículo → Unidades → Alerta de velocidad; apagada de fábrica). Al llegar a ella
+    // sale arriba al centro un aviso rojo, encima de cualquier tema, y suena un pitido (si está activado) al pasarla y
+    // cada 15 s mientras siga por encima. Se quita al bajar 3 por debajo. Es la velocidad que se ve (con la corrección
+    // del velocímetro); no depende de la navegación ni de internet.
+    static final int[] WARN_KMH = {0, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130};
+    static final int[] WARN_MPH = {0, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80};
+    private TextView speedWarnTv;
+    private boolean speedWarnOn;
+    private long speedWarnBeepAt;
+
+    /** Límite elegido en la unidad que se muestra (0 = apagada). Se guarda en km/h. */
+    private int speedWarnLimit() {
+        float km = prefs.getFloat("speed_warn_kmh", 0);
+        if (km <= 0) return 0;
+        return useMph() ? Math.round(km * 0.621371f / 5f) * 5 : Math.round(km);
+    }
+
+    private void speedWarn(float v) {
+        int lim = speedWarnLimit();
+        boolean over = lim > 0 && (speedWarnOn ? v >= lim - 3 : v >= lim);
+        if (!over) {
+            speedWarnOn = false;
+            if (speedWarnTv != null) speedWarnTv.setVisibility(View.GONE);
+            return;
+        }
+        if (root == null) return;
+        if (speedWarnTv == null || speedWarnTv.getParent() != root) {
+            if (speedWarnTv != null && speedWarnTv.getParent() instanceof ViewGroup) ((ViewGroup) speedWarnTv.getParent()).removeView(speedWarnTv);
+            speedWarnTv = tv("", 26, Color.WHITE, true);
+            speedWarnTv.setGravity(Gravity.CENTER);
+            speedWarnTv.setPadding(Math.round(22 * s), Math.round(10 * s), Math.round(22 * s), Math.round(10 * s));
+            GradientDrawable bg = round(0xF0D92B2B, 26);
+            bg.setStroke(Math.max(2, Math.round(2 * s)), Color.WHITE);
+            speedWarnTv.setBackground(bg);
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+            lp.topMargin = Math.round(64 * s);
+            root.addView(speedWarnTv, lp);
+        }
+        speedWarnTv.setText("⚠ " + I18n.t("Más de {}").replace("{}", lim + (useMph() ? " mph" : " km/h")));
+        speedWarnTv.setVisibility(View.VISIBLE);
+        speedWarnTv.bringToFront();
+        long now = SystemClock.elapsedRealtime();
+        if ((!speedWarnOn || now - speedWarnBeepAt > 15000) && prefs.getBoolean("speed_warn_sound", true)) {
+            speedWarnBeepAt = now;
+            try {
+                final android.media.ToneGenerator tg = new android.media.ToneGenerator(AudioManager.STREAM_NOTIFICATION, 80);
+                tg.startTone(android.media.ToneGenerator.TONE_PROP_BEEP2, 260);
+                h.postDelayed(new Runnable() { public void run() { try { tg.release(); } catch (Throwable ignored) { } } }, 420);
+            } catch (Throwable ignored) { }
+        }
+        if (!speedWarnOn) speedWarnBeepAt = now;
+        speedWarnOn = true;
+    }
+
     private void showSpeed() {
         float ob = obdKmh();
         boolean fromObd = !Float.isNaN(ob);
@@ -10635,6 +10723,7 @@ public class Main extends Activity {
             if (idleGauge != null) idleGauge.setSpeed(kmh < 2 ? 0 : iv, ok);
         }
         if (ppanel != null) ppanel.setSpeed(kmh < 2 ? 0 : conv, ok);
+        try { speedWarn(ok && kmh >= 2 ? conv : 0); } catch (Throwable ignored) { }
         if (speedTv == null) return;
         float v = conv;
         speedTv.setText(ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--");
@@ -13111,6 +13200,22 @@ public class Main extends Activity {
             offLbl, Math.max(0, java.util.Arrays.asList(SPEED_OFFSETS).indexOf(prefs.getString("speed_offset", "0"))), new IntCb() { public void on(int i) {
                 prefs.edit().putString("speed_offset", SPEED_OFFSETS[i]).apply(); rebuild(); showSettings(settingsCat);
             }});
+        // 2.47.2 (#121): alerta de velocidad ajustable (se guarda en km/h; se elige en la unidad de la velocidad)
+        final int[] warnOpts = useMph() ? WARN_MPH : WARN_KMH;
+        String[] warnLbl = new String[warnOpts.length];
+        int warnSel = 0, warnNow = speedWarnLimit();
+        for (int i = 0; i < warnOpts.length; i++) {
+            warnLbl[i] = i == 0 ? I18n.t("Apagada") : warnOpts[i] + unitLbl;
+            if (warnOpts[i] == warnNow) warnSel = i;
+        }
+        choice(un, "Alerta de velocidad", "Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta",
+            warnLbl, warnSel, new IntCb() { public void on(int i) {
+                float km = i == 0 ? 0 : useMph() ? warnOpts[i] / 0.621371f : warnOpts[i];
+                prefs.edit().putFloat("speed_warn_kmh", km).apply(); showSpeed(); showSettings(settingsCat);
+            }});
+        if (warnNow > 0)
+            toggle(un, "Sonido de la alerta", "Un pitido al pasarla y cada 15 s mientras sigas por encima", prefs.getBoolean("speed_warn_sound", true),
+                new IntCb() { public void on(int i) { prefs.edit().putBoolean("speed_warn_sound", i == 1).apply(); showSettings(settingsCat); }});
         // Equipo: marca de la pantalla. Automático detecta FYT (com.syu.ms); con FYT se ofrecen las luces y los datos del carro
         LinearLayout eq = section(body, "Equipo");
         final String[] hws = {"auto", "generic", "fyt"};
@@ -13755,7 +13860,7 @@ public class Main extends Activity {
                 if (liveMap != null) liveMap.invalidate(); showSettings(settingsCat);
             }});
         // #68: «Abajo» deja ver más camino por delante al navegar con el mapa según la dirección (Centro = como siempre)
-        segmented(mo, "Posición del carro", "Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)",
+        segmented(mo, "Posición del carro", "Abajo: ves más camino por delante, con o sin ruta (con el mapa según tu dirección)",
             new String[]{"Centro", "Abajo"}, prefs.getInt("map_car_pos", 0) == 1 ? 1 : 0, new IntCb() { public void on(int i) {
                 prefs.edit().putInt("map_car_pos", i).apply(); LiveMapView.carLow = i == 1;
                 if (liveMap != null) liveMap.invalidate(); showSettings(settingsCat);

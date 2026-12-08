@@ -50,7 +50,7 @@
 **A tu medida**
 - Cada botón de la barra abre la app o la función que quieras. Oculta las apps que no usas.
 - 13 idiomas (español, inglés, portugués, francés, italiano, alemán, malayo, árabe, turco, chino, húngaro, polaco y ruso), km/h o mph.
-- Avisos de actualización con código QR. Pesa **alrededor de 1,5 MB**.
+- Avisos de actualización con código QR. Pesa **alrededor de 3,5 MB**.
 
 👉 Novedades de cada versión en [Releases](https://github.com/lordnordic-debug/StradaOS/releases).
 
@@ -125,7 +125,7 @@ StradaOS es un proyecto independiente, no afiliado a Google, Apple ni a ningún 
 
 ### English
 
-**StradaOS** is a free, ad-free, open-source launcher for Android car head units (Android 4.1+, about 1.5 MB). It installs like any app, without flashing. Live and **offline maps** (download your country from the app) with optional turn-by-turn navigation, themes (Classic, Aurora, Cobalto, Faro, Carbono, Premium Cards, Sport Cockpit and Mirage Glass), an optional OBD-II scanner panel with voice alerts and trouble codes, Android Auto and CarPlay buttons, a media card for Bluetooth and Android Auto, speedometer, weather, oil change reminder, a customizable layout (player left or right, compact or side bar), light/dark themes, portrait layout, settings backup to USB and 11 languages. *Why “OS”? It stands for **Open Source**: StradaOS is a launcher, not an operating system, and “Strada” means “road” in Italian.* [Website](https://lordnordic-debug.github.io/StradaOS/?lang=en) · [Download](https://github.com/lordnordic-debug/StradaOS/releases/latest)
+**StradaOS** is a free, ad-free, open-source launcher for Android car head units (Android 4.1+, about 3.5 MB). It installs like any app, without flashing. Live and **offline maps** (download your country from the app) with optional turn-by-turn navigation, themes (Classic, Aurora, Cobalto, Faro, Carbono, Premium Cards, Sport Cockpit and Mirage Glass), an optional OBD-II scanner panel with voice alerts and trouble codes, Android Auto and CarPlay buttons, a media card for Bluetooth and Android Auto, speedometer, weather, oil change reminder, a customizable layout (player left or right, compact or side bar), light/dark themes, portrait layout, settings backup to USB and 13 languages. *Why “OS”? It stands for **Open Source**: StradaOS is a launcher, not an operating system, and “Strada” means “road” in Italian.* [Website](https://lordnordic-debug.github.io/StradaOS/?lang=en) · [Download](https://github.com/lordnordic-debug/StradaOS/releases/latest)
 
 ### Português
 
@@ -133,4 +133,4 @@ O **StradaOS** é um launcher grátis, sem anúncios e de código aberto para ce
 
 ### Türkçe
 
-**StradaOS**, Android araç ekranları için ücretsiz, reklamsız ve açık kaynaklı bir başlatıcıdır (Android 4.1+, yaklaşık 1,5 MB). Herhangi bir uygulama gibi kurulur, flash gerektirmez. Canlı ve **çevrimdışı harita** (ülkenizi uygulamadan indirin), isteğe bağlı adım adım navigasyon, temalar (Klasik, Aurora, Cobalto, Faro, Carbono, Premium Cards ve Sport Cockpit), sesli uyarılar ve arıza kodlarıyla isteğe bağlı OBD-II tarayıcı paneli, Android Auto ve CarPlay düğmeleri, Bluetooth ve Android Auto için medya kartı, hız göstergesi, hava durumu, yağ değişimi hatırlatıcısı, özelleştirilebilir düzen (oynatıcı solda veya sağda, kompakt veya yan çubuk), açık/koyu temalar, dikey düzen, USB'ye ayar yedeği ve 13 dil. *Neden “OS”? **Open Source** (açık kaynak) demek: StradaOS bir işletim sistemi değil, başlatıcıdır; “Strada” İtalyanca “yol” demektir.* [Site](https://lordnordic-debug.github.io/StradaOS/?lang=tr) · [İndir](https://github.com/lordnordic-debug/StradaOS/releases/latest)
+**StradaOS**, Android araç ekranları için ücretsiz, reklamsız ve açık kaynaklı bir başlatıcıdır (Android 4.1+, yaklaşık 3,5 MB). Herhangi bir uygulama gibi kurulur, flash gerektirmez. Canlı ve **çevrimdışı harita** (ülkenizi uygulamadan indirin), isteğe bağlı adım adım navigasyon, temalar (Klasik, Aurora, Cobalto, Faro, Carbono, Premium Cards, Sport Cockpit ve Mirage Glass), sesli uyarılar ve arıza kodlarıyla isteğe bağlı OBD-II tarayıcı paneli, Android Auto ve CarPlay düğmeleri, Bluetooth ve Android Auto için medya kartı, hız göstergesi, hava durumu, yağ değişimi hatırlatıcısı, özelleştirilebilir düzen (oynatıcı solda veya sağda, kompakt veya yan çubuk), açık/koyu temalar, dikey düzen, USB'ye ayar yedeği ve 13 dil. *Neden “OS”? **Open Source** (açık kaynak) demek: StradaOS bir işletim sistemi değil, başlatıcıdır; “Strada” İtalyanca “yol” demektir.* [Site](https://lordnordic-debug.github.io/StradaOS/?lang=tr) · [İndir](https://github.com/lordnordic-debug/StradaOS/releases/latest)

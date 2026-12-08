@@ -1931,7 +1931,6 @@ Se guarda en StradaDiag/caratulas.txt	يُحفظ في StradaDiag/caratulas.txt
 # mapa: navegar hasta aquí y posición del carro (#68)
 Navegar hasta aquí	التنقّل إلى هنا
 Posición del carro	موضع السيارة
-Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	أسفل: أثناء التنقل ترى جزءًا أكبر من الطريق أمامك (مع الخريطة حسب اتجاهك)
 Centro	الوسط
 Abajo	أسفل
 # 2.38: bienvenida (#80, #48) y exportar la app Bluetooth de fábrica (#79)
@@ -2251,3 +2250,12 @@ Inicio: apareció {} y se volvió a StradaOS	الرئيسية: ظهر {} وتم�
 luz encendida	اللمبة مضاءة
 luz apagada	اللمبة مطفأة
 1 código	كود واحد
+Abajo: ves más camino por delante, con o sin ruta (con el mapa según tu dirección)	أسفل: ترى مزيدًا من الطريق أمامك، مع مسار أو بدونه (مع توجيه الخريطة حسب اتجاهك)
+Satélites: el GPS no ha informado ninguno	الأقمار الصناعية: لم يبلغ GPS عن أي قمر
+Satélites: {} a la vista · {} en uso	الأقمار الصناعية: {} مرئية · {} مستخدمة
+Satélites: {} a la vista · {} en uso (hace {} s)	الأقمار الصناعية: {} مرئية · {} مستخدمة (منذ {} ث)
+Alerta de velocidad	تنبيه السرعة
+Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta	تحذير أحمر على الشاشة عند الوصول إلى هذه السرعة، مع مسار أو بدونه
+Sonido de la alerta	صوت التنبيه
+Un pitido al pasarla y cada 15 s mientras sigas por encima	صفارة عند تجاوزها وكل 15 ث ما دمت فوقها
+Más de {}	أكثر من {}

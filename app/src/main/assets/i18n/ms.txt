@@ -1931,7 +1931,6 @@ Se guarda en StradaDiag/caratulas.txt	Disimpan dalam StradaDiag/caratulas.txt
 # mapa: navegar hasta aquí y posición del carro (#68)
 Navegar hasta aquí	Navigasi ke sini
 Posición del carro	Kedudukan kereta
-Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	Bawah: semasa navigasi, lihat lebih banyak jalan di hadapan (dengan peta ikut arah anda)
 Centro	Tengah
 Abajo	Bawah
 # 2.38: bienvenida (#80, #48) y exportar la app Bluetooth de fábrica (#79)
@@ -2251,3 +2250,12 @@ Inicio: apareció {} y se volvió a StradaOS	Utama: {} muncul dan kembali ke Str
 luz encendida	lampu menyala
 luz apagada	lampu padam
 1 código	1 kod
+Abajo: ves más camino por delante, con o sin ruta (con el mapa según tu dirección)	Bawah: lihat lebih banyak jalan di hadapan, dengan atau tanpa laluan (peta mengikut arah perjalanan)
+Satélites: el GPS no ha informado ninguno	Satelit: GPS belum melaporkan sebarang satelit
+Satélites: {} a la vista · {} en uso	Satelit: {} kelihatan · {} digunakan
+Satélites: {} a la vista · {} en uso (hace {} s)	Satelit: {} kelihatan · {} digunakan ({} s lalu)
+Alerta de velocidad	Amaran kelajuan
+Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta	Amaran merah pada skrin apabila anda mencapai kelajuan ini, dengan atau tanpa laluan
+Sonido de la alerta	Bunyi amaran
+Un pitido al pasarla y cada 15 s mientras sigas por encima	Bip apabila melepasinya dan setiap 15 s selagi anda kekal di atasnya
+Más de {}	Melebihi {}

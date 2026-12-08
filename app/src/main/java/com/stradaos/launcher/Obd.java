@@ -513,16 +513,27 @@ public class Obd {
     private static final Object DIST = new Object();
 
     /**
-     * Suma lo recorrido entre dos lecturas de velocidad (promedio de las dos por el tiempo). Si pasaron más de 3 s
-     * (escáner callado, reconexión) ese tramo no se cuenta. La pantalla se lo lleva con {@link #takeDistance()}.
+     * 2.47.2 (#120): hasta cuántos ms entre dos lecturas de velocidad se siguen sumando con el escáner. Antes eran 3 s y
+     * con escáneres lentos (lectura de a un dato, la vuelta larga cada 4, la revisión de códigos cada 30 s) se perdían
+     * tramos enteros: el kilometraje quedaba corto. Main.obdDistOn() usa el mismo plazo, así que pasado este tiempo
+     * sin velocidad la distancia la vuelve a poner el GPS (sin contar dos veces).
+     */
+    static final long DIST_GAP_MS = 15000;
+
+    /**
+     * Suma lo recorrido entre dos lecturas de velocidad (promedio de las dos por el tiempo). Si pasó más de
+     * {@link #DIST_GAP_MS} (escáner callado, reconexión) solo se cuentan esos primeros segundos a la última velocidad:
+     * desde ahí el tramo lo suma el GPS. La pantalla se lo lleva con {@link #takeDistance()}.
      */
     private static void trackDistance() {
         long at = SPEED.at;
         if (at == 0 || at == distAt) return;
         float v = SPEED.value;
         if (distAt != 0) {
-            float dt = (at - distAt) / 1000f;
-            if (dt > 0 && dt <= 3 && v >= 0 && v < 300) synchronized (DIST) { distPending += (distV + v) / 2f * dt / 3.6f; }
+            float dt = (at - distAt) / 1000f, max = DIST_GAP_MS / 1000f;
+            if (dt > 0 && v >= 0 && v < 300 && distV >= 0 && distV < 300) synchronized (DIST) {
+                distPending += dt <= max ? (distV + v) / 2f * dt / 3.6f : distV * max / 3.6f;
+            }
         }
         distAt = at;
         distV = v;

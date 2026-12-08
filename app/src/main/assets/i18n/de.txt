@@ -1931,7 +1931,6 @@ Se guarda en StradaDiag/caratulas.txt	Gespeichert in StradaDiag/caratulas.txt
 # mapa: navegar hasta aquí y posición del carro (#68)
 Navegar hasta aquí	Hierhin navigieren
 Posición del carro	Position des Autos
-Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	Unten: beim Navigieren mehr Straße voraus sehen (mit der Karte in Fahrtrichtung)
 Centro	Mitte
 Abajo	Unten
 # 2.38: bienvenida (#80, #48) y exportar la app Bluetooth de fábrica (#79)
@@ -2251,3 +2250,12 @@ Inicio: apareció {} y se volvió a StradaOS	Home: {} erschien und StradaOS kam 
 luz encendida	Leuchte an
 luz apagada	Leuchte aus
 1 código	1 Code
+Abajo: ves más camino por delante, con o sin ruta (con el mapa según tu dirección)	Unten: mehr Straße voraus sehen, mit oder ohne Route (Karte in Fahrtrichtung)
+Satélites: el GPS no ha informado ninguno	Satelliten: das GPS hat noch keine gemeldet
+Satélites: {} a la vista · {} en uso	Satelliten: {} sichtbar · {} genutzt
+Satélites: {} a la vista · {} en uso (hace {} s)	Satelliten: {} sichtbar · {} genutzt (vor {} s)
+Alerta de velocidad	Geschwindigkeitswarnung
+Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta	Rote Warnung auf dem Bildschirm, wenn du diese Geschwindigkeit erreichst, mit oder ohne Route
+Sonido de la alerta	Warnton
+Un pitido al pasarla y cada 15 s mientras sigas por encima	Ein Piepton beim Überschreiten und alle 15 s, solange du darüber bleibst
+Más de {}	Über {}

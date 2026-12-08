@@ -1935,7 +1935,6 @@ Se guarda en StradaDiag/caratulas.txt	Saved to StradaDiag/caratulas.txt
 # mapa: navegar hasta aquí y posición del carro (#68)
 Navegar hasta aquí	Navigate here
 Posición del carro	Car position
-Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	Bottom: while navigating, see more of the road ahead (with the map in direction of travel)
 Centro	Center
 Abajo	Bottom
 # 2.38: bienvenida (#80, #48) y exportar la app Bluetooth de fábrica (#79)
@@ -2255,3 +2254,12 @@ Inicio: apareció {} y se volvió a StradaOS	Home: {} appeared and StradaOS came
 luz encendida	light on
 luz apagada	light off
 1 código	1 code
+Abajo: ves más camino por delante, con o sin ruta (con el mapa según tu dirección)	Bottom: see more of the road ahead, with or without a route (with the map in direction of travel)
+Satélites: el GPS no ha informado ninguno	Satellites: the GPS hasn't reported any
+Satélites: {} a la vista · {} en uso	Satellites: {} in view · {} in use
+Satélites: {} a la vista · {} en uso (hace {} s)	Satellites: {} in view · {} in use ({} s ago)
+Alerta de velocidad	Speed alert
+Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta	Red warning on screen when you reach this speed, with or without a route
+Sonido de la alerta	Alert sound
+Un pitido al pasarla y cada 15 s mientras sigas por encima	A beep when you pass it and every 15 s while you stay above
+Más de {}	Over {}

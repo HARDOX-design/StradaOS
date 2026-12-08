@@ -1906,7 +1906,6 @@ Se guarda en StradaDiag/caratulas.txt	Сохраняется в StradaDiag/carat
 # mapa: navegar hasta aquí y posición del carro (#68)
 Navegar hasta aquí	Проложить маршрут сюда
 Posición del carro	Положение машины
-Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	Внизу: при навигации видно больше дороги впереди (когда карта повёрнута по направлению движения)
 Centro	По центру
 Abajo	Внизу
 # 2.38: bienvenida (#80, #48) y exportar la app Bluetooth de fábrica (#79)
@@ -2226,3 +2225,12 @@ Inicio: apareció {} y se volvió a StradaOS	Домой: появился {}, в
 luz encendida	лампа горит
 luz apagada	лампа не горит
 1 código	1 код
+Abajo: ves más camino por delante, con o sin ruta (con el mapa según tu dirección)	Внизу: больше дороги впереди, с маршрутом или без (карта по направлению движения)
+Satélites: el GPS no ha informado ninguno	Спутники: GPS пока не сообщил ни об одном
+Satélites: {} a la vista · {} en uso	Спутники: {} видно · {} используется
+Satélites: {} a la vista · {} en uso (hace {} s)	Спутники: {} видно · {} используется ({} с назад)
+Alerta de velocidad	Предупреждение о скорости
+Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta	Красное предупреждение на экране при достижении этой скорости, с маршрутом или без
+Sonido de la alerta	Звук предупреждения
+Un pitido al pasarla y cada 15 s mientras sigas por encima	Сигнал при превышении и каждые 15 с, пока скорость выше
+Más de {}	Больше {}

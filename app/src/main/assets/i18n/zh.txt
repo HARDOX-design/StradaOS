@@ -1931,7 +1931,6 @@ Se guarda en StradaDiag/caratulas.txt	保存在 StradaDiag/caratulas.txt
 # mapa: navegar hasta aquí y posición del carro (#68)
 Navegar hasta aquí	导航到这里
 Posición del carro	车辆位置
-Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	底部：导航时可看到前方更多道路（地图按行驶方向显示时）
 Centro	居中
 Abajo	底部
 # 2.38: bienvenida (#80, #48) y exportar la app Bluetooth de fábrica (#79)
@@ -2251,3 +2250,12 @@ Inicio: apareció {} y se volvió a StradaOS	主页：出现了 {}，已返回 S
 luz encendida	故障灯亮
 luz apagada	故障灯灭
 1 código	1 个故障码
+Abajo: ves más camino por delante, con o sin ruta (con el mapa según tu dirección)	底部：无论是否导航，都能看到更多前方道路（地图随行驶方向旋转）
+Satélites: el GPS no ha informado ninguno	卫星：GPS 尚未报告任何卫星
+Satélites: {} a la vista · {} en uso	卫星：可见 {} 颗 · 使用中 {} 颗
+Satélites: {} a la vista · {} en uso (hace {} s)	卫星：可见 {} 颗 · 使用中 {} 颗（{} 秒前）
+Alerta de velocidad	超速提醒
+Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta	达到此速度时屏幕显示红色警告，无论是否导航
+Sonido de la alerta	提醒声音
+Un pitido al pasarla y cada 15 s mientras sigas por encima	超过时响一声，保持超速期间每 15 秒响一次
+Más de {}	超过 {}

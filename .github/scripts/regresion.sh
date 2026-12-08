@@ -239,6 +239,8 @@ if part 1; then
   step mapa-3d-seguir explorar:0 4
   step mapa-3d-abajo carro:abajo 4
   step mapa-3d-nav-salir nav-salir 3
+  # ── 2.47.2 (#124, #104): «Abajo» también sin ruta (3D, flecha acostada) ──
+  step mapa-3d-abajo-sin-ruta calle-demo:Avenida_Carrera_68 4
   step mapa-3d-centro carro:centro 2
   for t in faro carbono cards cockpit mirage aurora cobalto; do step "mapa-3d-$t" "tema-premium:$t" 6; done
   step mapa-3d-cockpit-mapa cabina:1 4
@@ -249,6 +251,11 @@ if part 1; then
   step mapa-3d-gratis tema-gratis:1 5
   step mapa-3d-norte rumbo:0 4
   step mapa-2d mapa-3d:0 3
+  # ── 2.47.2 (#124): en 2D, con el mapa según tu dirección y sin ruta, «Abajo» baja el carro ──
+  step abajo-2d-rumbo rumbo:1 5
+  step abajo-2d-sin-ruta carro:abajo 4
+  step abajo-2d-centro carro:centro 3
+  step abajo-2d-norte rumbo:0 4
   step calle-normal calle-demo: 2
   step calle-off calle:0 2
   step calle-on calle:1 2
@@ -313,6 +320,15 @@ if part 2; then
   # ── diálogos y pantallas sueltas ──
   for d in diag-reproductor diag-mapa clima cajon ocultas musica demo-aceite reposo; do step "$d" "$d" 5 1; done
   step inicio inicio 3
+  # ── 2.47.2 (#121): alerta de velocidad (aviso rojo arriba), su ajuste y quitarla ──
+  step vel-alerta vel-alerta:100:112 3
+  step vel-alerta-ajuste ajustes:1 4
+  scroll; scroll; shot "$(printf %03d $N)-vel-alerta-ajuste-medio"
+  adb shell input keyevent 4; sleep 2
+  step vel-alerta-mph unidad:mph 5
+  step vel-alerta-mph-aviso vel-alerta:100:110 3
+  step vel-alerta-km unidad:auto 5
+  step vel-alerta-quitar vel-alerta:0:0 3
   # ── 2.41 (PR #82): ícono propio de cada app (editor, y los íconos de prueba en el cajón y la barra, claro y oscuro) ──
   step icono-editor icono-editor 4 1
   step icono-demo icono-demo:1 5

@@ -328,6 +328,7 @@ public class LiveMapView extends View {
     private final android.graphics.Matrix tiltM = new android.graphics.Matrix(), tiltInv = new android.graphics.Matrix();
     private final float[] tiltVals = new float[9], tiltPts = new float[8];
     private boolean viewTilt;
+    private boolean markerInMap;   // drawMarker dentro del lienzo del mapa (ya girado e inclinado)
     private final Paint horizon = new Paint();
     private int horizonColor, horizonH;
 
@@ -634,9 +635,9 @@ public class LiveMapView extends View {
     static boolean headingUp;
 
     // ── Posición del carro «Abajo» (#68) ──
-    // Durante la navegación y con el mapa según tu dirección, el carro baja hasta ~78 % de lo que se ve del mapa (sin el
-    // panel de abajo ni el letrero de la guía arriba): se ve más camino por delante que por detrás. Sin ruta o con norte
-    // arriba queda donde estuvo siempre (con norte arriba «adelante» puede ser cualquier lado); en «Explorar», como
+    // Con el mapa según tu dirección (con ruta o, desde 2.47.2 por el #124, sin ella), el carro baja hasta ~78 % de lo que
+    // se ve del mapa (sin el panel de abajo ni el letrero de la guía arriba): se ve más camino por delante que por detrás.
+    // Con norte arriba queda donde estuvo siempre (con norte arriba «adelante» puede ser cualquier lado); en «Explorar», como
     // siempre. Con «Centro», todo como antes. Al empezar o terminar la ruta, o al abrir o cerrar el panel, el carro se
     // desliza a su nuevo sitio.
     static boolean carLow;
@@ -1097,7 +1098,8 @@ public class LiveMapView extends View {
                 cy = fT + (Nav.active != null ? (rot ? fh * 0.54f : fh * 0.50f) : fh * 0.46f);
             }
             // eligiendo entre varias rutas (Nav.altRoutes) todavía no se navega: el carro baja al elegir una
-            if (carLow && !ex) cy = lowCy(cy, rot && Nav.active != null && Nav.altRoutes == null, h, now);
+            // 2.47.2 (#124): también sin ruta, manejando con el mapa según tu dirección (antes solo navegando)
+            if (carLow && !ex) cy = lowCy(cy, rot && Nav.altRoutes == null, h, now);
             // 2.43 (#62): vista inclinada solo siguiendo al carro (explorando, plana al instante: el dedo mueve el mapa plano)
             float tv;
             if (ex) { tiltV = 0; tiltMoving = false; tv = 0; }
@@ -1206,7 +1208,11 @@ public class LiveMapView extends View {
             drawRoute(c, fx, fy, cx, cy, ts, n);
             if (!Double.isNaN(pinLat)) drawPin(c, mapX(pinLon, fx, cx, ts, n), mapY(pinLat, fy, cy, ts, n), mapBr);
             // volviendo al carro: la flecha en su sitio del mapa, dentro del giro (apunta según el rumbo)
-            if (bk > 0) drawMarker(c, mapX(dLon, fx, cx, ts, n), mapY(dLat, fy, cy, ts, n), false);
+            if (bk > 0) {   // dentro del lienzo inclinado: ya va acostada, no se aplasta otra vez
+                markerInMap = true;
+                drawMarker(c, mapX(dLon, fx, cx, ts, n), mapY(dLat, fy, cy, ts, n), false);
+                markerInMap = false;
+            }
             if (rot) c.restore();
             if (tilted) {
                 c.restore();
@@ -1422,8 +1428,12 @@ public class LiveMapView extends View {
 
     private void drawMarker(Canvas c, float x, float y, boolean rotated) {
         halo.setColor((Main.RED & 0x00FFFFFF) | 0x40000000);
-        c.drawCircle(x, y, 22 * s, halo);
         c.save();
+        // 2.47.2 (#104): con la vista 3D la flecha y su halo se acuestan sobre la calle (se aplastan con la misma
+        // inclinación del mapa) en vez de verse flotando; en 2D, todo igual que siempre
+        float k = viewTilt && !markerInMap ? (float) Math.cos(Math.toRadians(tiltV)) : 1f;
+        if (k < 0.999f) c.scale(1f, Math.max(0.5f, k), x, y);
+        c.drawCircle(x, y, 22 * s, halo);
         c.rotate(rotated || Float.isNaN(dBr) ? 0 : dBr, x, y);
         tri.reset();
         tri.moveTo(x, y - 14 * s);
