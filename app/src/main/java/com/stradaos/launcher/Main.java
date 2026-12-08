@@ -1196,7 +1196,7 @@ public class Main extends Activity {
                     String[] a = v.substring(11).split(":");
                     prefs.edit().putFloat("speed_warn_kmh", Float.parseFloat(a[0])).putBoolean("speed_warn_sound", false).apply();
                     float sim = a.length > 1 ? Float.parseFloat(a[1]) : 0;
-                    lastOk = sim > 0; lastKmh = sim;
+                    speedSim = sim > 0 ? sim : Float.NaN;   // el GPS del emulador no la pisa mientras dure la prueba
                     showSpeed();
                 }
                 else if (v.startsWith("unidad:")) { prefs.edit().putString("speed_unit", v.substring(7)).apply(); rebuild(); }
@@ -10709,12 +10709,15 @@ public class Main extends Activity {
         speedWarnOn = true;
     }
 
+    private float speedSim = Float.NaN;   // solo el gancho de prueba «vel-alerta» (StradaOS Prueba)
+
     private void showSpeed() {
         float ob = obdKmh();
         boolean fromObd = !Float.isNaN(ob);
         speedFromObd = fromObd;
         boolean ok = fromObd || lastOk;
         float kmh = fromObd ? ob : lastKmh;
+        if (!Float.isNaN(speedSim)) { ok = true; kmh = speedSim; fromObd = false; }
         float conv = useMph() ? kmh * 0.621371f : kmh;
         if (!fromObd) conv = speedFix(conv);      // la corrección del velocímetro es para el GPS
         if (idleView != null) {

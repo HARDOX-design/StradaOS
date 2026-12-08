@@ -1,0 +1,1 @@
+Alerta de velocidad ajustable, carro «Abajo» también sin ruta, flecha acostada en 3D, kilometraje OBD más exacto y satélites en el Diagnóstico del mapa.

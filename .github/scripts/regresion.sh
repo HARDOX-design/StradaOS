@@ -323,7 +323,7 @@ if part 2; then
   # ── 2.47.2 (#121): alerta de velocidad (aviso rojo arriba), su ajuste y quitarla ──
   step vel-alerta vel-alerta:100:112 3
   step vel-alerta-ajuste ajustes:1 4
-  scroll; scroll; shot "$(printf %03d $N)-vel-alerta-ajuste-medio"
+  scroll; scroll; scroll; shot "$(printf %03d $N)-vel-alerta-ajuste-medio"
   adb shell input keyevent 4; sleep 2
   step vel-alerta-mph unidad:mph 5
   step vel-alerta-mph-aviso vel-alerta:100:110 3

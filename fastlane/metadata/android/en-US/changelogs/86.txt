@@ -1,0 +1,1 @@
+Adjustable speed alert, car at the "Bottom" without a route too, flat arrow in 3D, more accurate OBD mileage and satellites in the Map diagnostics.
