@@ -11,7 +11,7 @@
 <a href="https://github.com/lordnordic-debug/StradaOS/releases/latest"><img src="https://raw.githubusercontent.com/NeoApplications/Neo-Backup/034b226cea5c1b30eb4f6a6f313e4dadcbb0ece4/badge_github.png" width="200" alt="Descargar en GitHub"></a>
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.stradaos.launcher%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Flordnordic-debug%2FStradaOS%22%2C%22author%22%3A%22lordnordic-debug%22%2C%22name%22%3A%22StradaOS%22%7D"><img src="docs/badge_obtainium.png" height="59" alt="Obtenlo en Obtainium"></a>
 <br>
-<b>🌐 <a href="https://lordnordic-debug.github.io/StradaOS/">lordnordic-debug.github.io/StradaOS</a></b> · <a href="#english">English</a> · <a href="#português">Português</a>
+<b>🌐 <a href="https://lordnordic-debug.github.io/StradaOS/">lordnordic-debug.github.io/StradaOS</a></b> · <a href="#english">English</a> · <a href="#português">Português</a> · <a href="#türkçe">Türkçe</a>
 </div>
 
 ---
@@ -19,7 +19,7 @@
 > [!WARNING]
 > **StradaOS es gratis y no se vende.** **stradaos.com no es nuestro** ni tiene ninguna relación con el proyecto, aunque diga ser el sitio oficial y cobre por un «StradaOS Pro». Las únicas fuentes oficiales son este repositorio ([Releases](https://github.com/lordnordic-debug/StradaOS/releases)) y [lordnordic-debug.github.io/StradaOS](https://lordnordic-debug.github.io/StradaOS/). Si te cobraron por StradaOS, no fuimos nosotros: [avísanos](https://github.com/lordnordic-debug/StradaOS/issues).
 >
-> **EN:** StradaOS is free and not for sale. **stradaos.com is not ours**, even though it claims to be official and sells a “StradaOS Pro”. Only download it from this repository or the website above. · **PT:** O StradaOS é grátis e não é vendido. **stradaos.com não é nosso**; baixe só por este repositório ou pelo site acima.
+> **EN:** StradaOS is free and not for sale. **stradaos.com is not ours**, even though it claims to be official and sells a “StradaOS Pro”. Only download it from this repository or the website above. · **PT:** O StradaOS é grátis e não é vendido. **stradaos.com não é nosso**; baixe só por este repositório ou pelo site acima. · **TR:** StradaOS ücretsizdir ve satılmaz. **stradaos.com bize ait değildir**; resmi site olduğunu söylese ve “StradaOS Pro” satsa bile projeyle ilgisi yoktur. Yalnızca bu depodan veya yukarıdaki siteden indirin.
 
 **StradaOS** es un launcher (pantalla de inicio) **gratis, sin anuncios y de código abierto** para las pantallas Android de los carros. Se instala como una app más, **sin flashear ni tocar el sistema**, y si no te gusta la quitas y todo queda como estaba. Nació para revivir las radios que dicen *«Android 6»* pero por dentro corren Android 4.x, y también funciona en pantallas modernas.
 
@@ -130,3 +130,7 @@ StradaOS es un proyecto independiente, no afiliado a Google, Apple ni a ningún 
 ### Português
 
 O **StradaOS** é um launcher grátis, sem anúncios e de código aberto para centrais Android de carro (Android 4.1+). Mapa ao vivo e **offline** com navegação guiada, temas, scanner OBD-II opcional, Android Auto e CarPlay, música, velocímetro, clima e um início que você personaliza. *Por que «OS»? Vem de **Open Source**: o StradaOS é um launcher, não um sistema operacional.* [Site](https://lordnordic-debug.github.io/StradaOS/?lang=pt) · [Baixar](https://github.com/lordnordic-debug/StradaOS/releases/latest)
+
+### Türkçe
+
+**StradaOS**, Android araç ekranları için ücretsiz, reklamsız ve açık kaynaklı bir başlatıcıdır (Android 4.1+, yaklaşık 1,5 MB). Herhangi bir uygulama gibi kurulur, flash gerektirmez. Canlı ve **çevrimdışı harita** (ülkenizi uygulamadan indirin), isteğe bağlı adım adım navigasyon, temalar (Klasik, Aurora, Cobalto, Faro, Carbono, Premium Cards ve Sport Cockpit), sesli uyarılar ve arıza kodlarıyla isteğe bağlı OBD-II tarayıcı paneli, Android Auto ve CarPlay düğmeleri, Bluetooth ve Android Auto için medya kartı, hız göstergesi, hava durumu, yağ değişimi hatırlatıcısı, özelleştirilebilir düzen (oynatıcı solda veya sağda, kompakt veya yan çubuk), açık/koyu temalar, dikey düzen, USB'ye ayar yedeği ve 13 dil. *Neden “OS”? **Open Source** (açık kaynak) demek: StradaOS bir işletim sistemi değil, başlatıcıdır; “Strada” İtalyanca “yol” demektir.* [Site](https://lordnordic-debug.github.io/StradaOS/?lang=tr) · [İndir](https://github.com/lordnordic-debug/StradaOS/releases/latest)
