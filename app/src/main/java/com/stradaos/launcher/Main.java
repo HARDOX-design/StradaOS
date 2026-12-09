@@ -5698,6 +5698,7 @@ public class Main extends Activity {
         buildAaCard();
         if (!cdRight && navHud != null) cdMapShift.add(navHud);
         if (!cdRight && camBadgeTv != null) cdMapShift.add(camBadgeTv);
+        if (!cdRight && speedSignTv != null) cdMapShift.add(speedSignTv);   // 2.48: la señal del límite se corre con el reproductor
         if (navLaneBox != null) cdMapShiftHalf.add(navLaneBox);
         cdPlayerOpen = cdPlW > 0 && prefs.getBoolean("cards_player_open", true)
             && !(centerPager != null && centerPager.page() == 1);
