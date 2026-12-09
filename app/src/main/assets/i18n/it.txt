@@ -2259,3 +2259,42 @@ Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta	Avviso ross
 Sonido de la alerta	Suono dell'avviso
 Un pitido al pasarla y cada 15 s mientras sigas por encima	Un bip quando la superi e ogni 15 s finché resti sopra
 Más de {}	Oltre {}
+Límites y alertas de vía	Limiti e avvisi stradali
+Límite de velocidad de la vía	Limite di velocità della strada
+La señal con el límite de la calle por donde vas, con o sin ruta. Los datos son de OpenStreetMap y necesitan internet la primera vez que pasas por un camino; si la vía no tiene el límite cargado, no sale	Il cartello con il limite della strada in cui ti trovi, con o senza percorso. I dati sono di OpenStreetMap e serve internet la prima volta che percorri una strada; se la strada non ha il limite mappato, non compare
+Sonido al pasarte del límite	Suono quando superi il limite
+La señal se pone roja al pasarte	Il cartello diventa rosso quando lo superi
+Sin sonido	Nessun suono
+Un pitido	Un bip
+Un pitido y luego repetido	Un bip e poi ripetuto
+Pitido repetido desde	Bip ripetuto da
+Cada 5 s mientras vayas así de rápido por encima del límite	Ogni 5 s finché sei così sopra il limite
+Alertas de vía	Avvisi stradali
+Un aviso antes de llegar a radares, pasos de tren y otros puntos de la vía, con o sin ruta (OpenStreetMap, con internet)	Un avviso prima di autovelox, passaggi a livello e altri punti della strada, con o senza percorso (OpenStreetMap, con internet)
+Radares de velocidad	Autovelox
+Pasos a nivel (tren)	Passaggi a livello (treno)
+Reductores de velocidad	Dossi
+Peajes	Pedaggi
+Túneles	Gallerie
+Solo cuando vas a más de 25 km/h	Solo quando vai a più di 25 km/h
+Solo cuando vas a más de 15 mph	Solo quando vai a più di 15 mph
+Cómo avisar	Come avvisare
+El aviso siempre sale en la pantalla	L'avviso compare sempre sullo schermo
+Solo en la pantalla	Solo sullo schermo
+Con un pitido	Con un bip
+Con voz	Con la voce
+Cuándo avisar	Quando avvisare
+Según tu velocidad: unos segundos antes de llegar	In base alla tua velocità: qualche secondo prima di arrivare
+Antes	Prima
+Vías guardadas	Strade salvate
+Para usarlas sin internet. Toca para borrarlas	Per usarle senza internet. Tocca per eliminarle
+{} zonas	{} zone
+Radar de velocidad	Autovelox
+Paso a nivel	Passaggio a livello
+Reductor de velocidad	Dosso
+Peaje	Pedaggio
+Túnel	Galleria
+Paso a nivel adelante	Passaggio a livello più avanti
+Reductor de velocidad adelante	Dosso più avanti
+Peaje adelante	Pedaggio più avanti
+Túnel adelante	Galleria più avanti

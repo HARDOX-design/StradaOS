@@ -1,1 +1,1 @@
-Adjustable speed alert, car at the "Bottom" without a route too, flat arrow in 3D, more accurate OBD mileage and satellites in the Map diagnostics.
+Road speed limit and road alerts (speed cameras, railway crossings, speed bumps…), with or without a route; adjustable speed alert, car at the "Bottom" without a route, 3D arrow, more accurate OBD mileage and satellites in the Map diagnostics.

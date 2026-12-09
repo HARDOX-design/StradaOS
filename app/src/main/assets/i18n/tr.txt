@@ -2261,3 +2261,42 @@ Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta	Bu hıza ul
 Sonido de la alerta	Uyarı sesi
 Un pitido al pasarla y cada 15 s mientras sigas por encima	Geçtiğinizde ve üzerinde kaldığınız sürece her 15 sn'de bir bip
 Más de {}	{} üstü
+Límites y alertas de vía	Hız sınırları ve yol uyarıları
+Límite de velocidad de la vía	Yolun hız sınırı
+La señal con el límite de la calle por donde vas, con o sin ruta. Los datos son de OpenStreetMap y necesitan internet la primera vez que pasas por un camino; si la vía no tiene el límite cargado, no sale	Gittiğiniz sokağın hız sınırı levhası, rotalı veya rotasız. Veriler OpenStreetMap'ten gelir ve bir yoldan ilk geçişinizde internet gerekir; yolun hız sınırı girilmemişse görünmez
+Sonido al pasarte del límite	Sınırı aşınca ses
+La señal se pone roja al pasarte	Aşınca levha kırmızı olur
+Sin sonido	Ses yok
+Un pitido	Bir bip
+Un pitido y luego repetido	Bir bip, sonra tekrarlı
+Pitido repetido desde	Tekrarlı bip şu değerden itibaren
+Cada 5 s mientras vayas así de rápido por encima del límite	Sınırın bu kadar üstünde olduğunuz sürece her 5 sn'de bir
+Alertas de vía	Yol uyarıları
+Un aviso antes de llegar a radares, pasos de tren y otros puntos de la vía, con o sin ruta (OpenStreetMap, con internet)	Hız kameraları, hemzemin geçitler ve yoldaki diğer noktalardan önce bir uyarı, rotalı veya rotasız (OpenStreetMap, internet gerekir)
+Radares de velocidad	Hız kameraları
+Pasos a nivel (tren)	Hemzemin geçitler (tren)
+Reductores de velocidad	Hız kesiciler
+Peajes	Gişeler
+Túneles	Tüneller
+Solo cuando vas a más de 25 km/h	Yalnızca 25 km/s'ten hızlı giderken
+Solo cuando vas a más de 15 mph	Yalnızca 15 mph'den hızlı giderken
+Cómo avisar	Nasıl uyarsın
+El aviso siempre sale en la pantalla	Uyarı her zaman ekranda görünür
+Solo en la pantalla	Yalnızca ekranda
+Con un pitido	Bip ile
+Con voz	Sesli
+Cuándo avisar	Ne zaman uyarsın
+Según tu velocidad: unos segundos antes de llegar	Hızınıza göre: varmadan birkaç saniye önce
+Antes	Daha erken
+Vías guardadas	Kayıtlı yollar
+Para usarlas sin internet. Toca para borrarlas	İnternetsiz kullanmak için. Silmek için dokunun
+{} zonas	{} bölge
+Radar de velocidad	Hız kamerası
+Paso a nivel	Hemzemin geçit
+Reductor de velocidad	Hız kesici
+Peaje	Gişe
+Túnel	Tünel
+Paso a nivel adelante	İleride hemzemin geçit
+Reductor de velocidad adelante	İleride hız kesici
+Peaje adelante	İleride gişe
+Túnel adelante	İleride tünel

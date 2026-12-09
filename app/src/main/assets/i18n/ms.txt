@@ -2259,3 +2259,42 @@ Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta	Amaran mera
 Sonido de la alerta	Bunyi amaran
 Un pitido al pasarla y cada 15 s mientras sigas por encima	Bip apabila melepasinya dan setiap 15 s selagi anda kekal di atasnya
 Más de {}	Melebihi {}
+Límites y alertas de vía	Had laju dan amaran jalan
+Límite de velocidad de la vía	Had laju jalan
+La señal con el límite de la calle por donde vas, con o sin ruta. Los datos son de OpenStreetMap y necesitan internet la primera vez que pasas por un camino; si la vía no tiene el límite cargado, no sale	Papan tanda had laju jalan yang anda lalui, dengan atau tanpa laluan. Data daripada OpenStreetMap dan perlukan internet kali pertama anda melalui sesuatu jalan; jika jalan itu tiada had laju dipetakan, ia tidak dipaparkan
+Sonido al pasarte del límite	Bunyi apabila melebihi had
+La señal se pone roja al pasarte	Papan tanda menjadi merah apabila anda melebihinya
+Sin sonido	Tiada bunyi
+Un pitido	Satu bip
+Un pitido y luego repetido	Satu bip, kemudian berulang
+Pitido repetido desde	Bip berulang dari
+Cada 5 s mientras vayas así de rápido por encima del límite	Setiap 5 s selagi anda sejauh ini melebihi had
+Alertas de vía	Amaran jalan
+Un aviso antes de llegar a radares, pasos de tren y otros puntos de la vía, con o sin ruta (OpenStreetMap, con internet)	Amaran sebelum kamera laju, lintasan kereta api dan titik lain di jalan, dengan atau tanpa laluan (OpenStreetMap, perlukan internet)
+Radares de velocidad	Kamera laju
+Pasos a nivel (tren)	Lintasan kereta api
+Reductores de velocidad	Bonggol jalan
+Peajes	Tol
+Túneles	Terowong
+Solo cuando vas a más de 25 km/h	Hanya apabila anda melebihi 25 km/j
+Solo cuando vas a más de 15 mph	Hanya apabila anda melebihi 15 mph
+Cómo avisar	Cara memberi amaran
+El aviso siempre sale en la pantalla	Amaran sentiasa dipaparkan pada skrin
+Solo en la pantalla	Hanya pada skrin
+Con un pitido	Dengan bip
+Con voz	Dengan suara
+Cuándo avisar	Bila memberi amaran
+Según tu velocidad: unos segundos antes de llegar	Ikut kelajuan anda: beberapa saat sebelum tiba
+Antes	Lebih awal
+Vías guardadas	Jalan disimpan
+Para usarlas sin internet. Toca para borrarlas	Untuk digunakan tanpa internet. Ketik untuk memadam
+{} zonas	{} kawasan
+Radar de velocidad	Kamera laju
+Paso a nivel	Lintasan kereta api
+Reductor de velocidad	Bonggol jalan
+Peaje	Tol
+Túnel	Terowong
+Paso a nivel adelante	Lintasan kereta api di hadapan
+Reductor de velocidad adelante	Bonggol jalan di hadapan
+Peaje adelante	Tol di hadapan
+Túnel adelante	Terowong di hadapan

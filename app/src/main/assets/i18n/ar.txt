@@ -2259,3 +2259,42 @@ Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta	تحذير 
 Sonido de la alerta	صوت التنبيه
 Un pitido al pasarla y cada 15 s mientras sigas por encima	صفارة عند تجاوزها وكل 15 ث ما دمت فوقها
 Más de {}	أكثر من {}
+Límites y alertas de vía	حدود السرعة وتنبيهات الطريق
+Límite de velocidad de la vía	حد السرعة على الطريق
+La señal con el límite de la calle por donde vas, con o sin ruta. Los datos son de OpenStreetMap y necesitan internet la primera vez que pasas por un camino; si la vía no tiene el límite cargado, no sale	إشارة حد السرعة للشارع الذي تسير فيه، مع مسار أو بدونه. البيانات من OpenStreetMap وتحتاج إلى الإنترنت أول مرة تمر فيها بطريق؛ إذا لم يكن حد السرعة مسجلاً للطريق فلن تظهر
+Sonido al pasarte del límite	صوت عند تجاوز الحد
+La señal se pone roja al pasarte	تتحول الإشارة إلى الأحمر عند التجاوز
+Sin sonido	بدون صوت
+Un pitido	صفارة واحدة
+Un pitido y luego repetido	صفارة واحدة ثم متكررة
+Pitido repetido desde	صفارة متكررة من
+Cada 5 s mientras vayas así de rápido por encima del límite	كل 5 ث ما دمت فوق الحد بهذا القدر
+Alertas de vía	تنبيهات الطريق
+Un aviso antes de llegar a radares, pasos de tren y otros puntos de la vía, con o sin ruta (OpenStreetMap, con internet)	تنبيه قبل كاميرات السرعة ومعابر السكك الحديدية ونقاط أخرى على الطريق، مع مسار أو بدونه (OpenStreetMap، يحتاج إلى الإنترنت)
+Radares de velocidad	كاميرات السرعة
+Pasos a nivel (tren)	معابر السكك الحديدية
+Reductores de velocidad	مطبات السرعة
+Peajes	رسوم الطرق
+Túneles	الأنفاق
+Solo cuando vas a más de 25 km/h	فقط عندما تتجاوز 25 كم/س
+Solo cuando vas a más de 15 mph	فقط عندما تتجاوز 15 ميل/س
+Cómo avisar	طريقة التنبيه
+El aviso siempre sale en la pantalla	يظهر التنبيه دائمًا على الشاشة
+Solo en la pantalla	على الشاشة فقط
+Con un pitido	بصفارة
+Con voz	بالصوت
+Cuándo avisar	متى ينبّه
+Según tu velocidad: unos segundos antes de llegar	حسب سرعتك: قبل الوصول ببضع ثوانٍ
+Antes	مبكرًا
+Vías guardadas	الطرق المحفوظة
+Para usarlas sin internet. Toca para borrarlas	لاستخدامها بدون إنترنت. اضغط لحذفها
+{} zonas	{} مناطق
+Radar de velocidad	كاميرا سرعة
+Paso a nivel	معبر سكة حديد
+Reductor de velocidad	مطب سرعة
+Peaje	رسوم طريق
+Túnel	نفق
+Paso a nivel adelante	معبر سكة حديد أمامك
+Reductor de velocidad adelante	مطب سرعة أمامك
+Peaje adelante	رسوم طريق أمامك
+Túnel adelante	نفق أمامك

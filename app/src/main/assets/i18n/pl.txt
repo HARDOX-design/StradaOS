@@ -2238,3 +2238,42 @@ Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta	Czerwone os
 Sonido de la alerta	Dźwięk alarmu
 Un pitido al pasarla y cada 15 s mientras sigas por encima	Sygnał przy przekroczeniu i co 15 s, dopóki jedziesz szybciej
 Más de {}	Ponad {}
+Límites y alertas de vía	Ograniczenia prędkości i ostrzeżenia drogowe
+Límite de velocidad de la vía	Ograniczenie prędkości na drodze
+La señal con el límite de la calle por donde vas, con o sin ruta. Los datos son de OpenStreetMap y necesitan internet la primera vez que pasas por un camino; si la vía no tiene el límite cargado, no sale	Znak z ograniczeniem prędkości ulicy, którą jedziesz, z trasą lub bez. Dane pochodzą z OpenStreetMap i wymagają internetu przy pierwszym przejeździe drogą; jeśli droga nie ma wpisanego ograniczenia, znak się nie pojawia
+Sonido al pasarte del límite	Dźwięk po przekroczeniu
+La señal se pone roja al pasarte	Znak zmienia kolor na czerwony po przekroczeniu
+Sin sonido	Bez dźwięku
+Un pitido	Jeden sygnał
+Un pitido y luego repetido	Jeden sygnał, potem powtarzany
+Pitido repetido desde	Powtarzany sygnał od
+Cada 5 s mientras vayas así de rápido por encima del límite	Co 5 s, dopóki jesteś tyle ponad limitem
+Alertas de vía	Ostrzeżenia drogowe
+Un aviso antes de llegar a radares, pasos de tren y otros puntos de la vía, con o sin ruta (OpenStreetMap, con internet)	Ostrzeżenie przed fotoradarami, przejazdami kolejowymi i innymi punktami na drodze, z trasą lub bez (OpenStreetMap, z internetem)
+Radares de velocidad	Fotoradary
+Pasos a nivel (tren)	Przejazdy kolejowe
+Reductores de velocidad	Progi zwalniające
+Peajes	Punkty poboru opłat
+Túneles	Tunele
+Solo cuando vas a más de 25 km/h	Tylko powyżej 25 km/h
+Solo cuando vas a más de 15 mph	Tylko powyżej 15 mph
+Cómo avisar	Jak ostrzegać
+El aviso siempre sale en la pantalla	Ostrzeżenie zawsze pojawia się na ekranie
+Solo en la pantalla	Tylko na ekranie
+Con un pitido	Sygnałem
+Con voz	Głosem
+Cuándo avisar	Kiedy ostrzegać
+Según tu velocidad: unos segundos antes de llegar	Według prędkości: kilka sekund przed miejscem
+Antes	Wcześniej
+Vías guardadas	Zapisane drogi
+Para usarlas sin internet. Toca para borrarlas	Do używania bez internetu. Dotknij, aby usunąć
+{} zonas	{} obszary
+Radar de velocidad	Fotoradar
+Paso a nivel	Przejazd kolejowy
+Reductor de velocidad	Próg zwalniający
+Peaje	Punkt poboru opłat
+Túnel	Tunel
+Paso a nivel adelante	Przejazd kolejowy przed tobą
+Reductor de velocidad adelante	Próg zwalniający przed tobą
+Peaje adelante	Punkt poboru opłat przed tobą
+Túnel adelante	Tunel przed tobą

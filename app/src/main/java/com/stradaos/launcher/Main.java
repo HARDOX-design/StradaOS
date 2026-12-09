@@ -1201,6 +1201,23 @@ public class Main extends Activity {
                     speedSim = sim > 0 ? sim : Float.NaN;   // el GPS del emulador no la pisa mientras dure la prueba
                     showSpeed();
                 }
+                // 2.48: «limite-demo:60:75» = límite de la vía 60 y velocidad simulada 75 (0:0 = quitar), «alerta-demo:N» = aviso
+                // de vía de prueba (1 radar, 2 paso a nivel, 3 reductor, 4 peaje, 5 túnel; 0 = quitar), «vias-real» = baja la
+                // tesela de OpenStreetMap del punto actual y la anota en el logcat (StradaVias)
+                else if (v.startsWith("limite-demo:")) {
+                    String[] a = v.substring(12).split(":");
+                    int lim = Integer.parseInt(a[0]);
+                    RoadInfo.demoLimit = lim > 0 ? lim : -1;
+                    float sim = a.length > 1 ? Float.parseFloat(a[1]) : 0;
+                    speedSim = sim > 0 ? sim : Float.NaN;
+                    if (a.length > 2) prefs.edit().putInt("road_limit_sound", Integer.parseInt(a[2])).apply();
+                    paintLimitSign(); showSpeed();
+                }
+                else if (v.startsWith("alerta-demo:")) { RoadInfo.demoAlert(Integer.parseInt(v.substring(12))); paintRoadAlert(); }
+                else if ("vias-real".equals(v)) {
+                    double pla = !Double.isNaN(wLat) ? wLat : 4.6533, plo = !Double.isNaN(wLon) ? wLon : -74.0836;
+                    RoadInfo.probe(Main.this, pla, plo);
+                }
                 else if (v.startsWith("unidad:")) { prefs.edit().putString("speed_unit", v.substring(7)).apply(); rebuild(); }
                 else if ("odo-sim".equals(v)) {
                     // 300 posiciones a 25 m una de otra, una por segundo (90 km/h): deben sumar 7,5 km
@@ -3807,6 +3824,8 @@ public class Main extends Activity {
                 });
                 updateNavHud();
             }
+            // 2.48 (#93, #96, #101): límite de la vía y alertas de vía, con o sin ruta
+            try { if (RoadInfo.update(this, l)) { paintLimitSign(); paintRoadAlert(); } } catch (Throwable ignored) { }
         }
         if (liveMap == null || l == null) return;
         float kmh = l.hasSpeed() ? l.getSpeed() * 3.6f : 0;
@@ -3982,7 +4001,7 @@ public class Main extends Activity {
         if (r == null) {
             navHud.setVisibility(View.GONE);
             if (navLaneBox != null) navLaneBox.setVisibility(View.GONE);
-            if (speedSignTv != null) speedSignTv.setVisibility(View.GONE);
+            paintLimitSign();   // 2.48: el límite de la vía también se ve sin ruta
             if (camBadgeTv != null) camBadgeTv.setVisibility(View.GONE);
             mapTagBox.setVisibility(View.VISIBLE);
             return;
@@ -4011,26 +4030,7 @@ public class Main extends Activity {
                 navLaneBox.setVisibility(View.GONE);
             }
         }
-        if (speedSignTv != null) {
-            if (Nav.curSpeedLimitKmh > 0 && prefs.getBoolean("nav_speed_alert", false)) {
-                int val = mph ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh;
-                GradientDrawable sg = new GradientDrawable();
-                sg.setShape(GradientDrawable.OVAL);
-                if (Nav.speedingAlert) {
-                    sg.setColor(0xFFD92B2B);
-                    speedSignTv.setTextColor(Color.WHITE);
-                } else {
-                    sg.setColor(0xFFFDFDFE);
-                    sg.setStroke(Math.max(2, (int) (4 * s)), 0xFFD92B2B);
-                    speedSignTv.setTextColor(0xFF181A1F);
-                }
-                speedSignTv.setBackground(sg);
-                speedSignTv.setText(String.valueOf(val));
-                speedSignTv.setVisibility(View.VISIBLE);
-            } else {
-                speedSignTv.setVisibility(View.GONE);
-            }
-        }
+        paintLimitSign();
         if (camBadgeTv != null) {
             if (Nav.nearbyCamera != null && Nav.nearbyCameraDistM >= 0 && prefs.getBoolean("nav_speed_cams", false)) {
                 camBadgeTv.setText(I18n.t("Radar") + " · " + Nav.fmtStepDist(Nav.nearbyCameraDistM, mph));
@@ -10726,6 +10726,100 @@ public class Main extends Activity {
         speedWarnOn = true;
     }
 
+    // ── 2.48 (#93, #96, #101): límite de velocidad de la vía y alertas de vía, con o sin ruta ──
+    // El límite es el de la ruta si lo trae; si no, el de la calle por donde vas (RoadInfo, OpenStreetMap). Sale en la
+    // señal redonda del mapa (Faro y Sport Cockpit: en su velocímetro) y se pone roja al pasarte; el sonido es opcional:
+    // un pitido al pasarte, o además uno repetido cada 5 s desde el margen elegido. Las alertas de vía (radares, pasos a
+    // nivel, reductores, peajes, túneles) salen en un aviso arriba al centro, debajo del de la alerta de velocidad.
+    private TextView roadAlertTv;
+    private boolean limitOver;
+    private long limitBeepAt;
+
+    /** Límite en km/h (0 = no se sabe o apagado). */
+    private int roadLimitKmh() {
+        if (!prefs.getBoolean("road_limit", true)) return 0;
+        if (Nav.active != null && Nav.curSpeedLimitKmh > 0) return Nav.curSpeedLimitKmh;
+        return RoadInfo.limit();
+    }
+
+    /** El límite en la unidad que se ve (mph redondeado a 5). */
+    private int limitShown() {
+        int k = roadLimitKmh();
+        if (k <= 0) return 0;
+        return useMph() ? Math.max(5, (int) (Math.round((k / 1.60934) / 5.0) * 5)) : k;
+    }
+
+    private void limitCheck(float v) {
+        int lim = limitShown();
+        boolean over = lim > 0 && (limitOver ? v >= lim : v >= lim + 1);
+        int snd = prefs.getInt("road_limit_sound", 0);   // 0 sin sonido, 1 un pitido, 2 pitido y luego repetido
+        long now = SystemClock.elapsedRealtime();
+        if (over && snd > 0) {
+            int margin = prefs.getInt("road_limit_margin", 5);
+            if (!limitOver && now - limitBeepAt > 8000) { limitBeepAt = now; limitTone(android.media.ToneGenerator.TONE_PROP_BEEP, 220); }
+            else if (snd == 2 && v >= lim + margin && now - limitBeepAt > 5000) { limitBeepAt = now; limitTone(android.media.ToneGenerator.TONE_PROP_BEEP2, 280); }
+        }
+        if (over != limitOver) { limitOver = over; paintLimitSign(); }
+        if (RoadInfo.alert != null || (roadAlertTv != null && roadAlertTv.getVisibility() == View.VISIBLE)) paintRoadAlert();
+    }
+
+    private void limitTone(int tone, int ms) {
+        try {
+            final android.media.ToneGenerator tg = new android.media.ToneGenerator(AudioManager.STREAM_NOTIFICATION, 80);
+            tg.startTone(tone, ms);
+            h.postDelayed(new Runnable() { public void run() { try { tg.release(); } catch (Throwable ignored) { } } }, ms + 160);
+        } catch (Throwable ignored) { }
+    }
+
+    /** La señal redonda del límite sobre el mapa (con y sin ruta). */
+    private void paintLimitSign() {
+        if (speedSignTv == null) return;
+        int val = limitShown();
+        if (val <= 0 || ckGauge != null) { speedSignTv.setVisibility(View.GONE); return; }   // Sport Cockpit: va en su velocímetro
+        GradientDrawable sg = new GradientDrawable();
+        sg.setShape(GradientDrawable.OVAL);
+        if (limitOver) {
+            sg.setColor(0xFFD92B2B);
+            speedSignTv.setTextColor(Color.WHITE);
+        } else {
+            sg.setColor(0xFFFDFDFE);
+            sg.setStroke(Math.max(2, (int) (4 * s)), 0xFFD92B2B);
+            speedSignTv.setTextColor(0xFF181A1F);
+        }
+        speedSignTv.setBackground(sg);
+        speedSignTv.setText(String.valueOf(val));
+        speedSignTv.setVisibility(View.VISIBLE);
+    }
+
+    /** El aviso de la próxima alerta de vía (arriba al centro), con la distancia que falta. */
+    private void paintRoadAlert() {
+        RoadInfo.Poi a = RoadInfo.current();
+        if (a == null || root == null) { if (roadAlertTv != null) roadAlertTv.setVisibility(View.GONE); return; }
+        if (roadAlertTv == null || roadAlertTv.getParent() != root) {
+            if (roadAlertTv != null && roadAlertTv.getParent() instanceof ViewGroup) ((ViewGroup) roadAlertTv.getParent()).removeView(roadAlertTv);
+            roadAlertTv = tv("", 20, Color.WHITE, true);
+            roadAlertTv.setGravity(Gravity.CENTER);
+            roadAlertTv.setSingleLine(true);
+            roadAlertTv.setPadding(Math.round(20 * s), Math.round(8 * s), Math.round(20 * s), Math.round(8 * s));
+            GradientDrawable bg = round(0xF0202227, 22);
+            bg.setStroke(Math.max(2, Math.round(2 * s)), 0xFFF5A623);
+            roadAlertTv.setBackground(bg);
+            root.addView(roadAlertTv, new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.CENTER_HORIZONTAL));
+        }
+        boolean warn = speedWarnTv != null && speedWarnTv.getVisibility() == View.VISIBLE && speedWarnTv.getParent() == root;
+        FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) roadAlertTv.getLayoutParams();
+        int top = Math.round((warn ? 126 : 64) * s);
+        if (lp.topMargin != top) { lp.topMargin = top; roadAlertTv.setLayoutParams(lp); }
+        boolean mph = useMph();
+        String txt = "⚠ " + I18n.t(RoadInfo.label(a.type));
+        if (a.type == RoadInfo.CAM && a.sp > 0)
+            txt += " · " + (mph ? Math.max(5, (int) (Math.round((a.sp / 1.60934) / 5.0) * 5)) + " mph" : a.sp + " km/h");
+        txt += " · " + Nav.fmtStepDist(RoadInfo.alertDist, mph);
+        roadAlertTv.setText(txt);
+        roadAlertTv.setVisibility(View.VISIBLE);
+        roadAlertTv.bringToFront();
+    }
+
     private float speedSim = Float.NaN;   // solo el gancho de prueba «vel-alerta» (StradaOS Prueba)
 
     private void showSpeed() {
@@ -10744,6 +10838,7 @@ public class Main extends Activity {
         }
         if (ppanel != null) ppanel.setSpeed(kmh < 2 ? 0 : conv, ok);
         try { speedWarn(ok && kmh >= 2 ? conv : 0); } catch (Throwable ignored) { }
+        try { limitCheck(ok && kmh >= 2 ? conv : 0); } catch (Throwable ignored) { }
         if (speedTv == null) return;
         float v = conv;
         speedTv.setText(ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--");
@@ -10751,16 +10846,13 @@ public class Main extends Activity {
         if (mapGauge != null) mapGauge.setSpeed(kmh < 2 ? 0 : v, ok);
         if (faroGauge != null) {
             faroGauge.setSpeed(kmh < 2 ? 0 : v, ok);
-            int lim = Nav.active != null && Nav.curSpeedLimitKmh > 0
-                ? (useMph() ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh) : 0;
-            faroGauge.setLimit(lim);
+            faroGauge.setLimit(limitShown());
         }
         if (mgGauge != null) mgGauge.setSpeed(kmh < 2 ? 0 : v, ok);
         if (mgSpeedHead != null) mgSpeedHead.setText(I18n.t("Velocidad") + " · " + (fromObd ? "OBD" : "GPS"));
         if (ckGauge != null) {
             ckGauge.setSpeed(kmh < 2 ? 0 : v, ok);
-            ckGauge.setLimit(Nav.active != null && Nav.curSpeedLimitKmh > 0
-                ? (useMph() ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh) : 0);
+            ckGauge.setLimit(limitShown());
         }
         if (topSpeedTv != null) topSpeedTv.setText((ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--") + " " + (useMph() ? "mph" : "km/h"));
         int gs = ok ? 0 : gpsState();
@@ -13944,6 +14036,7 @@ public class Main extends Activity {
                 prefs.edit().putBoolean("nav_eta_clock", i == 1).apply(); updateNavHud(); showSettings(settingsCat);
             }});
         }
+        secRoadInfo(body);   // 2.48 (#93, #96, #101)
         LinearLayout off = section(body, "Mapa sin conexión");
         LiveMapView.loadFile(this);
         String mf = prefs.getString("map_file", "");
@@ -13979,6 +14072,57 @@ public class Main extends Activity {
             toggle(m, "Compatibilidad TLS en rutas", "Para radios antiguas donde falle el HTTPS de rutas o búsqueda",
                 prefs.getBoolean("nav_tls_compat", false), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("nav_tls_compat", i == 1).apply(); showSettings(settingsCat);
+                }});
+        }
+    }
+
+    /** 2.48: Mapa y clima → Límites y alertas de vía. */
+    private void secRoadInfo(LinearLayout body) {
+        LinearLayout v = section(body, "Límites y alertas de vía");
+        final boolean limOn = prefs.getBoolean("road_limit", true);
+        toggle(v, "Límite de velocidad de la vía", "La señal con el límite de la calle por donde vas, con o sin ruta. Los datos son de OpenStreetMap y necesitan internet la primera vez que pasas por un camino; si la vía no tiene el límite cargado, no sale",
+            limOn, new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("road_limit", i == 1).apply(); paintLimitSign(); showSpeed(); showSettings(settingsCat);
+            }});
+        if (limOn) {
+            final int snd = prefs.getInt("road_limit_sound", 0);
+            choice(v, "Sonido al pasarte del límite", "La señal se pone roja al pasarte", new String[]{"Sin sonido", "Un pitido", "Un pitido y luego repetido"},
+                snd, new IntCb() { public void on(int i) { prefs.edit().putInt("road_limit_sound", i).apply(); showSettings(settingsCat); }});
+            if (snd == 2) {
+                final int[] mg = {3, 5, 10};
+                String u = useMph() ? " mph" : " km/h";
+                String[] ml = new String[mg.length];
+                int sel = 1, cur = prefs.getInt("road_limit_margin", 5);
+                for (int i = 0; i < mg.length; i++) { ml[i] = "+" + mg[i] + u; if (mg[i] == cur) sel = i; }
+                choice(v, "Pitido repetido desde", "Cada 5 s mientras vayas así de rápido por encima del límite", ml, sel, new IntCb() { public void on(int i) {
+                    prefs.edit().putInt("road_limit_margin", mg[i]).apply(); showSettings(settingsCat);
+                }});
+            }
+        }
+        final boolean alOn = prefs.getBoolean("road_alerts", false);
+        toggle(v, "Alertas de vía", "Un aviso antes de llegar a radares, pasos de tren y otros puntos de la vía, con o sin ruta (OpenStreetMap, con internet)",
+            alOn, new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("road_alerts", i == 1).apply(); if (i == 0) paintRoadAlert(); showSettings(settingsCat);
+            }});
+        if (alOn) {
+            String[][] types = {{"ra_cam", "Radares de velocidad", "1"}, {"ra_rail", "Pasos a nivel (tren)", "1"},
+                {"ra_bump", "Reductores de velocidad", "1"}, {"ra_toll", "Peajes", "0"}, {"ra_tunnel", "Túneles", "0"}};
+            for (final String[] t : types) {
+                toggle(v, t[1], "ra_bump".equals(t[0]) ? (useMph() ? "Solo cuando vas a más de 15 mph" : "Solo cuando vas a más de 25 km/h") : null, prefs.getBoolean(t[0], "1".equals(t[2])),
+                    new IntCb() { public void on(int i) { prefs.edit().putBoolean(t[0], i == 1).apply(); showSettings(settingsCat); }});
+            }
+            choice(v, "Cómo avisar", "El aviso siempre sale en la pantalla", new String[]{"Solo en la pantalla", "Con un pitido", "Con voz"},
+                prefs.getInt("ra_how", 1), new IntCb() { public void on(int i) { prefs.edit().putInt("ra_how", i).apply(); showSettings(settingsCat); }});
+            segmented(v, "Cuándo avisar", "Según tu velocidad: unos segundos antes de llegar", new String[]{"Normal", "Antes"},
+                prefs.getBoolean("ra_early", false) ? 1 : 0, new IntCb() { public void on(int i) {
+                    prefs.edit().putBoolean("ra_early", i == 1).apply(); showSettings(settingsCat);
+                }});
+        }
+        if (limOn || alOn) {
+            int n = RoadInfo.cachedTiles(this);
+            if (n > 0) row(v, "Vías guardadas", "Para usarlas sin internet. Toca para borrarlas", I18n.t("{} zonas").replace("{}", String.valueOf(n)),
+                new Runnable() { public void run() {
+                    RoadInfo.clearCache(Main.this); paintLimitSign(); paintRoadAlert(); toast("Listo"); showSettings(settingsCat);
                 }});
         }
     }

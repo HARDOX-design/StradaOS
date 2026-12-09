@@ -2263,3 +2263,42 @@ Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta	Red warning
 Sonido de la alerta	Alert sound
 Un pitido al pasarla y cada 15 s mientras sigas por encima	A beep when you pass it and every 15 s while you stay above
 Más de {}	Over {}
+Límites y alertas de vía	Road speed limits and alerts
+Límite de velocidad de la vía	Road speed limit
+La señal con el límite de la calle por donde vas, con o sin ruta. Los datos son de OpenStreetMap y necesitan internet la primera vez que pasas por un camino; si la vía no tiene el límite cargado, no sale	The sign with the speed limit of the street you're on, with or without a route. The data comes from OpenStreetMap and needs internet the first time you drive a road; if the road has no limit mapped, it doesn't show
+Sonido al pasarte del límite	Sound when over the limit
+La señal se pone roja al pasarte	The sign turns red when you go over
+Sin sonido	No sound
+Un pitido	One beep
+Un pitido y luego repetido	One beep, then repeated
+Pitido repetido desde	Repeated beep from
+Cada 5 s mientras vayas así de rápido por encima del límite	Every 5 s while you're this far over the limit
+Alertas de vía	Road alerts
+Un aviso antes de llegar a radares, pasos de tren y otros puntos de la vía, con o sin ruta (OpenStreetMap, con internet)	A warning before speed cameras, railway crossings and other points on the road, with or without a route (OpenStreetMap, needs internet)
+Radares de velocidad	Speed cameras
+Pasos a nivel (tren)	Level crossings (railway)
+Reductores de velocidad	Speed bumps
+Peajes	Tolls
+Túneles	Tunnels
+Solo cuando vas a más de 25 km/h	Only when you're going faster than 25 km/h
+Solo cuando vas a más de 15 mph	Only when you're going faster than 15 mph
+Cómo avisar	How to warn
+El aviso siempre sale en la pantalla	The warning always shows on screen
+Solo en la pantalla	Only on screen
+Con un pitido	With a beep
+Con voz	With voice
+Cuándo avisar	When to warn
+Según tu velocidad: unos segundos antes de llegar	Based on your speed: a few seconds before you get there
+Antes	Earlier
+Vías guardadas	Saved roads
+Para usarlas sin internet. Toca para borrarlas	To use them without internet. Tap to delete them
+{} zonas	{} areas
+Radar de velocidad	Speed camera
+Paso a nivel	Level crossing
+Reductor de velocidad	Speed bump
+Peaje	Toll
+Túnel	Tunnel
+Paso a nivel adelante	Level crossing ahead
+Reductor de velocidad adelante	Speed bump ahead
+Peaje adelante	Toll ahead
+Túnel adelante	Tunnel ahead

@@ -2234,3 +2234,42 @@ Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta	Красн�
 Sonido de la alerta	Звук предупреждения
 Un pitido al pasarla y cada 15 s mientras sigas por encima	Сигнал при превышении и каждые 15 с, пока скорость выше
 Más de {}	Больше {}
+Límites y alertas de vía	Ограничения скорости и предупреждения
+Límite de velocidad de la vía	Ограничение скорости на дороге
+La señal con el límite de la calle por donde vas, con o sin ruta. Los datos son de OpenStreetMap y necesitan internet la primera vez que pasas por un camino; si la vía no tiene el límite cargado, no sale	Знак с ограничением скорости улицы, по которой вы едете, с маршрутом или без. Данные из OpenStreetMap, при первом проезде дороги нужен интернет; если для дороги ограничение не указано, знак не показывается
+Sonido al pasarte del límite	Звук при превышении
+La señal se pone roja al pasarte	Знак становится красным при превышении
+Sin sonido	Без звука
+Un pitido	Один сигнал
+Un pitido y luego repetido	Один сигнал, затем повторяющийся
+Pitido repetido desde	Повторяющийся сигнал от
+Cada 5 s mientras vayas así de rápido por encima del límite	Каждые 5 с, пока вы настолько превышаете ограничение
+Alertas de vía	Предупреждения на дороге
+Un aviso antes de llegar a radares, pasos de tren y otros puntos de la vía, con o sin ruta (OpenStreetMap, con internet)	Предупреждение перед камерами скорости, железнодорожными переездами и другими точками на дороге, с маршрутом или без (OpenStreetMap, нужен интернет)
+Radares de velocidad	Камеры скорости
+Pasos a nivel (tren)	Железнодорожные переезды
+Reductores de velocidad	Лежачие полицейские
+Peajes	Платные пункты
+Túneles	Тоннели
+Solo cuando vas a más de 25 km/h	Только на скорости выше 25 км/ч
+Solo cuando vas a más de 15 mph	Только на скорости выше 15 mph
+Cómo avisar	Как предупреждать
+El aviso siempre sale en la pantalla	Предупреждение всегда появляется на экране
+Solo en la pantalla	Только на экране
+Con un pitido	Сигналом
+Con voz	Голосом
+Cuándo avisar	Когда предупреждать
+Según tu velocidad: unos segundos antes de llegar	По скорости: за несколько секунд до места
+Antes	Раньше
+Vías guardadas	Сохранённые дороги
+Para usarlas sin internet. Toca para borrarlas	Для работы без интернета. Нажмите, чтобы удалить
+{} zonas	Зон: {}
+Radar de velocidad	Камера скорости
+Paso a nivel	Железнодорожный переезд
+Reductor de velocidad	Лежачий полицейский
+Peaje	Платный пункт
+Túnel	Тоннель
+Paso a nivel adelante	Впереди железнодорожный переезд
+Reductor de velocidad adelante	Впереди лежачий полицейский
+Peaje adelante	Впереди платный пункт
+Túnel adelante	Впереди тоннель

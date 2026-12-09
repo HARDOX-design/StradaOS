@@ -1,1 +1,1 @@
-Alerta de velocidad ajustable, carro «Abajo» también sin ruta, flecha acostada en 3D, kilometraje OBD más exacto y satélites en el Diagnóstico del mapa.
+Límite de velocidad de la vía y alertas de vía (radares, pasos de tren, reductores…), con o sin ruta; alerta de velocidad ajustable, carro «Abajo» sin ruta, flecha 3D, kilometraje OBD más exacto y satélites en el Diagnóstico del mapa.

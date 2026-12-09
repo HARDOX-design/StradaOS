@@ -13,4 +13,4 @@
 <li>Klasik, Aurora ve Cobalto temaları (ayrıca Faro, Carbono, Premium Cards, Sport Cockpit ve Mirage Glass: biri 5 USD, ikisi 8 USD bağışla), koyu, açık veya otomatik mod, 10 renk ve 13 dil.</li>
 <li>QR kodlu güncelleme bildirimleri.</li>
 </ul>
-<p>Android 4.1 ve üzerinde çalışır. Yaklaşık 1,5 MB. Ücretsiz, reklamsız, açık kaynak (GPL-3.0).</p>
+<p>Android 4.1 ve üzerinde çalışır. Yaklaşık 3,5 MB. Ücretsiz, reklamsız, açık kaynak (GPL-3.0).</p>

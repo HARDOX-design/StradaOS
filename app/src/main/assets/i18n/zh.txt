@@ -2259,3 +2259,42 @@ Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta	达到此�
 Sonido de la alerta	提醒声音
 Un pitido al pasarla y cada 15 s mientras sigas por encima	超过时响一声，保持超速期间每 15 秒响一次
 Más de {}	超过 {}
+Límites y alertas de vía	道路限速和提醒
+Límite de velocidad de la vía	道路限速
+La señal con el límite de la calle por donde vas, con o sin ruta. Los datos son de OpenStreetMap y necesitan internet la primera vez que pasas por un camino; si la vía no tiene el límite cargado, no sale	显示当前所在道路的限速标志，无论是否有路线。数据来自 OpenStreetMap，第一次经过某条路时需要联网；如果该道路没有标注限速，则不显示
+Sonido al pasarte del límite	超速时的声音
+La señal se pone roja al pasarte	超速时标志会变红
+Sin sonido	无声音
+Un pitido	响一声
+Un pitido y luego repetido	响一声，然后重复
+Pitido repetido desde	从此值开始重复提示
+Cada 5 s mientras vayas así de rápido por encima del límite	超出限速这么多时，每 5 秒提示一次
+Alertas de vía	道路提醒
+Un aviso antes de llegar a radares, pasos de tren y otros puntos de la vía, con o sin ruta (OpenStreetMap, con internet)	在测速摄像头、铁路道口和道路上其他地点之前提醒，无论是否有路线（OpenStreetMap，需联网）
+Radares de velocidad	测速摄像头
+Pasos a nivel (tren)	铁路道口
+Reductores de velocidad	减速带
+Peajes	收费站
+Túneles	隧道
+Solo cuando vas a más de 25 km/h	仅在车速超过 25 km/h 时
+Solo cuando vas a más de 15 mph	仅在车速超过 15 mph 时
+Cómo avisar	提醒方式
+El aviso siempre sale en la pantalla	提醒始终显示在屏幕上
+Solo en la pantalla	仅屏幕
+Con un pitido	提示音
+Con voz	语音
+Cuándo avisar	何时提醒
+Según tu velocidad: unos segundos antes de llegar	根据车速：到达前几秒
+Antes	更早
+Vías guardadas	已保存的道路
+Para usarlas sin internet. Toca para borrarlas	用于无网络时使用。点按可删除
+{} zonas	{} 个区域
+Radar de velocidad	测速摄像头
+Paso a nivel	铁路道口
+Reductor de velocidad	减速带
+Peaje	收费站
+Túnel	隧道
+Paso a nivel adelante	前方铁路道口
+Reductor de velocidad adelante	前方减速带
+Peaje adelante	前方收费站
+Túnel adelante	前方隧道

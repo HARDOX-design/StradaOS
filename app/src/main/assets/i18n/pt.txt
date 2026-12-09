@@ -2262,3 +2262,42 @@ Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta	Aviso verme
 Sonido de la alerta	Som do alerta
 Un pitido al pasarla y cada 15 s mientras sigas por encima	Um bipe ao passar dela e a cada 15 s enquanto continuar acima
 Más de {}	Acima de {}
+Límites y alertas de vía	Limites e alertas da via
+Límite de velocidad de la vía	Limite de velocidade da via
+La señal con el límite de la calle por donde vas, con o sin ruta. Los datos son de OpenStreetMap y necesitan internet la primera vez que pasas por un camino; si la vía no tiene el límite cargado, no sale	A placa com o limite da rua em que você está, com ou sem rota. Os dados são do OpenStreetMap e precisam de internet na primeira vez que você passa por um caminho; se a via não tiver o limite cadastrado, não aparece
+Sonido al pasarte del límite	Som ao passar do limite
+La señal se pone roja al pasarte	A placa fica vermelha ao passar
+Sin sonido	Sem som
+Un pitido	Um bipe
+Un pitido y luego repetido	Um bipe e depois repetido
+Pitido repetido desde	Bipe repetido a partir de
+Cada 5 s mientras vayas así de rápido por encima del límite	A cada 5 s enquanto estiver tão acima do limite
+Alertas de vía	Alertas da via
+Un aviso antes de llegar a radares, pasos de tren y otros puntos de la vía, con o sin ruta (OpenStreetMap, con internet)	Um aviso antes de radares, passagens de nível e outros pontos da via, com ou sem rota (OpenStreetMap, com internet)
+Radares de velocidad	Radares de velocidade
+Pasos a nivel (tren)	Passagens de nível (trem)
+Reductores de velocidad	Lombadas
+Peajes	Pedágios
+Túneles	Túneis
+Solo cuando vas a más de 25 km/h	Só quando você estiver a mais de 25 km/h
+Solo cuando vas a más de 15 mph	Só quando você estiver a mais de 15 mph
+Cómo avisar	Como avisar
+El aviso siempre sale en la pantalla	O aviso sempre aparece na tela
+Solo en la pantalla	Só na tela
+Con un pitido	Com um bipe
+Con voz	Com voz
+Cuándo avisar	Quando avisar
+Según tu velocidad: unos segundos antes de llegar	Conforme a sua velocidade: alguns segundos antes de chegar
+Antes	Antes
+Vías guardadas	Vias salvas
+Para usarlas sin internet. Toca para borrarlas	Para usar sem internet. Toque para apagar
+{} zonas	{} áreas
+Radar de velocidad	Radar de velocidade
+Paso a nivel	Passagem de nível
+Reductor de velocidad	Lombada
+Peaje	Pedágio
+Túnel	Túnel
+Paso a nivel adelante	Passagem de nível à frente
+Reductor de velocidad adelante	Lombada à frente
+Peaje adelante	Pedágio à frente
+Túnel adelante	Túnel à frente

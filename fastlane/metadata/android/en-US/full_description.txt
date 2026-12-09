@@ -13,4 +13,4 @@
 <li>Classic, Aurora and Cobalto themes (plus Faro, Carbono, Premium Cards, Sport Cockpit and Mirage Glass: one for a 5 USD donation, two for 8 USD), dark, light or automatic mode, 10 colors and 13 languages.</li>
 <li>Update notices with a QR code.</li>
 </ul>
-<p>Works on Android 4.1+. About 1.5 MB. Free, no ads, open source (GPL-3.0).</p>
+<p>Works on Android 4.1+. About 3.5 MB. Free, no ads, open source (GPL-3.0).</p>
