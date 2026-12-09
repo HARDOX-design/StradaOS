@@ -2288,6 +2288,7 @@ Según tu velocidad: unos segundos antes de llegar	Ikut kelajuan anda: beberapa 
 Antes	Lebih awal
 Vías guardadas	Jalan disimpan
 Para usarlas sin internet. Toca para borrarlas	Untuk digunakan tanpa internet. Ketik untuk memadam
+1 zona	1 kawasan
 {} zonas	{} kawasan
 Radar de velocidad	Kamera laju
 Paso a nivel	Lintasan kereta api

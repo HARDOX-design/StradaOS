@@ -2288,6 +2288,7 @@ Según tu velocidad: unos segundos antes de llegar	حسب سرعتك: قبل ا�
 Antes	مبكرًا
 Vías guardadas	الطرق المحفوظة
 Para usarlas sin internet. Toca para borrarlas	لاستخدامها بدون إنترنت. اضغط لحذفها
+1 zona	منطقة واحدة
 {} zonas	{} مناطق
 Radar de velocidad	كاميرا سرعة
 Paso a nivel	معبر سكة حديد

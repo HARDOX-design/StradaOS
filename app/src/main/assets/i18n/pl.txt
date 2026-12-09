@@ -2267,6 +2267,7 @@ Según tu velocidad: unos segundos antes de llegar	Według prędkości: kilka se
 Antes	Wcześniej
 Vías guardadas	Zapisane drogi
 Para usarlas sin internet. Toca para borrarlas	Do używania bez internetu. Dotknij, aby usunąć
+1 zona	1 obszar
 {} zonas	{} obszary
 Radar de velocidad	Fotoradar
 Paso a nivel	Przejazd kolejowy

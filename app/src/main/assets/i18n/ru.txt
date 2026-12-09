@@ -2263,6 +2263,7 @@ Según tu velocidad: unos segundos antes de llegar	По скорости: за �
 Antes	Раньше
 Vías guardadas	Сохранённые дороги
 Para usarlas sin internet. Toca para borrarlas	Для работы без интернета. Нажмите, чтобы удалить
+1 zona	1 зона
 {} zonas	Зон: {}
 Radar de velocidad	Камера скорости
 Paso a nivel	Железнодорожный переезд

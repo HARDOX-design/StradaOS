@@ -2288,6 +2288,7 @@ Según tu velocidad: unos segundos antes de llegar	Je nach Tempo: ein paar Sekun
 Antes	Früher
 Vías guardadas	Gespeicherte Straßen
 Para usarlas sin internet. Toca para borrarlas	Zur Nutzung ohne Internet. Tippen zum Löschen
+1 zona	1 Gebiet
 {} zonas	{} Gebiete
 Radar de velocidad	Blitzer
 Paso a nivel	Bahnübergang

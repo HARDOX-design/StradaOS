@@ -143,6 +143,7 @@ final class RoadInfo {
         if (!wantAl && !demoAlert) alert = null;
         if (!wantLim && !wantAl) return oldLim != limitKmh || oldAl != alert;
         if (l.hasAccuracy() && l.getAccuracy() > 60) return false;
+        if (app == null) server = Math.max(0, Math.min(SERVERS.length - 1, sp.getInt("vias_server", 0)));   // el último que funcionó
         app = c.getApplicationContext();
         alertSeen = SystemClock.elapsedRealtime();
         double la = l.getLatitude(), lo = l.getLongitude();
@@ -419,6 +420,7 @@ final class RoadInfo {
         if (wait > 0) Thread.sleep(wait);
         try {
             Tile t = fetch(x, y);
+            if (failsInRow > 0) c.getSharedPreferences("launcher", 0).edit().putInt("vias_server", server).apply();
             failsInRow = 0;
             put(k, t);
             try { write(f, t); } catch (Throwable e) { Log.w(TAG, "guardar: " + e); }
@@ -483,7 +485,14 @@ final class RoadInfo {
         lastNetAt = SystemClock.elapsedRealtime();
         long t0 = lastNetAt;
         try { if (app != null) Net.init(app); } catch (Throwable ignored) { }
-        byte[] raw = Net.get(url, 30000);
+        byte[] raw;
+        try {
+            raw = Net.get(url, 30000);
+        } catch (javax.net.ssl.SSLException e) {
+            // Android 4.1 no logra el saludo seguro con algunos servidores: los datos del mapa son públicos, se piden por http
+            if (android.os.Build.VERSION.SDK_INT >= 21) throw e;
+            raw = Net.get(url.replaceFirst("^https://", "http://"), 30000);
+        }
         if (raw.length > 6 * 1024 * 1024) throw new Exception("respuesta muy grande");
         Tile t = parse(new String(raw, "UTF-8"));
         t.at = System.currentTimeMillis();

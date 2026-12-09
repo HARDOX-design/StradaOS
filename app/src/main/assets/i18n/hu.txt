@@ -2273,6 +2273,7 @@ Según tu velocidad: unos segundos antes de llegar	A sebességed szerint: néhá
 Antes	Korábban
 Vías guardadas	Mentett utak
 Para usarlas sin internet. Toca para borrarlas	Internet nélküli használathoz. Koppints a törléshez
+1 zona	1 terület
 {} zonas	{} terület
 Radar de velocidad	Traffipax
 Paso a nivel	Vasúti átjáró

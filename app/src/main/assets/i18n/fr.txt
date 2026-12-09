@@ -2288,6 +2288,7 @@ Según tu velocidad: unos segundos antes de llegar	Selon votre vitesse : quelque
 Antes	Plus tôt
 Vías guardadas	Routes enregistrées
 Para usarlas sin internet. Toca para borrarlas	Pour les utiliser sans internet. Touchez pour les supprimer
+1 zona	1 zone
 {} zonas	{} zones
 Radar de velocidad	Radar
 Paso a nivel	Passage à niveau

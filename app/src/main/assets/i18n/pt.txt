@@ -2291,6 +2291,7 @@ Según tu velocidad: unos segundos antes de llegar	Conforme a sua velocidade: al
 Antes	Antes
 Vías guardadas	Vias salvas
 Para usarlas sin internet. Toca para borrarlas	Para usar sem internet. Toque para apagar
+1 zona	1 área
 {} zonas	{} áreas
 Radar de velocidad	Radar de velocidade
 Paso a nivel	Passagem de nível

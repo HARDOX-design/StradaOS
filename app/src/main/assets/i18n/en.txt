@@ -2292,6 +2292,7 @@ Según tu velocidad: unos segundos antes de llegar	Based on your speed: a few se
 Antes	Earlier
 Vías guardadas	Saved roads
 Para usarlas sin internet. Toca para borrarlas	To use them without internet. Tap to delete them
+1 zona	1 area
 {} zonas	{} areas
 Radar de velocidad	Speed camera
 Paso a nivel	Level crossing

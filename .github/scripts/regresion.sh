@@ -352,8 +352,9 @@ if part 2; then
   step limite-quitar limite-demo:0:0:0 3
   step vias-ajustes-on pref:road_alerts=true 2
   step vias-ajustes ajustes:7 4
-  scroll; scroll; scroll; scroll; shot "$(printf %03d $N)-vias-ajustes-medio"
-  scroll; scroll; shot "$(printf %03d $N)-vias-ajustes-abajo"
+  scroll; scroll; shot "$(printf %03d $N)-vias-ajustes-medio"
+  scroll; shot "$(printf %03d $N)-vias-ajustes-medio2"
+  scroll; shot "$(printf %03d $N)-vias-ajustes-abajo"
   adb shell input keyevent 4; sleep 2
   step vias-ajustes-off pref:road_alerts= 2
   # ── 2.41 (PR #82): ícono propio de cada app (editor, y los íconos de prueba en el cajón y la barra, claro y oscuro) ──

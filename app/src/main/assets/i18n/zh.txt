@@ -2288,6 +2288,7 @@ Según tu velocidad: unos segundos antes de llegar	根据车速：到达前几�
 Antes	更早
 Vías guardadas	已保存的道路
 Para usarlas sin internet. Toca para borrarlas	用于无网络时使用。点按可删除
+1 zona	1 个区域
 {} zonas	{} 个区域
 Radar de velocidad	测速摄像头
 Paso a nivel	铁路道口

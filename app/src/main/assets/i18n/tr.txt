@@ -2290,6 +2290,7 @@ Según tu velocidad: unos segundos antes de llegar	Hızınıza göre: varmadan b
 Antes	Daha erken
 Vías guardadas	Kayıtlı yollar
 Para usarlas sin internet. Toca para borrarlas	İnternetsiz kullanmak için. Silmek için dokunun
+1 zona	1 bölge
 {} zonas	{} bölge
 Radar de velocidad	Hız kamerası
 Paso a nivel	Hemzemin geçit

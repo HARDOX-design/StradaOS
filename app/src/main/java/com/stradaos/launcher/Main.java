@@ -3430,7 +3430,7 @@ public class Main extends Activity {
         speedSignTv.setVisibility(View.GONE);
         float sdx = gaugeTopLeft ? mapW - 58 : 12;
         place(card, speedSignTv, sdx, 92, 46, 46);
-        if (faroT) speedSignTv = null;   // Faro: el límite va en el velocímetro
+        // Faro: el límite va en su velocímetro (paintLimitSign oculta la señal cuando está); Carbono y Premium Cards sí la usan
 
         camBadgeTv = tv("", 11, Color.WHITE, true);
         camBadgeTv.setBackground(round(0xFFD92B2B, 10));
@@ -10775,7 +10775,7 @@ public class Main extends Activity {
     private void paintLimitSign() {
         if (speedSignTv == null) return;
         int val = limitShown();
-        if (val <= 0 || ckGauge != null) { speedSignTv.setVisibility(View.GONE); return; }   // Sport Cockpit: va en su velocímetro
+        if (val <= 0 || ckGauge != null || faroGauge != null) { speedSignTv.setVisibility(View.GONE); return; }   // Faro y Sport Cockpit: va en su velocímetro
         GradientDrawable sg = new GradientDrawable();
         sg.setShape(GradientDrawable.OVAL);
         if (limitOver) {
@@ -14120,7 +14120,7 @@ public class Main extends Activity {
         }
         if (limOn || alOn) {
             int n = RoadInfo.cachedTiles(this);
-            if (n > 0) row(v, "Vías guardadas", "Para usarlas sin internet. Toca para borrarlas", I18n.t("{} zonas").replace("{}", String.valueOf(n)),
+            if (n > 0) row(v, "Vías guardadas", "Para usarlas sin internet. Toca para borrarlas", n == 1 ? I18n.t("1 zona") : I18n.t("{} zonas").replace("{}", String.valueOf(n)),
                 new Runnable() { public void run() {
                     RoadInfo.clearCache(Main.this); paintLimitSign(); paintRoadAlert(); toast("Listo"); showSettings(settingsCat);
                 }});
