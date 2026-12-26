@@ -1,7 +1,7 @@
 P="https://play.google.com/store/apps/details?id=com.stradaos."; PLAY=P+"launcher"; LINK=P+"link"; G="https://github.com/lordnordic-debug/StradaOS"
 # (id, red, imágenes, nota, [(etiqueta, texto)])
 X=[
-("facebook","Facebook","facebook-es","Va en el grupo «Claude Code en Español». Sube las 5 imágenes en orden.",[("Publicación",f"""La multitarea llega a mi app para la pantalla del carro 🚗
+("facebook","Facebook (español)","facebook-es","Va en el grupo «Claude Code en Español». Sube las 5 imágenes en orden.",[("Publicación",f"""La multitarea llega a mi app para la pantalla del carro 🚗
 
 Para quien la ve por primera vez: StradaOS cambia el menú viejo de las pantallas Android de carro por uno moderno, con mapa, música, velocímetro y mantenimientos. Es gratis, sin anuncios y de código abierto. La programo con Claude Code.
 
@@ -31,6 +31,29 @@ Acaba de sacar Halo, un tema con dos tarjetas donde pones lo que quieras: dos ap
 
 Lo que aprendió haciéndolo, por si a alguien le sirve:"""),
 ("Primer comentario","⚠️ Descárgala solo de Google Play, stradaos.org o GitHub. stradaos[.]com no es nuestra.")]),
+("facebook-en","Facebook (inglés)","facebook-en","Para grupos en inglés de pantallas de carro o Android. Es la versión para Facebook del texto de Reddit: Facebook no muestra las negritas ni los enlaces con formato. Mira las reglas del grupo antes de publicar.",[("Publicación",f"""Two apps side by side on your car's Android screen 🚗
+
+I'm the developer of StradaOS, a free app that replaces the dated factory menu on Android head units. The new version brings multitasking.
+
+Meet Halo, the new theme:
+• Two cards with whatever you want in them: two apps at once, the map and a video, or just one, large.
+• Hide both and you get a clean screen with a centered speedometer, your music and your next maintenance.
+• The background changes with the time of day.
+
+📱 StradaOS Link is on Google Play too. It casts your Android phone's screen to the car screen over Wi-Fi, no cables. It's free.
+
+New to StradaOS? You get a live and offline map with voice, music, a speedometer, maintenance reminders and one-tap access to the Android Auto or CarPlay app your screen already has. Free, no ads, open source, no root.
+
+To be upfront: Halo is an optional paid theme (5 USD). Four themes are free, and so is every feature outside the paid themes. Two apps at once need Android 9 or newer and a screen that allows free-form windows. The map with your own videos works on any screen, and the picture is covered while the car is moving, until you confirm.
+
+📲 StradaOS (Android 6+): {PLAY}
+📱 StradaOS Link: {LINK}
+📦 APK for screens from Android 4.1: https://stradaos.org
+
+Thank you to everyone who tried it, reported a bug or shared an idea this year. Happy 2027! 🎉
+
+Which two apps would you put side by side?"""),
+("Primer comentario","⚠️ Please only download it from Google Play, stradaos.org or GitHub. stradaos[.]com isn't ours.")]),
 ("reddit-en","Reddit (inglés)","en","Imágenes en-1 a en-5. Mira las reglas de la comunidad antes de publicar.",[("Título","My free, open-source launcher for Android head units can now show two apps side by side"),
 ("Texto",f"""I'm the developer of StradaOS, a launcher that replaces the dated factory menu on Android car head units. Version 2.57 brings multitasking.
 
