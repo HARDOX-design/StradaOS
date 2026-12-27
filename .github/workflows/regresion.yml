@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       solo:
-        description: Vacío = todo. «bt» = solo los Bluetooth de fábrica (2.58), en Android 4.2 y 6; no reemplaza la regresión
+        description: Vacío = todo. «bt» = solo los Bluetooth de fábrica (2.58), en Android 4.2 y 6; «casos» = solo los casos reales de la 2.59; no reemplazan la regresión
         default: ''
 
 permissions:
@@ -43,7 +43,7 @@ jobs:
       fail-fast: false
       matrix:
         include: >-
-          ${{ fromJSON(inputs.solo == 'bt' && '[{"api": 17, "arch": "x86", "script": "regresion", "part": "bt"}, {"api": 23, "arch": "x86", "script": "regresion", "part": "bt"}]' || '[{"api": 16, "arch": "x86", "script": "regresion", "part": 1}, {"api": 16, "arch": "x86", "script": "regresion", "part": 2}, {"api": 16, "arch": "x86", "script": "regresion", "part": 3}, {"api": 17, "arch": "x86", "script": "regresion", "part": 1}, {"api": 17, "arch": "x86", "script": "regresion", "part": 2}, {"api": 17, "arch": "x86", "script": "regresion", "part": 3}, {"api": 23, "arch": "x86", "script": "regresion", "part": 1}, {"api": 23, "arch": "x86", "script": "regresion", "part": 2}, {"api": 23, "arch": "x86", "script": "regresion", "part": 3}, {"api": 34, "arch": "x86_64", "script": "regresion", "part": 1}, {"api": 34, "arch": "x86_64", "script": "regresion", "part": 2}, {"api": 34, "arch": "x86_64", "script": "regresion", "part": 3}]') }}
+          ${{ fromJSON(inputs.solo == 'casos' && '[{"api": 16, "arch": "x86", "script": "regresion", "part": "casos"}, {"api": 17, "arch": "x86", "script": "regresion", "part": "casos"}, {"api": 23, "arch": "x86", "script": "regresion", "part": "casos"}, {"api": 28, "arch": "x86", "script": "regresion", "part": "casos"}, {"api": 34, "arch": "x86_64", "script": "regresion", "part": "casos"}]' || inputs.solo == 'bt' && '[{"api": 17, "arch": "x86", "script": "regresion", "part": "bt"}, {"api": 23, "arch": "x86", "script": "regresion", "part": "bt"}]' || '[{"api": 16, "arch": "x86", "script": "regresion", "part": 1}, {"api": 16, "arch": "x86", "script": "regresion", "part": 2}, {"api": 16, "arch": "x86", "script": "regresion", "part": 3}, {"api": 17, "arch": "x86", "script": "regresion", "part": 1}, {"api": 17, "arch": "x86", "script": "regresion", "part": 2}, {"api": 17, "arch": "x86", "script": "regresion", "part": 3}, {"api": 23, "arch": "x86", "script": "regresion", "part": 1}, {"api": 23, "arch": "x86", "script": "regresion", "part": 2}, {"api": 23, "arch": "x86", "script": "regresion", "part": 3}, {"api": 34, "arch": "x86_64", "script": "regresion", "part": 1}, {"api": 34, "arch": "x86_64", "script": "regresion", "part": 2}, {"api": 34, "arch": "x86_64", "script": "regresion", "part": 3}, {"api": 16, "arch": "x86", "script": "regresion", "part": "casos"}, {"api": 17, "arch": "x86", "script": "regresion", "part": "casos"}, {"api": 23, "arch": "x86", "script": "regresion", "part": "casos"}, {"api": 28, "arch": "x86", "script": "regresion", "part": "casos"}, {"api": 34, "arch": "x86_64", "script": "regresion", "part": "casos"}]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

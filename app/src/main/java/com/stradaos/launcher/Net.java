@@ -98,9 +98,15 @@ public class Net {
     }
 
     /** Conexión configurada (TLS 1.2 y raíces actuales en Android 4.x) para descargas grandes por partes. */
-    public static HttpURLConnection open(String url, int timeoutMs) throws Exception {
+    public static HttpURLConnection open(String url, int timeoutMs) throws Exception { return open(url, timeoutMs, false); }
+
+    /** ¿Hay una configuración propia? Si no, open() ya usa la del sistema y no hay con qué reintentar. */
+    static boolean own() { return factory != null; }
+
+    /** system: con la conexión segura del sistema, para reintentar cuando falla la nuestra (como hace get). */
+    static HttpURLConnection open(String url, int timeoutMs, boolean system) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
-        if (c instanceof HttpsURLConnection && factory != null) ((HttpsURLConnection) c).setSSLSocketFactory(factory);
+        if (!system && c instanceof HttpsURLConnection && factory != null) ((HttpsURLConnection) c).setSSLSocketFactory(factory);
         c.setConnectTimeout(timeoutMs);
         c.setReadTimeout(timeoutMs);
         c.setRequestProperty("User-Agent", "StradaOS (Android head unit launcher; offline maps)");

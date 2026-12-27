@@ -140,17 +140,27 @@ final class Lic {
 
     static String fileName(String id, String code) { return hex(sha("strd-lic|" + id + "|" + code)).substring(0, 32) + ".txt"; }
 
-    static final int OK = 0, NOT_FOUND = 1, NO_NET = 2, BAD = 3;
+    static final int OK = 0, NOT_FOUND = 1, NO_NET = 2, BAD = 3, NO_SSL = 4;
     static List<String> lastThemes;
 
     /** Baja la licencia del código (en un hilo aparte). */
     static int fetch(Context c, String code) {
         String name = fileName(id(c), code);
-        boolean reached = false;
+        boolean reached = false, ssl = false;
+        Net.init(c);   // TLS 1.2 y raíces actuales (Android 4.x), aunque el mapa y el clima no se hayan usado
         for (String base : URLS) {
             try {
-                HttpURLConnection h = Net.open(base + name + "?t=" + (System.currentTimeMillis() / 60000), 12000);
-                int rc = h.getResponseCode();
+                String url = base + name + "?t=" + (System.currentTimeMillis() / 60000);
+                HttpURLConnection h = Net.open(url, 12000);
+                int rc;
+                try { rc = h.getResponseCode(); }
+                catch (javax.net.ssl.SSLException e) {
+                    h.disconnect();
+                    ssl = true;     // hubo respuesta: no es falta de internet, aunque el segundo intento falle de otra forma
+                    if (!Net.own()) throw e;
+                    h = Net.open(url, 12000, true);   // como Net.get: otra vez, con la conexión segura del sistema
+                    rc = h.getResponseCode();
+                }
                 reached = true;
                 if (rc != 200) { h.disconnect(); continue; }
                 String body = new String(Backup.readAll(h.getInputStream()), "UTF-8");
@@ -161,9 +171,12 @@ final class Lic {
                 return OK;
             } catch (Throwable e) {
                 Guard.log("Licencia: " + e);
+                // 2.59 (Bodhi2026): hay internet, pero con la fecha de la pantalla mal ningún certificado sirve
+                for (Throwable x = e; x != null && !ssl; x = x.getCause())
+                    ssl = x instanceof javax.net.ssl.SSLException || x instanceof java.security.cert.CertificateException;
             }
         }
-        return reached ? NOT_FOUND : NO_NET;
+        return reached ? NOT_FOUND : ssl ? NO_SSL : NO_NET;
     }
 
     /** Busca licencias en la memoria de la pantalla y en las USB. Devuelve los temas que quedaron desbloqueados. */

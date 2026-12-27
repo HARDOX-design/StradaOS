@@ -1158,6 +1158,7 @@ public class Main extends Activity {
                     else if ("ayuda".equals(a)) winHelp();
                     else if ("esquina".equals(a)) { winWant = false; winCorner = true; winSoon(0); }
                     else if ("olvida".equals(a)) { MapWin.forget(Main.this); winSure = winTold = false; }   // como si la app viniera abierta de antes
+                    else if (a.startsWith("soporta=")) MapWin.testNo = "0".equals(a.substring(8));   // 2.59
                     else if (a.startsWith("flota=")) prefs.edit().putInt("map_win_floats", Integer.parseInt(a.substring(6))).apply();
                     else if (a.startsWith("arreglo=")) winOldHide = "0".equals(a.substring(8));   // 2.54 r2: 0 = como la 2.53 (para ver el fallo de la TS10)
                     else if (a.startsWith("boton=")) {
@@ -1196,6 +1197,11 @@ public class Main extends Activity {
                     else if ("orden".equals(a)) hlApply(prefs.edit().putBoolean("hl_stack", !prefs.getBoolean("hl_stack", false)));
                     else if (a.startsWith("elegir=")) hlPick(hlZ.slot(a.charAt(7) - '0'));
                     else if ("cerrar".equals(a)) hlUnpick();
+                    else if ("datos".equals(a)) {   // 2.59: qué datos se ven (para la regresión)
+                        haloData();
+                        android.util.Log.i("StradaCaso", "halo datos=" + (hlCell[0].getVisibility() != View.VISIBLE ? "ocultos" : hlObd() ? "motor" : "viaje") + " escaner=" + Obd.status + " · " + hlName[0].getText() + " " + hlVal[0].getText());
+                    }
+                    else if ("datos-menu".equals(a)) hlDataMenu();
                     else if ("rueda".equals(a)) hlWheel.next();
                     else if ("rueda-menu".equals(a)) hlWheel.performLongClick();
                     else for (int k = 0; k < 2; k++) { Rect r = hlHole(k); android.util.Log.i("StradaHalo", "estado " + k + " " + hlWhat(k) + (hlOn(k) ? " a la vista " : " escondida ") + (r == null ? "sin hueco" : r.toShortString())); }
@@ -1232,6 +1238,9 @@ public class Main extends Activity {
                 else if ("probar-aviso".equals(v)) { Trial.setLeft(Main.this, Trial.WARN_MS - 1000); h.removeCallbacks(trialTick); h.post(trialTick); }
                 else if ("probar-fin".equals(v)) { Trial.setLeft(Main.this, 0); trialOverAt = 1; h.removeCallbacks(trialTick); h.post(trialTick); }
                 else if ("play-restaurar".equals(v)) playRestore();
+                else if ("play-sin-compras".equals(v)) playNone();
+                else if (v.startsWith("lic-aviso:")) codeResult(Faro.ID, Integer.parseInt(v.substring(10)), null);
+                else if (v.startsWith("volumen:")) { cardsVolume(Integer.parseInt(v.substring(8))); android.util.Log.i("StradaCaso", volReport()); }
                 else if (v.startsWith("play-comprado:")) playBought(v.substring(14));
                 else if (v.startsWith("play-error:")) playError(Integer.parseInt(v.substring(11)));
                 else if (v.startsWith("paquete:")) Prem.forceBundle = v.endsWith("1");
@@ -6736,11 +6745,24 @@ public class Main extends Activity {
         renderTrack();
     }
 
+    private String volLast = "ninguno";     // para el diagnóstico (#172): qué hizo Android con el último toque
+
+    /** El volumen de música que Android entrega, si es fijo y qué pasó con el último toque de − o +. */
+    private String volReport() {
+        try {
+            AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+            return "Volumen de Android: " + am.getStreamVolume(AudioManager.STREAM_MUSIC) + "/" + am.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+                + " · fijo: " + (SDK < 21 ? "no aplica en este Android" : am.isVolumeFixed() ? "sí" : "no") + " · último toque: " + volLast;
+        } catch (Throwable e) { return "Volumen de Android: " + e; }
+    }
+
     private void cardsVolume(int dir) {
         try {
             AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+            int was = am.getStreamVolume(AudioManager.STREAM_MUSIC);
             am.adjustStreamVolume(AudioManager.STREAM_MUSIC, dir > 0 ? AudioManager.ADJUST_RAISE : AudioManager.ADJUST_LOWER, 0);
-        } catch (Throwable ignored) { }
+            volLast = (dir > 0 ? "+ " : "− ") + was + " → " + am.getStreamVolume(AudioManager.STREAM_MUSIC);
+        } catch (Throwable e) { volLast = String.valueOf(e); }
         updateCardsVol();
     }
 
@@ -7037,7 +7059,7 @@ public class Main extends Activity {
     private String winLast;                 // la app que está en la ventana
     private android.graphics.Rect winSent;
     private long winAt, winOtherAt, winTouchAt;
-    private int winFails;
+    private int winFails, winOpens;
     private FrameLayout winBtn;
     private boolean winBtnApp;              // qué muestra el botón: la app (estamos en nuestro mapa) o el mapa
     private int winForm = -1;
@@ -7123,6 +7145,8 @@ public class Main extends Activity {
         String e = MapWin.open(this, p, r, winForm());
         android.util.Log.i("StradaVentana", "abrir " + p + " en " + r.toShortString() + (e == null ? "" : " ERROR " + e));
         if (e != null) { winShown = false; winWant = false; winFocus(true); winLook(); toast("No se pudo abrir la app"); return; }
+        final int nth = ++winOpens;
+        if (winTrying()) h.postDelayed(new Runnable() { public void run() { if (nth == winOpens && winShown && winStarted) winProved(); } }, HaloWin.PROVED);
         h.postDelayed(new Runnable() { public void run() {
             if (before > 0 && winMark == before && p.equals(winLast)) winLearn();
             android.util.Log.i("StradaVentana", "tarea " + MapWin.tasks(Main.this, p));
@@ -7321,6 +7345,8 @@ public class Main extends Activity {
         super.onStart();
         winStarted = true;
         winSoon(350);
+        h.removeCallbacks(winExplain);
+        h.postDelayed(winExplain, 900);
         if (hlWin != null) { hlWin.onStart(); hlSoon(350, false); }
     }
 
@@ -7337,7 +7363,7 @@ public class Main extends Activity {
         winShown = false;
         winFocus(true);
         // se abrió tapando todo: no hubo ventana (no es que el usuario abriera otra app ni que se apagara la pantalla)
-        if (on && t - winAt < 6000 && winOtherAt < winAt) {
+        if (on && t - winAt < (winTrying() ? HaloWin.PROVED : 6000) && winOtherAt < winAt) {
             winFails++;
             final String p = winLast;
             if (MapWin.known(this, p)) winLearn();
@@ -7347,10 +7373,49 @@ public class Main extends Activity {
                 h.postDelayed(new Runnable() { public void run() { if (!winStarted && winSent != null) MapWin.move(Main.this, p, winSent, winForm()); } }, 400);
             } else {
                 winWant = false;
-                toast("La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS");
+                if (!winForceFailed()) toast("La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS");
             }
         }
     }
+
+    /** «Probar de todas formas» en una pantalla que nunca ha logrado mostrar una ventana. */
+    private boolean winTrying() {
+        return !MapWin.supported(this) && prefs.getBoolean("map_win_force", false) && !prefs.getBoolean("map_win_proved", false);
+    }
+
+    /**
+     * 2.59 (SLTB, MT8163 con Android 9): «Probar de todas formas» quedaba guardado para siempre, así que la ayuda no volvía a
+     * salir aunque la app se abriera a pantalla completa. Si nunca funcionó se quita, y al volver a StradaOS se explica. Donde
+     * la ventana ya funcionó una vez (map_win_proved) no se toca nada.
+     */
+    private boolean winForceFailed() {
+        if (!winTrying()) return false;
+        prefs.edit().remove("map_win_force").putBoolean("map_win_failed", true).commit();   // las pantallas con poca memoria cierran StradaOS aquí
+        Guard.log("Ventana del mapa: se abrió a pantalla completa con «Probar de todas formas» (" + android.os.Build.MANUFACTURER + ", API " + SDK + ")");
+        android.util.Log.i("StradaVentana", "forzada: no funcionó");
+        return true;
+    }
+
+    private void winProved() {
+        if (!winTrying()) return;
+        prefs.edit().putBoolean("map_win_proved", true).apply();
+        android.util.Log.i("StradaVentana", "forzada: funciona");
+    }
+
+    private final Runnable winExplain = new Runnable() { public void run() {
+        if (!prefs.getBoolean("map_win_failed", false) || !winStarted || isFinishing()) return;
+        if (winBusy() || hlTray != null) { h.postDelayed(this, 2000); return; }
+        prefs.edit().remove("map_win_failed").apply();
+        final boolean cr = premium && Prem.cristal();
+        if (!cr && !haloOn()) return;
+        TB b = new TB(Main.this, dlg())
+            .setTitle("La app no se abrió en una ventana")
+            .setMessage("Se abrió a pantalla completa. Puede ser por dos razones:\n\n• Faltan las ventanas libres. Se encienden en las opciones de desarrollador, y después hay que apagar y encender la pantalla.\n• Tu pantalla no las permite aunque las enciendas. Eso depende del fabricante y StradaOS no lo puede cambiar.\n\nPuedes seguir usando el mapa de StradaOS en el inicio y abrir la otra app a pantalla completa.")
+            .setPositiveButton("Ver cómo encenderlas", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { winHelp(); } })
+            .setNegativeButton("Cerrar", null);
+        if (cr && winPkg() != null) b.setNeutralButton("Dejar el mapa de StradaOS", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { winSet(""); } });
+        b.show();
+    } };
 
     /**
      * Otra parte de StradaOS va a abrir una app. Si es la del mapa del inicio, va a su ventana (devuelve true); si es otra,
@@ -7747,7 +7812,8 @@ public class Main extends Activity {
                 catch (Throwable e) { openSystemSettings(); }
             }})
             .setNeutralButton("Probar de todas formas", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
-                prefs.edit().putBoolean("map_win_force", true).apply();
+                prefs.edit().putBoolean("map_win_force", true).remove("map_win_failed").apply();
+                winFails = 0;
                 if (settingsView != null) closeSettings();
                 winWant = winPkg() != null;
                 rebuild();
@@ -9019,7 +9085,7 @@ public class Main extends Activity {
             c.addView(hlName[i]);
             hlCell[i] = c;
             place(board, c, 0, 0, 10, 10);
-            c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (hlObd()) openVehiclePanel(); } });
+            c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (hlObd() || obdOn() && "auto".equals(prefs.getString("hl_data", "auto"))) openVehiclePanel(); } });
             c.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { hlDataMenu(); return true; } });
         }
         hlWheel = new Halo.Wheel(this, s);
@@ -9093,8 +9159,9 @@ public class Main extends Activity {
         public void failed(int k) {
             prefs.edit().putBoolean("hl_on" + k, false).apply();
             hlPlace(false);
-            toast("La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS");
+            if (!winForceFailed()) toast("La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS");
         }
+        public void works() { winProved(); }
         public void tell(String p) { toast("Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS"); }
     };
     /** Hay ventanas de Halo a la vista: no se pide esconder la barra de estado (Android la muestra igual y encogería StradaOS). */
@@ -9704,11 +9771,37 @@ public class Main extends Activity {
     /** Con el escáner encendido van los datos del motor; sin él, los del viaje (GPS). Ajustes → «Datos del inicio» lo puede fijar. */
     private boolean hlObd() {
         String m = prefs.getString("hl_data", "auto");
-        return "motor".equals(m) || "auto".equals(m) && obdOn();
+        return "motor".equals(m) || "auto".equals(m) && obdOn() && hlEngine;
+    }
+
+    /** Automático: ¿van los del motor? Arranca en sí (lo de siempre mientras conecta) y hlTrack lo cambia según el escáner. */
+    private boolean hlEngine = true;
+    private long hlTurnAt;                  // desde cuándo el escáner está al contrario de lo que se muestra
+    private static final int HL_OFF = 12000, HL_ON = 2000;
+
+    /**
+     * 2.59 (Jürgen, Ko-fi): con el escáner encendido en Ajustes pero sin conectar, los cuatro datos quedaban en «—». A los 12 s
+     * seguidos sin conexión van los del viaje, y a los 2 s de conectado vuelven los del motor. Si la conexión va y viene en
+     * menos tiempo no cambia nada, para que no parpadee. «Esperando al auto» (contacto apagado) es estar conectado.
+     */
+    private void hlTrack() {
+        if (!obdOn()) { hlEngine = true; hlTurnAt = 0; return; }
+        boolean live = Obd.status == Obd.LIVE || Obd.status == Obd.WAITING;
+        if (live == hlEngine) { hlTurnAt = 0; return; }
+        long t = SystemClock.elapsedRealtime();
+        if (hlTurnAt == 0) hlTurnAt = t;
+        if (t - hlTurnAt < (live ? HL_ON : HL_OFF)) return;
+        hlEngine = live;
+        hlTurnAt = 0;
     }
 
     private void haloData() {
         if (hlFace == null) return;
+        hlTrack();
+        if ("nada".equals(prefs.getString("hl_data", "auto"))) {
+            for (View c : hlCell) c.setVisibility(View.INVISIBLE);
+            return;
+        }
         boolean obd = hlObd();
         java.util.Locale lc = I18n.loc != null ? I18n.loc : java.util.Locale.getDefault();
         List<String> keys = obd ? ObdBar.chosen(prefs) : null;
@@ -9742,12 +9835,13 @@ public class Main extends Activity {
     }
 
     private void hlDataMenu() {
-        final String[] v = {"auto", "viaje", "motor"};
+        final String[] v = {"auto", "viaje", "motor", "nada"};
         new TB(this, dlg()).setTitle("Datos del inicio")
-            .setItems(new String[]{I18n.t("Automático"), I18n.t("Tu viaje (GPS)"), I18n.t("Motor (escáner OBD)"), I18n.t("Poner el viaje en cero")}, new android.content.DialogInterface.OnClickListener() {
+            .setItems(new String[]{I18n.t("Automático"), I18n.t("Tu viaje (GPS)"), I18n.t("Motor (escáner OBD)"), I18n.t("Ocultar"), I18n.t("Poner el viaje en cero")}, new android.content.DialogInterface.OnClickListener() {
                 public void onClick(android.content.DialogInterface d, int i) {
-                    if (i == 3) Halo.Trip.reset(prefs); else prefs.edit().putString("hl_data", v[i]).apply();
+                    if (i >= v.length) Halo.Trip.reset(prefs); else prefs.edit().putString("hl_data", v[i]).apply();
                     haloData();
+                    if (i == 3) toast("Para volver a verlos: Ajustes → Personalización → Ajustes de Halo");
                 }
             }).show();
     }
@@ -13774,10 +13868,23 @@ public class Main extends Activity {
             if (code != Pay.OK) { playError(code); return; }
             if (settingsView != null && settingsCat == C_STYLE) showSettings(C_STYLE);
             int n = Pay.ownedCount(Main.this);
-            toast(n == 0 ? I18n.t("No encontramos temas comprados con esta cuenta de Google.")
-                : n == 1 ? I18n.t("Listo: tienes 1 tema comprado.")
+            if (n == 0) { playNone(); return; }
+            toast(n == 1 ? I18n.t("Listo: tienes 1 tema comprado.")
                 : I18n.t("Listo: tienes {} temas comprados.").replace("{}", String.valueOf(n)));
         }});
+    }
+
+    /** 2.59: «Restaurar compras» no encontró nada. Casi siempre Play Store está con otra cuenta de Google. */
+    private void playNone() {
+        TB b = new TB(this, dlg())
+            .setTitle("No encontramos compras")
+            .setMessage("Google Play no tiene temas comprados con la cuenta que está usando ahora. Si ya compraste uno, revisa la cuenta, sobre todo si tienes varias:\n\n1. Abre Play Store y toca tu foto, arriba a la derecha.\n2. Elige la cuenta con la que compraste. Es la del correo donde te llegó el recibo de Google.\n3. Vuelve a StradaOS y toca «Restaurar compras» otra vez.\n\nSi todavía no sale, apaga y enciende la pantalla e inténtalo de nuevo.")
+            .setNegativeButton("Cerrar", null);
+        final Intent i = getPackageManager().getLaunchIntentForPackage("com.android.vending");
+        if (i != null) b.setPositiveButton("Abrir Play Store", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+            try { startActivity(i); } catch (Throwable e) { toast("No se pudo abrir la app"); }
+        } });
+        b.show();
     }
 
     private void playError(int code) {
@@ -13837,13 +13944,20 @@ public class Main extends Activity {
 
     private void codeResult(final String id, int r, java.util.List<String> themes) {
         if (r == Lic.OK) { unlocked(id, themes); return; }
-        String msg = r == Lic.NO_NET
+        String msg = r == Lic.NO_SSL
+            ? I18n.t("Hay conexión, pero la pantalla no pudo comprobar que es segura. Casi siempre es porque la fecha está mal. Tu pantalla dice: {}.\n\nRevisa la fecha, la hora y el año en los ajustes de la pantalla y vuelve a intentarlo. También puedes pedir el archivo de licencia y pasarlo por USB.")
+                .replace("{}", java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT, I18n.loc != null ? I18n.loc : java.util.Locale.getDefault()).format(new java.util.Date()))
+            : r == Lic.NO_NET
             ? "No hay internet. Conéctate un momento (por ejemplo, con el celular como módem) y vuelve a intentarlo, o pide el archivo de licencia y pásalo por USB."
             : I18n.t("No encontramos ese código para esta pantalla. Revisa que esté bien escrito y que el ID que enviaste sea {}.").replace("{}", Lic.shown(this));
-        new TB(this, dlg()).setTitle("No se pudo desbloquear").setMessage(msg)
+        android.util.Log.i("StradaCaso", "licencia r=" + r);
+        TB b = new TB(this, dlg()).setTitle("No se pudo desbloquear").setMessage(msg)
             .setPositiveButton("Intentar de nuevo", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) { codeDialog(id); } })
-            .setNegativeButton("Cerrar", null).show();
+            .setNegativeButton("Cerrar", null);
+        if (r == Lic.NO_SSL || r == Lic.NO_NET) b.setNeutralButton("Archivo por USB", new DialogInterface.OnClickListener() {
+            public void onClick(DialogInterface d, int w) { importLicense(id); } });
+        b.show();
     }
 
     private void importLicense(final String id) {
@@ -16124,6 +16238,7 @@ public class Main extends Activity {
                     : "acceso a notificaciones " + (Modern.notificationAccess(this) ? "SÍ" : "NO") + " · lector conectado " + (MediaListener.connected ? "sí" : "no")
                     + "\nSonido de música en el sistema: " + (((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive() ? "sí" : "no")
                     + "\nSesiones multimedia: " + MediaWatcher.report())
+                + "\n" + volReport()
                 + "\n\n" + Hcn.report()
                 + "\n" + Tw.report() + (Tw.present ? "\n  StradaOS " + appVersion() : "")
                 + FactoryBt.report()
@@ -18859,12 +18974,12 @@ public class Main extends Activity {
         }
         if (Halo.ID.equals(pid)) {
             LinearLayout pn = section(body, "Ajustes de " + Prem.name(pid));
-            final String[] bg = {"auto", "dia", "tarde", "noche"}, dt = {"auto", "viaje", "motor"};
+            final String[] bg = {"auto", "dia", "tarde", "noche"}, dt = {"auto", "viaje", "motor", "nada"};
             segmented(pn, "Fondo", "Según la hora: de día, de tarde (también al amanecer) y de noche. Si además pones Apariencia → Modo en Auto, de día pasa a claro", new String[]{"Según la hora", "Día", "Tarde", "Noche"},
                 Math.max(0, java.util.Arrays.asList(bg).indexOf(prefs.getString("hl_bg", "auto"))), new IntCb() { public void on(int i) {
                     prefs.edit().putString("hl_bg", bg[i]).apply(); rebuild(); showSettings(settingsCat);
                 }});
-            segmented(pn, "Datos del inicio", "Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje", new String[]{"Automático", "Tu viaje", "Motor"},
+            segmented(pn, "Datos del inicio", "Automático: los del motor con el escáner OBD conectado; si no, los de tu viaje", new String[]{"Automático", "Tu viaje", "Motor", "Ocultar"},
                 Math.max(0, java.util.Arrays.asList(dt).indexOf(prefs.getString("hl_data", "auto"))), new IntCb() { public void on(int i) {
                     prefs.edit().putString("hl_data", dt[i]).apply(); rebuild(); showSettings(settingsCat);
                 }});
