@@ -5,3 +5,5 @@ Halo: si el escáner OBD no se conecta, muestra los datos de tu viaje en lugar d
 Restaurar compras: si no encuentra tus temas, explica cómo revisar la cuenta de Google.
 
 Waze o Maps en Cristal y Halo: si la app se abre a pantalla completa, StradaOS explica por qué y vuelve a mostrar la ayuda.
+
+Árabe: los datos del OBD ya salen en la barra de arriba.

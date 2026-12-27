@@ -1527,17 +1527,21 @@ if part casos; then
   done
   step caso-es idioma:es 6
   # ── #174: la barra de datos del OBD en árabe (de derecha a izquierda), en todos los temas. En español no debe cambiar ──
-  step caso-obd-demo obd-demo 20; step caso-obd-barra obd-barra:1 4
+  step caso-obd-sin-panel pref:obd_panel_auto=false 4      # si no, el panel se abre solo y tapa la barra en las capturas
+  adb shell am force-stop $PKG; sleep 1; step caso-obd-inicio inicio 14
+  step caso-obd-demo obd-demo 20; step caso-obd-demo-inicio inicio 4; step caso-obd-barra obd-barra:1 4
+  # Mirage sin la barra en árabe no debe cambiar (la hora sigue a la derecha)
   temas="aurora cobalto arco faro carbono cards cockpit mirage cristal"
   for t in $temas; do step "caso-barra-es-$t" "tema-premium:$t" 7; caso "barra del OBD en español, $t" "barra obd se ve" "barra-es-$t-info" obd-barra-info 2 8; done
-  step caso-barra-ar idioma:ar 6
+  step caso-barra-ar idioma:ar 6; step caso-barra-ar-inicio inicio 4
+  step caso-barra-ar-mirage-sin tema-premium:mirage 7; step caso-barra-ar-mirage-sin-2 obd-barra:0 7; step caso-barra-ar-mirage-con obd-barra:1 7
   step caso-barra-ar-antes obd-barra-medida:0 2; step caso-barra-ar-antes-faro tema-premium:faro 7
   echo "DATO  | #174 como la 2.58 (faro): $(adb shell am start -n $ACT --es prueba obd-barra-info >/dev/null 2>&1; sleep 4; tail -1 $CL | tr -d '\r')" | tee -a $CA
   step caso-barra-ar-arreglo obd-barra-medida:1 2
   for t in $temas; do step "caso-barra-ar-$t" "tema-premium:$t" 7; caso "#174 barra del OBD en árabe, $t" "barra obd se ve" "barra-ar-$t-info" obd-barra-info 2 8; done
   step caso-barra-ar-sin-tema tema-premium: 6; caso "#174 barra del OBD en árabe, sin tema de pago" "barra obd se ve" barra-ar-clasico-info obd-barra-info 2 8
   step caso-barra-ar-vertical sim:6 7; step caso-barra-ar-horizontal sim:0 7
-  step caso-barra-es idioma:es 6; step caso-barra-off obd-barra:0 3; step caso-obd-off obd-off 4
+  step caso-barra-es idioma:es 6; step caso-barra-off obd-barra:0 3; step caso-obd-off obd-off 4; step caso-obd-panel-fin pref:obd_panel_auto= 4
   # ── (4) Cristal y Halo: «Probar de todas formas» en una pantalla sin ventanas libres (Android 9+) ──
   if [ "$API" -ge 28 ]; then
     AJ=com.android.settings

@@ -10285,6 +10285,10 @@ public class Main extends Activity {
         // Wi-Fi, Bluetooth y Ajustes a la derecha de la fecha (así nunca chocan con la hora grande)
         place(card, icons, w - 8 - iw, y0 + em * 1.02f + 8 + dateH / 2 - 16, iw, 32);
         mgClock = true;
+        // #174 (2.59): en árabe la hora se pega a la derecha, justo donde van los datos del motor. Con ellos encendidos, la hora
+        // y la fecha van a la izquierda, como en los demás idiomas
+        if (obdBarOn() && "ar".equals(I18n.lang)) for (TextView t : new TextView[]{timeTv, dateTv})
+            t.setGravity(Gravity.LEFT | (t.getGravity() & Gravity.VERTICAL_GRAVITY_MASK));
         // 2.52 (#105): los datos del motor a la derecha de la hora (en dos filas si hace falta)
         obdBarAttach(card, new View[]{timeTv}, null, w - p, y0, em * 1.02f, true);
         if (obdBar != null) obdBar.setColors(Mirage.text(LIGHT), dateTv.getCurrentTextColor());
