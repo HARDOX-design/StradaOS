@@ -1463,15 +1463,25 @@ fi
 # debe cambiar. Lo que no salga como debe queda en CIERRES.txt y la regresión falla.
 if part casos; then
   CA=$OUT/casos.txt; : > $CA
-  ca() { adb logcat -d -s "${1:-StradaCaso}:I" 2>/dev/null | tr -d '\r' | grep -E "$2" | tail -1; }
-  debe() {   # $1 = qué es, $2 = lo que salió, $3 = patrón que debe cumplir
-    if echo "$2" | grep -qE "$3"; then echo "BIEN  | $1 | $2" | tee -a $CA
-    else echo "FALLA | $1 | salió «$2», debía ser «$3»" | tee -a $CA $OUT/CIERRES.txt; fi
+  # El registro se va guardando en un archivo y se cuentan los renglones: con el cambio de fecha Android los desordena y
+  # «logcat -c» a veces no borra, así que no se puede confiar en «el último».
+  CL=$OUT/casos-registro.txt; : > $CL
+  oye() { adb logcat -v brief -s StradaCaso:I StradaVentana:I >> $CL 2>/dev/null & LC=$!; sleep 1; }
+  oye
+  van() { tr -d '\r' < $CL | grep -cE "$1"; }
+  bien() { echo "BIEN  | $1 | $2" | tee -a $CA; }
+  mal() { echo "FALLA | $1 | $2" | tee -a $CA $OUT/CIERRES.txt; }
+  # caso «qué es» «renglón que debe salir» paso gancho [espera] [segundos de más que se aguantan]
+  caso() {
+    local q=$1 pat=$2 n0=$(van "$2") k; step "caso-$3" "$4" ${5:-3}
+    for k in $(seq 1 ${6:-40}); do [ "$(van "$pat")" -gt "$n0" ] && { bien "$q" "$(tr -d '\r' < $CL | grep -E "$pat" | tail -1)"; return; }; sleep 1; done
+    mal "$q" "no salió «$pat»; lo último: $(tail -1 $CL | tr -d '\r')"
   }
   hay() { adb shell run-as $PKG cat shared_prefs/launcher.xml 2>/dev/null | grep -q "name=\"$1\"" && echo sí || echo no; }
-  # espera el registro hasta 15 s: el emulador a veces se demora
-  llega() { local k; for k in $(seq 1 15); do [ -n "$(ca "$1" "$2")" ] && return; sleep 1; done; }
-  datos() { adb logcat -c; step "caso-halo-$1" halo:datos 3; llega StradaCaso 'halo datos'; debe "Halo: $2" "$(ca StradaCaso 'halo datos')" "datos=$3 "; }
+  # pref «qué es» clave sí|no: espera hasta 30 s a que quede así
+  pref() { local k; for k in $(seq 1 15); do [ "$(hay $2)" = "$3" ] && { bien "$1" "$2: $3"; return; }; sleep 2; done; mal "$1" "$2 debía quedar en «$3»"; }
+  datos() { caso "Halo: $2" "halo datos=$3 " "halo-$1" halo:datos; }
+  atras() { adb shell input keyevent 4; sleep 2; }
   # ── (1) Halo sin el escáner conectado ──
   step caso-halo tema-premium:halo 8
   datos sin-escaner "escáner apagado: el viaje, como siempre" viaje
@@ -1499,28 +1509,15 @@ if part casos; then
   # ── (2) licencias: conexión segura, sin internet y código que no existe ──
   step caso-lic-ssl lic-aviso:4 4 1
   step caso-lic-sin-red lic-aviso:2 4 1
-  adb logcat -c; step caso-lic-normal lic-codigo:STRD-AAAA-AAAA 14; llega StradaCaso licencia; adb shell input keyevent 4
-  debe "licencia, fecha buena y código que no existe: «no encontramos ese código»" "$(ca StradaCaso licencia)" "r=1$"
-  adb shell settings put global auto_time 0 >/dev/null 2>&1
-  adb shell date 011512002015 >/dev/null 2>&1; [ "$(adb shell date +%Y | tr -d '\r')" = 2015 ] || adb shell date -s 20150115.120000 >/dev/null 2>&1
-  echo "fecha de la pantalla: $(adb shell date | tr -d '\r')" | tee -a $CA
-  # StradaOS se abre ya con la fecha mala, como al encender el carro: Android 4 recuerda las conexiones buenas de antes
-  adb shell am force-stop $PKG; sleep 1; adb shell am start -n $ACT --es prueba inicio >/dev/null 2>&1; sleep 14
-  adb logcat -c; step caso-lic-fecha-mala lic-codigo:STRD-AAAA-AAAA 16; llega StradaCaso licencia; adb shell input keyevent 4
-  debe "licencia con la pantalla en 2015: pide revisar la fecha" "$(ca StradaCaso licencia)" "r=4$"
-  adb shell date $(date -u +%m%d%H%M%Y) >/dev/null 2>&1; [ "$(adb shell date +%Y | tr -d '\r')" = 2015 ] && adb shell date -s $(date -u +%Y%m%d.%H%M%S) >/dev/null 2>&1
-  adb logcat -c; step caso-lic-fecha-buena lic-codigo:STRD-AAAA-AAAA 14; llega StradaCaso licencia; adb shell input keyevent 4
-  debe "licencia después de corregir la fecha" "$(ca StradaCaso licencia)" "r=1$"
+  caso "licencia, fecha buena y código que no existe: «no encontramos ese código»" "licencia r=1$" lic-normal lic-codigo:STRD-AAAA-AAAA 10; atras
   adb shell svc wifi disable >/dev/null 2>&1; adb shell svc data disable >/dev/null 2>&1; sleep 6
-  adb logcat -c; step caso-lic-sin-internet lic-codigo:STRD-AAAA-AAAA 30; llega StradaCaso licencia; adb shell input keyevent 4
-  debe "licencia sin internet de verdad: «no hay internet»" "$(ca StradaCaso licencia)" "r=2$"
+  caso "licencia sin internet de verdad: «no hay internet»" "licencia r=2$" lic-sin-internet lic-codigo:STRD-AAAA-AAAA 10; atras
   adb shell svc wifi enable >/dev/null 2>&1; adb shell svc data enable >/dev/null 2>&1; sleep 6
   # ── (3) «Restaurar compras» sin resultados (la ventana es la misma en las dos versiones) ──
   step caso-play-sin-compras play-sin-compras 4; scroll; shot "$(printf %03d $N)-caso-play-sin-compras-abajo"; adb shell input keyevent 4; sleep 2
   # ── (5) volumen: solo el diagnóstico (el arreglo espera los datos del #172) ──
   step caso-arco tema-premium:arco 7
-  adb logcat -c; step caso-volumen-menos volumen:-1 3
-  debe "volumen: el toque queda en el diagnóstico" "$(ca StradaCaso Volumen)" "último toque: − [0-9]+ → [0-9]+"
+  caso "volumen: el toque queda en el diagnóstico" "último toque: − [0-9]+ → [0-9]+" volumen-menos volumen:-1
   step caso-volumen-mas volumen:1 3
   step caso-volumen-diag diag-reproductor 5 1
   # los avisos nuevos en otros idiomas (textos largos y de derecha a izquierda)
@@ -1533,29 +1530,28 @@ if part casos; then
   if [ "$API" -ge 28 ]; then
     AJ=com.android.settings
     vuelve() { adb shell am force-stop $AJ; adb shell am start -n $ACT >/dev/null 2>&1; sleep 6; }
+    adb shell am force-stop $PKG; sleep 1; step caso-ventana-limpio inicio 14     # sin ningún aviso abierto de antes
     adb shell settings put global enable_freeform_support 0
     step caso-cristal tema-premium:cristal 8
     step caso-ventana-ayuda "ventana:app=$AJ" 4 1        # normal: sin marca, sale la ayuda de siempre
     step caso-ventana-forzar pref:map_win_force=true 4
-    adb logcat -c; step caso-ventana-falla "ventana:app=$AJ" 18
-    debe "Cristal forzado: se abrió a pantalla completa y se da por fallido" "$(ca StradaVentana forzada)" "no funcionó"
-    vuelve; N=$((N+1)); shot "$(printf %03d $N)-caso-ventana-explica"
-    debe "la marca se quitó (la ayuda vuelve a salir)" "$(hay map_win_force)" no
-    debe "la explicación ya salió" "$(hay map_win_failed)" no
+    caso "Cristal forzado: se abrió a pantalla completa y se da por fallido" "forzada: no funcionó" ventana-falla "ventana:app=$AJ" 12
+    vuelve; pref "la marca se quitó (la ayuda vuelve a salir)" map_win_force no; pref "la explicación ya salió" map_win_failed no
+    sleep 2; N=$((N+1)); shot "$(printf %03d $N)-caso-ventana-explica"
     ui_tap "ver cómo encenderlas"; sleep 2; shot "$(printf %03d $N)-caso-ventana-ayuda-otra-vez"; adb shell input keyevent 4; sleep 2
     step caso-ventana-ajustes ajustes:7 4; step caso-ventana-ajustes-fin inicio 3
     # normal: donde la ventana ya funcionó una vez, un fallo suelto no quita nada
     step caso-ventana-probada pref:map_win_proved=true 4; step caso-ventana-probada-2 pref:map_win_force=true 4
-    adb logcat -c; step caso-ventana-fallo-suelto "ventana:app=$AJ" 12
-    debe "pantalla donde ya funcionaba: no se quita la marca" "$(hay map_win_force) $(ca StradaVentana 'forzada: no')" "^sí $"
+    n0=$(van "forzada: no funcionó"); step caso-ventana-fallo-suelto "ventana:app=$AJ" 20
+    pref "pantalla donde ya funcionaba: no se quita la marca" map_win_force sí
+    [ "$(van "forzada: no funcionó")" = "$n0" ] && bien "y no se da por fallida" "sin aviso" || mal "y no se da por fallida" "salió el aviso"
     vuelve; step caso-ventana-sin-app ventana:app= 5
     step caso-ventana-limpia pref:map_win_proved= 4
     # Halo usa la misma marca
     step caso-halo-ventana tema-premium:halo 8; step caso-halo-forzar pref:map_win_force=true 4
-    adb logcat -c; step caso-halo-falla "halo:b=$AJ" 14
-    debe "Halo forzado: se da por fallido" "$(ca StradaVentana forzada)" "no funcionó"
-    vuelve; N=$((N+1)); shot "$(printf %03d $N)-caso-halo-explica"; adb shell input keyevent 4; sleep 2
-    debe "Halo: la marca se quitó" "$(hay map_win_force)" no
+    caso "Halo forzado: se da por fallido" "forzada: no funcionó" halo-falla "halo:b=$AJ" 10
+    vuelve; pref "Halo: la marca se quitó" map_win_force no; pref "Halo: la explicación ya salió" map_win_failed no
+    sleep 2; N=$((N+1)); shot "$(printf %03d $N)-caso-halo-explica"; atras
     # y donde sí funciona: ventanas libres encendidas, pero la pantalla no las declara («soporta=0»)
     adb shell settings put global enable_freeform_support 1; adb shell settings put global force_resizable_activities 1
     # una app que no se haya abierto: si ya estaba a pantalla completa, Android no la pasa a ventana
@@ -1563,20 +1559,32 @@ if part casos; then
       adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER $a 2>/dev/null | grep -q "$a/" && { AJ=$a; break; }
     done
     echo "app de la ventana: $AJ" | tee -a $CA
-    sleep 8; kill $CR 2>/dev/null; adb reboot; sleep 10; adb wait-for-device
+    sleep 8; kill $CR $LC 2>/dev/null; adb reboot; sleep 10; adb wait-for-device
     for i in $(seq 1 100); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break; sleep 3; done; sleep 15
     adb shell input keyevent 82
     adb logcat -v brief '*:E' 'AndroidRuntime:I' 'StradaI18n:W' >> $OUT/cierres-raw.txt 2>&1 &
     CR=$!
+    oye
     adb shell am start -n $ACT --es prueba inicio >/dev/null; sleep 20
     step caso-ventana-si-tema tema-premium:cristal 8; step caso-ventana-si-soporta ventana:soporta=0 3
     step caso-ventana-si-forzar pref:map_win_force=true 5
-    adb logcat -c; step caso-ventana-si "ventana:app=$AJ" 24
-    debe "Cristal forzado en una pantalla que sí puede: queda probado" "$(ca StradaVentana forzada)" "funciona"
-    debe "y la marca sigue" "$(hay map_win_force) $(hay map_win_proved)" "^sí sí$"
+    caso "Cristal forzado en una pantalla que sí puede: queda probado" "forzada: funciona" ventana-si "ventana:app=$AJ" 20
+    pref "y la marca sigue" map_win_force sí; pref "y queda anotado que funciona" map_win_proved sí
     step caso-ventana-si-fin ventana:app= 5
   fi
   step caso-fin tema-premium: 6
+  # ── (2) otra vez: licencia con la fecha de la pantalla mal. Va al final porque el cambio de fecha desordena el registro.
+  # StradaOS se abre ya con la fecha mala, como al encender el carro: Android 4 recuerda las conexiones buenas de antes ──
+  [ "$API" -ge 28 ] && { adb root >/dev/null 2>&1; sleep 5; adb wait-for-device; oye; }     # después de reiniciar se pierde
+  adb shell settings put global auto_time 0 >/dev/null 2>&1
+  adb shell am force-stop $PKG; sleep 1
+  adb shell date 011512002015 >/dev/null 2>&1; [ "$(adb shell date +%Y | tr -d '\r')" = 2015 ] || adb shell date -s 20150115.120000 >/dev/null 2>&1
+  echo "fecha de la pantalla: $(adb shell date | tr -d '\r')" | tee -a $CA
+  adb shell am start -n $ACT --es prueba inicio >/dev/null 2>&1; sleep 14
+  caso "licencia con la pantalla en 2015: pide revisar la fecha" "licencia r=4$" lic-fecha-mala lic-codigo:STRD-AAAA-AAAA 10; atras
+  adb shell date $(date -u +%m%d%H%M%Y) >/dev/null 2>&1; [ "$(adb shell date +%Y | tr -d '\r')" = 2015 ] && adb shell date -s $(date -u +%Y%m%d.%H%M%S) >/dev/null 2>&1
+  caso "licencia después de corregir la fecha" "licencia r=1$" lic-fecha-buena lic-codigo:STRD-AAAA-AAAA 10; atras
+  kill $LC 2>/dev/null
   grep -c '^FALLA' $CA | sed 's/^/fallas de casos: /'
 fi
 # el asistente va al final: su primer paso (idioma) no se cierra con «atrás» y taparía los pasos siguientes
