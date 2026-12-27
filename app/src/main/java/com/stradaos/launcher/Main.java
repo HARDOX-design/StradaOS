@@ -2386,6 +2386,8 @@ public class Main extends Activity {
         final android.net.wifi.WifiManager wm = wifiMgr();
         if (wm == null) return;
         final boolean on = wm.isWifiEnabled();
+        // 2.58 (#163, Andrés): en la versión de Play el interruptor está en el panel de Android; preguntar antes era un paso de más
+        if (wifiByPanel() && wifiPanel()) { h.postDelayed(statusRefresh, 3000); return; }
         if (on && wifiState() == 2) {
             new TB(this, dlg()).setTitle("¿Apagar el Wi-Fi?")
                 .setMessage("La pantalla se queda sin internet (mapa en vivo, clima y actualizaciones).")
@@ -2397,13 +2399,6 @@ public class Main extends Activity {
     private void setWifi(android.net.wifi.WifiManager wm, boolean v) {
         boolean ok = false;
         try { ok = wm.setWifiEnabled(v); } catch (Throwable ignored) { }
-        // 2.58 (#163): la versión de Google Play va con targetSdk 36, y desde Android 10 el sistema no deja que esas apps
-        // prendan o apaguen el Wi-Fi. En vez de sacar al usuario a los ajustes se abre el panel pequeño de Android, con su
-        // interruptor, sobre el inicio. La versión de GitHub (targetSdk 28) sigue cambiándolo directo.
-        if (!ok && SDK >= 29 && getApplicationInfo().targetSdkVersion >= 29 && wifiPanel()) {
-            h.postDelayed(statusRefresh, 3000);
-            return;
-        }
         if (!ok) {
             toast("Esta pantalla no deja cambiar el Wi-Fi desde otra app: abre sus ajustes");
             openSettingsPage(Settings.ACTION_WIFI_SETTINGS, new Runnable() { public void run() { openSystemSettings(); } });
@@ -2411,6 +2406,12 @@ public class Main extends Activity {
         h.postDelayed(statusRefresh, 800);
         h.postDelayed(statusRefresh, 3000);
     }
+
+    /**
+     * 2.58 (#163): la versión de Google Play va con targetSdk 36, y desde Android 10 el sistema no deja que esas apps prendan o
+     * apaguen el Wi-Fi: se abre su panel, con su interruptor. La versión de GitHub (targetSdk 28) sigue cambiándolo directo.
+     */
+    private boolean wifiByPanel() { return SDK >= 29 && getApplicationInfo().targetSdkVersion >= 29; }
 
     /** El panel de Wi-Fi de Android 10+ (Settings.Panel.ACTION_WIFI). false si la pantalla no lo trae. */
     private boolean wifiPanel() {
