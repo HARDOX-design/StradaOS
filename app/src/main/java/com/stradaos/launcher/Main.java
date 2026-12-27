@@ -7379,6 +7379,12 @@ public class Main extends Activity {
             android.util.Log.i("StradaVentana", "pantalla completa (" + winFails + ")");
             if (winFails == 1 && MapWin.known(this, p)) {
                 h.postDelayed(new Runnable() { public void run() { if (!winStarted && winSent != null) MapWin.move(Main.this, p, winSent, winForm()); } }, 400);
+                // «Probar de todas formas» (2.59): si a los 3 s sigue tapando todo, ese segundo intento tampoco sirvió. Antes, en las
+                // pantallas lentas, al volver a StradaOS se abría OTRA vez a pantalla completa y solo entonces se daba por fallido
+                if (winTrying()) h.postDelayed(new Runnable() { public void run() {
+                    if (winStarted || winFails != 1 || !winForceFailed()) return;
+                    winWant = false;
+                } }, 3000);
             } else {
                 winWant = false;
                 if (!winForceFailed()) toast("La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS");

@@ -1564,6 +1564,7 @@ if part casos; then
     vuelve; step caso-ventana-sin-app ventana:app= 5
     step caso-ventana-limpia pref:map_win_proved= 4
     # Halo usa la misma marca
+    adb shell am force-stop $PKG; sleep 1; step caso-halo-limpio inicio 14
     step caso-halo-ventana tema-premium:halo 8; step caso-halo-forzar pref:map_win_force=true 4
     caso "Halo forzado: se da por fallido" "forzada: no funcionó" halo-falla "halo:b=$AJ" 10
     vuelve; pref "Halo: la marca se quitó" map_win_force no; pref "Halo: la explicación ya salió" map_win_failed no
