@@ -1469,7 +1469,9 @@ if part casos; then
     else echo "FALLA | $1 | salió «$2», debía ser «$3»" | tee -a $CA $OUT/CIERRES.txt; fi
   }
   hay() { adb shell run-as $PKG cat shared_prefs/launcher.xml 2>/dev/null | grep -q "name=\"$1\"" && echo sí || echo no; }
-  datos() { adb logcat -c; step "caso-halo-$1" halo:datos 3; debe "Halo: $2" "$(ca StradaCaso 'halo datos')" "datos=$3 "; }
+  # espera el registro hasta 15 s: el emulador a veces se demora
+  llega() { local k; for k in $(seq 1 15); do [ -n "$(ca "$1" "$2")" ] && return; sleep 1; done; }
+  datos() { adb logcat -c; step "caso-halo-$1" halo:datos 3; llega StradaCaso 'halo datos'; debe "Halo: $2" "$(ca StradaCaso 'halo datos')" "datos=$3 "; }
   # ── (1) Halo sin el escáner conectado ──
   step caso-halo tema-premium:halo 8
   datos sin-escaner "escáner apagado: el viaje, como siempre" viaje
@@ -1497,18 +1499,20 @@ if part casos; then
   # ── (2) licencias: conexión segura, sin internet y código que no existe ──
   step caso-lic-ssl lic-aviso:4 4 1
   step caso-lic-sin-red lic-aviso:2 4 1
-  adb logcat -c; step caso-lic-normal lic-codigo:STRD-AAAA-AAAA 14 1
+  adb logcat -c; step caso-lic-normal lic-codigo:STRD-AAAA-AAAA 14; llega StradaCaso licencia; adb shell input keyevent 4
   debe "licencia, fecha buena y código que no existe: «no encontramos ese código»" "$(ca StradaCaso licencia)" "r=1$"
   adb shell settings put global auto_time 0 >/dev/null 2>&1
   adb shell date 011512002015 >/dev/null 2>&1; [ "$(adb shell date +%Y | tr -d '\r')" = 2015 ] || adb shell date -s 20150115.120000 >/dev/null 2>&1
   echo "fecha de la pantalla: $(adb shell date | tr -d '\r')" | tee -a $CA
-  adb logcat -c; step caso-lic-fecha-mala lic-codigo:STRD-AAAA-AAAA 16 1
+  # StradaOS se abre ya con la fecha mala, como al encender el carro: Android 4 recuerda las conexiones buenas de antes
+  adb shell am force-stop $PKG; sleep 1; adb shell am start -n $ACT --es prueba inicio >/dev/null 2>&1; sleep 14
+  adb logcat -c; step caso-lic-fecha-mala lic-codigo:STRD-AAAA-AAAA 16; llega StradaCaso licencia; adb shell input keyevent 4
   debe "licencia con la pantalla en 2015: pide revisar la fecha" "$(ca StradaCaso licencia)" "r=4$"
   adb shell date $(date -u +%m%d%H%M%Y) >/dev/null 2>&1; [ "$(adb shell date +%Y | tr -d '\r')" = 2015 ] && adb shell date -s $(date -u +%Y%m%d.%H%M%S) >/dev/null 2>&1
-  adb logcat -c; step caso-lic-fecha-buena lic-codigo:STRD-AAAA-AAAA 14 1
+  adb logcat -c; step caso-lic-fecha-buena lic-codigo:STRD-AAAA-AAAA 14; llega StradaCaso licencia; adb shell input keyevent 4
   debe "licencia después de corregir la fecha" "$(ca StradaCaso licencia)" "r=1$"
   adb shell svc wifi disable >/dev/null 2>&1; adb shell svc data disable >/dev/null 2>&1; sleep 6
-  adb logcat -c; step caso-lic-sin-internet lic-codigo:STRD-AAAA-AAAA 30 1
+  adb logcat -c; step caso-lic-sin-internet lic-codigo:STRD-AAAA-AAAA 30; llega StradaCaso licencia; adb shell input keyevent 4
   debe "licencia sin internet de verdad: «no hay internet»" "$(ca StradaCaso licencia)" "r=2$"
   adb shell svc wifi enable >/dev/null 2>&1; adb shell svc data enable >/dev/null 2>&1; sleep 6
   # ── (3) «Restaurar compras» sin resultados (la ventana es la misma en las dos versiones) ──
@@ -1554,7 +1558,12 @@ if part casos; then
     debe "Halo: la marca se quitó" "$(hay map_win_force)" no
     # y donde sí funciona: ventanas libres encendidas, pero la pantalla no las declara («soporta=0»)
     adb shell settings put global enable_freeform_support 1; adb shell settings put global force_resizable_activities 1
-    kill $CR 2>/dev/null; adb reboot; sleep 10; adb wait-for-device
+    # una app que no se haya abierto: si ya estaba a pantalla completa, Android no la pasa a ventana
+    for a in com.android.deskclock com.android.calendar com.android.contacts com.android.calculator2; do
+      adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER $a 2>/dev/null | grep -q "$a/" && { AJ=$a; break; }
+    done
+    echo "app de la ventana: $AJ" | tee -a $CA
+    sleep 8; kill $CR 2>/dev/null; adb reboot; sleep 10; adb wait-for-device
     for i in $(seq 1 100); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break; sleep 3; done; sleep 15
     adb shell input keyevent 82
     adb logcat -v brief '*:E' 'AndroidRuntime:I' 'StradaI18n:W' >> $OUT/cierres-raw.txt 2>&1 &

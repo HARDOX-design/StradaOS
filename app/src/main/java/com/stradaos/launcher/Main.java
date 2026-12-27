@@ -7410,7 +7410,7 @@ public class Main extends Activity {
         if (!cr && !haloOn()) return;
         TB b = new TB(Main.this, dlg())
             .setTitle("La app no se abrió en una ventana")
-            .setMessage("Se abrió a pantalla completa. Puede ser por dos razones:\n\n• Faltan las ventanas libres. Se encienden en las opciones de desarrollador, y después hay que apagar y encender la pantalla.\n• Tu pantalla no las permite aunque las enciendas. Eso depende del fabricante y StradaOS no lo puede cambiar.\n\nPuedes seguir usando el mapa de StradaOS en el inicio y abrir la otra app a pantalla completa.")
+            .setMessage("Se abrió a pantalla completa. Puede ser por tres razones:\n\n• Ya estaba abierta de antes. Ciérrala en Recientes y vuelve a intentarlo.\n• Faltan las ventanas libres. Se encienden en las opciones de desarrollador, y después hay que apagar y encender la pantalla.\n• Tu pantalla no las permite aunque las enciendas. Eso depende del fabricante y StradaOS no lo puede cambiar.\n\nPuedes seguir usando el mapa de StradaOS en el inicio y abrir la otra app a pantalla completa.")
             .setPositiveButton("Ver cómo encenderlas", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { winHelp(); } })
             .setNegativeButton("Cerrar", null);
         if (cr && winPkg() != null) b.setNeutralButton("Dejar el mapa de StradaOS", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { winSet(""); } });
@@ -13945,7 +13945,7 @@ public class Main extends Activity {
     private void codeResult(final String id, int r, java.util.List<String> themes) {
         if (r == Lic.OK) { unlocked(id, themes); return; }
         String msg = r == Lic.NO_SSL
-            ? I18n.t("Hay conexión, pero la pantalla no pudo comprobar que es segura. Casi siempre es porque la fecha está mal. Tu pantalla dice: {}.\n\nRevisa la fecha, la hora y el año en los ajustes de la pantalla y vuelve a intentarlo. También puedes pedir el archivo de licencia y pasarlo por USB.")
+            ? I18n.t("Hay conexión, pero la pantalla no pudo comprobar que es segura. Casi siempre es porque la fecha está mal. Tu pantalla dice: {}\n\nRevisa la fecha, la hora y el año en los ajustes de la pantalla y vuelve a intentarlo. También puedes pedir el archivo de licencia y pasarlo por USB.")
                 .replace("{}", java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT, I18n.loc != null ? I18n.loc : java.util.Locale.getDefault()).format(new java.util.Date()))
             : r == Lic.NO_NET
             ? "No hay internet. Conéctate un momento (por ejemplo, con el celular como módem) y vuelve a intentarlo, o pide el archivo de licencia y pásalo por USB."
