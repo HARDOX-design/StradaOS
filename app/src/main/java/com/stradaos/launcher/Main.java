@@ -969,6 +969,14 @@ public class Main extends Activity {
                 // 2.52 (#105): datos del motor en la barra de arriba («obd-barra:1» / «obd-barra:0»), el botón y el promedio
                 else if (v.startsWith("obd-barra:")) { prefs.edit().putBoolean("obd_bar", v.endsWith("1")).apply(); obdBarChanged(); }
                 else if ("obd-barra-boton".equals(v)) toggleObdBar();
+                else if (v.startsWith("obd-barra-medida:")) { obdOldMeasure = v.endsWith("0"); fitObdBar(); }
+                else if ("obd-barra-info".equals(v)) {
+                    float L = 0, R = obdParent == null ? 0 : obdParent.getWidth();
+                    if (obdLeftViews != null) for (View q : obdLeftViews) if (q != null) L = Math.max(L, contentRight(q, obdParent));
+                    if (obdRightView != null) R = Math.min(R, contentLeft(obdRightView, obdParent));
+                    android.util.Log.i("StradaCaso", "barra obd " + (obdBar == null ? "no hay" : (obdBar.getVisibility() == View.VISIBLE ? "se ve" : "escondida")
+                        + " x=" + obdBar.getLeft() + "-" + obdBar.getRight() + " fichas=" + obdBar.shownCount() + "/" + obdBar.count()) + " hueco=" + Math.round(L) + "-" + Math.round(R));
+                }
                 else if ("obd-viaje-cero".equals(v)) Obd.tripReset(Main.this);
                 // 2.44: pantalla del celular (StradaOS Link)
                 else if ("celular-panel".equals(v)) openPhonePanel();
@@ -17517,6 +17525,22 @@ public class Main extends Activity {
 
     private static boolean shown(View v) { return v.getVisibility() == View.VISIBLE && v.getWidth() > 0; }
 
+    private static boolean obdOldMeasure;   // solo StradaOS Prueba (gancho obd-barra-medida:0): medir como la 2.58, para ver el fallo del #174
+
+    /**
+     * Dónde empieza (o termina, con «end») el renglón «i» dentro de su caja. Android arma los textos de una línea en un renglón de
+     * un millón de píxeles; en español el texto va al comienzo, pero en árabe va al FINAL, y Android corre la vista hasta allá. Sin
+     * descontarlo, la barra creía que no había espacio y no salía (#174, 2.59). En los demás idiomas no cambia nada.
+     */
+    private static float lineEdge(TextView t, android.text.Layout l, int i, boolean end) {
+        float a = l.getLineLeft(i), b = l.getLineRight(i), in = t.getWidth() - t.getTotalPaddingLeft() - t.getTotalPaddingRight();
+        if (!obdOldMeasure && a > in && l.getParagraphDirection(i) == android.text.Layout.DIR_RIGHT_TO_LEFT) {
+            a = Math.max(0, in - (b - a));
+            b = in;
+        }
+        return end ? b : a;
+    }
+
     /** Hasta dónde llega lo que se ve de «v» (el texto, no la caja, en los textos de ancho fijo). Sin nada: 0. */
     private static float contentRight(View v, View top) {
         if (!shown(v)) return 0;
@@ -17531,7 +17555,7 @@ public class Main extends Activity {
             android.text.Layout l = t.getLayout();
             if (l != null && t.getText().length() > 0) {
                 float w = 0;
-                for (int i = 0; i < l.getLineCount(); i++) w = Math.max(w, l.getLineRight(i));
+                for (int i = 0; i < l.getLineCount(); i++) w = Math.max(w, lineEdge(t, l, i, true));
                 return relX(v, top) + t.getTotalPaddingLeft() + w;
             }
             if (t.getText().length() == 0) return 0;
@@ -17554,7 +17578,7 @@ public class Main extends Activity {
             android.text.Layout l = t.getLayout();
             if (l != null && t.getText().length() > 0) {
                 float x = Float.MAX_VALUE;
-                for (int i = 0; i < l.getLineCount(); i++) x = Math.min(x, l.getLineLeft(i));
+                for (int i = 0; i < l.getLineCount(); i++) x = Math.min(x, lineEdge(t, l, i, false));
                 return relX(v, top) + t.getTotalPaddingLeft() + x;
             }
             if (t.getText().length() == 0) return none;

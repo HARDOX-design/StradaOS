@@ -165,6 +165,8 @@ public class ObdBar extends View implements Obd.Listener {
     }
 
     int count() { return keys.size(); }
+    /** Cuántas fichas se ven a la vez (las demás van por turnos). */
+    int shownCount() { return perPage; }
 
     @Override protected void onAttachedToWindow() {
         super.onAttachedToWindow();
