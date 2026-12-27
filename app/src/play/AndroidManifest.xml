@@ -63,6 +63,9 @@
         <!-- 2.55.1 (#157): Bluetooth de fábrica NWD (servicio de los botones) y su app «Musica BT» -->
         <package android:name="com.bt.bc03"/>
         <package android:name="com.nwd.bt.music"/>
+        <!-- 2.58 (#167): Bluetooth de fábrica Microntek / HCT (su servicio no tiene ícono; sin esto no se ve en Android 11+) -->
+        <package android:name="android.microntek.mtcser"/>
+        <package android:name="com.microntek.btmusic"/>
     </queries>
 
     <!-- requestLegacyExternalStorage: Android 10 sigue leyendo la memoria como antes (los .map, la copia de seguridad).
