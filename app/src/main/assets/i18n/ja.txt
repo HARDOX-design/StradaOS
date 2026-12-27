@@ -1,0 +1,2581 @@
+# StradaOS · traducción ja. Formato: español<TAB>traducción. Ver I18n.java.
+Radio	ラジオ
+Cámara	バックカメラ
+Archivos	ファイル
+Ajustes	設定
+Música	音楽
+Navegación	ナビ
+Navegador	ブラウザ
+Navegador web	ウェブブラウザ
+Equipo	車載機
+Elige primero la app de música Bluetooth	先にBluetooth音楽アプリを選んでください
+Música Bluetooth	Bluetooth音楽
+No se pudo abrir la app	アプリを開けませんでした
+Mi app	マイアプリ
+Mi vehículo	マイカー
+Toca para poner la foto de tu vehículo	タップして車両の写真を設定
+Velocidad	速度
+Diagnóstico del mapa	地図の診断
+Buscando GPS…	GPSを検索中…
+Buscando GPS	GPS検索中
+En vivo · sin internet	ライブ · オフライン
+Última posición · sin internet	最終位置 · オフライン
+Mapa en vivo	地図（オンライン）
+Última posición conocida	最後に確認した位置
+Nada sonando	再生中の曲なし
+Radio, Bluetooth o USB	ラジオ、Bluetooth、USB
+Internet desde la pantalla	車載機でインターネット
+No se pudo abrir «{}». Déjalo presionado para elegir otra app.	「{}」を開けませんでした。長押しして別のアプリを選んでください。
+Botón {} · {}	ボタン {} · {}
+Cambiar app o función	アプリ／機能を変更
+Cambiar el nombre	名前を変更
+Restablecer ({})	リセット（{}）
+Botón restablecido	ボタンをリセットしました
+Cerrar	閉じる
+Cerrar  ✕	閉じる  ✕
+★  Funciones de StradaOS (Música, Navegación, Android Auto…)	★  StradaOSの機能（音楽、ナビ、Android Auto…）
+¿Qué abre el botón {}?	ボタン{}で何を開きますか？
+Función del botón {}	ボタン{}の機能
+Nombre del botón {} (vacío = el de la app)	ボタン{}の名前（空欄 = アプリ名）
+Guardar	保存
+Cancelar	キャンセル
+Guardado: {}	保存しました: {}
+Elige tu app de música	音楽アプリを選んでください
+Elige tu app de navegación	ナビアプリを選んでください
+Automático · {}	自動 · {}
+{}\n    → {}	{}\n    → {}
+Buenos días	おはようございます
+Buenas tardes	こんにちは
+Buenas noches	こんばんは
+Diagnóstico del reproductor	プレーヤーの診断
+Accesibilidad	ユーザー補助
+Activa «Carátula de Android Auto» (StradaOS)	「Android Autoのアルバムアート」（StradaOS）をオンにしてください
+No se pudo abrir Accesibilidad	ユーザー補助を開けませんでした
+Activa «Pista actual de AA» en Open Headunit	Open Headunitで「AAの現在の曲」をオンにしてください
+«Ninguna aplic. funciona con este accesorio USB»	「このUSBアクセサリで動作するアプリがインストールされていません」
+Ese aviso lo causa una app de espejo de fábrica (EasyConnection/CarbitLink) que toma el USB antes que la app que elegiste.\n\n1. Desconecta el celular.\n2. Ajustes → Aplicaciones → EasyConnection → «Borrar datos».\n3. Apaga y enciende el carro.\n4. En Open Headunit → USB, si tu celular aparece como «Ignorado», tócalo para permitirlo.	この表示は、純正のミラーリングアプリ（EasyConnection/CarbitLink）が、選んだアプリより先にUSBを取得するために表示されます。\n\n1. スマホを取り外してください。\n2. 設定 → アプリ → EasyConnection → 「データを消去」。\n3. エンジンを停止して、再度始動してください。\n4. Open Headunit → USBで、スマホが「無視」と表示されている場合は、タップして許可してください。
+Abrir EasyConnection	EasyConnectionを開く
+No hay apps de espejo instaladas	ミラーリングアプリがインストールされていません
+Exportando… puede tardar un minuto	エクスポート中… 1分ほどかかる場合があります
+Diagnóstico listo	診断完了
+Se guardó en:\n{}\n\nCopia la carpeta StradaDiag a una memoria USB y adjúntala en un «issue» del repositorio de StradaOS en GitHub.	保存先:\n{}\n\nStradaDiagフォルダーをUSBメモリーにコピーし、GitHubのStradaOSリポジトリの「issue」に添付してください。
+12 horas	12時間
+24 horas	24時間
+Automático	自動
+Automática	自動
+Auto	自動
+12 horas (a.m./p.m.)	12時間（午前/午後）
+Formato de hora	時刻形式
+Se aplicará al reiniciar StradaOS	StradaOSの再起動時に適用されます
+Rojo	赤
+Naranja	オレンジ
+Amarillo	黄色
+Verde	緑
+Turquesa	ターコイズ
+Azul	青
+Morado	紫
+Rosa	ピンク
+Plata	シルバー
+Bienvenido a StradaOS	StradaOSへようこそ
+Vamos a dejar el launcher a tu gusto: tu nombre, tu vehículo, el color y la foto. Toma menos de un minuto y lo puedes cambiar después en el engranaje ⚙.	ランチャーを好みに合わせて設定しましょう。名前、車両、色、写真を設定します。1分もかからず、後から歯車アイコン ⚙ で変更できます。
+Empezar	始める
+¿Cómo te llamas?	お名前は？
+Nombre del vehículo (ej.: Mazda 2, Spark GT)	車両名（例: Mazda 2、Spark GT）
+Etiqueta corta (versión o placa). Déjalo vacío si no quieres	短いラベル（グレード／ナンバー）。不要なら空欄のままにしてください
+Después	あとで
+No encontrada	見つかりませんでした
+¿Qué app abre cada botón?	各ボタンで開くアプリは？
+Están bien	このままでOK
+Siguiente	次へ
+Color de acento	アクセントカラー
+Elegir otra foto	別の写真を選ぶ
+Quitar la foto	写真を削除
+Elegir foto	写真を選ぶ
+Foto del vehículo	車両の写真
+¿De dónde sacamos la foto?	写真をどこから選びますか？
+Consejo: usa una foto del carro de lado o de frente. Se usa tal cual, así que se ve mejor recortada (PNG sin fondo) o con un fondo liso.	ヒント：車を横または正面から撮影した写真を使ってください。そのまま使用されるため、切り抜き済み（背景なしPNG）または無地の背景の写真がきれいに表示されます。
+Memoria / USB	ストレージ / USB
+Galería	ギャラリー
+Elige la foto	写真を選んでください
+Buscando fotos…	写真を検索中…
+No encontré fotos (.jpg/.png). Cópialas a la memoria USB o a Download.	写真（.jpg/.png）が見つかりませんでした。USBメモリーまたはDownloadにコピーしてください。
+Quitando el fondo…	背景を削除中…
+No se pudo abrir la imagen	画像を開けませんでした
+No se pudo abrir la imagen: {}	画像を開けませんでした: {}
+La foto ya trae fondo transparente	この写真はすでに背景が透明です
+No se detectó un fondo liso (se usará tal cual)	無地の背景が検出されませんでした（そのまま使用します）
+Vista previa · nivel {} de 4	プレビュー · レベル {} / 4
+Vista previa · nivel {} de 4 (también quita el reflejo del piso)	プレビュー · レベル {} / 4（床の反射も削除）
+Usar esta	これを使う
+Foto guardada	写真を保存しました
+No se pudo guardar la foto	写真を保存できませんでした
+Quitar más fondo	背景をもっと削除
+Quitando más fondo…	背景をさらに削除中…
+No es una imagen válida	有効な画像ではありません
+App elegida	選択したアプリ
+CarPlay necesita un chip de autenticación de Apple dentro del equipo, así que no se puede activar solo con una app.\n\n• Si tu pantalla trae CarPlay integrado, deja presionado este botón y elige su app (ZLink, CarLink, TLink…).\n• Si no, puedes usar un adaptador CarPlay USB para pantallas Android (tipo Carlinkit/AutoKit): instala su app y este botón la abrirá.	CarPlayには車載機内にAppleの認証チップが必要なため、アプリだけで有効にすることはできません。\n\n• 画面にCarPlayが内蔵されている場合は、このボタンを長押ししてそのアプリ（ZLink、CarLink、TLink…）を選んでください。\n• 内蔵されていない場合は、Android画面用のUSB CarPlayアダプター（Carlinkit/AutoKitタイプ）を使用できます。そのアプリをインストールすると、このボタンで開けるようになります。
+Entendido	OK
+Elegir app	アプリを選ぶ
+Volver al inicio	ホームに戻る
+Tu vehículo	車両
+Apariencia	外観
+Conexión	接続
+Accesos y apps	ショートカットとアプリ
+Mapa y clima	地図と天気
+Sistema	システム
+Acerca de	バージョン情報
+Datos	詳細
+Tu nombre	名前
+Aparece en el saludo de la pantalla de inicio	ホーム画面のあいさつに表示されます
+Nombre del vehículo	車両名
+Etiqueta	ラベル
+Versión o placa. Déjala vacía para ocultarla	グレードまたはナンバー。非表示にする場合は空欄にしてください
+Etiqueta (vacío para ocultarla)	ラベル（空欄で非表示）
+Foto	写真
+Se recorta y se le quita el fondo automáticamente	自動で切り抜かれ、背景が削除されます
+Configurada	設定済み
+Sin foto	写真なし
+Idioma	言語
+Automático: el del sistema	自動: システムの言語
+Tema	テーマ
+Modo	モード
+Automático: claro de 6 a.m. a 6 p.m.	自動: 午前6時から午後6時までライト
+Oscuro	ダーク
+Claro	ライト
+Color	色
+Botones, anillo del reproductor, ruta y etiquetas	ボタン、プレーヤーのリング、ルート、ラベル
+Reloj	時計
+Celular	スマホ
+Cómo conectar el celular	スマホの接続方法
+La app que se abre al conectar por USB	USB接続時に開くアプリ
+Preguntar	毎回確認
+App de Android Auto	Android Autoアプリ
+Botón naranja de la tarjeta central	中央カードのオレンジ色のボタン
+App de CarPlay	CarPlayアプリ
+Requiere pantalla con CarPlay o un adaptador	CarPlay対応画面またはアダプターが必要です
+Ninguna	なし
+Ninguno	なし
+Ayuda	ヘルプ
+El celular dice «Ninguna aplic. funciona…»	スマホに「動作するアプリがありません…」と表示される
+Cómo evitar que EasyConnection tome el USB	EasyConnectionがUSBを取得しないようにする方法
+Barra inferior (déjalos presionados en el inicio para cambiarlos)	下部バー（ホーム画面で長押しして変更）
+App: {}	アプリ: {}
+Función: {}	機能: {}
+Apps preferidas	優先アプリ
+Se abre al tocar el reproductor	プレーヤーをタップすると開きます
+Toca para elegir	タップして選択
+Se abre con el botón del mapa	地図ボタンで開きます
+Apps de cada función	機能ごとのアプリ
+La app que hace sonar el Bluetooth (se usa para pasar el sonido)	Bluetoothの音声を再生するアプリ（音声の切り替えに使用）
+Revisar todos los botones	すべてのボタンを確認
+Lista rápida de qué abre cada uno, como en el asistente	セットアップウィザードと同様に、各ボタンで開くものを一覧表示します
+Restablecer	リセット
+Restablecer accesos	ショートカットをリセット
+La barra vuelve a lo de siempre y se buscan las apps de fábrica	バーがデフォルトに戻り、純正アプリが再検索されます
+Accesos restablecidos	ショートカットをリセットしました
+Clima	天気
+Mostrar el clima	天気を表示
+Arriba, junto al saludo (necesita internet)	上部、あいさつの横（インターネット接続が必要）
+Unidad	単位
+Ciudad	都市
+Vacío = automática por GPS	空欄 = GPSで自動取得
+{} (GPS)	{} (GPS)
+Ciudad (vacío = automática por GPS)	都市（空欄 = GPSで自動取得）
+App de navegación preferida	優先ナビアプリ
+Se abre con el botón del mapa (Waze, Maps, OsmAnd…)	地図ボタンで開きます（Waze、Maps、OsmAnd…）
+Mapa	地図
+Brillo del mapa	地図の明るさ
+Solo en modo oscuro	ダークモードのみ
+Bajo	低
+Medio	中
+Alto	高
+Fuentes probadas y errores	試したソースとエラー
+Mapa no disponible	地図を利用できません
+Fuente del mapa (avanzado)	地図ソース（詳細）
+URL propia con {z}/{x}/{y}	{z}/{x}/{y}を含むカスタムURL
+Personalizada	カスタム
+URL de teselas {z}/{x}/{y} (vacío = automático)	タイルURL {z}/{x}/{y}（空欄 = 自動）
+© colaboradores de OpenStreetMap	© OpenStreetMap contributors
+App de música	音楽アプリ
+App de música preferida	優先音楽アプリ
+Se abre al tocar el reproductor del inicio	ホーム画面のプレーヤーをタップすると開きます
+Pista en reproducción	再生中の曲
+Carátula de Android Auto	Android Autoのアルバムアート
+Lee la notificación de Open Headunit (accesibilidad)	Open Headunitの通知を読み取ります（ユーザー補助）
+Activada	オン
+Desactivada	オフ
+Activado	オン
+Desactivado	オフ
+Música de cualquier app	すべてのアプリの音楽
+Android 5+: acceso a notificaciones	Android 5以降: 通知へのアクセス
+No se pudo abrir el ajuste	設定を開けませんでした
+Fuente activa, lector de notificaciones y Bluetooth	現在のソース、通知リーダー、Bluetooth
+Audio Bluetooth	Bluetoothオーディオ
+Volver al Bluetooth al desconectar Android Auto	Android Auto切断時にBluetoothに戻る
+Al quitar el cable, abre un instante la app de música Bluetooth para que el sonido siga por Bluetooth	ケーブルを外すと、Bluetoothで音声が続くよう、Bluetooth音楽アプリを一瞬開きます
+Escuchar el Bluetooth	Bluetooth音声を聞く
+En esta pantalla, toca ▶ en el inicio: StradaOS pasa el sonido a Bluetooth (por ejemplo, si venías de la radio)	この画面では、ホーム画面で▶をタップしてください。StradaOSが音声をBluetoothに切り替えます（例：ラジオから切り替える場合）。
+Pasar a Bluetooth al dar play en el celular (en prueba)	スマホで再生するとBluetoothに切り替え（テスト中）
+Abre un instante «Audio Bluetooth» y vuelve. En algunas pantallas no detecta el play del celular	「Bluetoothオーディオ」を一瞬開いて戻ります。一部の画面では、スマホの再生を検出できません。
+Probar ahora	今すぐテスト
+Abre «Audio Bluetooth» un instante y vuelve al inicio	「Bluetoothオーディオ」を一瞬開いてホームに戻ります
+Abrir la app de música Bluetooth al conectar el celular	スマホ接続時にBluetooth音楽アプリを開く
+Para pantallas que solo dejan sonar el Bluetooth con su app abierta: la abre un momento y vuelve al inicio	アプリを開いている間だけBluetooth音声が再生される画面向けです。アプリを少しの間開いてからホームに戻ります。
+App de música Bluetooth	Bluetooth音楽アプリ
+La que hace sonar el Bluetooth en esta pantalla	この画面でBluetooth音声を再生するアプリ
+Tiempo antes de volver al inicio	ホームに戻るまでの時間
+Súbelo si el audio se corta al volver	戻ったときに音声が途切れる場合は長くしてください
+Abre la app de música Bluetooth y vuelve al inicio	Bluetooth音楽アプリを開いてホームに戻ります
+Avanzado	詳細設定
+Avisos extra de música	追加の音楽ブロードキャスト
+Nombres de avisos (broadcast) de otros equipos	他の車載機のブロードキャスト名
+Configurados	設定済み
+Acciones de aviso extra (separadas por coma)	追加ブロードキャストのアクション（カンマ区切り）
+Ajustes del equipo	車載機の設定
+Los ajustes de la pantalla (los de la marca si los tiene)	画面の設定（メーカー独自の設定がある場合はそちら）
+Asistente de configuración inicial	セットアップウィザード
+Nombre, vehículo, color y foto	名前、車両、色、写真
+Compatibilidad	互換性
+Qué funciona en esta pantalla	この画面で動作する機能
+Cada función, desde qué Android sirve y su estado aquí	各機能に必要なAndroidバージョンと、この画面での状態
+Soporte	サポート
+Exportar diagnóstico	診断情報をエクスポート
+Guarda información de las apps de audio en la memoria interna	オーディオアプリの情報を内部ストレージに保存します
+Esta pantalla:	この画面:
+Ojo: la pantalla dice Android {}, pero por dentro es {}.	注意: 画面にはAndroid {}と表示されますが、実際は{}です。
+Requiere:	要件:
+Aquí:	この画面では:
+Inicio, mapa, clima, velocímetro	ホーム、地図、天気、スピードメーター
+Pista y carátula por Bluetooth	Bluetoothによる曲情報とアルバムアート
+app Bluetooth de fábrica detectada	純正Bluetoothアプリを検出
+depende de la marca	メーカーにより異なります
+Botón ▶ del inicio pasa el sonido a Bluetooth	ホーム画面の▶ボタンで音声をBluetoothに切り替え
+Pantallas Clinkway / Autochips	Clinkway / Autochips画面
+funciona aunque vengas de la radio	ラジオ使用後でも動作します
+en otras marcas: «Abrir la app de música Bluetooth al conectar»	他社製では「接続時にBluetooth音楽アプリを開く」
+activado	オン
+activada	オン
+desactivado; en algunas pantallas no detecta el play del celular	オフ。一部の画面ではスマホの再生を検出できません
+Carátula de Android Auto (Open Headunit)	Android Autoのアルバムアート（Open Headunit）
+Android 4.1+ · accesibilidad	Android 4.1+ · ユーザー補助
+falta activar la accesibilidad	ユーザー補助がまだオンになっていません
+Música de cualquier app (Spotify, YouTube…)	すべてのアプリの音楽（Spotify、YouTube…）
+falta dar acceso a notificaciones	通知へのアクセスがまだ許可されていません
+no disponible en {}	{}では利用できません
+Android Auto con Open Headunit	Open HeadunitでAndroid Auto
+Android 4.1+ · cable USB	Android 4.1+ · USBケーブル
+Open Headunit instalado	Open Headunitインストール済み
+falta instalar Open Headunit	Open Headunitがまだインストールされていません
+Android Auto / CarPlay de la pantalla	車載機のAndroid Auto / CarPlay
+Si la pantalla lo trae	車載機に搭載されている場合
+no detectado	未検出
+Pantalla con CarPlay o adaptador USB	CarPlay搭載車載機またはUSBアダプター
+Mapa con internet seguro (TLS 1.2)	地図（安全な接続、TLS 1.2）
+Android 4.1+ (StradaOS lo activa)	Android 4.1+（StradaOSが有効化します）
+en Android 4.x solo algunos servidores de mapas responden	Android 4.xでは一部の地図サーバーしか応答しません
+Instalar actualizaciones desde la app	アプリからアップデートをインストール
+pide permiso «Instalar apps desconocidas»	「不明なアプリのインストール」権限を求めます
+No hay fallos registrados	記録されたクラッシュはありません
+Registro de fallos	クラッシュログ
+Borrar	削除
+Registro borrado	ログを削除しました
+Gratis y de código abierto. Una nueva vida para las pantallas Android del carro.	無料・オープンソース。車のAndroid画面に新しい命を吹き込みます。
+Versión	バージョン
+Android de la pantalla	車載機のAndroid
+Real: {} · ver qué funciona aquí	実機：{} · ここで使える機能を確認
+Cierres inesperados o bloqueos de StradaOS en esta pantalla	この車載機でのStradaOSの予期しない終了やフリーズ
+Sin fallos	クラッシュなし
+Ver	表示
+Actualizaciones	アップデート
+Instalado desde {}	{}からインストール
+Las actualizaciones llegan por esa app	アップデートはそのアプリから届きます
+Avisar también de versiones en GitHub	GitHubのバージョンも通知する
+Comprobar actualizaciones automáticamente	アップデートを自動で確認
+Opcional: las descargas de GitHub no pasan por la revisión de la tienda	任意：GitHubからのダウンロードはストアの審査を通りません
+Al abrir StradaOS con internet, una vez al día	インターネット接続時にStradaOSを開いたとき、1日1回
+Actualizaciones desde GitHub	GitHubからのアップデート
+Instalaste StradaOS desde {}. Si activas esto, StradaOS revisará una vez al día las versiones publicadas en github.com/{} y te ofrecerá descargarlas desde ahí.\n\nEsas descargas no pasan por la revisión de la tienda. Puede que GitHub tenga una versión un poco antes que la tienda.	StradaOSは{}からインストールされています。これをオンにすると、StradaOSはgithub.com/{}に公開されたバージョンを1日1回確認し、そこからのダウンロードを提案します。\n\nそのダウンロードはストアの審査を通りません。GitHubではストアより少し早く新しいバージョンが公開される場合があります。
+Activar	オンにする
+Canal de actualizaciones	アップデートチャンネル
+Buscar actualizaciones	アップデートを確認
+Aún no se ha comprobado	まだ確認していません
+Última comprobación: {}	最終確認：{}
+Comunidad	コミュニティ
+Dar una estrella en GitHub	GitHubでスターを付ける
+Ayuda a que más personas encuentren StradaOS	より多くの人がStradaOSを見つける助けになります
+Dar una estrella ⭐	スターを付ける ⭐
+Abre el repositorio y toca «Star». ¡Gracias!	リポジトリを開いて「Star」をタップしてください。ありがとうございます！
+Donar	寄付
+Si StradaOS revivió tu pantalla, invítame un café	StradaOSで車載機がよみがえったら、コーヒーをおごってください
+Apoya el proyecto ☕	プロジェクトを支援 ☕
+StradaOS es gratis. Las donaciones ayudan a mantenerlo y a probarlo en más pantallas.	StradaOSは無料です。寄付は維持と、より多くの車載機でのテストに役立ちます。
+Reportar un problema o sugerir algo	問題を報告する／提案する
+Crea un «issue» en GitHub (adjunta el diagnóstico)	GitHubで「issue」を作成してください（診断情報を添付）
+Reportar un problema	問題を報告
+Cuenta tu modelo de pantalla y su versión de Android. Puedes adjuntar la carpeta StradaDiag (Sistema → Exportar diagnóstico).	車載機のモデルとAndroidバージョンを教えてください。StradaDiagフォルダーを添付できます（システム → 診断情報をエクスポート）。
+Código fuente	ソースコード
+Licencia GPL-3.0	GPL-3.0ライセンス
+Créditos y licencias	クレジットとライセンス
+Licencia	ライセンス
+Mapas	地図
+© colaboradores de OpenStreetMap, OpenTopoMap, Esri	© OpenStreetMap、OpenTopoMap、Esriの協力者
+Open Headunit (GPL-3.0) · Android Auto es marca de Google	Open Headunit（GPL-3.0）· Android AutoはGoogleの商標です
+Códigos QR	QRコード
+Íconos	アイコン
+Certificados raíz	ルート証明書
+Buscando actualizaciones…	アップデートを確認中…
+No se pudo comprobar	確認できませんでした
+Esta pantalla no logró conectarse con GitHub ({}). Puedes revisar las versiones desde tu celular:	この車載機はGitHubに接続できませんでした（{}）。スマホからバージョンを確認できます：
+Tienes la última versión ({})	最新バージョンです（{}）
+Fuentes consultadas:\n{}	確認したソース：\n{}
+cifrado no compatible	互換性のない暗号化
+sin internet	インターネット接続なし
+sin internet / DNS	インターネット接続なし / DNS
+tiempo agotado	タイムアウト
+error de red	ネットワークエラー
+tu tienda de apps	お使いのアプリストア
+Tienes la {} · nueva: {}	現在：{} · 新バージョン：{}
+Mejoras y correcciones.	改善と修正。
+Nueva versión de StradaOS	StradaOSの新しいバージョン
+Tienes la {} · en GitHub: {}\nActualiza desde {} cuando llegue. Descargar de GitHub omite la revisión de la tienda.	現在：{} · GitHub：{}\n公開されたら{}からアップデートしてください。GitHubからのダウンロードはストアの審査を省略します。
+Ver en GitHub	GitHubで表示
+Descarga desde GitHub:	GitHubからダウンロード：
+Descargar e instalar	ダウンロードしてインストール
+Descarga la nueva versión desde:	新しいバージョンのダウンロード元：
+Omitir esta versión	このバージョンをスキップ
+Más tarde	後で
+Descargando StradaOS {}…	StradaOS {}をダウンロード中…
+Descárgala desde tu celular	スマホからダウンロードしてください
+Esta pantalla no pudo descargar el archivo. Escanea el código, descarga el APK y pásalo por USB.	この車載機ではファイルをダウンロードできませんでした。コードをスキャンしてAPKをダウンロードし、USBでコピーしてください。
+¿Disfrutando StradaOS?	StradaOSを楽しんでいますか？
+Si te gusta usar StradaOS, dale una estrella en GitHub. Y si revivió tu pantalla, considera invitarme un café ☕	StradaOSが気に入ったら、GitHubでスターを付けてください。車載機がよみがえったら、コーヒーをおごることもご検討ください ☕
+Dar una estrella	スターを付ける
+StradaOS es gratis. Las donaciones ayudan a mantenerlo.	StradaOSは無料です。寄付は維持に役立ちます。
+Escanéalo con la cámara de tu celular o entra a:	スマホのカメラでスキャンするか、こちらにアクセスしてください：
+Abrir aquí	ここで開く
+No hay navegador disponible	利用できるブラウザがありません
+Open Headunit · USB	Open Headunit · USB
+Toca para instalar	タップしてインストール
+Pantalla o adaptador	車載機またはアダプター
+Elige la app de ajustes de tu pantalla	車載機の設定アプリを選んでください
+No se pudieron abrir los ajustes	設定を開けませんでした
+No encontré la app de {}. Elígela de la lista.	{}のアプリが見つかりませんでした。一覧から選んでください。
+↺  Automático (por defecto)	↺  自動（デフォルト）
+¿Qué app abre «{}»?	「{}」を開くアプリはどれですか？
+Restablecido	リセットしました
+Esta pantalla no trae Android Auto integrado.\n\nInstala la app gratuita «Open Headunit» (github.com/andreknieriem/headunit-revived): copia su APK en la memoria USB o en Download y vuelve a tocar el botón. Luego conecta el celular por cable USB.	この車載機にはAndroid Autoが内蔵されていません。\n\n無料アプリ「Open Headunit」（github.com/andreknieriem/headunit-revived）をインストールしてください：APKをUSBメモリまたはDownloadにコピーして、もう一度ボタンをタップしてください。その後、スマホをUSBケーブルで接続してください。
+Android Auto por cable USB (necesita la app Android Auto en el celular)	USBケーブルでAndroid Auto（スマホにAndroid Autoアプリが必要です）
+Espejo de pantalla (necesita la app CarbitLink en el celular)	画面ミラーリング（スマホにCarbitLinkアプリが必要です）
+Android Auto / CarPlay integrados en la pantalla	車載機内蔵のAndroid Auto / CarPlay
+Otra app…	その他のアプリ…
+¿Cómo quieres conectar tu celular?	スマホをどのように接続しますか？
+Conexión: {}. Cámbiala dejando presionado el botón.	接続：{}。変更するにはボタンを長押ししてください。
+el navegador	ブラウザ
+«{}» necesita un Android más nuevo que el de esta pantalla. Abro el navegador de fábrica.	「{}」にはこの車載機より新しいAndroidが必要です。純正ブラウザを開きます。
+No encontré un navegador. Déjalo presionado para elegir uno.	ブラウザが見つかりませんでした。長押しして選んでください。
+Permite «Instalar apps desconocidas» para StradaOS y vuelve a tocar.	StradaOSに「不明なアプリのインストール」を許可して、もう一度タップしてください。
+Activa «Orígenes desconocidos» y vuelve a tocar.	「提供元不明のアプリ」をオンにして、もう一度タップしてください。
+No se pudo preparar {}	{}を準備できませんでした
+No se pudo abrir el instalador para {}	{}のインストーラーを開けませんでした
+Aplicaciones  ·  Android {} (API {})	アプリ  ·  Android {}（API {}）
+Despejado	晴れ
+Parcialmente nublado	一部曇り
+Nublado	曇り
+Niebla	霧
+Llovizna	霧雨
+Lluvia	雨
+Nieve	雪
+Tormenta	雷雨
+Mapa en vivo apagado	オンライン地図オフ
+Rendimiento	パフォーマンス
+Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando	車載機の動作が遅い場合はオフにしてください：装飾用の地図が残り、スピードメーターは動作し続けます
+StradaOS aún no es tu pantalla de inicio	StradaOSはまだホーム画面ではありません
+Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaOS y luego «Siempre».	そのため、エンジン始動時やホームをタップしたときに純正メニューが表示されます。\n\n「今すぐ設定」をタップし、StradaOSを選んで「常時」をタップしてください。
+Fijar ahora	今すぐ設定
+Ahora no	今はしない
+No volver a preguntar	今後表示しない
+Elige StradaOS y toca «Siempre»	StradaOSを選んで「常時」をタップしてください
+Listo: StradaOS es tu pantalla de inicio	完了：StradaOSがホーム画面になりました
+Fijar StradaOS a mano	StradaOSを手動で設定
+Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaOS → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaOS.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaOS al encender» en Ajustes → Sistema.	一部の車載機では選択リストが表示されません。次の方法をお試しください：\n\n1. 車載機のホームボタン（家のアイコン）をタップしてください。どのアプリを使うか聞かれたら、StradaOS → 常時を選んでください。\n2. 聞かれない場合：車載機の設定で「アプリ → デフォルトのアプリ → ホーム画面」（または「ホームアプリ」）を探し、StradaOSを選んでください。\n3. Android 10以降では、車載機の純正モード（「Launcher」「Interfaz」「UI」）から選ばないでください：一部のメーカーでは他のアプリが開けなくなります。Android 4〜9ではその方法も使えます。\n\n起動のたびに純正メニューに戻る場合は、設定 → システムで「起動時にStradaOSを開く」をオンにしてください。
+Pantalla de inicio	ホーム画面
+La que aparece al encender y al tocar Inicio	起動時とホームをタップしたときに表示される画面
+StradaOS ✓	StradaOS ✓
+Otra · toca para cambiar	その他 · タップして変更
+Abrir StradaOS al encender	起動時にStradaOSを開く
+Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)	常に純正メニューで起動する車載機向け（Android 4〜9）
+¿La música Bluetooth se corta o no aparece?	Bluetooth音楽が途切れたり、表示されなかったりしますか？
+Qué hacer en cada caso	ケース別の対処法
+• Se corta al salir de la app Bluetooth: sal con el botón Inicio (la casita), no con Atrás. Atrás cierra la app de fábrica y con ella la música.\n\n• No suena hasta abrir la app Bluetooth: activa «Abrir la app de música Bluetooth al conectar el celular» (aquí mismo). Abre la app un instante y vuelve al inicio.\n\n• La canción no aparece en el inicio (Android 5 o más nuevo): activa «Música de cualquier app» arriba y dale acceso a notificaciones a StradaOS.\n\n• Revisa en Ajustes → Accesos y apps que «Música Bluetooth» sea la app Bluetooth de tu pantalla.	• Bluetoothアプリを離れると途切れる場合：戻るではなく、ホームボタン（家のアイコン）で離れてください。戻るでは純正アプリが閉じ、音楽も止まります。\n\n• Bluetoothアプリを開くまで再生されない場合：「スマホ接続時にBluetooth音楽アプリを開く」をオンにしてください（この画面）。アプリが一瞬開いてホームに戻ります。\n\n• 曲がホーム画面に表示されない場合（Android 5以降）：上の「すべてのアプリの音楽」をオンにし、StradaOSに通知へのアクセスを許可してください。\n\n• 設定 → ショートカットとアプリで、「Bluetooth音楽」が車載機のBluetoothアプリになっているか確認してください。
+Sin permiso	権限がありません
+GPS apagado	GPSオフ
+Unidades	単位
+Automático: mph en EE. UU. y Reino Unido	自動：米国と英国ではmph
+Permisos → Ubicación → Permitir	権限 → 位置情報 → 許可
+Activa la ubicación para StradaOS en los ajustes de la pantalla	車載機の設定でStradaOSの位置情報をオンにしてください
+Activa la ubicación (GPS)	位置情報（GPS）をオンにしてください
+Activa la ubicación (GPS) en los ajustes de la pantalla	車載機の設定で位置情報（GPS）をオンにしてください
+Sin permiso de ubicación · toca aquí	位置情報の権限がありません · タップしてください
+Ubicación apagada · toca aquí	位置情報がオフです · タップしてください
+Sin señal GPS · toca aquí	GPS信号がありません · タップしてください
+Versión de prueba	テストバージョン
+Simular pantalla	画面をシミュレート
+Para probar otros tamaños en una tablet o celular	タブレットやスマホで他のサイズを試すため
+Real	実機
+Aceite	オイル
+Configurar	設定
+¡Cambiar!	交換する！
+Kilometraje estimado	推定総走行距離
+Próximo cambio	次回交換
+Faltan {}	あと{}
+¡Ya toca!	交換時期です！
+Cambio de aceite	オイル交換
+Ya hice el cambio de aceite	オイルを交換しました
+Corregir el kilometraje actual	現在の総走行距離を修正
+Cambiar cada cuánto se hace	交換間隔を変更
+Desactivar el recordatorio	リマインダーをオフにする
+Recordatorio de cambio de aceite	オイル交換リマインダー
+StradaOS no puede leer el kilometraje del tablero del carro. Escríbelo una vez y StradaOS le irá sumando lo que recorras con el GPS, para avisarte cuando toque el cambio.\n\nDe vez en cuando puedes corregirlo con el valor real del tablero.	StradaOSは車のメーターの総走行距離を読み取れません。一度入力すると、StradaOSがGPSで走行した距離を加算し、交換時期にお知らせします。\n\nときどき、メーターの実際の値で修正できます。
+¿A cuántos {} fue el último cambio de aceite?	前回交換時の総走行距離（{}）
+Kilometraje actual del tablero	メーターの現在の総走行距離
+¿Cada cuántos {} cambias el aceite?	何{}ごとにオイルを交換しますか？
+Escribe un número válido	有効な数値を入力してください
+Kilometraje del tablero al hacer el cambio	交換時のメーター総走行距離
+Es hora del cambio de aceite	オイル交換の時期です
+El kilometraje estimado es ≈ {} y ya toca el cambio de aceite (cada {}).	推定総走行距離は≈ {}で、オイル交換時期です（{}ごと）。
+¿Ya lo hiciste?	交換しましたか？
+Ya lo hice	交換済み
+Aún no	まだです
+Se muestra al lado de la velocidad y avisa cuando toca	速度の横に表示され、交換時期に知らせます
+Kilometraje actual	現在の総走行距離
+Estimado con el GPS. Corrígelo con el del tablero cuando quieras	GPSで推定。いつでもメーターの値で修正できます
+Cada cuánto	交換間隔
+Orientación del mapa	地図の向き
+El mapa apunta	地図の表示方向
+Según tu dirección: gira con el carro mientras te mueves	進行方向：走行中、車と一緒に回転します
+Norte arriba	ノースアップ
+Según tu dirección	ヘディングアップ
+# 2.13: オイル（前回交換、単位）とドロワーの非表示アプリ
+Último cambio	前回交換
+Corregir el último cambio	前回交換を修正
+¿Tu tablero marca kilómetros o millas?	メーターはキロメートル表示ですか、マイル表示ですか？
+Kilómetros (km)	キロメートル（km）
+Millas (mi)	マイル（mi）
+Revisa el último cambio	前回交換を確認してください
+El último cambio ({}) queda por encima del kilometraje actual ({}). ¿Lo escribiste en otra unidad?	前回交換（{}）が現在の総走行距離（{}）より大きくなっています。別の単位で入力しましたか？
+Corregir	修正する
+Guardar igual	そのまま保存
+Kilometraje del tablero cuando se hizo	交換したときのメーター総走行距離
+Ocultas: {}	非表示：{}
+Ocultar del cajón	ドロワーから非表示にする
+Información de la app	アプリ情報
+Oculta. Para volver a verla: Ajustes → Accesos y apps → Apps ocultas	非表示です。再表示するには：設定 → ショートカットとアプリ → 非表示アプリ
+Cajón de apps	アプリドロワー
+Apps ocultas	非表示アプリ
+No se ven en el cajón, pero siguen instaladas y se pueden poner en los botones	ドロワーには表示されませんが、インストールされたままで、ボタンにも設定できます
+Buscar app	アプリを検索
+Apps ocultas en el cajón	ドロワーで非表示のアプリ
+Se muestran todas las apps	すべてのアプリが表示されています
+Apps ocultas: {}	非表示アプリ：{}
+# 2.14: ドロワーからアンインストール
+Desinstalar	アンインストール
+# 2.14: StradaOSを終了する（issue #9）
+Salir de StradaOS	StradaOSを終了
+Abrir el launcher de fábrica	純正ランチャーを開く
+Sale de StradaOS sin desinstalarlo	アンインストールせずにStradaOSを終了します
+Desactivar StradaOS	StradaOSを無効化
+Si la pantalla quedó atrapada en StradaOS: se apaga solo, sin ventanas de Android	車載機がStradaOSから抜け出せなくなった場合：Androidの確認画面なしで自動的に無効化されます
+Desinstalar StradaOS	StradaOSをアンインストール
+Android pide confirmar	Androidが確認を求めます
+No encontré otra pantalla de inicio en este equipo	この車載機に他のホーム画面が見つかりませんでした
+¿Cuál es el launcher de fábrica?	純正ランチャーはどれですか？
+No se pudo abrir	開けませんでした
+No encontré otra pantalla de inicio: StradaOS no se puede desactivar en este equipo	他のホーム画面が見つかりませんでした：この車載機ではStradaOSを無効化できません
+¿Desactivar StradaOS?	StradaOSを無効化しますか？
+StradaOS deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	StradaOSはホーム画面でなくなり、起動時に開かなくなり、純正ランチャーが戻ります。Androidの確認は不要なので、車載機が抜け出せなくなった場合にも使えます。\n\n後で再び使うには：車載機の設定からアンインストールし、再インストールしてください。
+Desactivar	無効化する
+# 2.15: ホーム画面のレイアウト
+Diseño del inicio	ホーム画面のレイアウト
+Reproductor de música	音楽プレーヤー
+Ponlo del lado del conductor para tenerlo a la mano	手の届くよう、運転席側に置いてください
+Derecha	右
+Izquierda	左
+Tarjeta del vehículo	車両カード
+Si la ocultas, la velocidad pasa arriba y el mapa y el reproductor ganan espacio	非表示にすると速度が上部に移動し、地図とプレーヤーのスペースが広がります
+Barra de botones	ボタンバー
+Lateral: los botones van al costado y todo se ve más grande en pantallas bajas como 1280×480	サイド：ボタンが横に配置され、1280×480のような低い画面でも全体が大きく見えます
+Normal	通常
+Compacta	コンパクト
+Lateral	サイド
+Aceite: configurar	オイル：設定する
+¡Cambiar aceite!	オイル交換！
+Aceite: {}	オイル：{}
+Mapa sin conexión	オフライン地図
+Archivo del mapa	地図ファイル
+Un archivo .map (p. ej. colombia.map) en la memoria de la pantalla o en una USB: el mapa se ve sin internet	.mapファイル（例：colombia.map）を車載機のストレージまたはUSBメモリに置くと、インターネットなしで地図を表示できます
+Error	エラー
+No se pudo abrir: {}	開けませんでした：{}
+Toca para dejar de usarlo	タップして使用を停止
+Mapa sin conexión quitado	オフライン地図を解除しました
+¿Dónde consigo el mapa?	地図はどこで入手できますか？
+Mapas gratis de OpenStreetMap por país	OpenStreetMapの国別無料地図
+Buscando mapas…	地図を検索中…
+No se encontró ningún mapa	地図が見つかりませんでした
+No hay archivos .map en la memoria de la pantalla ni en las USB conectadas. Toca «Cómo conseguirlo» para ver de dónde bajarlo.	車載機のストレージにも接続中のUSBメモリにも.mapファイルがありません。ダウンロード方法は「入手方法」をタップしてください。
+Cómo conseguirlo	入手方法
+Elige el mapa	地図を選択
+No se pudo usar este archivo	このファイルは使用できません
+Debe ser un mapa de mapsforge (.map) copiado completo.	mapsforge形式の地図（.map）で、完全にコピーされたファイルである必要があります。
+Mapa sin conexión listo: {}	オフライン地図の準備完了：{}
+Sin permiso de almacenamiento no se pueden buscar mapas	ストレージ権限がないため、地図を検索できません
+Última posición · mapa sin conexión	最終位置 · オフライン地図
+no se encuentra el archivo	ファイルが見つかりません
+sin permiso para leer el archivo	ファイルを読み取る権限がありません
+no es un mapa de mapsforge (.map)	mapsforgeの地図（.map）ではありません
+el archivo está incompleto (¿se copió entero?)	ファイルが不完全です（最後までコピーされましたか？）
+1. En un computador o celular, descarga el mapa de tu país (formato mapsforge, gratis):\ndownload.mapsforge.org/maps/v5\n\nColombia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Cópialo a una memoria USB o a la carpeta Download de la pantalla.\n\n3. En Ajustes → Mapa y clima → Mapa sin conexión, toca «Archivo del mapa» y elígelo.\n\nEl mapa se usa en el inicio incluso con internet. Para actualizarlo, descarga uno nuevo y reemplaza el archivo.	1. パソコンまたはスマホで、使用する国の地図をダウンロードしてください（mapsforge形式、無料）：\ndownload.mapsforge.org/maps/v5\n\nコロンビア：\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. USBメモリ、または車載機のDownloadフォルダーにコピーしてください。\n\n3. 設定 → 地図と天気 → オフライン地図で「地図ファイル」をタップし、選択してください。\n\nインターネット接続時もホーム画面でこの地図が使用されます。更新する場合は新しい地図をダウンロードし、ファイルを置き換えてください。
+Toca para dejar de usarlo o borrarlo	タップして使用停止または削除
+Descargar un mapa	地図をダウンロード
+Elige tu país: se descarga gratis de OpenStreetMap (mapsforge) y se usa sin internet	国を選択してください。OpenStreetMap（mapsforge）から無料でダウンロードされ、インターネットなしで使用できます
+Cargando la lista de mapas…	地図リストを読み込み中…
+No se pudo cargar la lista de mapas	地図リストを読み込めませんでした
+Revisa la conexión a internet e inténtalo de nuevo.	インターネット接続を確認して、もう一度お試しください。
+por regiones	地域別
+Elige el continente	大陸を選択
+Tamaño	サイズ
+Se guarda en	保存先
+Espacio libre	空き容量
+memoria	ストレージ
+Usa datos: mejor con WiFi o un plan amplio. Puedes seguir usando la pantalla; si se corta la señal o la apagas, la descarga continúa después.	データ通信を使用します。Wi-Fiまたは大容量プランでの利用をおすすめします。ダウンロード中も車載機を使用できます。電波が途切れたり電源を切ったりしても、ダウンロードは後で再開されます。
+No hay espacio suficiente en la memoria.	ストレージの空き容量が不足しています。
+Descargar	ダウンロード
+Descargando el mapa… puedes seguir usando la pantalla	地図をダウンロード中… 車載機はそのまま使用できます
+Descarga en curso	ダウンロード中
+Descarga en pausa	ダウンロード一時停止中
+Pausar	一時停止
+Continuar	再開
+Cancelar descarga	ダウンロードをキャンセル
+Descarga cancelada	ダウンロードをキャンセルしました
+Este mapa lo descargó StradaOS. Puedes dejar de usarlo o borrarlo para liberar espacio.	この地図はStradaOSがダウンロードしました。使用を停止するか、削除して空き容量を増やすことができます。
+Puedes dejar de usar este mapa (el archivo no se borra).	この地図の使用を停止できます（ファイルは削除されません）。
+Dejar de usarlo	使用を停止
+Borrar el archivo	ファイルを削除
+Mapa borrado	地図を削除しました
+Mapa descargado y listo: {}	地図のダウンロード完了：{}
+Descargando	ダウンロード中
+África	アフリカ
+Australia y Oceanía	オーストラリア・オセアニア
+Centroamérica y el Caribe	中央アメリカ・カリブ海
+Europa	ヨーロッパ
+Norteamérica	北アメリカ
+Rusia	ロシア
+Sudamérica	南アメリカ
+sin conexión, reintentando…	接続なし、再試行中…
+el archivo quedó incompleto	ファイルが不完全な状態です
+no se pudo guardar el archivo	ファイルを保存できませんでした
+no hay espacio suficiente	空き容量が不足しています
+se cortó la descarga	ダウンロードが中断されました
+Sin señal GPS · mapa sin conexión	GPS信号なし · オフライン地図
+Sin señal GPS ni internet	GPS信号・インターネットなし
+Sin señal GPS · última posición	GPS信号なし · 最終位置
+# 2.17: 時間帯またはシステムによるテーマ、Wi-FiとBluetoothのアイコン、バー、地図の診断
+Auto: por horario. Sistema: sigue el modo oscuro de la pantalla (algunas lo cambian al encender las luces)	自動：時間帯で切り替え。システム：車載機のダークモードに従います（一部の機種ではヘッドライト点灯時に切り替わります）
+Oscuro desde	ダークモード開始
+Claro desde	ライトモード開始
+Íconos de Wi-Fi y Bluetooth	Wi-FiとBluetoothのアイコン
+Arriba, junto al clima. Toca para encender o apagar; déjalo presionado para abrir sus ajustes	上部、天気の横に表示します。タップでオン／オフ、長押しで設定を開きます
+¿Apagar el Wi-Fi?	Wi-Fiをオフにしますか？
+La pantalla se queda sin internet (mapa en vivo, clima y actualizaciones).	車載機がインターネットに接続できなくなります（オンライン地図、天気、アップデート）。
+Apagar	オフにする
+Esta pantalla no deja cambiar el Wi-Fi desde otra app: abre sus ajustes	この車載機では他のアプリからWi-Fiを変更できません。設定を開きます
+Encendiendo el Wi-Fi…	Wi-Fiをオンにしています…
+Wi-Fi apagado	Wi-Fiオフ
+¿Apagar el Bluetooth?	Bluetoothをオフにしますか？
+Se desconecta el celular (música y llamadas).	スマホが切断されます（音楽と通話）。
+Esta pantalla no deja cambiar el Bluetooth desde otra app: abre sus ajustes	この車載機では他のアプリからBluetoothを変更できません。設定を開きます
+Encendiendo el Bluetooth…	Bluetoothをオンにしています…
+Bluetooth apagado	Bluetoothオフ
+Lado de la barra lateral	サイドバーの位置
+Automático: del lado del reproductor	自動：プレーヤー側
+Nombres de los botones	ボタン名
+Debajo de cada ícono de la barra	バーの各アイコンの下に表示
+Permiso de ubicación: {}	位置情報の権限：{}
+NO (toca el letrero del mapa)	なし（地図の表示をタップ）
+sí	はい
+GPS del equipo: {} · ubicación por red: {}	車載機のGPS：{} · ネットワーク位置情報：{}
+no encontrado	見つかりません
+encendido	オン
+apagado	オフ
+encendida	オン
+apagada	オフ
+Última señal: {}	最終信号：{}
+ninguna desde que abrió StradaOS	StradaOS起動後、信号なし
+hace {} s	{}秒前
+hace {} min	{}分前
+Buscando desde hace {} min	{}分前から検索中
+Posición: {}	位置：{}
+sin GPS	GPSなし
+Zoom: {}	ズーム：{}
+Mapa sin conexión: {}	オフライン地図：{}
+ninguno	なし
+error: {}	エラー：{}
+{} · en uso	{} · 使用中
+{} · fuera del área del archivo	{} · ファイルの範囲外
+Teselas dibujadas desde el archivo: {} · {} ms cada una	ファイルから描画したタイル：{} · 1枚あたり{} ms
+Proveedor: {}	プロバイダー：{}
+{} · ninguna fuente respondió ({} vueltas)	{} · どのソースからも応答なし（{}回）
+Teselas descargadas: {} · en caché: {}	ダウンロード済みタイル：{} · キャッシュ：{}
+Errores seguidos: {}	連続エラー：{}
+Último error: {}	最後のエラー：{}
+Fuentes probadas:	試行したソース：
+• {}: {}	• {}：{}
+sin probar	未試行
+certificado	証明書
+OSM Alemania	OSM ドイツ
+OSM Francia	OSM フランス
+OSM Humanitario	OSM Humanitarian
+Esri gris oscuro	Esri ダークグレー
+sin iniciar	未開始
+TLS listo ({}), {} raíces	TLS準備完了（{}）、ルート証明書{}件
+TLS listo ({}), {} raíces, {} omitidas	TLS準備完了（{}）、ルート証明書{}件、{}件をスキップ
+TLS no disponible: {}	TLSを利用できません：{}
+Íconos de Wi-Fi y Bluetooth arriba	上部にWi-FiとBluetoothのアイコン
+Bluetooth: estado del celular desde la app de fábrica; toca para abrirla	Bluetooth：純正アプリによるスマホの状態表示。タップでアプリを開きます
+Tema según el modo oscuro del sistema	システムのダークモードに従う
+Pantallas que lo cambian (p. ej. con las luces)	切り替えに対応する車載機（例：ヘッドライト連動）
+el sistema está en modo oscuro	システムはダークモードです
+el sistema está en modo claro	システムはライトモードです
+# 2.18: 接続ボタン、詳細な天気、速度／オイル／プレーヤーの非表示、ナビボタン、そのままの写真
+Cargando…	読み込み中…
+Esperando la ubicación…	位置情報を待っています…
+Máx {} · Mín {}	最高{} · 最低{}
+Sensación {}	体感{}
+Humedad {}	湿度{}
+Viento {}	風{}
+PRÓXIMAS HORAS	今後数時間
+PRÓXIMOS DÍAS	今後数日
+Ahora	現在
+Hoy	今日
+El clima está apagado en Ajustes → Mapa y clima	天気は設定 → 地図と天気でオフになっています
+Esperando la ubicación para el clima…	天気取得のため位置情報を待っています…
+Cargando el clima…	天気を読み込み中…
+Velocidad y servicio	速度・メンテナンス
+En la tarjeta del vehículo (o arriba si la ocultas). Apágalo si tu carro o pantalla no tiene GPS: la foto ocupa ese espacio	車両カードに表示します（非表示の場合は上部）。車または車載機にGPSがない場合はオフにしてください。そのスペースに写真が表示されます
+Aceite en el inicio	ホーム画面にオイルを表示
+Junto a la velocidad. Aunque lo ocultes, el aviso del cambio de aceite sigue saliendo	速度の横に表示します。非表示にしても、オイル交換の警告は表示されます
+Tarjeta del reproductor	プレーヤーカード
+Si la ocultas, el mapa gana espacio	非表示にすると、地図が広くなります
+Botones de conexión	接続ボタン
+Con uno o ninguno, el clima ocupa el espacio libre del mapa	1つだけ、または表示しない場合、地図の空きスペースに天気が表示されます
+Android Auto y CarPlay	Android AutoとCarPlay
+Solo Android Auto	Android Autoのみ
+Solo CarPlay	CarPlayのみ
+Botón del navegador	ナビボタン
+El botón redondo del mapa que abre tu app de navegación	ナビアプリを開く、地図上の丸いボタン
+Grande	大
+Muy grande	特大
+Oculto	非表示
+Lado del botón del navegador	ナビボタンの位置
+Automático: del lado del reproductor (el del conductor)	自動：プレーヤー側（運転席側）
+Usar la foto original, sin recortar ni quitar el fondo	元の写真をそのまま使用（切り抜き・背景除去なし）
+Se le quita el fondo automáticamente, o la puedes usar tal cual	背景は自動で除去されます。そのまま使用することもできます
+Lluvia {}	降水 {}
+Abriendo la foto…	写真を開いています…
+Vista previa	プレビュー
+Sin fondo · nivel {} de 4	背景除去 · レベル{}/4
+Sin fondo · nivel {} de 4 (también quita el reflejo del piso)	背景除去 · レベル{}/4（床の映り込みも除去）
+Usar la foto original, con fondo	背景付きの元の写真を使用
+Quitar el fondo	背景を除去
+No se detectó un fondo liso: se usa la foto tal cual	無地の背景を検出できませんでした。写真をそのまま使用します
+Se usa tal cual; si quieres, le puedes quitar el fondo	そのまま使用します。必要に応じて背景を除去できます
+# 2.19: ボタンの数とサイズ、アプリのアイコン、アイコンパック、バー非表示、文字サイズ
+Cantidad de botones	ボタンの数
+«Apps» siempre queda al final	「Apps」は常に最後に表示されます
+Tamaño de los íconos	アイコンサイズ
+Pequeño	小
+Pequeña	小
+Íconos de la barra	バーのアイコン
+Apps: el ícono de la app que abre cada botón (radio, cámara…)	アプリ：各ボタンで開くアプリのアイコン（ラジオ、バックカメラ…）
+Pack de íconos	アイコンパック
+Instala uno (los de Nova o ADW sirven) y elígelo aquí	アイコンパックをインストールし（NovaやADW用が使用できます）、ここで選択してください
+Cambia los íconos de la barra y del cajón de apps	バーとアプリドロワーのアイコンを変更します
+Ninguno (íconos de siempre)	なし（標準アイコン）
+No hay packs de íconos instalados	アイコンパックがインストールされていません
+Ese pack no trae la lista de íconos (appfilter)	そのパックにはアイコンリスト（appfilter）がありません
+Pack listo: {} íconos	パックの準備完了：アイコン{}個
+Lateral: los botones van al costado y todo se ve más grande en pantallas bajas como 1280×480. Oculta: el botón Apps va arriba	サイド：ボタンが横に配置され、1280×480のような縦の短い画面でも全体が大きく表示されます。非表示：Appsボタンが上部に表示されます
+Oculta	非表示
+Tamaño de la letra	文字サイズ
+Para leer mejor de lejos o que quepa más	遠くから読みやすくしたり、表示量を増やしたりできます
+# 2.20: アナログスピードメーター、地図上のスピードメーター、カスタムメンテナンス
+Velocímetro	スピードメーター
+En la tarjeta del vehículo. Toma el color de acento	車両カードに表示します。アクセントカラーを使用します
+Digital	デジタル
+Analógico	アナログ
+Mixto	併用
+Velocímetro sobre el mapa	地図上のスピードメーター
+Redondo, en una esquina del mapa (en vez de la velocidad de arriba)	地図の隅に丸型で表示します（上部の速度表示の代わり）
+Mantenimiento	メンテナンス
+Otros mantenimientos	その他のメンテナンス
+Agregar mantenimiento	メンテナンスを追加
+Filtros, bujías, frenos, correa, SOAT… Avisa por kilómetros, por tiempo o lo que llegue primero	フィルター、スパークプラグ、ブレーキ、ベルト、SOAT… 走行距離、期間、またはどちらか早い方でお知らせします
+Filtro de aire	エアフィルター
+Bujías	スパークプラグ
+Pastillas de freno	ブレーキパッド
+Líquido de frenos	ブレーキフルード
+Refrigerante	冷却水
+Correa de distribución	タイミングベルト
+Rotación de llantas	タイヤローテーション
+Alineación y balanceo	ホイールアライメント・バランス
+Revisión de la batería	バッテリー点検
+Seguro obligatorio (SOAT)	強制保険（SOAT）
+Revisión técnico-mecánica	車両検査
+Otro (escribe el nombre)	その他（名前を入力）
+Nombre del mantenimiento	メンテナンス名
+Por kilómetros	距離基準
+Por tiempo	期間基準
+Lo que llegue primero	早い方
+¿Cada cuántos meses?	何か月ごとですか？
+¿Cada cuántos {}?	何{}ごとですか？
+¿A cuántos {} fue la última vez?	前回は何{}のときでしたか？
+¿Cuándo fue la última vez?	前回はいつですか？
+Kilometraje del tablero	オドメーターの走行距離
+StradaOS no puede leer el kilometraje del carro. Escríbelo una vez y StradaOS le suma lo que recorras con el GPS.	StradaOSは車の走行距離を読み取れません。一度入力すると、GPSで計測した走行分を加算します。
+Escribirlo	入力する
+Última vez	前回
+Cambiar cada cuánto	間隔を変更
+Corregir la última vez	前回の記録を修正
+¿Borrar «{}»?	「{}」を削除しますか？
+Kilometraje del tablero al hacerlo	実施時のオドメーター走行距離
+Es hora de: {}	そろそろ{}の時期です
+¡Toca: {}!	{}の時期です！
+Cada {}	{}ごと
+cada {} mes	{}か月ごと
+cada {} meses	{}か月ごと
+¿Cada cuánto tiempo?	どのくらいの間隔ですか？
+Días	日
+Semanas	週
+Meses	か月
+cada día	毎日
+cada semana	毎週
+cada mes	毎月
+cada {} días	{}日ごと
+cada {} semanas	{}週間ごと
+(lo primero)	（早い方）
+{} meses	{}か月
+{} día	{}日
+{} días	{}日
+# 2.20: 設定の並べ替え、メンテナンスセクション、アイコン、地図のスピードメーター
+Mantenimientos	メンテナンス
+Barra de apps	アプリバー
+Tarjetas	カード
+Barra de arriba	トップバー
+Diseño de la barra	バーのレイアウト
+Botones (déjalos presionados en el inicio para cambiarlos)	ボタン（ホーム画面で長押しして変更）
+Texto	テキスト
+Kilometraje	オドメーター
+Escríbelo una vez y StradaOS le suma lo que recorras con el GPS	一度入力すれば、GPSで走行した分をStradaOSが加算します
+Avisa cuando toca el cambio	時期が来たら通知します
+En el inicio	ホーム画面に表示
+Mantenimiento en el inicio	ホーム画面のメンテナンス
+Junto a la velocidad se ve el más próximo (el aceite u otro). Los avisos siguen saliendo aunque lo ocultes	速度の横に最も近いもの（オイルなど）が表示されます。非表示にしても通知は表示されます
+Se muestra junto a la velocidad: activa «Velocidad y servicio» en Pantalla de inicio	速度の横に表示されます：ホーム画面で「速度とサービス」をオンにしてください
+Aceite, filtros, SOAT y más	オイル、フィルター、強制保険など
+Ahora están en su propia sección	専用セクションに移動しました
+Al encender	起動時
+Launcher predeterminado	デフォルトのランチャー
+Esquina del velocímetro	スピードメーターの位置
+Automático: arriba, en el lado contrario al botón del navegador	自動：上部、ナビボタンの反対側
+Arriba a la izquierda	左上
+Arriba a la derecha	右上
+Abajo a la izquierda	左下
+Abajo a la derecha	右下
+Tamaño del velocímetro	スピードメーターのサイズ
+En pantallas bajas se limita para no tapar el mapa	縦の短い画面では、地図を隠さないよう制限されます
+Elige un ícono	アイコンを選択
+Cambiar el ícono	アイコンを変更
+Filtro de combustible	燃料フィルター
+Aire acondicionado	エアコン
+Lavado	洗車
+# 2.21: 独自ウィンドウ、診断の翻訳、バックアップ、起動時アプリ、縦向きレイアウト
+Fuente: {}	ソース：{}
+Pista: {}	曲：{}
+Carátula: {}	アルバムアート：{}
+Lector de notificaciones (accesibilidad): {}	通知リーダー（ユーザー補助）：{}
+ACTIVO	有効
+Última notificación de Open Headunit: {}	Open Headunitの最新通知：{}
+ninguna	なし
+{} s, carátula {}, textos {}	{}秒、アルバムアート{}、テキスト{}
+Open Headunit corriendo: {} · celular por USB en modo Android Auto: {}	Open Headunit実行中：{} · USB接続のスマホ（Android Autoモード）：{}
+no se sabe	不明
+Android Auto conectado (para StradaOS): {}	Android Auto接続済み（StradaOS用）：{}
+App Bluetooth conectada: {}	Bluetoothアプリ接続済み：{}
+Audio Bluetooth automático: {}	Bluetoothオーディオ自動：{}
+desactivado	オフ
+no aplica (otra marca)	対象外（他ブランド）
+App de música Bluetooth: {} · abrir al conectar: {}	Bluetooth音楽アプリ：{} · 接続時に開く：{}
+no encontrada	見つかりません
+Sonido en Bluetooth (estimado): {} · app al frente: {}	Bluetoothで再生中（推定）：{} · 前面のアプリ：{}
+Activaciones: {}	起動回数：{}
+Eventos Bluetooth:	Bluetoothイベント：
+(sin eventos)	（イベントなし）
+no	いいえ
+conectado a la app Bluetooth	Bluetoothアプリに接続しました
+la app Bluetooth se cerró	Bluetoothアプリが終了しました
+se reinicia muy seguido: pausa de 15 min	再起動が頻繁なため、15分間一時停止します
+activar audio: el celular no está conectado por Bluetooth	オーディオ有効化：スマホがBluetooth接続されていません
+activar audio: el celular está en pausa	オーディオ有効化：スマホが一時停止中です
+modo de audio Bluetooth solicitado	Bluetoothオーディオモードを要求しました
+activar audio falló: {}	オーディオ有効化に失敗：{}
+el celular empezó a sonar	スマホの再生が始まりました
+revisión falló: {}	チェックに失敗：{}
+otra fuente al frente: {}	別のソースが前面にあります：{}
+no se cambió: StradaOS acaba de arrancar	切り替えませんでした：StradaOSが起動したばかりです
+no se cambió: llamada en curso	切り替えませんでした：通話中です
+no se cambió: Android Auto tiene el sonido	切り替えませんでした：Android Autoが音声を使用中です
+el sonido ya es Bluetooth	音声はすでにBluetoothです
+celular conectado por Bluetooth	スマホがBluetooth接続されました
+no se abrió la app BT: cámara de reversa al frente	BTアプリを開きませんでした：バックカメラが前面にあります
+no se abrió la app BT: no sé qué app está al frente	BTアプリを開きませんでした：前面のアプリが不明です
+no se abrió la app BT: ajustes abiertos	BTアプリを開きませんでした：設定が開いています
+abierta {} para tomar el sonido (luego vuelve a {})	音声取得のため{}を開きました（その後{}に戻ります）
+abierta {} para tomar el sonido	音声取得のため{}を開きました
+no se volvió: el usuario abrió {}	戻りませんでした：ユーザーが{}を開きました
+Android Auto se desconectó	Android Autoが切断されました
+Registro técnico para enviar al desarrollador (se guarda en español).	開発者に送る技術ログです（スペイン語で保存されます）。
+Preparando {}…	{}を準備中…
+Copia de seguridad	バックアップ
+Guardar una copia	バックアップを保存
+Ajustes, mantenimientos, kilometraje y la foto del vehículo en un archivo, en la pantalla o en una USB. Nada se sube a internet	設定、メンテナンス、オドメーター、車両の写真を1つのファイルにまとめ、車載機内またはUSBに保存します。インターネットへアップロードされません
+Restaurar una copia	バックアップを復元
+Recupera todo después de restablecer la pantalla, o pásalo a otra pantalla	車載機の初期化後にすべて復元したり、別の車載機へ移行したりできます
+Copia automática	自動バックアップ
+Cada vez que cambias algo se actualiza una copia en la pantalla y en la USB que esté conectada	変更のたびに、車載機内と接続中のUSBのバックアップが更新されます
+Memoria de la pantalla	車載機のストレージ
+Memoria USB	USBメモリ
+Elegir otra carpeta…	別のフォルダーを選択…
+¿Dónde guardar la copia?	バックアップの保存先は？
+No se pudo abrir el selector de archivos	ファイル選択画面を開けませんでした
+No se pudo guardar la copia	バックアップを保存できませんでした
+Esa memoria no dejó escribir el archivo. Prueba con otra memoria o con «Elegir otra carpeta…».	そのストレージにはファイルを書き込めませんでした。別のストレージか「別のフォルダーを選択…」をお試しください。
+Copia guardada	バックアップを保存しました
+Se guardó en:	保存先：
+Al restablecer la pantalla de fábrica también se puede borrar su memoria: guarda otra copia en una USB para tenerla a salvo.	車載機を工場出荷状態にリセットするとストレージも消去される場合があります。安全のため、別のバックアップをUSBにも保存してください。
+No se pudo leer el archivo	ファイルを読み込めませんでした
+Buscando copias…	バックアップを検索中…
+No se encontró ninguna copia	バックアップが見つかりません
+No hay copias de StradaOS en la memoria de la pantalla ni en las USB conectadas. El archivo se llama «StradaOS-backup» y termina en .json.	車載機のストレージにも接続中のUSBにもStradaOSのバックアップがありません。ファイル名は「StradaOS-backup」で、拡張子は.jsonです。
+automática	自動
+Buscar el archivo…	ファイルを探す…
+Elige la copia	バックアップを選択
+No se pudo restaurar	復元できませんでした
+Este archivo no es una copia de seguridad de StradaOS	このファイルはStradaOSのバックアップではありません
+Copia del	バックアップ作成日
+Pantalla:	車載機：
+Ajustes guardados:	保存された設定：
+con la foto del vehículo	車両の写真付き
+Se reemplaza toda la configuración actual de StradaOS por la de la copia.	StradaOSの現在の設定がすべてバックアップの内容に置き換わります。
+¿Restaurar esta copia?	このバックアップを復元しますか？
+Restaurar	復元
+Copia restaurada	バックアップを復元しました
+Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y vuelve a intentarlo	このバックアップは新しいバージョンのStradaOSで作成されています。StradaOSを更新して、もう一度お試しください
+No se pudo guardar la configuración	設定を保存できませんでした
+La copia está dañada o incompleta	バックアップが破損しているか不完全です
+Abrir una app al encender	起動時にアプリを開く
+StradaOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	StradaOSの起動時に一瞬開き（例：ラジオの再生開始）、ホームに戻ります
+Copia de seguridad en un archivo (pantalla o USB)	ファイルへのバックアップ（車載機またはUSB）
+en Android 10+ la carpeta se elige con el selector de archivos	Android 10以降では、ファイル選択画面でフォルダーを選びます
+Diseño vertical	縦向きレイアウト
+Pantallas en vertical (tipo Tesla)	縦向き画面（Teslaタイプ）
+en uso	使用中
+esta pantalla es horizontal	この画面は横向きです
+# 2.21.1: PR #26 (wsx79)
+Pantalla completa	全画面
+Ocultar la barra del sistema	システムバーを隠す
+Esconde también la barra de navegación de tu pantalla (abajo o al costado). Desliza desde el borde para verla un momento	画面のナビゲーションバー（下または横）も隠します。端からスワイプすると一時的に表示されます
+Corrección del velocímetro	スピードメーター補正
+Suma o resta a la velocidad del GPS para que coincida con el tablero de tu carro	車のメーターに合うよう、GPS速度に加算・減算します
+# 2.22: レイアウトの強制、日の出・日没によるテーマ、アプリの並び順、待機画面
+Diseño	レイアウト
+Diseño de la pantalla	画面レイアウト
+Automático: según la forma de la pantalla. Elige Vertical si tu pantalla es vertical y se ve chica en el medio	自動：画面の形に合わせます。縦向き画面で中央に小さく表示される場合は「縦向き」を選んでください
+Horizontal	横向き
+Vertical	縦向き
+se puede elegir en Ajustes → Pantalla de inicio → Diseño	設定 → ホーム画面 → レイアウトで選べます
+Área útil de la pantalla:	画面の有効エリア：
+Horario	スケジュール
+Amanecer y atardecer: se calcula con el GPS, sin internet	日の出と日没：GPSで計算し、インターネットは不要です
+Horas fijas	固定時刻
+Amanecer y atardecer	日の出と日没
+Amanecer	日の出
+Atardecer	日没
+oscuro desde el atardecer hasta el amanecer	日没から日の出までダーク
+Esperando la ubicación del GPS	GPS位置情報を待機中
+Mientras tanto usa las horas fijas	それまでは固定時刻を使用します
+Orden	並び順
+Usadas recientemente	最近使用した順
+Instaladas recientemente	最近インストールした順
+A mano	手動
+Orden de las apps	アプリの並び順
+Deja presionada una app y elige «Mover» para cambiarla de lugar	アプリを長押しして「移動」を選ぶと場所を変更できます
+Mover	移動
+Toca el lugar donde quieres poner «{}»	「{}」を置く場所をタップしてください
+Pantalla en reposo	待機画面
+Si no tocas la pantalla un rato, se pone negra con la hora, la fecha y la velocidad. Un toque la quita	しばらく画面に触れないと、時刻・日付・速度だけの黒い画面になります。タップすると戻ります
+1 minuto	1分
+{} minutos	{}分
+Después de	開始までの時間
+Tiempo sin tocar la pantalla	画面に触れていない時間
+Con el diseño de velocímetro que prefieras	お好みのスピードメーター表示で
+Sin velocidad	速度なし
+Color de la letra	文字色
+Blanco	白
+Gris suave	ソフトグレー
+Ámbar	アンバー
+Ver ahora	プレビュー
+Toca la pantalla para volver	画面をタップして戻る
+# ライブのターンバイターンナビゲーション
+Ir a…	行き先…
+Recalculando…	再計算中…
+Llegaste a tu destino	目的地に到着しました
+Activa el mapa en vivo en Ajustes → Mapa y clima	設定 → 地図と天気で地図（オンライン）をオンにしてください
+Escribe una dirección o lugar	住所または場所を入力
+RECIENTES	最近
+¿A dónde vamos?	どこへ行きますか？
+Buscar	検索
+Detener	停止
+Buscando…	検索中…
+No se pudo buscar	検索できませんでした
+No se encontraron resultados	結果が見つかりません
+Resultados	検索結果
+Esperando señal GPS para calcular la ruta	ルート計算のためGPS信号を待機中
+Calculando ruta…	ルートを計算中…
+No se pudo calcular la ruta	ルートを計算できませんでした
+Cambiar destino	目的地を変更
+Silenciar voz de guía	音声案内をミュート
+Activar voz de guía	音声案内をオンにする
+Vista Norte arriba	ノースアップ表示
+Vista en dirección de marcha	進行方向表示
+Abrir en otra app	別のアプリで開く
+Detener navegación	ナビを停止
+Navegación en el mapa	地図でのナビ
+Voz activada	音声オン
+Voz silenciada	音声ミュート
+En el mapa de StradaOS	StradaOSの地図で
+Se abre con el botón del mapa (Waze, Maps, OsmAnd… o integrada en el mapa)	地図ボタンで開きます（Waze、Maps、OsmAnd…、または地図内蔵）
+Voz de navegación	ナビ音声
+Indicaciones paso a paso habladas durante el recorrido	走行中にターンバイターン案内を音声で読み上げます
+★  En el mapa de StradaOS (integrada)	★  StradaOSの地図で（内蔵）
+Guardado: Navegación en el mapa	保存しました：地図でのナビ
+Coordenadas	座標
+No se encontró ruta	ルートが見つかりません
+Ruta recalculada	ルートを再計算しました
+Sal por {}	{}へ進んでください
+Inicia el recorrido	出発してください
+En la rotonda, salida {} hacia {}	ロータリーで{}番出口から{}へ進んでください
+En la rotonda, toma la salida {}	ロータリーで{}番出口へ進んでください
+En la rotonda, sigue hacia {}	ロータリーで{}へ進んでください
+En la rotonda, toma la salida	ロータリーで出口へ進んでください
+Haz un giro en U en {}	{}へUターンしてください
+Haz un giro en U	Uターンしてください
+Gira levemente a la derecha en {}	{}へ緩やかに右折してください
+Gira levemente a la derecha	緩やかに右折してください
+Gira a la derecha en {}	{}へ右折してください
+Gira a la derecha	右折してください
+Gira fuerte a la derecha en {}	{}へ大きく右折してください
+Gira fuerte a la derecha	大きく右折してください
+Gira levemente a la izquierda en {}	{}へ緩やかに左折してください
+Gira levemente a la izquierda	緩やかに左折してください
+Gira a la izquierda en {}	{}へ左折してください
+Gira a la izquierda	左折してください
+Gira fuerte a la izquierda en {}	{}へ大きく左折してください
+Gira fuerte a la izquierda	大きく左折してください
+Incorpórate a {}	{}に合流してください
+Toma el desvío	出口ランプへ進んでください
+Continúa por {}	{}を進んでください
+Sigue recto	直進してください
+En 500 metros	500m先
+En 150 metros	150m先
+En 500 pies	500フィート先
+En un cuarto de milla	4分の1マイル先
+En {}	{}先
+Sin conexión · vuelve a la ruta	オフライン · ルートに戻ってください
+Casa	自宅
+Trabajo	職場
+Toca para guardar GPS	タップして現在のGPS位置を保存
+Ir ahora	今すぐ出発
+Actualizar con GPS actual	現在のGPS位置で更新
+Eliminado	削除しました
+Esperando señal GPS para guardar ubicación	位置保存のためGPS信号を待機中
+Guardado en Casa	自宅として保存しました
+Guardado en Trabajo	職場として保存しました
+Gasolina	燃料
+Salud	健康
+Parqueo	駐車場
+Comida	飲食
+FAVORITOS	お気に入り
+Quitar de favoritos	お気に入りから削除
+Añadir a favoritos	お気に入りに追加
+Guardar como Casa	自宅として保存
+Guardar como Trabajo	職場として保存
+Añadido a favoritos	お気に入りに追加しました
+Quitado de favoritos	お気に入りから削除しました
+Ruta aproximada (mapa local sin conexión)	概算ルート（ローカル地図・オフライン）
+Ruta guardada (sin conexión)	保存済みルート（オフライン）
+Recalcular ruta	ルートを再計算
+ruta guardada	保存済みルート
+sin conexión · aproximada	オフライン · 概算
+aproximada	概算
+Para rutas largas o sin mapa local hace falta internet	長距離ルートやローカル地図がない場合はインターネットが必要です
+Mapa local	ローカル地図
+Pueblo	町
+Barrio	地区
+Calle	通り
+Estación de servicio	ガソリンスタンド
+Hospital	病院
+Clínica	クリニック
+Farmacia	薬局
+Parqueadero	駐車場
+Restaurante	レストラン
+Cafetería	カフェ
+Supermercado	スーパーマーケット
+Hotel	ホテル
+Aeropuerto	空港
+Estación	駅
+Lugar	場所
+con tráfico	交通情報込み
+Tráfico en vivo activado	リアルタイム交通情報オン
+Tráfico en vivo	リアルタイム交通情報
+Muestra congestión en el mapa y evita trancones (usa clave gratis de TomTom)	地図に渋滞を表示し、渋滞を回避します（TomTomの無料キーを使用）
+Clave gratis de TomTom	TomTom無料キー
+Para capas de tráfico y rutas con tráfico (regístrate gratis en developer.tomtom.com)	交通情報レイヤーと交通情報を考慮したルート用（developer.tomtom.comで無料登録）
+Clave API gratis de TomTom	TomTom無料APIキー
+Capa de tráfico propia (avanzado)	カスタム交通情報レイヤー（詳細）
+URL transparente de tráfico con {z}/{x}/{y}	{z}/{x}/{y} を使う透明な交通情報タイルURL
+URL capa de tráfico {z}/{x}/{y} (vacío = automático)	交通情報レイヤーURL {z}/{x}/{y}（空欄 = 自動）
+Servidor de rutas OSRM (avanzado)	OSRMルートサーバー（詳細）
+URL propia compatible con OSRM (vacío = automático)	OSRM互換のカスタムURL（空欄 = 自動）
+URL servidor OSRM (vacío = automático)	OSRMサーバーURL（空欄 = 自動）
+Compatibilidad TLS en rutas	ルート検索のTLS互換性
+Para radios antiguas donde falle el HTTPS de rutas o búsqueda	ルート検索や検索のHTTPSが失敗する古い車載機向け
+Mostrando hora de llegada	到着時刻を表示中
+Mostrando tiempo restante	残り時間を表示中
+Radar	速度取締りカメラ
+Ir a Casa	自宅へ
+Ir a Trabajo	職場へ
+Configura «{}» primero en Navegación	先にナビで「{}」を設定してください
+PARADAS	経由地
+Limpiar	クリア
++ Añadir parada intermedia	+ 経由地を追加
+Modo parada activo: elige una parada	経由地モード：経由地を選択してください
+Buscar parada intermedia	経由地を検索
+Añadir parada en ruta	ルート上に経由地を追加
+Elegir destino final	最終目的地を選択
+Añadir como parada	経由地として追加
+Parada añadida	経由地を追加しました
+Elegir parada	経由地を選択
+Elegir ruta	ルートを選択
+Ruta	ルート
+Más rápida	最速
+incidente	交通障害
+incidentes	交通障害
+incidente en la ruta	ルート上の交通障害
+incidentes en la ruta	ルート上の交通障害
+Incidentes en la ruta	ルート上の交通障害
+Mostrar tiempo restante	残り時間を表示
+Mostrar hora de llegada	到着時刻を表示
+Evitar peajes	有料道路を回避
+Intenta evitar vías de peaje al calcular la ruta	ルート計算時に有料道路の回避を試みます
+Evitar autopistas	高速道路を回避
+Intenta evitar autopistas o vías rápidas	高速道路や自動車専用道路の回避を試みます
+Rutas alternativas	代替ルート
+Muestra 2 o 3 opciones de ruta antes de iniciar	開始前にルート候補を2〜3件表示します
+Muestra la hora estimada en lugar del tiempo restante	残り時間の代わりに到着予定時刻を表示します
+Consulta cierres o accidentes una sola vez al calcular ruta (TomTom)	ルート計算時に通行止めや事故を1回だけ確認します（TomTom）
+Límite y alerta de velocidad	制限速度と警告
+Muestra la señal de límite en el mapa y avisa al excederlo	地図に制限速度標識を表示し、超過時に警告します
+Tolerancia de exceso	速度超過の許容値
+Margen sobre el límite antes de activar alerta	警告が作動するまでの制限速度超過分
+Sonido al exceder límite	制限速度超過時の警告音
+Pitido de alerta cuando superas la tolerancia	許容値を超えると警告音を鳴らします
+Alertas de radares sin conexión	オフライン速度取締りカメラ警告
+Avisa al acercarse a radares del mapa local .map	ローカル地図（.map）の速度取締りカメラに近づくと警告します
+Vía cerrada	通行止め
+Carril cerrado	車線閉鎖
+Accidente	事故
+Obras en la vía	道路工事
+Tráfico detenido	渋滞・停止中
+Incidente en la vía	道路上の交通障害
+Radar de velocidad adelante	前方に速度取締りカメラ
+
+# 2.24: カスタマイズ（テーマ）
+Personalización	カスタマイズ
+Cambia el aspecto de la pantalla de inicio con un toque. Puedes seguir ajustando cada detalle en las demás secciones.	ワンタップでホーム画面の見た目を変更できます。各詳細は他のセクションで引き続き調整できます。
+Temas gratis	無料テーマ
+Temas premium	プレミアムテーマ
+Próximamente	近日公開
+Temas exclusivos para quienes apoyan StradaOS con una donación. Todas las funciones siguen siendo gratis.	寄付でStradaOSを支援してくださる方向けの限定テーマです。すべての機能は引き続き無料です。
+En uso	使用中
+Tema aplicado:	適用したテーマ：
+Clásico	クラシック
+Música a la izquierda	左に音楽
+Mapa amplio	ワイド地図
+Minimalista	ミニマル
+Vehículo a la izquierda, mapa en el centro y música a la derecha	左に車両、中央に地図、右に音楽
+Mapa arriba; debajo, vehículo a la izquierda y música a la derecha	上に地図、下の左に車両、右に音楽
+Música a la izquierda, mapa en el centro y vehículo a la derecha	左に音楽、中央に地図、右に車両
+Mapa arriba; debajo, música a la izquierda y vehículo a la derecha	上に地図、下の左に音楽、右に車両
+Sin tarjeta del vehículo: mapa más ancho, velocímetro abajo a la izquierda y música a la derecha	車両カードなし：地図を広くし、左下にスピードメーター、右に音楽
+Sin tarjeta del vehículo: mapa más alto con el velocímetro abajo a la izquierda y la música a lo ancho	車両カードなし：地図を高くし、左下にスピードメーター、音楽は全幅
+Música a la izquierda, velocímetro abajo a la derecha, panel de conexión plegado y barra compacta	左に音楽、右下にスピードメーター、接続パネルは折りたたみ、コンパクトバー
+Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	ほぼ全画面の地図：右下にスピードメーター、接続パネルは折りたたみ、音楽は全幅、コンパクトバー
+Cada tema se adapta solo a la orientación de la pantalla.	各テーマは画面の向きに自動で適応します。
+Tema premium	プレミアムテーマ
+Aurora en uso	Aurora使用中
+El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	テーマがホーム画面を構成します。ここにあるカード、バー、スピードメーターは、カスタマイズでテーマを解除すると再び使われます。
+Tema premium quitado	プレミアムテーマを解除しました
+Premium	プレミアム
+Fondo con un arco de color difuminado y granulado, tarjetas translúcidas, la hora en grande con música, vehículo y clima arriba, el mapa a lo ancho y una barra tipo píldora. El botón «Solo mapa» agranda el mapa.	ぼかした色のアーチと粒子感のある背景、半透明カード、大きな時刻表示と上部の音楽・車両・天気、全幅の地図、ピル型バー。「地図のみ」ボタンで地図が大きくなります。
+Sigue el modo claro u oscuro de Apariencia.	外観のライト／ダークモードに従います。
+Quitar el tema premium	プレミアムテーマを解除
+Aplicar	適用
+Versión de prueba: se puede aplicar sin código.	テスト版：コードなしで適用できます。
+Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	寄付で近日利用可能になります。すべての機能は引き続き無料です。
+Cobalto	コバルト
+Azul noche en tres columnas: el mapa se difumina hasta el reproductor de carátula redonda, y tu vehículo muestra el velocímetro arriba, su foto en el medio y el mantenimiento abajo. La temperatura va sobre el mapa.	夜の青の3列レイアウト：地図は丸いアルバムアートのプレーヤーへ溶け込み、車両は上にスピードメーター、中央に写真、下にメンテナンスを表示します。気温は地図の上に表示されます。
+Gratis	無料
+Gratis para todos. Los próximos temas premium se desbloquearán con una donación.	全員無料です。今後のプレミアムテーマは寄付でロック解除されます。
+Brillo de la pantalla	画面の明るさ
+Amanecer y atardecer: se calcula con el GPS, sin internet. Brillo: para pantallas que bajan el brillo al encender las luces	日の出・日没：GPSで計算し、インターネットは不要です。明るさ：ライト点灯時に暗くなる画面向けです
+Brillo actual	現在の明るさ
+Prende y apaga las luces del carro para ver cuánto cambia	車のライトをオン／オフして変化量を確認してください
+Oscuro con brillo menor a	次の明るさ未満でダークモード
+Elige un nivel entre el brillo de día y el de noche	昼間と夜間の明るさの間のレベルを選んでください
+Esta pantalla no informa su brillo	この画面では明るさを取得できません
+Países del Golfo	湾岸諸国
+Irlanda del Norte	北アイルランド
+Islas Canarias	カナリア諸島
+Tiempo en StradaOS: {}	StradaOSの時刻：{}
+Último tiempo por Bluetooth: {}	Bluetoothからの最終時刻：{}
+# ブロック16（2.25）：プレミアムテーマ Faro
+Fondo carbón (o perla en claro) con un haz de luz diagonal. A la izquierda, el velocímetro y un carro visto desde arriba que enciende los faros de noche; en el centro, el mapa integrado al fondo; a la derecha, el clima por horas y tus próximos mantenimientos, con el reproductor y la barra de apps debajo.	チャコール（ライトではパール）の背景に斜めの光の筋。左にスピードメーターと、夜にヘッドライトが点く上から見た車。中央に背景へ溶け込んだ地図。右に時間ごとの天気と今後のメンテナンス、その下にプレーヤーとアプリバー。
+Color del carro	車の色
+El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.	Faroテーマの車を上から見たものです。車を長押ししても変更できます。
+Intensidad del mapa	地図の表示強度
+Qué tan visible es el mapa sobre el fondo. Auto lo pone más fuerte en las pantallas sencillas de los radios y suave en las de alta gama. Súbela si al sol no se ve bien.	背景に対する地図の見えやすさです。自動では、車載機の簡易な画面では強く、高級な画面では柔らかくします。日光で見にくい場合は上げてください。
+Baja	低
+Media	中
+Alta	高
+Negro	黒
+Sin mantenimientos programados	予定されたメンテナンスはありません
+Toca para agregar uno	タップして追加
+Navegar	ナビ開始
+# 2.25：アプリの曲（通知へのアクセス）
+Música sonando	再生中の音楽
+Toca para ver la canción	タップして曲を表示
+Ver la canción de tus apps	アプリの曲を表示
+Para mostrar la canción, el artista y la carátula de Spotify, YouTube Music y otras apps, StradaOS necesita «Acceso a notificaciones». Solo lo usa para leer lo que suena: no guarda ni envía nada.	Spotify、YouTube Music、その他のアプリの曲、アーティスト、アルバムアートを表示するには、StradaOSに「通知へのアクセス」が必要です。再生中の内容を読むためだけに使い、保存も送信もしません。
+No volver a mostrar	今後表示しない
+Esta pantalla no tiene el ajuste de «Acceso a notificaciones». Se puede activar una sola vez desde una computadora con ADB:	この画面には「通知へのアクセス」設定がありません。パソコンからADBで1回だけ有効にできます：
+Spotify, YouTube Music y otras apps de la pantalla (acceso a notificaciones)	画面上のSpotify、YouTube Music、その他のアプリ（通知へのアクセス）
+# FYT画面：ライト連動テーマ、テーマ切替の待ち時間、車両データ
+Encendidas	オン
+Apagadas	オフ
+Espera para pasar a oscuro	ダークへの切替待ち時間
+Cuánto debe durar el cambio (luces encendidas, poco brillo…) antes de oscurecer	変化（ライト点灯、明るさの低下…）が続いてからダークになるまでの時間です。
+Espera para pasar a claro	ライトへの切替待ち時間
+Útil si al apagar el carro de noche se apagan las luces y la pantalla pasa a claro de golpe	夜に車を止めてライトが消え、画面が急にライトになる場合に便利です
+Sin espera	待ち時間なし
+Marca de la pantalla	車載機ブランド
+Genérica	汎用
+Detectada:	検出：
+No se detectó una marca con funciones propias	専用機能を持つブランドは検出されませんでした
+Datos del carro	車両データ
+Lectura actual	現在の読み取り値
+Servicio com.syu.ms:	com.syu.msサービス：
+sin caja CAN	CANボックスなし
+Esperando datos	データ待機中
+Luces del carro	車のライト
+Sin datos	データなし
+sin conectar	未接続
+conectando	接続中
+conectado	接続済み
+desconectado	切断済み
+no se encontró com.syu.ms	com.syu.msが見つかりません
+com.syu.ms no respondió	com.syu.msが応答しませんでした
+com.syu.ms se reinició	com.syu.msが再起動しました
+Tema según las luces, batería y temperatura exterior	ライト、バッテリー、外気温に応じたテーマ
+Pantallas FYT (com.syu.ms)	FYT車載機（com.syu.ms）
+luces detectadas	ライトを検出
+Auto: por horario. Sistema: sigue las luces del carro (pantalla FYT)	自動：スケジュールに従います。システム：車のライトに従います（FYT車載機）
+Espera para cambiar de tema	テーマ切替の待ち時間
+Evita cambios de golpe, p. ej. al apagar el carro de noche	夜に車を止めたときなど、急な変化を防ぎます
+Para seguirlas, elige Apariencia → Tema → Modo → Sistema	連動させるには、外観 → テーマ → モード → システムを選んでください
+Elige qué datos del carro se ven arriba, junto al Wi-Fi	Wi-Fiの横、上部に表示する車両データを選んでください
+Tensión de la batería	バッテリー電圧
+Medida por la pantalla; no necesita la caja CAN	車載機で測定します。CANボックスは不要です
+Temperatura exterior	外気温
+Del sensor del carro; necesita la caja CAN	車のセンサーから取得します。CANボックスが必要です
+pantalla FYT detectada: elígela en Tu vehículo → Equipo	FYT画面を検出：車両 → 車載機で選択してください
+esta pantalla no informa las luces	この画面ではライトの状態を取得できません
+# OBD-II（PR #42、Jaacern）
+Vehículo	車両
+Monitor del vehículo	車両モニター
+Batería	バッテリー
+Carga del motor	エンジン負荷
+Acelerador	スロットル
+Aire de admisión	吸気
+Combustible	燃料
+Mezcla corta	短期燃料補正
+Mezcla larga	長期燃料補正
+Flujo de aire	空気流量
+Presión del múltiple	吸気マニホールド圧力
+Consumo del motor	燃料消費率
+Consumo por hora	時間あたりの燃料消費量
+Aceite del motor	エンジンオイル
+Panel de datos	データパネル
+Datos del panel	パネルのデータ
+Datos del motor	エンジンデータ
+Cilindrada del motor	エンジン排気量
+Cilindrada del motor (litros)	エンジン排気量（リットル）
+Protocolo	プロトコル
+CAN 11 bits · 500 kbps	CAN 11ビット · 500 kbps
+CAN 29 bits · 500 kbps	CAN 29ビット · 500 kbps
+CAN 11 bits · 250 kbps	CAN 11ビット · 250 kbps
+CAN 29 bits · 250 kbps	CAN 29ビット · 250 kbps
+Escribe un número entre 0,5 y 8	0.5〜8の数値を入力してください
+Máximo 6 datos	最大6項目
+Hasta 6 datos del escáner, por ejemplo RPM, velocidad, refrigerante y consumo	スキャナーのデータを最大6項目まで。例：RPM、速度、冷却水、燃費
+Conectando con el escáner…	スキャナーに接続中…
+Conectado	接続済み
+Esperando al auto (¿contacto apagado?)	車両を待機中（イグニッションオフ？）
+Escáner conectado. Vigilando el motor.	スキャナー接続済み。エンジンを監視中です。
+Se perdió la conexión con el escáner.	スキャナーとの接続が切れました。
+Códigos borrados.	故障コードを消去しました。
+El auto no aceptó borrar los códigos.	車両が故障コードの消去を受け付けませんでした。
+El escáner no logra hablar con el auto. ¿Está el contacto puesto?	スキャナーが車両と通信できません。イグニッションはオンですか？
+El escáner no responde	スキャナーが応答しません
+El escáner cerró la conexión	スキャナーが接続を閉じました
+El Bluetooth está apagado	Bluetoothがオフです
+Este equipo no tiene Bluetooth	この車載機にはBluetoothがありません
+No se pudo conectar	接続できませんでした
+Motor sobrecalentado: {}	エンジン過熱：{}
+Refrigerante alto: {}	冷却水温が高い：{}
+El refrigerante sube rápido: {}	冷却水温が急上昇中：{}
+Voltaje alto: {}	電圧が高い：{}
+Voltaje bajo: {}	電圧低下: {}
+RPM muy altas: {}	RPMが高すぎます: {}
+Motor muy exigido: {}	エンジン高負荷: {}
+Aire de admisión muy caliente: {}	吸気温度が高すぎます: {}
+Poco combustible: {}	燃料残量低下: {}
+Mezcla pobre ({}): {}	混合気が薄い ({}): {}
+Mezcla rica ({}): {}	混合気が濃い ({}): {}
+Aceite del motor muy caliente: {}	エンジンオイル温度が高すぎます: {}
+Código de falla {}	故障コード {}
+Código pendiente {}	保留中コード {}
+revisa el detalle en la pantalla	画面で詳細を確認してください
+Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Espera que enfríe y revisa el nivel de refrigerante, el electroventilador y la correa.	安全な場所に停車し、エンジンを止めてください。熱いうちにラジエーターキャップを開けないでください。冷えるまで待ち、冷却水の量、電動ファン、ベルトを確認してください。
+Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si sigue subiendo, pon la calefacción al máximo y busca dónde parar.	負荷を下げてください。低いギアを使い、エアコンを切り、それでも上がり続ける場合はヒーターを最大にして、停車できる場所を探してください。
+Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	負荷を下げてください。低いギアを使い、エアコンを切り、電動ファンが作動するか確認してください。
+El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	オルタネーターが過充電しており、バッテリーを損傷するおそれがあります。早めに点検してください。
+El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	オルタネーターが十分に充電できていません。不要なもの（エアコン、追加ライト）を切り、バッテリーが上がる前に整備工場へ行ってください。ベルトも確認してください。
+Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	速度を落とすか、高いギアを使ってください。下り坂ではレッドゾーンに入らないようエンジンブレーキを使ってください。
+El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	エンジンが高負荷の状態が続いています。長い上り坂では低いギアを使い、エンジンとトランスミッションを休ませてください。
+El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	エンジンに入る空気が熱すぎるため、出力が低下します。停車中なら、空気が流れるよう少し走行してください。
+Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	次の給油所で給油してください。山間部ではこの先にない場合があります。
+El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	エンジンへの燃料が不足しています。真空漏れ、燃料フィルター、MAFセンサーが原因の可能性があります。上り坂で力が落ちる場合があります。
+El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	エンジンへの燃料が多すぎます。エアフィルター、MAFセンサー、漏れているインジェクターを確認してください。
+Baja la exigencia y revisa el nivel de aceite cuando puedas parar.	負荷を下げ、停車できるようになったらオイル量を確認してください。
+código	コード
+códigos	コード
+Carrocería (airbag, cinturones, luces, cierre…)	ボディ（エアバッグ、シートベルト、ライト、ドアロック…）
+Chasis (frenos ABS, dirección, suspensión, 4x4)	シャシー（ABSブレーキ、ステアリング、サスペンション、4x4）
+Comunicación entre computadores del auto	車両コンピューター間の通信
+Motor: mezcla de aire y combustible	エンジン：空気と燃料の混合
+Motor: encendido y fallas de encendido	エンジン：点火と失火
+Control de emisiones	排出ガス制御
+Velocidad, ralentí y entradas auxiliares	速度、アイドリング、補助入力
+Computador del motor y sus salidas	エンジンコンピューターとその出力
+Caja de cambios	トランスミッション
+Motor o caja (sistema híbrido u otro)	エンジンまたはトランスミッション（ハイブリッド等）
+código propio de la marca	メーカー固有コード
+La API key no es válida	APIキーが無効です
+La IA está ocupada o sin saldo. Intenta más tarde.	AIが混み合っているか、残高がありません。後でもう一度お試しください。
+La IA no quiso responder	AIが回答を拒否しました
+La IA respondió vacío	AIの回答が空でした
+Luz del motor	エンジン警告灯
+Conectar	接続
+Auto simulado	シミュレーション車両
+Apagado	オフ
+En vivo	ライブ
+Conecta tu escáner OBD-II	OBD-IIスキャナーを接続
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Si es Bluetooth, emparéjalo primero en los ajustes de Bluetooth del equipo (clave 1234 o 0000).\n3. Toca ⚙ para elegirlo y luego Conectar.\n\nStradaOS vigila la temperatura, el voltaje, la mezcla y los códigos de falla, y te avisa por voz aunque estés en otra app.	1. ELM327スキャナーをOBDコネクター（ステアリング下）に差し込み、イグニッションをオンにしてください。\n2. Bluetoothの場合は、先に車載機のBluetooth設定でペアリングしてください（キー 1234 または 0000）。\n3. ⚙をタップして選択し、「接続」をタップしてください。\n\nStradaOSは温度、電圧、混合気、故障コードを監視し、他のアプリ使用中でも音声でお知らせします。
+Elegir escáner	スキャナーを選択
+Probar con un auto simulado	シミュレーション車両で試す
+Alertas	警告
+Todo normal por ahora.	現在、すべて正常です。
+Sin monitor activo.	モニターは動作していません。
+Códigos de falla	故障コード
+El auto no tiene códigos guardados.	車両に保存されたコードはありません。
+Se revisan al conectar y cada 30 segundos.	接続時と30秒ごとに確認します。
+Pendiente	保留中
+Grave	重大
+Leve	軽微
+Revisar	確認
+Toca para ver qué hacer	タップして対処法を表示
+Borrar códigos	コードを消去
+Hace {} min	{}分前
+Qué hacer	対処法
+Explicación de la IA	AIによる説明
+Este código no está en la tabla sin conexión: suele ser un código propio de la marca. La IA puede explicarlo.	このコードはオフライン表にありません。通常はメーカー固有コードです。AIが説明できます。
+Ojo: los códigos de airbag, ABS y carrocería normalmente no se leen con OBD-II genérico; si aparece aquí es porque el auto lo reporta al computador del motor.	注意：エアバッグ、ABS、ボディのコードは通常、汎用OBD-IIでは読み取れません。ここに表示される場合は、車両がエンジンコンピューターに報告しているためです。
+Volver a preguntar a la IA	AIにもう一度質問
+Explicar con IA	AIで説明
+Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en ⚙ → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.	AIにコードを説明させるには、⚙ → 人工知能 にAPIキー（Claude、Groq、Geminiなど）を入力してください。説明は車載機に保存され、その後はオフラインで使えます。
+Preguntando a la IA…	AIに質問中…
+No se pudo consultar la IA	AIに接続できませんでした
+Apaga el motor y deja solo el contacto puesto para borrar los códigos.	コードを消去するには、エンジンを止め、イグニッションだけをオンにしてください。
+¿Borrar los códigos de falla?	故障コードを消去しますか？
+Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar. Si la falla sigue, el código volverá a aparecer. Anota los códigos antes.	エンジン警告灯が消え、整備工場が診断に使うデータも消去されます。故障が続いていればコードは再び表示されます。事前にコードを控えてください。
+Escáner	スキャナー
+Mi vehículo (para la IA)	自分の車両（AI用）
+Inteligencia artificial	人工知能
+Sin configurar	未設定
+Avisos por voz	音声通知
+Sí	はい
+Encender el monitor al iniciar StradaOS	StradaOS起動時にモニターをオンにする
+Registro de la conexión	接続ログ
+Ajustes del vehículo	車両設定
+Tu vehículo: marca, modelo, año, motor y caja	車両：メーカー、モデル、年式、エンジン、トランスミッション
+Ej.: Kia Sorento 2010 2.4 bencina 4x4 automático	例：Kia Sorento 2010 2.4 ガソリン 4x4 オートマ
+Escáner Wi-Fi (escribir IP y puerto)	Wi-Fiスキャナー（IPとポートを入力）
+Auto simulado (para probar)	シミュレーション車両（テスト用）
+No hay escáneres Bluetooth emparejados: emparéjalo en los ajustes del equipo	ペアリング済みのBluetoothスキャナーがありません。車載機の設定でペアリングしてください
+Elige tu escáner	スキャナーを選択してください
+IP y puerto del escáner Wi-Fi	Wi-FiスキャナーのIPとポート
+Escribe IP:puerto, por ejemplo 192.168.0.10:35000	IP:ポートを入力してください（例：192.168.0.10:35000）
+Proveedor	プロバイダー
+Modelo	モデル
+Dirección de la API	APIアドレス
+Borrar la API key	APIキーを削除
+La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. Cada consulta la cobra tu proveedor con tu API key.	AIが受け取るのはコード、入力した車両、エンジンデータのみで、位置情報は決して送信されません。各リクエストはAPIキーを通じてプロバイダーから課金されます。
+Aviso sobre	上回ったら警告
+alerta sobre	上回ったらアラート
+Aviso bajo	下回ったら警告
+alerta bajo	下回ったらアラート
+Aviso sobre ±	±を超えたら警告
+alerta sobre ±	±を超えたらアラート
+Con el motor en marcha debe estar entre 13,5 y 14,8 V. Con el motor apagado, 12,4 a 12,8 V es normal.	エンジン作動中は13.5〜14.8 Vが正常です。エンジン停止時は12.4〜12.8 Vが正常です。
+Normal en marcha: 85 a 98 °C. También avisa si sube más de 4 °C por minuto sobre 95 °C.	作動中の正常範囲：85〜98 °C。95 °Cを超えて1分に4 °Cより速く上昇した場合も警告します。
+Cuánto corrige el computador la mezcla. Positivo = le falta combustible (fuga de aire); negativo = le sobra.	コンピューターが混合気をどれだけ補正しているかです。プラス＝燃料不足（空気漏れ）、マイナス＝燃料過多です。
+Solo informativo: este dato no genera alertas.	参考情報のみです。この値では警告は発生しません。
+Otra compatible con OpenAI	その他（OpenAI互換）
+elegir…	選択…
+Probar la IA	AIをテスト
+Primero escribe la API key	先にAPIキーを入力してください
+Buscando los modelos del proveedor…	プロバイダーのモデルを取得中…
+recomendado	おすすめ
+Escribir otro…	その他を入力…
+Preguntando por el código de ejemplo P0711…	サンプルコードP0711について質問中…
+La IA funciona · P0711 de ejemplo	AIは動作しています · サンプルP0711
+Volver	戻る
+Elige el modelo de la IA en los ajustes	設定でAIモデルを選択してください
+Escribe la dirección de la API en los ajustes	設定でAPIアドレスを入力してください
+Escaneando	スキャン中
+Escaneo terminado.	スキャンが完了しました。
+El escaneo se cortó	スキャンが中断されました
+Escanear todo lo que entrega el auto	車両が提供するすべてをスキャン
+Conecta el escáner con el contacto puesto (mejor con el motor en marcha) y vuelve a intentarlo.	イグニッションをオンにしてスキャナーを接続し（エンジン作動中が最適です）、もう一度お試しください。
+Pregunta al auto por cada dato estándar y por los datos propios de la marca del motor y la caja. Tarda hasta 2 minutos y mientras tanto las alertas se pausan: hazlo detenido. Solo lee, no cambia nada en el auto.	車両に標準データすべてと、メーカー固有のエンジン／トランスミッションデータを問い合わせます。最大2分ほどかかり、その間警告は一時停止するため、停車中に行ってください。読み取りのみで、車両には何も変更しません。
+Escanear	スキャン
+Guardado en	保存先
+Lo que entrega tu auto	車両が提供するデータ
+Consumo	燃費
+calculado	計算値
+Panel	ダッシュボード
+Todos los datos	すべてのデータ
+Datos en vivo	ライブデータ
+Monitores de emisiones	排出ガスモニター
+✓ listo · ✗ aún no termina su prueba (normal después de borrar códigos o desconectar la batería).	✓ 完了 · ✗ テスト未完了（コード消去後やバッテリー切断後は正常です）。
+Fallas de encendido	失火
+Sistema de combustible	燃料システム
+Componentes	コンポーネント
+Catalizador	触媒
+Catalizador calefaccionado	加熱触媒
+Vapores de combustible (EVAP)	燃料蒸発ガス（EVAP）
+Aire secundario	二次空気
+Sensores de oxígeno	酸素センサー
+Calefactor de sensores de oxígeno	酸素センサーヒーター
+Recirculación de gases (EGR)	排気ガス再循環（EGR）
+Preguntar a la IA	AIに質問
+Ajustar esta alerta	この警告を調整
+Alertas a vigilar	監視する警告
+Subida rápida del refrigerante	冷却水温の急上昇
+Códigos de falla nuevos (aviso por voz)	新しい故障コード（音声通知）
+aviso	警告
+alerta	アラート
+bajo	低い
+Vigilar	監視
+Valores de fábrica	初期値
+Escribe un número	数値を入力してください
+Datos del motor cuando se registró la falla	故障記録時のエンジンデータ
+Buscar escáneres Bluetooth cercanos	近くのBluetoothスキャナーを検索
+Emparejado	ペアリング済み
+emparejado	ペアリング済み
+No se pudo emparejar. Prueba con la clave 1234 o 0000.	ペアリングできませんでした。キー1234または0000をお試しください。
+Sin el permiso de ubicación Android no deja buscar equipos Bluetooth	位置情報の権限がないと、AndroidではBluetooth機器を検索できません
+No se encontraron equipos. ¿Está el escáner enchufado y el contacto puesto?	機器が見つかりませんでした。スキャナーは接続され、イグニッションはオンですか？
+Buscando… (enchufa el escáner y pon el contacto)	検索中…（スキャナーを接続し、イグニッションをオンにしてください）
+Emparejando… si pide clave, escribe 1234 o 0000	ペアリング中…キーを求められたら1234または0000を入力してください
+Emparéjalo en los ajustes de Bluetooth del equipo	車載機のBluetooth設定でペアリングしてください
+Los escáneres suelen llamarse OBDII, OBD2, V-LINK o Vgate.	スキャナーは通常、OBDII、OBD2、V-LINK、Vgateといった名前です。
+Buscar de nuevo	再検索
+Gráficos en vivo	ライブグラフ
+Desliza el dedo sobre un gráfico para ver el valor de cada momento. Toca los datos de arriba para comparar hasta 3.	グラフ上を指でなぞると各時点の値が見られます。上のデータをタップすると最大3つまで比較できます。
+mín	最小
+máx	最大
+prom	平均
+ahora	現在
+hace	前
+Esperando datos…	データ待ち…
+Monitor apagado · toca para conectar	モニターオフ · タップして接続
+monitor apagado	モニターオフ
+VEHÍCULO	車両
+Qué muestra cada tarjeta	各カードの表示内容
+Música, el monitor del vehículo (temperatura, voltaje, RPM y alertas) o un gráfico en vivo	音楽、車両モニター（温度、電圧、RPM、警告）、またはライブグラフ
+Gráfico en vivo	ライブグラフ
+Gráfico del reproductor	プレーヤーカードのグラフ
+Dato del escáner que se grafica (últimos 5 minutos)	グラフ表示するスキャナーデータ（直近5分）
+Tarjeta del centro	中央カード
+El mapa, el monitor del vehículo o un gráfico en vivo. Sin el mapa, Android Auto y CarPlay se abren desde la barra de botones	地図、車両モニター、またはライブグラフ。地図がない場合、Android AutoとCarPlayはボタンバーから開きます
+Gráfico del centro	中央カードのグラフ
+Velocidad (GPS)	速度（GPS）
+Recuadro de la velocidad	速度表示枠
+La velocidad del GPS o, en grande, otro dato del escáner (por ejemplo la temperatura del refrigerante)	GPS速度、または別のスキャナーデータ（例：冷却水温）を大きく表示
+Esta tarjeta	このカード
+Cambiar esta tarjeta…	このカードを変更…
+¿Qué dato graficar?	どのデータをグラフ表示しますか？
+Monitor apagado	モニターオフ
+Cambiar qué muestra…	表示内容を変更…
+◀  Mover a la izquierda	◀  左へ移動
+Mover a la derecha  ▶	右へ移動  ▶
+Ancho de la tarjeta…	カードの幅…
+Ancho de la tarjeta	カードの幅
+Volver al orden y tamaño de siempre	既定の順序とサイズに戻す
+Ya está a la izquierda	すでに左端です
+Ya está a la derecha	すでに右端です
+Ancha	広い
+Muy ancha	とても広い
+✋  Ajustar con el dedo (mover y cambiar tamaño)	✋  指で調整（移動とサイズ変更）
+Arrastra la manija entre dos tarjetas para cambiar el ancho · arrastra una tarjeta para moverla	2枚のカード間のハンドルをドラッグして幅を変更 · カードをドラッグして移動
+Listo	完了
+límite	上限
+se ajusta solo	自動調整
+ancho	幅
+VIAJE	トリップ
+ALTITUD	標高
+APPS	アプリ
+pendiente —	勾配 —
+normal	通常
+Mantén presionado para reiniciar el viaje o cambiar los widgets	長押しでトリップをリセット、またはウィジェットを変更
+Quitar este acceso	このショートカットを削除
+Acceso directo {}	ショートカット {}
+Altitud, pendiente y rumbo	標高、勾配、方位
+Viaje (km, tiempo, consumo)	トリップ（km、時間、燃費）
+Dato del vehículo…	車両データ…
+Accesos directos (3 apps)	ショートカット（3アプリ）
+Dato del vehículo	車両データ
+Widget	ウィジェット
+Reiniciar el viaje	トリップをリセット
+Quitar la franja	バーを削除
+Franja de widgets	ウィジェットバー
+¿Qué dato mostrar?	どのデータを表示しますか？
+Viaje reiniciado	トリップをリセットしました
+Quitar la franja de widgets de abajo	下部のウィジェットバーを削除
+Franja de widgets debajo (altitud, viaje, apps…)	下部のウィジェットバー（標高、トリップ、アプリ…）
+Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo	ハンドルをドラッグしてサイズ変更 · カードをドラッグして移動 · ウィジェットをタップして変更
+Agregar franja de widgets	ウィジェットバーを追加
+Agregar un widget	ウィジェットを追加
+Ajustar tamaños con el dedo	指でサイズを調整
+Quitar este widget	このウィジェットを削除
+Accesos directos (apps)	ショートカット（アプリ）
+MÚSICA	音楽
+Música (canción y controles)	音楽（曲と操作）
+Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo · ✕ oculta una tarjeta	ハンドルをドラッグしてサイズ変更 · カードをドラッグして移動 · ウィジェットをタップして変更 · ✕でカードを非表示
+Ocultar la tarjeta del vehículo	車両カードを非表示
+Ocultar la tarjeta de música	音楽カードを非表示
+Mostrar la tarjeta del vehículo	車両カードを表示
+Mostrar la tarjeta de música	音楽カードを表示
+Avance del encendido	点火時期進角
+Sonda O2 banco 1	O2センサー バンク1
+Sonda O2 banco 1 sensor 2	O2センサー バンク1 センサー2
+Tiempo de marcha	作動時間
+Distancia con la luz del motor	エンジン警告灯点灯後の走行距離
+EGR comandada	EGR指令値
+Arranques desde borrar códigos	コード消去後の暖機回数
+Distancia desde borrar códigos	コード消去後の走行距離
+Presión barométrica	大気圧
+Catalizador banco 1	触媒 バンク1
+Catalizador banco 1 sensor 2	触媒 バンク1 センサー2
+Carga absoluta	絶対負荷
+Mezcla comandada	指令当量比
+Acelerador relativo	相対スロットル開度
+Acelerador B	スロットルB
+Pedal D	ペダルD
+Pedal E	ペダルE
+Acelerador comandado	指令スロットル開度
+Tiempo con la luz del motor	エンジン警告灯の点灯時間
+Tiempo desde borrar códigos	コード消去後の時間
+Mezcla O2 banco 1	O2トリム バンク1
+Mezcla O2 banco 1 sensor 2	O2トリム バンク1 センサー2
+API key	API key
+Enviar el VIN a la IA	VINをAIに送信
+La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. El VIN solo se envía si lo activas aquí. Cada consulta la cobra tu proveedor con tu API key.	AIに送られるのは、コードと入力した車両情報、エンジンデータのみで、位置情報は送られません。VINはここでオンにした場合のみ送信されます。各問い合わせは、API keyの提供元から請求されます。
+RPM	RPM
+# 2.26: OBD-IIスキャナー（車両パネルと設定）
+Escáner OBD-II	OBD-IIスキャナー
+Enciende el monitor del motor en «Escáner OBD-II»	「OBD-IIスキャナー」でエンジンモニターをオンにしてください
+Conectando…	接続中…
+Monitor del motor	エンジンモニター
+Está apagado: enciéndelo para conectar el escáner	オフです：スキャナーを接続するにはオンにしてください
+Estado	状態
+Abrir el panel del vehículo	車両パネルを開く
+Medidores, alertas y códigos encima del tema que tengas	使用中のテーマの上にメーター、警告、コードを表示
+Diagnóstico	診断
+Qué vigila StradaOS y cuándo avisa por voz	StradaOSが監視する項目と、音声で知らせるタイミング
+Todo normal	すべて正常
+Qué significan y qué hacer; borrarlos con el motor apagado	意味と対処法。消去はエンジン停止時に
+Cada dato que entrega tu auto, con gráficos	車が提供するすべてのデータをグラフで表示
+Más	その他
+Opcional: explica los códigos para tu auto en particular	任意：車種に合わせたコードの説明
+Motor, protocolo, panel y escaneo completo	エンジン、プロトコル、パネル、フルスキャン
+Bluetooth emparejado, Wi-Fi (IP y puerto) o un auto simulado para probar	ペアリング済みBluetooth、Wi-Fi（IPとポート）、またはテスト用のシミュレーション車両
+Empareja el escáner sin salir de StradaOS (clave 1234 o 0000)	StradaOSを離れずにスキャナーをペアリング（PIN 1234または0000）
+Reconectar	再接続
+Conectar al iniciar StradaOS	StradaOS起動時に接続
+Las alertas funcionan aunque estés en otra app (con una notificación fija)	他のアプリ使用中でも警告が動作します（常駐通知あり）
+Cómo conectar el escáner	スキャナーの接続方法
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000).\n3. Elígelo arriba en «Escáner».	1. ELM327スキャナーをOBDコネクター（ステアリング下）に差し込み、イグニッションをオンにしてください。\n2. Bluetooth：PIN 1234または0000でペアリングしてください。Wi-Fi：車載機をスキャナーのネットワークに接続し、IPとポートを入力してください（通常は192.168.0.10:35000）。\n3. 上の「スキャナー」で選択してください。
+Lo que respondió el escáner (para reportar un problema)	スキャナーの応答（問題報告用）
+Todo normal por ahora	今のところすべて正常
+Alerta	警告
+Aviso	注意
+Avisos	お知らせ
+Habla aunque estés en Waze o con música	Waze使用中や音楽再生中でも音声で知らせます
+Abrir el panel con una alerta grave	重大な警告でパネルを開く
+Por ejemplo, el motor muy caliente o la batería que no carga	例：エンジンの過熱やバッテリーが充電されない場合
+Más de 4 °C por minuto con el motor caliente	エンジンが温まった状態で1分あたり4 °C超の上昇
+Cuándo avisa cada dato	各データの警告タイミング
+Códigos guardados en el auto	車に保存されたコード
+El auto no tiene códigos guardados	車に保存されたコードはありません
+Se revisan al conectar y cada 30 segundos	接続時と30秒ごとに確認します
+Luz del motor encendida	エンジン警告灯点灯
+El computador del motor confirmó una falla	エンジンコンピューターが故障を確認しました
+Con el motor apagado y el contacto puesto. Anota los códigos antes: no se puede deshacer	エンジンを止め、イグニッションをオンにした状態で。先にコードを記録してください。元に戻せません
+Conecta el escáner para ver los datos	データを表示するにはスキャナーを接続してください
+Gráficos	グラフ
+Hasta 3 datos a la vez, de 1 a 30 minutos	同時に最大3項目、1〜30分間
+La tuya: cada consulta la cobra tu proveedor	自分のもの：各問い合わせは提供元から請求されます
+Privacidad	プライバシー
+Qué se envía	送信される内容
+Solo el código, el vehículo que escribas y los datos del motor de ese momento; nunca tu ubicación. Las respuestas se guardan en la pantalla	コードと入力した車両情報、その時点のエンジンデータのみで、位置情報は送られません。回答は車載機に保存されます
+Tu vehículo (para la IA)	車両情報（AI用）
+Marca, modelo, año, motor y caja	メーカー、モデル、年式、エンジン、トランスミッション
+Identifica tu auto de forma única. Apagado por defecto	車を一意に特定します。既定ではオフ
+Probar	テスト
+Pregunta por un código de ejemplo	サンプルコードについて質問します
+Motor	エンジン
+Para calcular el consumo en motores sin sensor MAF	MAFセンサーのないエンジンで燃料消費量を計算するため
+Automático casi siempre; fuerza uno si el escáner no lo detecta	通常は自動。スキャナーが検出できない場合は指定してください
+Panel del vehículo	車両パネル
+Lado del panel	パネルの位置
+Pestaña en el borde	端のタブ
+Toca o desliza la pestaña para abrir el panel. Sin ella, ábrelo con un botón de la barra	タブをタップまたはスワイプしてパネルを開きます。タブがない場合はバーのボタンで開いてください
+Informe de cada dato estándar y los propios de la marca. Solo lee	標準データとメーカー固有データのレポート。読み取り専用
+Ver el último informe	最新のレポートを見る
+Con un escáner ELM327 por Wi-Fi o Bluetooth: temperatura, batería, alertas por voz y códigos de falla	ELM327スキャナーをWi-FiまたはBluetoothで接続：温度、バッテリー、音声警告、故障コード
+También con la pestaña del borde o con un botón de la barra	端のタブやバーのボタンでも開けます
+Vehículo (OBD-II)	車両（OBD-II）
+Sin elegir	未選択
+Apagada	オフ
+Alerta sobre	上限で警告
+Alerta bajo	下限で警告
+Alerta sobre ±	±上限で警告
+No	いいえ
+Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en Ajustes → Tu vehículo → Escáner OBD-II → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.	AIにコードを説明させるには、設定 → 車両 → OBD-IIスキャナー → AI でAPI key（Claude、Groq、Geminiなど）を入力してください。説明は車載機に保存され、その後はオフラインでも使えます。
+Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar; también se reinician los monitores de emisiones. No se puede deshacer y, si la falla sigue, el código volverá a aparecer. Anota los códigos antes.	エンジン警告灯が消え、整備工場が診断に使うデータが消去されます。排出ガスモニターもリセットされます。元に戻せず、故障が続いていればコードは再び表示されます。先にコードを記録してください。
+Ej.: Kia Picanto 2019 1.2 gasolina mecánico	例：Kia Picanto 2019 1.2 ガソリン MT
+Sin poner	未設定
+Escaneando… el avance se ve en el estado del escáner	スキャン中… 進捗はスキャナーの状態に表示されます
+Todavía no hay un informe	まだレポートがありません
+Sin monitor activo	アクティブなモニターなし
+Sin códigos guardados	保存されたコードなし
+Se revisan al conectar	接続時に確認します
+Ver todo	すべて見る
+1 activa	1件アクティブ
+{} activas	{}件アクティブ
+
+# 2.26: 不足していたスキャナーのテキスト
+Parada intermedia	経由地
+
+# 2.26: 混合気の警告と、よくある故障コードの説明（assets/obd/dtc_es.tsv）
+Árbol de levas de admisión adelantado más de lo esperado (variador CVVT).	吸気カムシャフトが想定より進角しています（CVVTバリアブルバルブタイミング）。
+Revisa nivel y estado del aceite: el variador funciona con presión de aceite. Si el aceite está bien, revisar la válvula solenoide OCV.	オイルの量と状態を確認してください。バリアブル機構は油圧で動作します。オイルに問題がなければ、OCVソレノイドバルブを確認してください。
+Árbol de levas de admisión atrasado más de lo esperado (variador CVVT).	吸気カムシャフトが想定より遅角しています（CVVTバリアブルバルブタイミング）。
+Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV y la cadena de distribución.	オイルの量と状態を確認してください。続く場合は、OCVバルブとタイミングチェーンを確認してください。
+Árbol de levas de escape adelantado más de lo esperado.	排気カムシャフトが想定より進角しています。
+Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV de escape.	オイルの量と状態を確認してください。続く場合は、排気側OCVバルブを確認してください。
+La posición del cigüeñal y del árbol de levas no coinciden.	クランクシャフトとカムシャフトの位置が一致していません。
+Puede ser la cadena de distribución estirada o saltada. Evita exigir el motor y llévalo al taller pronto.	タイミングチェーンの伸びやコマ飛びの可能性があります。エンジンに負荷をかけず、早めに整備工場へ持ち込んでください。
+El sensor de flujo de aire (MAF) marca fuera de lo esperado.	エアフローセンサー（MAF）の値が想定範囲外です。
+Revisa el filtro de aire y que no haya mangueras sueltas después del sensor. Limpiar el MAF con limpiador especial.	エアフィルターと、センサー後方のホースの緩みを確認してください。MAFは専用クリーナーで清掃してください。
+Señal baja del sensor de flujo de aire (MAF).	エアフローセンサー（MAF）の信号が低すぎます。
+Revisa el conector y el cableado del MAF.	MAFのコネクターと配線を確認してください。
+Señal alta del sensor de flujo de aire (MAF).	エアフローセンサー（MAF）の信号が高すぎます。
+El sensor de presión del múltiple (MAP) marca fuera de lo esperado.	インテークマニホールド圧力センサー（MAP）の値が想定範囲外です。
+Revisa mangueras de vacío y el conector del sensor MAP.	負圧ホースとMAPセンサーのコネクターを確認してください。
+El sensor de temperatura del aire de admisión marca fuera de lo esperado.	吸気温度センサーの値が想定範囲外です。
+Revisa el conector del sensor. No suele dejarte botado.	センサーのコネクターを確認してください。走行不能になることは通常ありません。
+Señal baja del sensor de temperatura del aire de admisión.	吸気温度センサーの信号が低すぎます。
+Revisa el conector y el cableado del sensor.	センサーのコネクターと配線を確認してください。
+Señal alta del sensor de temperatura del aire de admisión.	吸気温度センサーの信号が高すぎます。
+El sensor de temperatura del refrigerante marca fuera de lo esperado.	冷却水温センサーの値が想定範囲外です。
+No confíes en el indicador de temperatura hasta revisarlo. Vigila que el electroventilador encienda.	確認するまで水温計を信頼しないでください。電動ファンが作動するか確認してください。
+Señal baja del sensor de temperatura del refrigerante.	冷却水温センサーの信号が低すぎます。
+Sin este dato el motor puede sobrecalentarse sin avisar. Revisa nivel de refrigerante y el conector del sensor.	このデータがないと、警告なしにオーバーヒートするおそれがあります。冷却水量とセンサーのコネクターを確認してください。
+Señal alta del sensor de temperatura del refrigerante.	冷却水温センサーの信号が高すぎます。
+El sensor de posición del acelerador marca fuera de lo esperado.	スロットルポジションセンサーの値が想定範囲外です。
+El motor puede entrar en modo de emergencia (poca potencia). Revisa el cuerpo de aceleración y su conector.	エンジンが緊急モード（出力低下）に入る場合があります。スロットルボディとそのコネクターを確認してください。
+Señal baja del sensor de posición del acelerador.	スロットルポジションセンサーの信号が低すぎます。
+Puede entrar en modo de emergencia. Revisa el conector del cuerpo de aceleración.	緊急モードに入る場合があります。スロットルボディのコネクターを確認してください。
+Señal alta del sensor de posición del acelerador.	スロットルポジションセンサーの信号が高すぎます。
+El motor tarda mucho en llegar a temperatura para el control de mezcla.	混合気制御に必要な温度まで、エンジンの暖機に時間がかかりすぎています。
+Suele ser el termostato abierto o el sensor de temperatura. Revisa en el taller.	通常はサーモスタットの開きっぱなし、または温度センサーの不具合です。整備工場で確認してください。
+El refrigerante no llega a la temperatura del termostato.	冷却水がサーモスタットの温度に達していません。
+Casi siempre es el termostato pegado abierto. Gasta más combustible y calienta poco la cabina; cámbialo cuando puedas.	ほぼ確実にサーモスタットが開いたまま固着しています。燃料消費が増え、車内の暖房も効きにくくなります。早めに交換してください。
+Falla en el circuito del sensor de oxígeno delantero (banco 1).	フロントO2センサー回路の故障（バンク1）。
+Revisa el conector del sensor. Gastarás algo más de combustible.	センサーのコネクターを確認してください。燃料消費がやや増えます。
+El sensor de oxígeno delantero responde lento.	フロントO2センサーの応答が遅くなっています。
+El sensor está viejo. Cámbialo cuando puedas.	センサーが劣化しています。早めに交換してください。
+Falla en el calentador del sensor de oxígeno delantero.	フロントO2センサーのヒーター故障。
+Revisa el fusible y el conector del sensor. Se puede seguir.	ヒューズとセンサーのコネクターを確認してください。走行は続けられます。
+Falla en el calentador del sensor de oxígeno trasero.	リアO2センサーのヒーター故障。
+Mezcla pobre: entra más aire o llega menos combustible de lo que debería.	混合気が薄い状態です。空気が多すぎるか、燃料が不足しています。
+Busca fugas de vacío (mangueras, junta de admisión), revisa el MAF, la presión de combustible y el filtro. En subidas largas puede perder fuerza.	負圧漏れ（ホース、吸気ガスケット）を探し、MAF、燃料圧力、フィルターを確認してください。長い上り坂で出力が落ちる場合があります。
+Mezcla rica: llega más combustible del que debería.	混合気が濃い状態です。燃料が多すぎます。
+Revisa el filtro de aire, el MAF, inyectores que goteen y el regulador de presión.	エアフィルター、MAF、漏れているインジェクター、圧力レギュレーターを確認してください。
+Temperatura del motor excesiva.	エンジン温度が高すぎます。
+Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Revisa refrigerante, ventilador y correa.	安全な場所に停車してエンジンを止めてください。熱いうちにラジエーターキャップを開けないでください。冷却水、ファン、ベルトを確認してください。
+Falla en el circuito del relé de la bomba de combustible.	燃料ポンプリレー回路の故障。
+El motor puede apagarse sin aviso. Revisa relé y fusible de la bomba.	警告なしにエンジンが止まる場合があります。ポンプのリレーとヒューズを確認してください。
+Falla en el inyector del cilindro {}.	{}番シリンダーのインジェクター故障。
+Puede fallar el cilindro {}. Revisa el conector del inyector.	{}番シリンダーが失火する可能性があります。インジェクターのコネクターを確認してください。
+Fallas de encendido en varios cilindros.	複数シリンダーで失火しています。
+Si la luz del motor parpadea, baja la velocidad y no exijas el motor: el catalizador se puede dañar. Revisa bujías, bobinas, combustible y fugas de vacío.	エンジン警告灯が点滅する場合は減速し、エンジンに負荷をかけないでください。触媒を損傷するおそれがあります。点火プラグ、コイル、燃料、負圧漏れを確認してください。
+Falla de encendido en el cilindro {}.	{}番シリンダーで失火しています。
+Si la luz parpadea, no exijas el motor. Intercambia la bobina del cilindro {} con otra para ver si la falla se mueve; revisa la bujía.	警告灯が点滅する場合は、エンジンに負荷をかけないでください。{}番シリンダーのコイルを別のものと入れ替えて故障が移動するか確認し、点火プラグも点検してください。
+Falla en el circuito del sensor de detonación.	ノックセンサー回路の故障。
+El motor se protege atrasando el encendido: tendrá menos fuerza. Usa el combustible recomendado y revisa el conector del sensor.	エンジンは点火時期を遅らせて保護するため、出力が低下します。推奨燃料を使用し、センサーのコネクターを確認してください。
+Falla en el sensor de posición del cigüeñal.	クランクシャフトポジションセンサーの故障。
+El motor puede apagarse o no volver a arrancar. Evita lugares aislados y revisa el sensor y su conector.	エンジンが止まったり、再始動できなくなったりする場合があります。人里離れた場所を避け、センサーとそのコネクターを確認してください。
+El sensor de posición del cigüeñal marca fuera de lo esperado.	クランクシャフトポジションセンサーの値が想定範囲外です。
+El motor puede apagarse o no volver a arrancar. Revisa el sensor y su conector.	エンジンが止まったり、再始動できなくなったりする場合があります。センサーとそのコネクターを確認してください。
+Falla en el sensor de posición del árbol de levas.	カムシャフトポジションセンサーの故障。
+Puede costar arrancar o apagarse. Revisa el sensor y su conector.	始動しにくくなったり、エンジンが止まったりする場合があります。センサーとそのコネクターを確認してください。
+El sensor del árbol de levas marca fuera de lo esperado.	カムシャフトセンサーの値が想定範囲外です。
+Revisa el sensor, su conector y la distribución.	センサー、そのコネクター、バルブタイミングを確認してください。
+Falla en el circuito de la bobina del cilindro {}.	{}番シリンダーのイグニッションコイル回路の故障。
+Puede fallar el cilindro {}. Revisa la bobina y su conector.	{}番シリンダーが失火する可能性があります。コイルとそのコネクターを確認してください。
+El catalizador (banco 1) ya no limpia los gases como debería.	触媒（バンク1）が排気ガスを十分に浄化できなくなっています。
+Se puede seguir manejando. Antes de cambiarlo, descarta fallas de encendido, fugas de escape y sensores de oxígeno.	走行は続けられます。交換前に、失火、排気漏れ、O2センサーの不具合を除外してください。
+Flujo incorrecto en el sistema de vapores de combustible (EVAP).	燃料蒸発ガスシステム（EVAP）の流量が異常です。
+No afecta cómo maneja. Revisa la válvula de purga.	走行性能には影響しません。パージバルブを確認してください。
+Pequeña fuga en el sistema de vapores de combustible (EVAP).	燃料蒸発ガスシステム（EVAP）に小さな漏れがあります。
+Revisa que la tapa del estanque cierre bien. No afecta cómo maneja.	燃料キャップがしっかり閉まっているか確認してください。走行性能には影響しません。
+Fuga grande en el sistema de vapores de combustible (EVAP).	燃料蒸発ガスシステム（EVAP）に大きな漏れがあります。
+Revisa que la tapa del estanque esté puesta y bien cerrada.	燃料キャップが付いていて、しっかり閉まっているか確認してください。
+Fuga muy pequeña en el sistema de vapores de combustible (EVAP).	燃料蒸発ガスシステム（EVAP）にごく小さな漏れがあります。
+Revisa la tapa del estanque. No afecta cómo maneja.	燃料キャップを確認してください。走行性能には影響しません。
+Falla en el sensor de velocidad del vehículo.	車速センサーの故障。
+La caja automática puede cambiar mal y el velocímetro fallar. Revisa el sensor y su conector.	ATの変速が悪くなったり、スピードメーターが故障したりする場合があります。センサーとそのコネクターを確認してください。
+Falla en el control de ralentí.	アイドル制御の故障。
+El motor puede quedar acelerado o apagarse en ralentí. Limpia el cuerpo de aceleración.	アイドリング回転数が高くなったり、エンストしたりする場合があります。スロットルボディを清掃してください。
+Ralentí más bajo de lo esperado.	アイドリング回転数が想定より低すぎます。
+Limpia el cuerpo de aceleración y revisa fugas de vacío.	スロットルボディを清掃し、負圧漏れを確認してください。
+Ralentí más alto de lo esperado.	アイドリング回転数が想定より高すぎます。
+Suele ser una fuga de vacío o el cuerpo de aceleración sucio.	通常は負圧漏れか、スロットルボディの汚れが原因です。
+Voltaje del sistema bajo.	システム電圧が低すぎます。
+El alternador puede no estar cargando. Revisa la correa, los bornes de la batería y el alternador antes de un viaje largo.	オルタネーターが充電できていない可能性があります。長距離走行前にベルト、バッテリー端子、オルタネーターを確認してください。
+Voltaje del sistema alto.	システム電圧が高すぎます。
+El regulador del alternador puede estar fallando y dañar la batería. Revísalo pronto.	オルタネーターのレギュレーターが故障し、バッテリーを損傷するおそれがあります。早めに確認してください。
+Falla de comunicación interna del computador del motor.	エンジンコンピューター内部の通信故障。
+Revisa masas (tierras) y conectores del computador.	コンピューターのアースとコネクターを確認してください。
+Falla de memoria del computador del motor.	エンジンコンピューターのメモリ故障。
+Llévalo al taller.	整備工場へ持ち込んでください。
+La caja automática registró una falla (pide leer el computador de la caja).	ATが故障を記録しました（ATコンピューターの読み取りが必要です）。
+Hay otro código guardado en el computador de la caja. Si la caja queda en un solo cambio (modo de emergencia), maneja suave hasta el taller.	ATコンピューターに別のコードが保存されています。1速固定（緊急モード）になった場合は、穏やかに運転して整備工場へ向かってください。
+Falla en el sensor de posición de la palanca de cambios.	シフトレバーポジションセンサーの故障。
+Puede no arrancar en P o N o mostrar mal el cambio. Revisa el interruptor de rango.	PまたはNで始動できなかったり、ギア表示が誤ったりする場合があります。インヒビタースイッチを確認してください。
+Falla en el circuito del sensor de temperatura del aceite de la caja automática.	ATフルード温度センサー回路の故障。
+La caja puede cambiar brusco. Revisa el nivel y el color del aceite de la caja y el conector del sensor. Evita remolcar o subir pendientes largas exigiendo la caja.	変速ショックが大きくなる場合があります。ATフルードの量と色、センサーのコネクターを確認してください。牽引や、ATに負荷のかかる長い上り坂は避けてください。
+El sensor de temperatura del aceite de la caja automática marca fuera de lo esperado.	ATフルード温度センサーの値が想定範囲外です。
+La caja puede cambiar brusco o quedar en modo de emergencia. Revisa nivel y color del aceite de la caja (oscuro u olor a quemado es mala señal) y el conector del sensor. En subidas largas usa una marcha baja y descansa la caja.	変速ショックが大きくなったり、緊急モードに入ったりする場合があります。ATフルードの量と色（黒い、または焦げた臭いは悪い兆候です）とセンサーのコネクターを確認してください。長い上り坂では低速ギアを使い、ATを休ませてください。
+Señal baja del sensor de temperatura del aceite de la caja automática.	ATフルード温度センサーの信号が低すぎます。
+Revisa el conector y el cableado del sensor. La caja puede cambiar brusco.	センサーのコネクターと配線を確認してください。変速ショックが大きくなる場合があります。
+Señal alta del sensor de temperatura del aceite de la caja automática.	ATフルード温度センサーの信号が高すぎます。
+Falla en el sensor de velocidad de entrada de la caja.	AT入力軸回転センサーの故障。
+La caja puede cambiar brusco o quedar en modo de emergencia. Revisa el sensor y su conector.	変速ショックが大きくなったり、緊急モードに入ったりする場合があります。センサーとそのコネクターを確認してください。
+Falla en el sensor de velocidad de salida de la caja.	AT出力軸回転センサーの故障。
+La caja puede cambiar brusco y el velocímetro fallar. Revisa el sensor y su conector.	変速ショックが大きくなったり、スピードメーターが故障したりする場合があります。センサーとそのコネクターを確認してください。
+La relación de cambios no es la correcta (la caja patina).	ギア比が正しくありません（ATが滑っています）。
+Revisa el nivel del aceite de la caja de inmediato. Maneja suave: seguir exigiéndola puede dañarla.	すぐにATフルードの量を確認してください。穏やかに運転してください。負荷をかけ続けると損傷するおそれがあります。
+Relación incorrecta en 1ª: la caja patina en primera.	1速のギア比異常：1速でATが滑っています。
+Revisa el nivel del aceite de la caja. Maneja suave hasta el taller.	ATフルードの量を確認してください。穏やかに運転して整備工場へ向かってください。
+Relación incorrecta en 2ª: la caja patina en segunda.	2速のギア比異常：2速でATが滑っています。
+Relación incorrecta en 3ª: la caja patina en tercera.	3速のギア比異常：3速でATが滑っています。
+Relación incorrecta en 4ª: la caja patina en cuarta.	4速のギア比異常：4速でATが滑っています。
+Falla en el circuito del embrague del convertidor de torque.	トルクコンバーターロックアップクラッチ回路の故障。
+Gastará más combustible y la caja se calentará más. Revisa el aceite de la caja.	燃料消費が増え、ATの温度が上がりやすくなります。ATフルードを確認してください。
+El embrague del convertidor de torque no acopla o patina.	トルクコンバーターロックアップクラッチが接続しないか、滑っています。
+La caja se calienta más: evita subidas largas exigentes y revisa el aceite de la caja.	ATの温度が上がりやすくなります。負荷の大きい長い上り坂を避け、ATフルードを確認してください。
+Falla eléctrica en el embrague del convertidor de torque.	トルクコンバーターロックアップクラッチの電気的故障。
+Revisa el conector de la caja. Gastará más combustible.	ATのコネクターを確認してください。燃料消費が増えます。
+Falla en el solenoide de cambio {}.	シフトソレノイド{}の故障。
+La caja puede quedar en un solo cambio. Maneja suave hasta el taller.	ATが1つのギアに固定される場合があります。穏やかに運転して整備工場へ向かってください。
+El sensor de oxígeno trasero ve mezcla pobre después del catalizador.	リアO2センサーが触媒後で薄い混合気を検出しています。
+Revisa fugas de escape antes del sensor.	センサーより前の排気漏れを確認してください。
+El sensor de oxígeno trasero ve mezcla rica después del catalizador.	リアO2センサーが触媒後で濃い混合気を検出しています。
+Revisa sensores de oxígeno y el catalizador.	O2センサーと触媒を確認してください。
+Mezcla pobre en ralentí.	アイドリング時に混合気が薄い状態です。
+Suele ser una fuga de vacío. Revisa mangueras y la válvula PCV.	通常は負圧漏れが原因です。ホースとPCVバルブを確認してください。
+Mezcla rica en ralentí.	アイドリング時に混合気が濃い状態です。
+Revisa inyectores y la válvula de purga del EVAP.	インジェクターとEVAPパージバルブを確認してください。
+
+# 2.26: 排出ガスモニターとスキャンの進捗
+Escaneando: {}	スキャン中：{}
+Datos estándar (modo 01)…	標準データ（モード01）…
+Información del vehículo (modo 09)…	車両情報（モード09）…
+Modo 01 · PID {}	モード01 · PID {}
+Sin conexión	未接続
+Interrumpido	中断されました
+Dirección no válida: {}	無効なアドレス：{}
+Apps	アプリ
+Guía del escáner	スキャナーガイド
+Guía	ガイド
+Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	購入するもの、接続方法、各項目の意味 · オフライン対応
+Desbloquear	ロック解除
+Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	寄付でロック解除できます。StradaOSの全機能は引き続き無料です。
+Desbloqueado en esta pantalla. ¡Gracias por tu donación!	この車載機でロック解除済みです。寄付ありがとうございます！
+Prueba: volver a aplicar sin código	テスト：コードなしで再適用
+Prueba: desbloquear como en la versión normal	テスト：通常版と同様にロック解除
+1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. Ko-fiで5 USDを寄付してください：スマホでコードをスキャンするか、{}にアクセスしてください。
+2. En el mensaje de la donación escribe el ID de esta pantalla:	2. 寄付メッセージにこの画面のIDを書いてください：
+3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. STRD-XXXX-XXXX形式のコードを、通常は当日中にお送りします。「コードを持っています」に入力してください。
+El tema queda en esta pantalla. Si cambias de radio o la restableces, escríbenos con el ID nuevo y te enviamos otro código sin costo.	テーマはこの画面に紐付きます。車載機を交換したり初期化したりした場合は、新しいIDを添えてご連絡ください。追加費用なしで別のコードをお送りします。
+Desbloquear {}	{}のロック解除
+Tengo un código	コードを持っています
+Archivo por USB	USB経由のファイル
+ID de esta pantalla: {}. Necesitas internet solo esta vez.	この画面のID：{}。インターネットが必要なのは今回だけです。
+Escribe tu código	コードを入力
+El código tiene 8 letras o números después de STRD, por ejemplo STRD-7KQ2-M9XA.	コードはSTRDの後に8文字の英数字が続きます。例：STRD-7KQ2-M9XA。
+Comprobando el código…	コードを確認中…
+No hay internet. Conéctate un momento (por ejemplo, con el celular como módem) y vuelve a intentarlo, o pide el archivo de licencia y pásalo por USB.	インターネットに接続されていません。一時的に接続して（例：スマホのテザリング）もう一度お試しいただくか、ライセンスファイルを請求してUSB経由でコピーしてください。
+No encontramos ese código para esta pantalla. Revisa que esté bien escrito y que el ID que enviaste sea {}.	この画面用のコードが見つかりませんでした。入力内容と、送信したIDが{}であることを確認してください。
+No se pudo desbloquear	ロック解除できませんでした
+Intentar de nuevo	もう一度試す
+Buscando la licencia en la pantalla y en las USB…	画面とUSBドライブでライセンスを検索中…
+No encontramos la licencia	ライセンスが見つかりませんでした
+Copia el archivo que te enviamos (stradaos-licencia.txt) en la raíz de una USB, conéctala y vuelve a intentarlo. Tiene que ser para el ID {}.	お送りしたファイル（stradaos-licencia.txt）をUSBドライブのルートにコピーし、接続してもう一度お試しください。ID {}用のファイルである必要があります。
+¡Listo!	完了！
+{} quedó desbloqueado en esta pantalla. Gracias por apoyar StradaOS.	この画面で{}のロックが解除されました。StradaOSをご支援いただきありがとうございます。
+Aplicar ahora	今すぐ適用
+1. Dona en Ko-fi 5 USD por un tema o 8 USD por dos: escanea el código con tu celular o entra a {}.	1. Ko-fiで寄付してください。テーマ1つは5 USD、2つは8 USDです。スマホでコードをスキャンするか、{}にアクセスしてください。
+2. En el mensaje de la donación escribe el ID de esta pantalla y qué temas quieres:	2. 寄付メッセージにこの画面のIDと希望するテーマを書いてください：
+Se desbloquea con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	5 USDの寄付でロック解除できます。テーマ2つは8 USDです。StradaOSの全機能は引き続き無料です。
+Usar la velocidad del escáner	スキャナーの速度を使う
+Con el escáner conectado, el inicio muestra la velocidad del carro en vez de la del GPS: más exacta y sin retraso	スキャナー接続中は、ホーム画面にGPSではなく車両の速度を表示します。より正確で遅延がありません
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000). Cable USB: conéctalo a la pantalla y acepta el permiso que pide Android.\n3. Elígelo arriba en «Escáner».	1. ELM327スキャナーをOBDコネクター（ステアリング下）に接続し、イグニッションをオンにしてください。\n2. Bluetooth：PIN 1234または0000でペアリングしてください。Wi-Fi：車載機をスキャナーのネットワークに接続し、IPとポートを入力してください（通常は192.168.0.10:35000）。USBケーブル：車載機に接続し、Androidが求める権限を許可してください。\n3. 上の「スキャナー」で選択してください。
+Escáner por cable USB	USBケーブル接続のスキャナー
+Cable ELM327 USB (chips CH340, FTDI, PL2303 o CP2102)	ELM327 USBケーブル（CH340、FTDI、PL2303、CP2102チップ）
+Bluetooth emparejado, Wi-Fi (IP y puerto), cable USB o un auto simulado para probar	ペアリング済みBluetooth、Wi-Fi（IPとポート）、USBケーブル、またはテスト用のシミュレーション車両
+No veo ningún escáner USB conectado. Conecta el cable ELM327 USB a la pantalla (si hace falta, con un adaptador OTG), enchúfalo en el conector OBD con el contacto puesto y vuelve a intentar. Sirven los cables con chip CH340, FTDI, PL2303 o CP2102.	接続されたUSBスキャナーが見つかりません。ELM327 USBケーブルを車載機に接続し（必要に応じてOTGアダプターを使用）、イグニッションをオンにした状態でOBDコネクターに接続して、もう一度お試しください。CH340、FTDI、PL2303、CP2102チップのケーブルが使えます。
+No veo el cable USB del escáner: revisa que esté conectado	スキャナーのUSBケーブルが見つかりません。接続を確認してください
+Falta el permiso para usar el cable USB: acéptalo en la pantalla	USBケーブル使用の権限がありません。画面で許可してください
+El cable USB no responde como un escáner ELM327	USBケーブルがELM327スキャナーとして応答しません
+Este cable USB no parece un escáner	このUSBケーブルはスキャナーではないようです
+Android no dejó abrir el cable USB	AndroidによりUSBケーブルを開けませんでした
+Este equipo no tiene USB para accesorios	この車載機にはアクセサリー用USBがありません
+No se pudo preparar el cable USB	USBケーブルを準備できませんでした
+El cable USB no tiene canal de datos	USBケーブルにデータチャンネルがありません
+Otra app está usando el cable USB	別のアプリがUSBケーブルを使用中です
+El cable USB no aceptó la velocidad	USBケーブルが通信速度を受け付けませんでした
+Se desconectó el cable USB	USBケーブルが切断されました
+Apps de Android Auto / CarPlay con notificación: {} · multimedia: {}	通知ありのAndroid Auto / CarPlayアプリ：{} · マルチメディア：{}
+▶ sin nada sonando abre tu app de música: {}	▶ 再生中でないときは音楽アプリを開きます：{}
+no (Android Auto / CarPlay conectado)	なし（Android Auto / CarPlay接続中）
+Música de cualquier app (Android 5+): {}	任意のアプリの音楽（Android 5+）：{}
+no aplica en este Android	このAndroidでは対象外
+acceso a notificaciones {} · lector conectado {}	通知アクセス {} · リーダー接続 {}
+SÍ	はい
+NO	いいえ
+Sonido de música en el sistema: {}	システムの音楽音声：{}
+Sesiones multimedia: {}	メディアセッション：{}
+ninguna (ninguna app publica lo que suena)	なし（再生中の内容を公開しているアプリがありません）
+el lector no arrancó	リーダーが起動しませんでした
+sin acceso ({})	アクセスなし（{}）
+Pantalla HCN (servicio sourceinfo): {}	HCN画面（sourceinfoサービス）：{}
+no aplica (esta pantalla no es HCN)	対象外（この画面はHCNではありません）
+no se probó	未テスト
+conectado, se consulta cada 2 s (sin avisos)	接続済み、2 sごとに照会（イベントなし）
+conectado, con avisos del servicio	接続済み、サービスイベントあり
+Bluetooth del sistema (AVRCP): {}	システムのBluetooth（AVRCP）：{}
+ningún aviso	イベントなし
+{} avisos, el último hace {} s: {}	{}件のイベント、最後は{} s前：{}
+Tráfico en vivo: {}	リアルタイム交通情報：{}
+activo	有効
+inactivo	無効
+fuente del equipo: {}	車載機のソース：{}
+última lectura: {}	最終読み取り：{}
+avisos recibidos: {}	受信したイベント：{}
+etiquetas del archivo: {}	ファイルタグ：{}
+{} s, hace {} s	{} s、{} s前
+simulado (gancho de prueba)	シミュレーション（テスト用フック）
+leída: «{}» — {} · {}/{} s · {}	読み取り：「{}」— {} · {}/{} s · {}
+«{}» — {} · {} · {} s	「{}」— {} · {} · {} s
+sonando	再生中
+en pausa	一時停止中
+estado ?	状態 ?
+Gris magnético	マグネティックグレー
+Blanco perla	パールホワイト
+Negro profundo	ディープブラック
+Gris platino	プラチナグレー
+Grafito	グラファイト
+Rojo carrera	レーシングレッド
+Azul ártico	アークティックブルー
+Beige moderno	モダンベージュ
+Próximo mantenimiento	次回メンテナンス
+El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.	Carbonoテーマの車を上から見た表示です。車を長押ししても変更できます。
+Tarjetas limpias sobre un fondo carbón con textura y una luz suave desde abajo (o gris perla en claro). Tu vehículo en grande con el velocímetro y los dos mantenimientos más cercanos, el mapa con el reproductor y el clima flotando encima, y una barra de apps tipo píldora.	質感のあるカーボン背景に、すっきりしたカードと下からの柔らかな光（ライトモードではパールグレー）。スピードメーターと直近2件のメンテナンスとともに車両を大きく表示し、プレーヤーと天気が浮かぶ地図、ピル型のアプリバーを備えています。
+# スピードメーター横の回転計（Tach）
+Revoluciones junto al velocímetro	スピードメーター横の回転数
+Un cuentarrevoluciones chico al lado, con las RPM del escáner OBD (solo mientras está conectado)	横に小型の回転計を表示し、OBDスキャナーからの回転数（rpm）を表示します（接続中のみ）
+# OBDスキャナーによる走行距離（#52）
+Odómetro	オドメーター
+Kilometraje del auto (escáner OBD)	車両の走行距離（OBDスキャナー）
+El kilometraje del auto es {} y ya toca el cambio de aceite (cada {}).	車両の走行距離は{}で、オイル交換の時期です（{}ごと）。
+# 地図の代わりの動画（VideoCard）
+En la tarjeta del centro	中央カード内
+Mapa y video: desliza la tarjeta para pasar del mapa a los videos de la memoria y las USB	地図と動画：カードをスワイプして、地図から内蔵メモリとUSBドライブの動画へ切り替え
+Mapa y video	地図と動画
+Carpeta de videos	動画フォルダー
+Toca para elegir. Si no eliges una, busca en toda la memoria y en las USB	タップして選択。選択しない場合は、内蔵メモリ全体とUSBドライブを検索します
+Todas	すべて
+Video en movimiento	走行中の動画
+Sobre 5 km/h. La ley prohíbe ver video mientras se conduce	5 km/h超。走行中の動画視聴は法律で禁止されています
+Tapar siempre	常に隠す
+Sin permiso de almacenamiento no se pueden buscar videos	ストレージ権限がないため動画を検索できません
+Buscando videos…	動画を検索中…
+videos	動画
+No se puede reproducir aquí	ここでは再生できません
+ábrelo en pantalla completa	全画面で開いてください
+Buscando videos en la memoria y las USB…	内蔵メモリとUSBドライブで動画を検索中…
+No hay videos. Copia videos (MP4 o MKV) a la memoria o a una USB, o elige la carpeta en Ajustes → Mapa y clima.	動画がありません。動画（MP4またはMKV）を内蔵メモリまたはUSBドライブにコピーするか、設定 → 地図と天気でフォルダーを選択してください。
+Ver en pantalla completa	全画面で見る
+No hay una app de video para la pantalla completa	全画面用の動画アプリがありません
+¿Quieres seguir viendo el video?	動画の視聴を続けますか？
+Imagen en pausa mientras manejas · el audio sigue	走行中は映像を一時停止 · 音声は継続
+Solo se muestra con el carro detenido	車両停止中のみ表示
+Sin GPS ni escáner no se sabe si el carro va andando	GPSもスキャナーもないため、車両が走行中かどうかわかりません
+Elegir video	動画を選択
+Cuidado al manejar	運転にご注意ください
+Mantén la vista en el camino. Ver video mientras manejas es peligroso y en muchos países está prohibido. Si sigues, lo haces bajo tu responsabilidad.	視線は道路に向けてください。走行中の動画視聴は危険で、多くの国で禁止されています。続ける場合は自己責任となります。
+Seguir viendo	視聴を続ける
+Almacenamientos	ストレージ
+No hay videos en esta carpeta	このフォルダーに動画がありません
+Sin videos	動画なし
+Reproduciendo	再生中
+Miniatura en curso: se abre igual	サムネイル作成中：そのまま開きます
+Abrir	開く
+reintento	再試行
+Preparado	準備完了
+Primer cuadro	最初のフレーム
+sin imagen	画像なし
+La pantalla no puede mostrar la imagen de este video	画面ではこの動画の映像を表示できません
+Mantén presionado el botón de pantalla completa para abrirlo en VLC u otra app	全画面ボタンを長押ししてVLCなどのアプリで開いてください
+Ningún video de la lista se pudo abrir	リスト内のどの動画も開けませんでした
+sin video	動画なし
+Diagnóstico del video	動画診断
+Formato de cada video y lo que decodifica la pantalla	各動画の形式と、画面がデコードできる内容
+Decodificadores de video	動画デコーダー
+Últimos videos	最近の動画
+Todavía no se ha abierto ningún video	まだ動画が開かれていません
+Se guarda en StradaDiag/video.txt	StradaDiag/video.txtに保存されます
+se leen con el video detenido	動画停止中に読み取ります
+la pantalla no tiene decodificador	画面に対応デコーダーがありません
+pide más de lo que decodifica la pantalla	画面のデコード能力を超えています
+No compatible con esta pantalla	この画面と互換性がありません
+Conviértelo a H.264 de 720p o 1080p horizontal, a 30 cuadros por segundo	H.264の720pまたは1080p横向き、30フレーム/秒に変換してください
+Sin miniatura	サムネイルなし
+Leer varios datos por consulta	1回の照会で複数の値を読み取る
+Tu escáner no lo entiende: StradaOS lee de a un dato. Actívalo para volver a probar	スキャナーが対応していません。StradaOSは値を1つずつ読み取ります。オンにして再試行してください
+Más rápido. Apágalo si tu escáner se desconecta a cada rato	高速になります。スキャナーが頻繁に切断される場合はオフにしてください
+Miniatura tomada del video	動画から取得したサムネイル
+Enorme	超特大
+«Muy grande» y «Enorme» también agrandan los nombres	「特大」と「超特大」では名前も大きくなります
+Buscar carátulas en internet	インターネットでアルバムアートを検索
+Si la canción llega sin carátula (p. ej. por Bluetooth), la busca en MusicBrainz y Cover Art Archive y, si no está, en iTunes o Deezer. Solo se envían el título y el artista	曲にアルバムアートがない場合（例：Bluetooth経由）、MusicBrainzとCover Art Archiveで検索し、なければiTunesまたはDeezerで検索します。送信されるのはタイトルとアーティストのみです
+Borrar carátulas guardadas	保存済みアルバムアートを削除
+Las que se bajaron de internet y se guardaron en el equipo	インターネットからダウンロードして車載機に保存されたもの
+Carátulas borradas	アルバムアートを削除しました
+Probando…	テスト中…
+Probar la búsqueda de carátulas	アルバムアート検索をテスト
+Prueba cada servidor con la canción que suena y muestra el error exacto	再生中の曲で各サーバーをテストし、正確なエラーを表示します
+Prueba de carátulas	アルバムアートのテスト
+Se guarda en StradaDiag/caratulas.txt	StradaDiag/caratulas.txtに保存されます
+# 地図：ここへナビ、車両位置（#68）
+Navegar hasta aquí	ここへナビ
+Posición del carro	車両位置
+Centro	中央
+Abajo	下部
+# 2.38：起動時ウェルカム（#80、#48）と純正Bluetoothアプリのエクスポート（#79）
+Bienvenida al encender	起動時のウェルカム
+Una luz pasa detrás del logo y del nombre, todo se ilumina y te saluda (unos 7 segundos). Tócala para saltarla	光がロゴと名前の背後を通り、全体が光って挨拶します（約7秒）。タップでスキップできます
+Saludo por voz	音声挨拶
+Con la voz de la pantalla, sin internet. Si no hay voz para tu idioma, solo sale el texto	画面の音声を使用し、インターネットは不要です。言語に対応する音声がない場合はテキストのみ表示されます
+Ver la bienvenida	ウェルカムを見る
+Para que te salude por tu nombre, escríbelo en Tu vehículo → Tu nombre	名前で挨拶するには、車両 → 名前に入力してください
+No se encontró una voz en esta pantalla	この画面で音声が見つかりませんでした
+No hay voz para este idioma en esta pantalla: solo se muestra el texto	この画面にはこの言語の音声がありません。テキストのみ表示されます
+Exportar la app de Bluetooth de fábrica	純正Bluetoothアプリをエクスポート
+Si la música Bluetooth no aparece en el inicio: guarda esa app en un archivo .zip (en la pantalla o en una USB) para enviarlo y que StradaOS aprenda a leerla. Sin ADB	Bluetoothの音楽がホーム画面に表示されない場合：そのアプリを.zipファイルに保存して（画面上またはUSBドライブ）送信できるようにし、StradaOSが読み取れるようにします。ADBは不要です
+Exportar app Bluetooth	Bluetoothアプリをエクスポート
+No se encontraron apps de Bluetooth de fábrica	純正Bluetoothアプリが見つかりませんでした
+Todas las de Bluetooth y música de fábrica (recomendado)	純正のBluetoothと音楽アプリすべて（推奨）
+detectada	検出済み
+¿Qué app exportar?	どのアプリをエクスポートしますか？
+¿Dónde guardar el archivo?	どこに保存しますか？
+No se pudo exportar	エクスポートできませんでした
+No se pudo guardar el archivo	ファイルを保存できませんでした
+Adjunta ese archivo .zip en tu reporte de GitHub (o en el mensaje donde te lo pidieron). Si pesa más de 25 MB, súbelo a Google Drive y comparte el enlace.	その.zipファイルをGitHubの報告（または依頼されたメッセージ）に添付してください。25 MBを超える場合はGoogle Driveにアップロードしてリンクを共有してください。
+Exportación lista	エクスポート完了
+Tarjetas sobrias en tres columnas con tu color de acento: el reproductor alto con la carátula grande (se esconde hacia un lado y el mapa se agranda), el mapa con la ciudad, la hora en grande, el clima de los próximos días y el próximo mantenimiento con tres accesos a tus apps. La barra de apps va abajo o a un costado.	アクセントカラーを使った3列の落ち着いたカード：大きなアルバムアートの縦型プレーヤー（横に隠れると地図が大きくなります）、都市を表示する地図、大きな時刻、今後数日の天気、次回メンテナンスとアプリへのショートカット3つ。アプリバーは下部または側面に配置されます。
+Acceso directo	ショートカット
+Cambiar la app	アプリを変更
+Quitar el acceso	ショートカットを削除
+No se pudo abrir la app. Déjala presionada para elegir otra.	アプリを開けませんでした。長押しして別のアプリを選択してください。
+Está oculta en Barra de apps → Diseño de la barra. A los costados, las tarjetas llegan hasta abajo.	アプリバー → バーのレイアウトで非表示になっています。側面配置では、カードは下端まで届きます。
+A los costados, las tarjetas llegan hasta abajo.	側面配置では、カードは下端まで届きます。
+Un tablero en píldora con tu color de acento: el velocímetro deportivo y el mapa redondos con el logo al medio, y la hora, el clima y la fecha en su pestaña. Desliza la píldora para agrandar el mapa o ver un video. Abajo, el reproductor con la carátula redonda y tus próximos mantenimientos (cámbialos de lado). La barra de apps va a un costado o abajo.	アクセントカラーを使ったピル型ダッシュボード：中央にロゴを置き、スポーティーなスピードメーターと地図を円形に表示し、タブに時刻・天気・日付を表示します。ピルをスワイプして地図を拡大したり動画を見たりできます。下部には円形アルバムアートのプレーヤーと今後のメンテナンス（左右入れ替え可能）。アプリバーは側面または下部に配置されます。
+Próximos mantenimientos	今後のメンテナンス
+Los mantenimientos van del otro lado.	メンテナンスは反対側に表示されます。
+A un costado o abajo de todo.	側面または最下部に配置します。
+Está oculta en Barra de apps → Diseño de la barra.	アプリバー → バーのレイアウトで非表示になっています。
+# 各アプリ独自のアイコン：両テーマ共通またはテーマごと
+Editar ícono	アイコンを編集
+El mismo en los dos temas	両テーマで共通
+Uno para cada tema	テーマごとに設定
+Toca un ícono para cambiarlo. Mejor una imagen PNG cuadrada con fondo transparente	アイコンをタップして変更してください。背景が透明な正方形PNG画像が最適です
+Ícono para los dos temas	両テーマ用のアイコン
+Ícono para el tema claro	ライトテーマ用のアイコン
+Ícono para el tema oscuro	ダークテーマ用のアイコン
+Ícono original	元のアイコン
+Elige la imagen	画像を選択
+Buscando imágenes…	画像を検索中…
+Abriendo la imagen…	画像を開いています…
+No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	画像（.png/.jpg）が見つかりませんでした。USBメモリまたはDownloadにコピーしてください。
+No se pudo guardar el ícono	アイコンを保存できませんでした
+# 2.41：地図モードを別設定（#86）、メンテナンスの単位（#87）、起動時の再生（#60）
+Modo del mapa	地図モード
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	インターフェースのテーマとは別です。自動：スケジュールによる。システム：画面のダークモードに従います
+Igual que la interfaz	インターフェースと同じ
+Mapa oscuro desde	ダーク地図開始
+Mapa claro desde	ライト地図開始
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	オイルとメンテナンスに使うダッシュボードの単位です（例：マイル表示の輸入車）
+Como la velocidad	速度と同じ
+Reproducir al abrir	開いたときに再生
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	アプリに再生開始を要求します。ほとんどの音楽アプリは対応していますが、一部の純正ラジオは対応していません
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	画像が選択されていません。アイコンはそのままです。ライトまたはダークをタップして選択してください
+# 2.41：偽サイトへの警告（stradaos.com）
+Cuidado con las estafas	詐欺にご注意ください
+StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	StradaOSは無料で、販売されていません。stradaos.comや類似サイトは公式ではありません。そこで支払ったりダウンロードしたりしないでください。公式の入手先は次のとおりです：
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.	新しい公式ページができた場合は、ここといつもStradaOSを紹介してきた場所でお知らせします。
+Descarga oficial	公式ダウンロード
+StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOSは無料です。GitHubまたは公式ページからのみダウンロードしてください
+StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOSは無料で、販売されていません。公式の入手先はGitHub（github.com/lordnordic-debug/StradaOS）と公式ページのみです：
+# 2.42（ブロック28）：テーマ別オプション、カスタマイズとグループ化された設定
+Con {} el reproductor va sobre el mapa	{}ではプレーヤーが地図の上に表示されます
+Con {} las tarjetas tienen un lugar fijo	{}ではカードの位置が固定されています
+{} siempre muestra tu vehículo	{}は常に車両を表示します
+{} no tiene tarjeta del vehículo	{}には車両カードがありません
+{} tiene su propio velocímetro	{}には専用のスピードメーターがあります
+Con {} se navega con «Ir a…» del mapa	{}では地図の「行き先…」でナビします
+La barra de {} no tiene espacio para los nombres	{}のバーには名前を表示するスペースがありません
+{} tiene su propia tarjeta de mantenimientos	{}には専用のメンテナンスカードがあります
+Tema en uso: {}	使用中のテーマ：{}
+Las opciones atenuadas no cambian nada con este tema. Vuelven a funcionar si cambias de tema.	薄く表示されたオプションは、このテーマでは何も変わりません。テーマを変更すると再び機能します。
+Cambiar tema	テーマを変更
+Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	プレミアムテーマでは、バーは表示または非表示になります。テーマが許可する場合は、位置を下で設定できます
+Visible	表示
+Lado de la barra	バーの位置
+Del lado del conductor (volante a la derecha: Derecha)	運転席側（右ハンドル：右）
+Con {}, Muy grande y Enorme se ven como Grande	{}では、特大と超特大は大として表示されます
+Botones del mapa	地図ボタン
+Ajustes de {}	{}の設定
+Pantalla	画面
+Tu carro	マイカー
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	AuroraとCobaltoは無料です。その他は5 USDの寄付、または2テーマで8 USDの寄付でロック解除できます。StradaOSのすべての機能は引き続き無料です。
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	AuroraとCobaltoは無料です。その他は寄付でロック解除できます。StradaOSのすべての機能は引き続き無料です。
+Quitar	外す
+Ver más	もっと見る
+Vista del mapa	地図表示
+3D: el mapa se inclina y ves más camino por delante (mejor con «Según tu dirección»). Si la pantalla va lenta, vuelve a 2D	3D：地図が傾き、前方の道路がより広く見えます（「進行方向」表示との併用が最適です）。画面の動作が重い場合は2Dに戻してください
+Nombre de la calle	道路名
+Debajo del carro, como en Waze. Con el mapa sin conexión sale del archivo .map; si no, se pregunta por internet	Wazeのように車両の下に表示されます。オフライン地図では.mapファイルから取得し、それ以外はインターネットで検索します
+Mapa en 3D (inclinado) y nombre de la calle	3D（傾斜）地図と道路名
+nombre de la calle desde el mapa sin conexión	オフライン地図からの道路名
+nombre de la calle por internet (Photon)	インターネット経由の道路名（Photon）
+# 2.44: スマホ画面（StradaOS Link）
+Pantalla del celular	スマホ画面
+Ampliar	拡大
+Ajustes de la pantalla del celular	スマホ画面の設定
+Apagada en Ajustes → Conexión	設定 → 接続でオフになっています
+Buscando celulares en la red…	ネットワーク上のスマホを検索中…
+Esta pantalla: %s	この画面：%s
+Mira y usa tu celular aquí: mapas, música o la app que quieras	スマホをここで表示・操作できます：地図、音楽、お好きなアプリなど
+Sin red: conecta la pantalla al Wi-Fi	ネットワークなし：車載機をWi-Fiに接続してください
+iPhone: por ahora no. Con iPhone usa CarPlay (adaptador); con Android también puedes usar Android Auto.	iPhone：現時点では未対応です。iPhoneではCarPlay（アダプター）を使用してください。AndroidではAndroid Autoも使用できます。
+Instala StradaOS Link	StradaOS Linkをインストール
+En tu celular Android (5 o más nuevo): escanea el código o entra a la página de StradaOS.	Androidスマホ（5以降）でコードをスキャンするか、StradaOSのウェブサイトにアクセスしてください。
+Conecta los dos a la misma red	両方を同じネットワークに接続
+Lo más fácil: la pantalla se conecta al punto de acceso (hotspot) del celular.	最も簡単な方法：車載機をスマホのアクセスポイント（ホットスポット）に接続します。
+Toca «Transmitir» en el celular	スマホで「キャスト」をタップ
+Android te pide permiso cada vez. El sonido sigue por el Bluetooth del carro.	Androidでは毎回許可を求められます。音声は引き続き車のBluetoothから出力されます。
+Versión de StradaOS Link distinta: actualiza las dos apps	StradaOS Linkのバージョンが異なります：両方のアプリを更新してください
+Esa app no es StradaOS Link oficial	このアプリは公式のStradaOS Linkではありません
+Mira tu celular Android aquí con la app StradaOS Link, por Wi-Fi	Wi-Fi経由で、StradaOS Linkアプリを使ってAndroidスマホをここに表示
+Abrir el panel del celular	スマホパネルを開く
+También con la pestaña del borde o un botón «Celular» en la barra	画面端のタブ、またはバー上の「スマホ」ボタンからも開けます
+Del lado contrario al panel del vehículo	車両パネルとは反対側
+Dirección de esta pantalla	この画面のアドレス
+Por si el celular no la encuentra solo: escríbela en StradaOS Link	スマホが自動で見つけられない場合は、StradaOS Linkに入力してください
+Sin red	ネットワークなし
+Descargar StradaOS Link	StradaOS Linkをダウンロード
+La app gratis para el celular (Android 5 o más nuevo)	スマホ用の無料アプリ（Android 5以降）
+Instala StradaOS Link en tu celular Android para ver su pantalla aquí.	ここにスマホ画面を表示するには、AndroidスマホにStradaOS Linkをインストールしてください。
+Celular conectado: ábrelo con la pestaña del borde	スマホ接続済み：画面端のタブから開けます
+Enciende «Pantalla del celular» para usar StradaOS Link	StradaOS Linkを使うには「スマホ画面」をオンにしてください
+Tarjetas junto al celular	スマホの横のカード
+Clima, velocidad y accesos directos al lado del video	映像の横に天気、速度、ショートカットを表示
+Pasar el sonido al Bluetooth	音声をBluetoothに切り替え
+Al conectar el celular abre un momento «Audio Bluetooth» para que el sonido salga por el carro	スマホ接続時に「Bluetoothオーディオ」を短時間開き、音声が車から出力されるようにします
+Mientras manejas, usa la pantalla del celular solo para mapas, música y llamadas. No veas videos ni juegues: es peligroso y en muchos países está prohibido.	運転中は、スマホ画面を地図、音楽、通話にのみ使用してください。動画視聴やゲームは危険で、多くの国で禁止されています。
+Atrás	戻る
+Inicio	ホーム
+Recientes	最近使ったアプリ
+Actualiza StradaOS Link para tocar el celular desde aquí	ここからスマホを操作するにはStradaOS Linkを更新してください
+Tu celular necesita Android 7 o más nuevo para tocarlo desde aquí	ここから操作するには、スマホにAndroid 7以降が必要です
+Para tocar el celular desde aquí, activa el control táctil en StradaOS Link	ここからスマホを操作するには、StradaOS Linkでタッチ操作を有効にしてください
+Girar el celular	スマホを回転
+Para girar el celular desde aquí, permite «Mostrar sobre otras apps» en StradaOS Link	ここからスマホを回転するには、StradaOS Linkで「他のアプリの上に表示」を許可してください
+Celular en horizontal: las apps que solo funcionan en vertical pueden verse raras	スマホが横向きです：縦向き専用アプリは表示が崩れる場合があります
+Celular como estaba	スマホを元に戻す
+Sin celular	スマホなし
+Fondo de Mirage Glass	Mirage Glassの壁紙
+Se ve detrás del vidrio. Elige uno incluido o una imagen tuya.	ガラスの後ろに表示されます。付属の壁紙か、自分の画像を選んでください。
+Líquido	リキッド
+Boreal	ボレアル
+Océano	オーシャン
+Dunas	砂丘
+Neón	ネオン
+Bosque	森
+Tu imagen	自分の画像
+Memoria o USB	ストレージまたはUSB
+Elegir imagen…	画像を選択…
+Vidrio	ガラス
+Suave	弱い
+Fuerte	強い
+Oscurecer el fondo	壁紙を暗くする
+Un poco	少し
+Fondo	壁紙
+Detrás del vidrio. También tocando sostenido un espacio libre del inicio	ガラスの後ろに表示されます。ホーム画面の空きスペースを長押ししても変更できます
+Ventana del celular	スマホウィンドウ
+Sin celular conectado muestra el mapa en vivo	スマホ未接続時はオンライン地図を表示します
+Con {} la ventana muestra el mapa o tu celular	{}では、ウィンドウに地図またはスマホが表示されます
+Máx	最大
+Mín	最小
+Tarjetas de vidrio sobre el fondo de pantalla que elijas (9 incluidos o una imagen tuya). La ventana del celular de StradaOS Link va a un costado y, sin celular, muestra el mapa en vivo. La hora, el clima, el velocímetro en sus tres estilos y el reproductor con la carátula detrás del vidrio. Toca sostenido un espacio libre del fondo para cambiarlo.	選んだ壁紙（付属9種または自分の画像）の上にガラスカードを表示します。StradaOS Linkのスマホウィンドウは片側に配置され、スマホがないときはオンライン地図を表示します。時刻、天気、3つのスタイルのスピードメーター、ガラスの後ろにアルバムアートを表示するプレーヤー。壁紙の空きスペースを長押しすると変更できます。
+Aurora y Cobalto son gratis. Los demás se compran una sola vez en Google Play. Todas las funciones de StradaOS siguen siendo gratis.	AuroraとCobaltoは無料です。その他はGoogle Playで一度購入すれば利用できます。StradaOSのすべての機能は引き続き無料です。
+StradaOS es gratis. Descárgalo solo desde Google Play, GitHub o nuestra página	StradaOSは無料です。Google Play、GitHub、公式ウェブサイトからのみダウンロードしてください
+Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:	StradaOSの公式入手先はGoogle Play、GitHub（github.com/lordnordic-debug/StradaOS）、公式ウェブサイトのみです。こちらがGoogle PlayのStradaOSです：
+Si te gusta usar StradaOS, dale una estrella en GitHub.	StradaOSが気に入ったら、GitHubでスターを付けてください。
+Para instalarlo, abre «{}» con el administrador de archivos de la pantalla.	インストールするには、車載機のファイルマネージャーで「{}」を開いてください。
+Agregar carpeta…	フォルダーを追加…
+Elige la carpeta de tus videos (en la memoria o en una USB) en Ajustes → Mapa y clima → Carpeta de videos.	設定 → 地図と天気 → 動画フォルダーで、動画フォルダー（ストレージ内またはUSBドライブ上）を選んでください。
+Toca para elegir la carpeta de tus videos (en la memoria o en una USB)	タップして動画フォルダー（ストレージ内またはUSBドライブ上）を選択
+No se pudo abrir la carpeta	フォルダーを開けませんでした
+Restaurar compras de Google Play	Google Playの購入を復元
+Tu pago está pendiente. Cuando Google lo confirme, el tema se desbloquea solo.	お支払いは保留中です。Googleが確認すると、テーマは自動でロック解除されます。
+Revisar ahora	今すぐ確認
+Conectando con Google Play…	Google Playに接続中…
+Compra {} una sola vez con Google Play. Es tuyo para siempre en todas las pantallas y celulares con tu cuenta de Google.	Google Playで{}を一度購入すれば、Googleアカウントのあるすべての車載機とスマホで永久に利用できます。
+Todas las funciones de StradaOS siguen siendo gratis.	StradaOSのすべての機能は引き続き無料です。
+Comprar · {}	購入 · {}
+Comprar	購入
+Restaurar compras	購入を復元
+Pago pendiente	支払い保留中
+{} es tuyo. Gracias por apoyar StradaOS.	{}は購入済みです。StradaOSを応援していただきありがとうございます。
+Buscando tus compras en Google Play…	Google Playで購入履歴を検索中…
+No encontramos temas comprados con esta cuenta de Google.	このGoogleアカウントで購入したテーマは見つかりませんでした。
+Listo: tienes 1 tema comprado.	完了：購入済みテーマが1件あります。
+Listo: tienes {} temas comprados.	完了：購入済みテーマが{}件あります。
+Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	このテーマはまだGoogle Playで販売されていません。後でもう一度お試しください。
+No hay conexión con Google Play. Revisa el internet e inténtalo de nuevo.	Google Playに接続できません。インターネット接続を確認して、もう一度お試しください。
+Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play Store, inicia sesión y vuelve a intentarlo.	このデバイスまたはアカウントではGoogle Playを利用できません。Playストアを開いてログインし、もう一度お試しください。
+Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Playで購入を完了できませんでした。もう一度お試しください。請求は発生していません。
+Detalle	詳細
+En tu celular Android (5 o más nuevo): escanea el código o búscala en Google Play.	Androidスマホ（5以降）でコードをスキャンするか、Google Playで検索してください。
+Quitar una carpeta…	フォルダーを外す…
+StradaOS dejará de ver los videos de esta carpeta. Los videos no se borran.	StradaOSはこのフォルダーの動画を表示しなくなります。動画自体は削除されません。
+Esta pantalla no trae Android Auto integrado.\n\nInstala la app «Open Headunit»: está en Google Play y también gratis en su página de GitHub. Luego conecta el celular por cable USB.	この車載機にはAndroid Autoが内蔵されていません。\n\n「Open Headunit」アプリをインストールしてください。Google PlayとGitHubページで無料で入手できます。その後、USBケーブルでスマホを接続してください。
+Ver la página	ページを見る
+Descárgala e instálala en esta pantalla.	ダウンロードしてこの車載機にインストールしてください。
+Guarda información de las apps de audio en la carpeta Download	オーディオアプリの情報をDownloadフォルダーに保存します
+Cada vez que cambias algo se actualiza una copia en la carpeta Download/StradaOS	変更するたびに、Download/StradaOSフォルダー内のコピーが更新されます
+Estado de la luz del motor y monitores	エンジン警告灯とモニターの状態
+Estado del sistema de combustible	燃料システムの状態
+Carga del motor (%)	エンジン負荷 (%)
+Temperatura del refrigerante (°C)	冷却水温度 (°C)
+Corrección corta de mezcla, banco 1 (%)	短期燃料補正、バンク1 (%)
+Corrección larga de mezcla, banco 1 (%)	長期燃料補正、バンク1 (%)
+Corrección corta de mezcla, banco 2 (%)	短期燃料補正、バンク2 (%)
+Corrección larga de mezcla, banco 2 (%)	長期燃料補正、バンク2 (%)
+Presión de combustible (kPa)	燃圧 (kPa)
+Presión del múltiple de admisión MAP (kPa)	吸気マニホールド圧 MAP (kPa)
+Velocidad (km/h)	速度 (km/h)
+Avance del encendido (°)	点火時期進角 (°)
+Temperatura del aire de admisión (°C)	吸気温度 (°C)
+Flujo de aire MAF (g/s)	MAF空気流量 (g/s)
+Posición del acelerador (%)	スロットル開度 (%)
+Sensores de oxígeno presentes	搭載O2センサー
+Sensor de oxígeno 1 (banco 1)	O2センサー1（バンク1）
+Sensor de oxígeno 2 (banco 1)	O2センサー2（バンク1）
+Sensor de oxígeno 3	O2センサー3
+Sensor de oxígeno 4	O2センサー4
+Norma OBD del vehículo	車両のOBD規格
+Tiempo desde el arranque (s)	エンジン始動からの時間 (s)
+Distancia con la luz del motor encendida (km)	エンジン警告灯点灯中の走行距離 (km)
+Presión del riel de combustible (kPa)	燃料レール圧 (kPa)
+Sensor de oxígeno de banda ancha 1	ワイドバンドO2センサー1
+EGR comandada (%)	指令EGR (%)
+Purga EVAP comandada (%)	指令EVAPパージ (%)
+Nivel de combustible (%)	燃料残量 (%)
+Arranques desde que se borraron los códigos	コード消去後の暖機回数
+Distancia desde que se borraron los códigos (km)	コード消去後の走行距離 (km)
+Presión de vapor EVAP (Pa)	EVAP蒸気圧 (Pa)
+Presión barométrica (kPa)	大気圧 (kPa)
+Sensor de oxígeno de banda ancha 1 (corriente)	ワイドバンドO2センサー1（電流）
+Temperatura del catalizador, banco 1 (°C)	触媒温度、バンク1 (°C)
+Temperatura del catalizador, banco 1 sensor 2 (°C)	触媒温度、バンク1センサー2 (°C)
+Estado de los monitores en este ciclo	今回の走行サイクルのモニター状態
+Voltaje del computador (V)	制御モジュール電圧 (V)
+Carga absoluta (%)	絶対負荷 (%)
+Relación aire/combustible comandada	指令空燃比
+Posición relativa del acelerador (%)	相対スロットル開度 (%)
+Temperatura exterior (°C)	外気温 (°C)
+Posición absoluta del acelerador B (%)	絶対スロットル開度B (%)
+Posición del pedal D (%)	アクセルペダル開度D (%)
+Posición del pedal E (%)	アクセルペダル開度E (%)
+Acelerador comandado (%)	指令スロットル開度 (%)
+Tiempo con la luz del motor encendida (min)	エンジン警告灯点灯時間 (min)
+Tiempo desde que se borraron los códigos (min)	コード消去後の時間 (min)
+Tipo de combustible	燃料の種類
+Porcentaje de etanol (%)	エタノール濃度 (%)
+Corrección corta de la sonda O2 secundaria, banco 1 (%)	二次O2センサー短期補正、バンク1 (%)
+Corrección larga de la sonda O2 secundaria, banco 1 (%)	二次O2センサー長期補正、バンク1 (%)
+Posición relativa del pedal (%)	相対アクセルペダル開度 (%)
+Batería híbrida (%)	ハイブリッドバッテリー残量 (%)
+Temperatura del aceite del motor (°C)	エンジンオイル温度 (°C)
+Avance de inyección (°)	燃料噴射時期 (°)
+Consumo de combustible (L/h)	燃料消費量 (L/h)
+Torque pedido (%)	ドライバー要求トルク (%)
+Torque real (%)	実エンジントルク (%)
+Torque de referencia (Nm)	基準エンジントルク (Nm)
+Odómetro (km)	オドメーター (km)
+%d códigos	故障コード%d件
+lazo abierto (motor frío)	オープンループ（エンジン冷間時）
+lazo cerrado (normal)	クローズドループ（通常）
+lazo abierto (carga o freno motor)	オープンループ（高負荷またはエンジンブレーキ時）
+lazo abierto por falla	故障によるオープンループ
+lazo cerrado con falla de sensor	センサー故障時のクローズドループ
+OBD y OBD-II	OBDとOBD-II
+EOBD (Europa)	EOBD（ヨーロッパ）
+EOBD y OBD-II	EOBDとOBD-II
+EOBD, OBD y OBD-II	EOBD、OBD、OBD-II
+JOBD (Japón)	JOBD（日本）
+tipo	種類
+Informe OBD-II de StradaOS	StradaOS OBD-IIレポート
+Voltaje en el conector	コネクター電圧
+el auto no lo entrega	車両から取得できません
+Datos estándar que entrega el auto (modo 01)	車両が提供する標準データ（モード01）
+sin respuesta	応答なし
+%d datos estándar.	標準データ%d件。
+Monitores de emisiones (✓ listo, ✗ incompleto)	排出ガスモニター（✓準備完了、✗未完了）
+Información (modo 09)	情報（モード09）
+PIDs disponibles	利用可能なPID
+Calibración	キャリブレーション
+Nombre del computador	ECU名
+Datos propios de la marca (crudos)	メーカー固有データ（生データ）
+Para encontrar un dato (por ejemplo la temperatura del aceite de la caja), compara estos bytes con lo que muestra Torque.	値を見つけるには（例：トランスミッションオイル温度）、これらのバイトをTorqueの表示と比較してください。
+(El auto no usa CAN: estas lecturas no se prueban en este protocolo.)	（この車はCANを使用していないため、このプロトコルではこれらの読み取りは試行されません。）
+motor	エンジン
+caja automática	オートマチックトランスミッション
+Falta el permiso «Mostrar sobre otras apps»: toca para darlo	「他のアプリの上に表示」権限がありません：タップして許可
+Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	常に純正メニューで起動する車載機向け。Android 10以降では「他のアプリの上に表示」が必要です
+Para pantallas que siempre arrancan en su menú de fábrica	常に純正メニューで起動する車載機向け
+Volver a StradaOS al tocar Inicio	ホームをタップしたらStradaOSに戻る
+Falta activar la Accesibilidad de StradaOS: toca para abrirla	StradaOSのユーザー補助が未有効です：タップして開く
+Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	StradaOSがランチャーでも純正メニューに戻る車載機向け。StradaOSのユーザー補助を使用します
+Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	Android 10以降、アプリが起動時に自動で開くには「他のアプリの上に表示」権限が必要です。StradaOSはその目的にのみ使用します。\n\n開いた画面でStradaOSを探してオンにしてください。
+Abrir el ajuste	設定を開く
+Esta pantalla no tiene ese ajuste	この車載機にはその設定がありません
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaOS sea el launcher. Con esto, StradaOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	StradaOSがランチャーでも、起動時やホームをタップしたときに純正メニューが開く車載機があります。これを有効にすると、そのメニューが表示されたときにStradaOSが自動で戻ります。\n\nその検出には、AndroidによりStradaOSのユーザー補助（「Android Autoのアルバムアート」）を有効にする必要があります。入力内容を読み取ったり、保存・送信したりすることはありません。純正メニューに入るには：設定 → システム → 純正ランチャーを開く。
+Abrir Accesibilidad	ユーザー補助を開く
+Pantalla TW (com.tw.bt): no aplica	TW画面（com.tw.bt）：対象外
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}	TW画面（com.tw.bt）：リクエスト{}件・通知{}件
+Pantalla TW (com.tw.bt): pedidos {} · avisos {}, el último hace {} s: {}	TW画面（com.tw.bt）：リクエスト{}件・通知{}件、最後は{}秒前：{}
+botones por el servicio del equipo: {}	車載機サービス経由のボタン：{}
+no disponible	利用できません
+sin permiso	権限なし
+TW: botón {} por el servicio del equipo	TW：車載機サービス経由の{}ボタン
+NWD: botón {} por el servicio del equipo	NWD：車載機サービス経由の{}ボタン
+TW: la tarjeta mostraba {} / {}	TW：タップ時、カードには{} / {}と表示
+TW: botón {} a {} por {}	TW：{}ボタンを{}に送信（経由：{}）
+sus controles	そのコントロール
+la tecla a su sesión	そのセッションへのキー
+la tecla del sistema	システムキー
+TW: {}, error con el camino {}: {}	TW：{}、経路{}でエラー：{}
+TW: {} respondió (camino {})	TW：{}が応答しました（経路{}）
+TW: {} no respondió en 2 s (camino {})	TW：{}は2秒以内に応答しませんでした（経路{}）
+TW: {} no respondió por ningún camino	TW：{}はどの経路でも応答しませんでした
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW：{}ボタン：車載機で再生中のアプリなし（ソース{} / {}）
+TW: error {}	TW：エラー{}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW：{}ボタン：TWのBluetoothが再生中（ソース{} / {}）
+TW: botón {}: camino de antes (fuente {} / {})	TW：{}ボタン：前回の経路（ソース{} / {}）
+botones a una app de la pantalla: {} · {}	車載機のアプリへのボタン：{}・{}
+siguiente	次の曲
+anterior	前の曲
+play/pausa	再生/一時停止
+Inicio: apareció {} y se volvió a StradaOS	ホーム：{}が表示され、StradaOSに戻りました
+luz encendida	ライト点灯
+luz apagada	ライト消灯
+1 código	故障コード1件
+Abajo: ves más camino por delante, con o sin ruta (con el mapa según tu dirección)	下寄せ：ルートの有無にかかわらず、前方の道路がより広く見えます（進行方向に合わせた地図の場合）
+Satélites: el GPS no ha informado ninguno	衛星：GPSから情報がありません
+Satélites: {} a la vista · {} en uso	衛星：可視{}基・使用中{}基
+Satélites: {} a la vista · {} en uso (hace {} s)	衛星：可視{}基・使用中{}基（{}秒前）
+Alerta de velocidad	速度警告
+Aviso rojo en la pantalla al llegar a esta velocidad, con o sin ruta	ルートの有無にかかわらず、この速度に達すると画面に赤い警告を表示します
+Sonido de la alerta	警告音
+Un pitido al pasarla y cada 15 s mientras sigas por encima	超えたときに1回、その後も超えている間は15秒ごとにビープ音
+Más de {}	{}超
+Límites y alertas de vía	道路の制限速度と警告
+Límite de velocidad de la vía	道路の制限速度
+La señal con el límite de la calle por donde vas, con o sin ruta. Los datos son de OpenStreetMap y necesitan internet la primera vez que pasas por un camino; si la vía no tiene el límite cargado, no sale	走行中の道路の制限速度を表示する標識です。ルートの有無にかかわらず表示されます。データはOpenStreetMapから取得し、初めて通る道路ではインターネット接続が必要です。制限速度が登録されていない道路では表示されません
+Sonido al pasarte del límite	制限速度を超えたときの音
+La señal se pone roja al pasarte	超えると標識が赤くなります
+Sin sonido	音なし
+Un pitido	ビープ音1回
+Un pitido y luego repetido	ビープ音1回、その後繰り返し
+Pitido repetido desde	繰り返し開始の超過量
+Cada 5 s mientras vayas así de rápido por encima del límite	制限速度をこの分だけ超えている間、5秒ごと
+Alertas de vía	道路警告
+Un aviso antes de llegar a radares, pasos de tren y otros puntos de la vía, con o sin ruta (OpenStreetMap, con internet)	速度取締りカメラ、踏切、その他の道路上の地点に近づく前に警告します。ルートの有無にかかわらず表示されます（OpenStreetMap、インターネット接続が必要）
+Radares de velocidad	速度取締りカメラ
+Pasos a nivel (tren)	踏切（鉄道）
+Reductores de velocidad	ハンプ（減速帯）
+Peajes	料金所
+Túneles	トンネル
+Solo cuando vas a más de 25 km/h	25 km/hを超えているときのみ
+Solo cuando vas a más de 15 mph	15 mphを超えているときのみ
+Cómo avisar	警告方法
+El aviso siempre sale en la pantalla	警告は常に画面に表示されます
+Solo en la pantalla	画面表示のみ
+Con un pitido	ビープ音あり
+Con voz	音声あり
+Cuándo avisar	警告するタイミング
+Según tu velocidad: unos segundos antes de llegar	速度に応じて、到着の数秒前
+Antes	早め
+Vías guardadas	保存済みの道路
+Para usarlas sin internet. Toca para borrarlas	オフラインで使うためのものです。タップすると削除します
+1 zona	1エリア
+{} zonas	{}エリア
+Radar de velocidad	速度取締りカメラ
+Paso a nivel	踏切
+Reductor de velocidad	ハンプ（減速帯）
+Peaje	料金所
+Túnel	トンネル
+Paso a nivel adelante	前方に踏切
+Reductor de velocidad adelante	前方にハンプ
+Peaje adelante	前方に料金所
+Túnel adelante	前方にトンネル
+# 2.49
+Calles que cruzan	交差する道路
+Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet	Google Mapsのように、これから交差する道路の名前をラベルで表示します。.mapファイルから取得し、ファイルがない場合はインターネット経由でOpenStreetMapから取得します
+Usar el mapa de internet si hay conexión	接続時はインターネットの地図を使用
+El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo	.mapファイルはオフライン時のバックアップとして残ります。オフの場合、ファイルの対象エリア内では常にファイルが使われます
+# 2.49 r2
+Alejar con la velocidad	速度に応じてズームアウト
+Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siempre: como antes. Nunca: el mapa queda cerca	自動：小さい地図や3D表示では少しだけズームアウトし、高速道路でのみ行います。常時：従来どおりです。しない：地図は近いままです
+Siempre	常時
+Nunca	しない
+Música de la pantalla	車載機の音楽
+# 2.49 r3
+Cómo suenan los pitidos	ビープ音の鳴らし方
+Como la navegación: baja la música o la radio un momento y luego sigue. Si no oyes el pitido o la radio se calla, prueba la otra	ナビと同様：音楽やラジオの音量を一時的に下げ、その後元に戻ります。ビープ音が聞こえない、またはラジオが無音になる場合は、もう一方をお試しください
+Como la navegación	ナビと同様
+Como notificación (antes)	通知と同様（従来）
+Probar el pitido	ビープ音をテスト
+Suena como al pasarte del límite	制限速度を超えたときと同じ音が鳴ります
+Estilo del mapa de día	昼間の地図スタイル
+Cuando el mapa está claro. Limpio: casi sin colores. Contraste: calles y nombres más marcados	地図がライト表示のとき。クリーン：ほぼ色なし。コントラスト：道路と名前をより強調
+Estilo del mapa de noche	夜間の地図スタイル
+Cuando el mapa está oscuro. Medianoche: casi negro, sin brillos. Contraste: calles y nombres más marcados	地図がダーク表示のとき。ミッドナイト：ほぼ黒で、まぶしさなし。コントラスト：道路と名前をより強調
+Limpio	クリーン
+Medianoche	ミッドナイト
+Contraste	コントラスト
+Quitar la alerta	警告を消す
+Se quita sola (y deja de pitar) tras este tiempo por encima; vuelve si bajas y la pasas otra vez	この時間を超えたまま走ると自動で消え、ビープ音も止まります。速度を下げて再び超えると再表示されます
+No, mientras sigas por encima	消さない：超えている間は表示
+A los 30 s	30秒後
+Al minuto	1分後
+Cobalto con tu color de acento	アクセントカラー版コバルト
+El brillo, el vidrio de las tarjetas y la barra toman este color en vez del azul	輝き、カードのガラス効果、バーが青ではなくこの色になります
+Sonido del saludo	あいさつの音
+Si el saludo no suena, prueba «Como la navegación» y toca «Ver la bienvenida»	あいさつが鳴らない場合は「ナビと同様」を試し、「ウェルカム画面を見る」をタップしてください
+Última vez: {}	前回：{}
+empezó	開始
+terminó	終了
+error del motor de voz	音声エンジンのエラー
+enviada al motor de voz, sin respuesta	音声エンジンに送信済み、応答なし
+Como la música	音楽と同様
+Bluetooth con la misma canción de otra fuente: {}	Bluetooth（他のソースと同じ曲）：{}
+Nombres siempre al derecho	名前を常に正向きに表示
+Calles, barrios y lugares se leen derechos al girar o inclinar el mapa. Si la pantalla va lenta, apágalo	地図を回転・傾斜しても、道路名・地区名・地名が正向きに読めます。画面が遅くなる場合はオフにしてください
+Nombres al derecho: {} ms por cuadro	名前の正向き表示：1フレームあたり{} ms
+# 2.51: スマホの広告で有料テーマをお試し
+Puedes probar un tema con el carro detenido.	車が停止しているときにテーマを試せます。
+Probar {}	{}を試す
+Ya probaste {} hoy en esta pantalla. Puedes probar cada tema 1 vez al día.	この画面では今日すでに{}を試しています。各テーマは1日1回まで試せます。
+Mira un anuncio corto en tu celular y prueba {} gratis durante {1} minutos en esta pantalla. Así apoyas a StradaOS sin pagar.	スマホで短い広告を見ると、この画面で{}を{1}分間無料で試せます。支払わずにStradaOSを応援できます。
+Solo hay anuncio cuando tú lo pides: StradaOS nunca muestra anuncios en la pantalla principal.	広告が表示されるのは希望したときだけです。StradaOSがホーム画面に広告を表示することはありません。
+El anuncio lo pone Google en tu celular. StradaOS no recibe tus datos.	広告はGoogleがスマホに表示します。StradaOSがデータを受け取ることはありません。
+Puedes probar cada tema 1 vez al día. Los minutos solo cuentan con la pantalla encendida.	各テーマは1日1回まで試せます。時間は画面がオンの間だけカウントされます。
+Ver el anuncio en el celular	スマホで広告を見る
+1. Escanea el código con la cámara de tu celular.	1. スマホのカメラでコードをスキャンしてください。
+2. Mira el anuncio en la página que se abre.	2. 開いたページで広告を見てください。
+3. {} se activa solo en esta pantalla si tiene internet. Si no tiene, toca «Escribir el código».	3. この画面がインターネットに接続されていれば、{}は自動で有効になります。接続されていない場合は「コードを入力」をタップしてください。
+Esperando el anuncio…	広告を待っています…
+Escribir el código	コードを入力
+Esta pantalla no tiene internet: cuando el celular te dé el código, toca «Escribir el código».	この画面はインターネットに接続されていません。スマホにコードが表示されたら「コードを入力」をタップしてください。
+Es el código de 8 letras y números que te muestra el celular después del anuncio.	広告の後にスマホに表示される、英数字8文字のコードです。
+Escribe el código de la prueba	お試しコードを入力
+No se pudo activar	有効にできませんでした
+El código venció. Vuelve a tocar «Probar» para pedir uno nuevo.	コードの有効期限が切れました。新しいコードを取得するには、もう一度「試す」をタップしてください。
+Ese código no es el de esta prueba. Revisa que esté bien escrito y que sea el del último código QR.	そのコードはこのお試し用ではありません。正しく入力されているか、最新のQRコードのものか確認してください。
+Ver el código QR	QRコードを表示
+¡Listo! Prueba de {} por {1} minutos.	完了！{}を{1}分間お試しいただけます。
+Quedan 2 minutos de la prueba de {}.	{}のお試しは残り2分です。
+La prueba de {} terminó. El tema cambia cuando el carro se detenga.	{}のお試しが終了しました。テーマは車が停止したときに切り替わります。
+Terminó la prueba de {}	{}のお試しが終了しました
+Gracias por probarlo. Si te gustó, puedes tenerlo para siempre en esta pantalla.	お試しいただきありがとうございます。気に入ったら、この画面でずっと使えるようにできます。
+Prueba · {} min	お試し · {}分
+Probar {} min gratis	{}分間無料で試す
+Quedan {} min de prueba · Comprar	お試し残り{}分 · 購入
+Prueba: el código no coincide	テスト：コードが一致しません
+Ver el anuncio en esta pantalla	この画面で広告を見る
+No se pudo abrir el navegador de esta pantalla.	この画面のブラウザを開けませんでした。
+Consumo instantáneo	瞬間燃費
+Consumo promedio	平均燃費
+Nivel de combustible	燃料残量
+Encendida	オン
+Datos del motor en la barra	バーにエンジンデータ
+Datos del motor arriba	上部にエンジンデータ
+Datos del motor ocultos	エンジンデータを非表示
+En pantalla	画面に表示
+Hasta 4 datos del motor en vivo arriba, en cualquier tema	どのテーマでも、上部に最大4つのエンジンデータをリアルタイム表示
+Para los datos del escáner, los gráficos y las alertas	スキャナーのデータ、グラフ、警告用
+Automáticas	自動
+Automáticas: como el resto de StradaOS	自動：StradaOSの他の部分と同じ
+Métricas	メートル法
+EE. UU.	米国
+Reino Unido	英国
+Esperando datos del escáner	スキャナーのデータを待っています
+En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	どのテーマでも上部のバーに表示されます。タップすると車両パネルが開きます
+Botón en la barra	バーのボタン
+Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	Wi-Fiの横にあります。タップでデータの表示／非表示、長押しでこの画面を開きます
+Datos (hasta 4)	データ（最大4つ）
+Lugar {}	表示位置{}
+Ya hay {}: quita uno para elegir este	すでに{}個あります。これを選ぶには1つ外してください
+Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	選んだ順に表示されます。画面にすべて収まらない場合は、数秒ごとに切り替わります
+Reiniciar el consumo promedio	平均燃費をリセット
+También vuelve a cero solo al encender el auto si estuvo apagado más de 30 minutos	車の電源が30分以上オフだった場合、次に始動したときにも自動でゼロに戻ります
+Consumo promedio en cero	平均燃費をリセットしました
+Reiniciar el escáner al conectar	接続時にスキャナーをリセット
+Tu escáner se desconectaba al reiniciarlo: StradaOS se conecta sin reiniciarlo. Actívalo para volver a probar	スキャナーはリセットすると切断されていたため、StradaOSはリセットせずに接続しています。もう一度試すにはオンにしてください
+Lo normal. Apágalo si tu escáner se conecta y se desconecta sin parar	通常はこちらです。スキャナーの接続と切断が繰り返される場合はオフにしてください
+# 2.53: Cristalとホーム画面の地図
+Acercar	ズームイン
+Alejar	ズームアウト
+Centrar	中央に戻す
+Anterior	前へ
+Mostrar el panel	パネルを表示
+Ocultar el panel	パネルを非表示
+Pasar el panel al otro lado	パネルを反対側へ移動
+También deslizándolo con el dedo hacia el otro lado	指で反対側へスワイプしても移動できます
+Vidrio en vivo	ライブガラス
+El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta	ガラスの背後で地図を1フレームごとにぼかします。車載機の動作が遅くなる場合はオフにしてください
+Con {} el mapa llena toda la pantalla	{}では地図が画面全体に広がります
+El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora. En Android 9 o más nuevo también puedes ver Waze, Google Maps u otra app en el lugar del mapa.	全画面の地図の上に、液体ガラスのような質感を重ねました。大きなパネルには5つのタブがあります。大きなアルバムアートと波形のタイムラインを表示するプレーヤー、メンテナンス、天気、アプリへのショートカット12個、そして速度とエンジンデータです。指で反対側へ移動したり隠したりすると、すべてが再配置されます。下部には道路の制限速度付きの目盛り式スピードメーター、側面には時刻付きのアプリバーがあります。Android 9以降では、地図の代わりにWaze、Google Maps、その他のアプリを表示することもできます。
+Mapa del inicio	ホーム画面の地図
+Mapa de StradaOS	StradaOSの地図
+Qué mapa se ve	表示する地図
+El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	StradaOSの地図、または起動時に自動で開くWazeやGoogle Mapsなどのアプリ
+Para poner otra app hace falta Android 9 o más nuevo	別のアプリを表示するにはAndroid 9以降が必要です
+Falta encender las ventanas libres	フリーフォームウィンドウがオフになっています
+Toca para ver cómo	タップして方法を見る
+Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	地図の代わりに別のアプリを表示するには、Androidでフリーフォームウィンドウを許可する必要があります。設定は1回だけです：\n\n1. 車載機の設定 → デバイス情報で、「ビルド番号」を7回タップします。\n2. 戻って「開発者向けオプション」を開きます。\n3. 「フリーフォームウィンドウを有効にする」（または「フローティングウィンドウ」）をオンにします。\n4. 車載機を再起動します。\n\nこのオプションがない車載機では、StradaOSの地図のままになります。
+Opciones de desarrollador	開発者向けオプション
+Probar de todas formas	それでも試す
+Botón para cambiar de mapa	地図切り替えボタン
+Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	タップでStradaOSの地図とアプリを切り替え、ドラッグで移動、長押しで別のアプリを選択できます
+Restablecer su lugar	位置をリセット
+La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	アプリが全画面で開きました。最近使ったアプリから閉じて、StradaOSからもう一度お試しください
+Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	移動や非表示ができるようにするには、最近使ったアプリから地図アプリを閉じ、StradaOSから開き直してください
+Columnas	列数
+Tamaño del cajón de apps	アプリドロワーのサイズ
+Textos de sus notificaciones: {}	その通知のテキスト：{}
+Avisos de Z-Link / NowaLink: {}	Z-Link / NowaLinkのイベント：{}
+Bluetooth NWD (com.bt): {}	NWD Bluetooth（com.bt）：{}
+Música del celular	スマホの音楽
+Ojo: Waze, Google Maps u otra app se abren en una ventana en el espacio libre junto al panel, no a pantalla completa debajo del vidrio como el mapa de StradaOS. Necesita Android 9 o más nuevo con ventanas libres.	注意：Waze、Google Maps、その他のアプリは、StradaOSの地図のようにガラスの下に全画面表示されるのではなく、パネルの横の空きスペースにウィンドウで開きます。フリーフォームウィンドウに対応したAndroid 9以降が必要です。
+# 2.55: Arcoテーマ（#88）
+Mantenimientos · próximos primero	メンテナンス · 近い順
+Vencido	期限超過
+Tu foto	車の写真
+Un velocímetro grande en arco con tu color de acento: al acelerar deja una estela de luz y cada 20 km/h suelta un anillo. Deslízalo a un lado y el mapa se abre en círculo; el velocímetro queda chico encima, en la esquina que quieras y del tamaño que quieras. Debajo, tus mantenimientos (los más próximos primero, con flechas) y el reproductor con la carátula y la línea de tiempo en ola. A la derecha, Android Auto y CarPlay, el volumen y la foto de tu vehículo. Una sola barra de apps a un costado.	アクセントカラーの大きなアーチ型スピードメーターです。加速すると光の軌跡が残り、20 km/hごとにリングが広がります。横へスワイプすると地図が円形に開き、スピードメーターは小さくなってその上に残ります。位置は好きな隅に、サイズも自由に調整できます。下にはメンテナンス（近い順、矢印付き）と、アルバムアートと波形タイムライン付きのプレーヤーがあります。右側にはAndroid AutoとCarPlay、音量、車両の写真があります。アプリバーは側面に1つだけです。
+Con {} el reproductor va debajo del velocímetro	{}ではプレーヤーがスピードメーターの下に表示されます
+El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	車両の写真を設定するまで表示される車です（カードの「車の写真」ボタン）。
+Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	元のサイズに戻り、左下の隅に配置されます。地図上ではドラッグで移動でき、ハンドルで拡大・縮小できます
+# 2.56: 独自ショートカット（#141、#155）とUSBスキャナーのエラー（#158）
++ Acceso	+ ショートカット
++  Nuevo acceso	+  新規ショートカット
++  Nuevo acceso (Radio, Ecualizador, MacroDroid…)	+  新規ショートカット（ラジオ、イコライザー、MacroDroid…）
+Nuevo acceso	新規ショートカット
+Acceso	ショートカット
+Accesos propios	独自ショートカット
+Una pantalla suelta de una app (la radio o el ecualizador de tu pantalla) o un acceso de otra, como MacroDroid	アプリの単独画面（車載機のラジオやイコライザー）、またはMacroDroidなど別のアプリのショートカット
+Ese acceso ya no existe	そのショートカットは存在しません
+Una pantalla de una app	アプリの画面
+Radio, Ecualizador, Bluetooth, Ajustes del carro… sueltos, sin pasar por el menú de fábrica	ラジオ、イコライザー、Bluetooth、車両設定などを、純正メニューを経由せず単独で開けます
+Un acceso de otra app	別のアプリのショートカット
+Lo crea la propia app: una macro de MacroDroid, un contacto, una ruta…	アプリ自体が作成します。MacroDroidのマクロ、連絡先、ルートなど
+¿Qué app crea el acceso?	どのアプリでショートカットを作成しますか？
+Esa app solo crea accesos si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	そのアプリは、StradaOSがホーム画面の場合にのみショートカットを作成できます（設定 → システム）
+La app no entregó ningún acceso	アプリからショートカットが提供されませんでした
+¿Agregar este acceso?	このショートカットを追加しますか？
+Agregar	追加
+No se pudo agregar el acceso	ショートカットを追加できませんでした
+Listo: está en el cajón de apps	完了：アプリドロワーに追加されました
+Guardado	保存しました
+Acceso creado	ショートカットを作成しました
+«{}» ya está en el cajón de apps. ¿Quieres ponerlo también en la barra?	「{}」はアプリドロワーに追加されました。バーにも配置しますか？
+Elegir botón	ボタンを選択
+No, gracias	いいえ、結構です
+¿En qué botón?	どのボタンに配置しますか？
+Buscando pantallas…	画面を検索中…
+No encontré apps con pantallas para abrir	開ける画面を持つアプリが見つかりませんでした
+Todas bloqueadas por el fabricante	すべてメーカーによりブロックされています
+1 pantalla	1画面
+{} pantallas	{}画面
+¿De qué app?	どのアプリですか？
+Bloqueada por el fabricante	メーカーによりブロック
+Pantalla bloqueada	ブロックされた画面
+El fabricante no deja que otras apps abran esta pantalla, así que StradaOS tampoco puede. Prueba con otra de la lista: a veces la misma función está en una pantalla abierta.	メーカーが他のアプリからこの画面を開くことを許可していないため、StradaOSでも開けません。リストの別の画面をお試しください。同じ機能がブロックされていない画面にある場合があります。
+Nombre	名前
+Toca el ícono para cambiarlo. «Probar» la abre: vuelve con Atrás o Inicio	アイコンをタップすると変更できます。「試す」で開き、「戻る」または「ホーム」で戻ります
+Íconos de StradaOS	StradaOSのアイコン
+Una imagen	画像
+Dejar el de antes	前のままにする
+Editar acceso	ショートカットを編集
+Editar nombre e ícono	名前とアイコンを編集
+Poner en la barra	バーに配置
+Acceso quitado	ショートカットを外しました
+Este acceso necesita Android 8 o más nuevo	このショートカットにはAndroid 8以降が必要です
+Por seguridad, StradaOS no abre este acceso	セキュリティのため、StradaOSはこのショートカットを開きません
+El fabricante no deja abrir esta pantalla desde otra app. Prueba con otra pantalla de la misma app	メーカーが他のアプリからこの画面を開くことを許可していません。同じアプリの別の画面をお試しください
+Ese acceso ya no existe: la app cambió o se desinstaló	そのショートカットは存在しません。アプリが変更またはアンインストールされました
+No se pudo abrir el acceso	ショートカットを開けませんでした
+Android solo deja abrir este acceso si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Androidでは、StradaOSがホーム画面の場合にのみこのショートカットを開けます（設定 → システム）
+Ese acceso ya no existe: créalo otra vez desde su app	そのショートカットは存在しません。元のアプリからもう一度作成してください
+El cable USB no responde. Si usas un hub, prueba el escáner directo o un hub con corriente propia	USBケーブルが応答しません。ハブを使っている場合は、スキャナーを直接接続するか、電源付きハブをお試しください
+Se cortó la conexión con el cable USB	USBケーブルとの接続が切れました
+El escáner no contesta: revisa que esté encendido y cerca	スキャナーが応答しません。電源が入っていて近くにあるか確認してください
+No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	スキャナーに接続できませんでした。車載機がスキャナーのWi-Fiネットワークに接続されているか確認してください
+Se cortó la conexión con el escáner	スキャナーとの接続が切れました
+# 2.57: テーマ「Halo」とNWDの音楽（StradaOSが追加）
+Música de fábrica NWD: {}	NWD純正の音楽アプリ：{}
+avisos de tiempo: {} · botones enviados: {} · archivo: {}	時間の通知：{} · 送信したボタン：{} · ファイル：{}
+avisos que no se pudieron leer: {}	読み取れなかった通知：{}
+NWD: botón {} a la música de fábrica	NWD：純正の音楽アプリへボタン{}
+NWD: error {}	NWD：エラー {}
+con carátula	アルバムアートあり
+sin carátula	アルバムアートなし
+no se pudo leer ({})	読み取れませんでした（{}）
+Video	動画
+Recorrido	走行距離
+En marcha	走行時間
+Promedio	平均
+Altitud	標高
+Tu viaje	今回の走行
+Tu viaje (GPS)	今回の走行（GPS）
+Motor (escáner OBD)	エンジン（OBDスキャナー）
+Poner el viaje en cero	走行データをリセット
+Datos del inicio	ホーム画面のデータ
+Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	自動：OBDスキャナーがオンのときはエンジンのデータ、それ以外は今回の走行データを表示します
+Ajustes de StradaOS	StradaOSの設定
+Ajustes de la pantalla (Android)	車載機の設定（Android）
+Ajustar	調整
+Según la hora	時間帯に合わせる
+Día	昼
+Tarde	夕方
+Noche	夜
+Según la hora: de día, de tarde (también al amanecer) y de noche. Si además pones Apariencia → Modo en Auto, de día pasa a claro	時間帯に合わせる：昼、夕方（日の出の頃も）、夜。さらに「外観」→「モード」を「自動」にすると、昼はライトになります
+Esconder las tarjetas	カードを隠す
+Hacia dónde se van	隠れる方向
+Hacia abajo	下へ
+Hacia arriba	上へ
+¿Qué abrimos aquí?	ここに何を開きますか？
+Mostrar u ocultar	表示／非表示
+Mostrar u ocultar las dos	両方を表示／非表示
+Cambiar de lado	左右を入れ替え
+Una sobre otra	上下に並べる
+En esta pantalla no caben dos apps una sobre otra	この画面では2つのアプリを上下に並べられません
+Con {} eliges desde la barra qué va en cada tarjeta	{}では、各カードに表示するものをバーから選びます
+Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes poner el mapa o los videos de StradaOS	カードで他のアプリを開くにはAndroid 9以降が必要です。この車載機ではStradaOSの地図や動画を表示できます
+Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	移動や非表示ができるようにするには、「最近使ったアプリ」でアプリを閉じ、StradaOSから開き直してください
+Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	2つのアプリを同時に、それぞれのカードで。どちら側に何を置くかをバーから選び、表示・非表示、左右の入れ替え、上下の配置ができます。カードにはStradaOSの地図や、ストレージ内の動画も表示できます。カードを隠すと、すっきりしたダッシュボードになります。選んだ色に光るリング型スピードメーター、ドットで描かれた時計、走行またはエンジンのデータ、メンテナンス、音楽が、昼・夕方・夜で変わるグラデーションの上に並びます。カードで他のアプリを開くには、フリーフォームウィンドウに対応したAndroid 9以降が必要です。それ以外の車載機では、カードにStradaOSの地図と動画を表示します。
+Botón de navegación en la barra	バーのナビボタン
+El primero de la barra. Sin él se navega con «Ir a…», sobre el mapa	バーの一番上（最初）のボタンです。オフにすると、地図の「行き先…」でナビします
+Bluetooth de la pantalla ({}): {}	車載機のBluetooth（{}）：{}
+avisos: {} · botones enviados: {}	通知：{} · 送信したボタン：{}
+último aviso: hace {} s	最後の通知：{}秒前
+canción: {} — {}	曲：{} — {}
+celular: {} · {}	スマートフォン：{} · {}
+escuchando	待機中
+otra versión de la app de fábrica	純正アプリの別バージョン
+la app de fábrica no respondió	純正アプリが応答しませんでした
+fuente del sonido FYT: {} · devuelta después de un aviso: {} · {}	FYTの音源：{} · 警告後に復元：{} · {}
+Microntek: botón {}	Microntek: ボタン {}
+nFore: botón {}	nFore: ボタン {}
+Goodocom: botón {}	Goodocom: ボタン {}
+FYT: botón {}	FYT: ボタン {}

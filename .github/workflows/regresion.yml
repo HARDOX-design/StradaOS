@@ -6,6 +6,10 @@ name: Regresión (todas las pantallas)
 # Capturas y pasos en la rama «regresion-capturas-<rama>».
 on:
   workflow_dispatch:
+    inputs:
+      solo:
+        description: Vacío = todo. «bt» = solo los Bluetooth de fábrica (2.58), en Android 4.2 y 6; no reemplaza la regresión
+        default: ''
 
 permissions:
   contents: write
@@ -38,19 +42,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { api: 16, arch: x86, script: regresion, part: 1 }
-          - { api: 16, arch: x86, script: regresion, part: 2 }
-          - { api: 16, arch: x86, script: regresion, part: 3 }
-          - { api: 17, arch: x86, script: regresion, part: 1 }
-          - { api: 17, arch: x86, script: regresion, part: 2 }
-          - { api: 17, arch: x86, script: regresion, part: 3 }
-          - { api: 23, arch: x86, script: regresion, part: 1 }
-          - { api: 23, arch: x86, script: regresion, part: 2 }
-          - { api: 23, arch: x86, script: regresion, part: 3 }
-          - { api: 34, arch: x86_64, script: regresion, part: 1 }
-          - { api: 34, arch: x86_64, script: regresion, part: 2 }
-          - { api: 34, arch: x86_64, script: regresion, part: 3 }
+        include: >-
+          ${{ fromJSON(inputs.solo == 'bt' && '[{"api": 17, "arch": "x86", "script": "regresion", "part": "bt"}, {"api": 23, "arch": "x86", "script": "regresion", "part": "bt"}]' || '[{"api": 16, "arch": "x86", "script": "regresion", "part": 1}, {"api": 16, "arch": "x86", "script": "regresion", "part": 2}, {"api": 16, "arch": "x86", "script": "regresion", "part": 3}, {"api": 17, "arch": "x86", "script": "regresion", "part": 1}, {"api": 17, "arch": "x86", "script": "regresion", "part": 2}, {"api": 17, "arch": "x86", "script": "regresion", "part": 3}, {"api": 23, "arch": "x86", "script": "regresion", "part": 1}, {"api": 23, "arch": "x86", "script": "regresion", "part": 2}, {"api": 23, "arch": "x86", "script": "regresion", "part": 3}, {"api": 34, "arch": "x86_64", "script": "regresion", "part": 1}, {"api": 34, "arch": "x86_64", "script": "regresion", "part": 2}, {"api": 34, "arch": "x86_64", "script": "regresion", "part": 3}]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

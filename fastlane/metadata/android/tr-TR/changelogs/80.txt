@@ -1,0 +1,1 @@
+Aracın altında sokak adı (Waze'deki gibi, .map dosyasıyla çevrimdışı da) ve eğimli görünümlü 3D harita.

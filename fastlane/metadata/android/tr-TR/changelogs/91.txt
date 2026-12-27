@@ -1,0 +1,5 @@
+Yeni ücretli tema «Cristal»: tam ekran harita ve cam paneller (Android 4.1 ve üzeri).
+
+Yalnızca Cristal'de, Android 9 ve üzerinde: yalnızca Waze veya Google Maps değil, herhangi bir uygulamayı haritanın yerine bir pencerede açın. Ekran serbest pencerelere izin vermeli.
+
+Düzeltmeler: çevrimdışı dosya açılamadığında harita artık titremiyor ve StradaOS Link büyütüldüğünde «Bağlanıyor…»da takılı kalmıyor.

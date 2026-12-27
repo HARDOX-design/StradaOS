@@ -1,0 +1,1 @@
+Yol hız sınırı ve yol uyarıları (hız kameraları, hemzemin geçitler, kasisler), rota olsun ya da olmasın; ayarlanabilir hız uyarısı, rotasız da «Altta» araç, 3D ok, daha doğru OBD kilometre ve Harita teşhisinde uydular.

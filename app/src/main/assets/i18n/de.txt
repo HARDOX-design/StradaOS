@@ -2560,3 +2560,18 @@ Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes pone
 Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	Um sie verschieben und ausblenden zu können, schließe die App in der Übersicht der letzten Apps und öffne sie erneut über StradaOS
 Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	Zwei Apps gleichzeitig, jede in ihrer eigenen Karte: In der Leiste wählst du, welche auf welche Seite kommt, blendest sie ein oder aus, tauschst die Seiten oder ordnest sie übereinander an. In einer Karte kannst du auch die StradaOS-Landkarte oder die Videos aus deinem Speicher anzeigen. Ohne Karten bleibt ein aufgeräumtes Cockpit: der Ring-Tachometer in deiner Farbe beleuchtet, die Uhrzeit aus Punkten, die Daten deiner Fahrt oder des Motors, deine Wartungen und die Musik, auf einem Farbverlauf, der sich bei Tag, Abend und Nacht ändert. Apps in Karten erfordern Android 9 oder neuer mit freien Fenstern; auf anderen Geräten zeigen die Karten die StradaOS-Landkarte und deine Videos.
 Video	Video
+Botón de navegación en la barra	Navigationsschaltfläche in der Leiste
+El primero de la barra. Sin él se navega con «Ir a…», sobre el mapa	Die erste in der Leiste. Ohne sie navigierst du mit „Ziel…“ auf der Karte
+Bluetooth de la pantalla ({}): {}	Bluetooth des Radios ({}): {}
+avisos: {} · botones enviados: {}	Meldungen: {} · gesendete Tasten: {}
+último aviso: hace {} s	letzte Meldung: vor {} s
+canción: {} — {}	Titel: {} — {}
+celular: {} · {}	Handy: {} · {}
+escuchando	hört zu
+otra versión de la app de fábrica	andere Version der Werks-App
+la app de fábrica no respondió	die Werks-App hat nicht geantwortet
+fuente del sonido FYT: {} · devuelta después de un aviso: {} · {}	FYT-Tonquelle: {} · nach einem Hinweis zurückgegeben: {} · {}
+Microntek: botón {}	Microntek: Taste {}
+nFore: botón {}	nFore: Taste {}
+Goodocom: botón {}	Goodocom: Taste {}
+FYT: botón {}	FYT: Taste {}

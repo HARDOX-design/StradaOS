@@ -1,0 +1,9 @@
+Bağlantı takıldığında ya da tarayıcı geri geldiğinde OBD-II tarayıcı kendiliğinden yeniden bağlanır.
+
+Daha hızlı uygulama çekmecesi; simge boyutu ve sütun sayısı seçilebilir.
+
+Z-Link: oynatıcı «Z-Link · Telefondan müzik» yazar ve düğmeler çalışır. NWD ekranlar: Bluetooth şarkısı görünür.
+
+Cristal: Android 10–14'lü bazı ekranlarda Waze penceresi artık Ayarlar'ın üzerinde kalmıyor.
+
+Düzeltmeler: Bluetooth uygulamasını dışa aktarma daha güvenilir ve bir çökme giderildi.

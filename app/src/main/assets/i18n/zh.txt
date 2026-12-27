@@ -2560,3 +2560,18 @@ Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes pone
 Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	若要移动和隐藏它，请在最近任务中关闭该应用，然后从 StradaOS 重新打开
 Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	同时显示两个应用，各占一张卡片：在应用栏中选择每一侧的应用，可显示、隐藏、左右互换或上下排列。卡片中还可以放置 StradaOS 地图或存储中的视频。不显示卡片时是简洁的仪表盘：以您的颜色点亮的环形车速表、点阵时钟、行程或发动机数据、保养和音乐，背景渐变会随白天、傍晚和夜晚变化。在卡片中显示应用需要支持自由窗口的 Android 9 或更高版本；在其他车机上，卡片显示 StradaOS 的地图和视频。
 Video	视频
+Botón de navegación en la barra	应用栏中的导航按钮
+El primero de la barra. Sin él se navega con «Ir a…», sobre el mapa	应用栏的第一个按钮。关闭后，可通过地图上的“前往…”导航
+Bluetooth de la pantalla ({}): {}	车机蓝牙（{}）：{}
+avisos: {} · botones enviados: {}	通知：{} · 已发送按键：{}
+último aviso: hace {} s	上次通知：{} 秒前
+canción: {} — {}	歌曲：{} — {}
+celular: {} · {}	手机：{} · {}
+escuchando	监听中
+otra versión de la app de fábrica	原厂应用版本不同
+la app de fábrica no respondió	原厂应用没有响应
+fuente del sonido FYT: {} · devuelta después de un aviso: {} · {}	FYT 音源：{} · 提示后已恢复：{} · {}
+Microntek: botón {}	Microntek: 按键 {}
+nFore: botón {}	nFore: 按键 {}
+Goodocom: botón {}	Goodocom: 按键 {}
+FYT: botón {}	FYT: 按键 {}

@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.falso.bt" android:versionCode="1" android:versionName="1">
+<uses-sdk android:minSdkVersion="16" android:targetSdkVersion="25"/>
+<application android:label="BT falso" android:name="com.falso.bt.App">
+<service android:name="com.nforetek.bt.service.NfServiceAvrcp" android:exported="true"/>
+<service android:name="com.goodocom.gocsdkfinal.btMusic.BtMusicService" android:exported="true"/>
+<service android:name="android.microntek.mtcser.BlueToothService" android:exported="true"/>
+<service android:name="app.ToolkitService" android:exported="true"><intent-filter><action android:name="com.syu.ms.toolkit"/></intent-filter></service>
+<service android:name="com.syu.broadcast.BtavNextService" android:exported="true"/>
+<service android:name="com.syu.broadcast.BtavPrevService" android:exported="true"/>
+<service android:name="com.syu.broadcast.BtavPlayPauseService" android:exported="true"/>
+<activity android:name="com.falso.bt.Z" android:exported="true" android:theme="@android:style/Theme.NoDisplay"/>
+<receiver android:name="com.falso.bt.Mando" android:exported="true"/>
+</application></manifest>

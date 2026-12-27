@@ -2562,3 +2562,18 @@ Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes pone
 Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	Taşıyıp gizleyebilmek için uygulamayı Son Uygulamalar’dan kapat ve StradaOS’tan yeniden aç
 Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	Aynı anda iki uygulama, her biri kendi kartında: hangisinin hangi tarafa geleceğini çubuktan seçer, gösterir, gizler, yerlerini değiştirir veya üst üste koyarsın. Bir karta StradaOS haritasını veya belleğindeki videoları da koyabilirsin. Kartlar olmadan sade bir gösterge paneli kalır: senin renginle aydınlanan halka hız göstergesi, noktalı saat, yolculuğunun veya motorun verileri, bakımların ve müzik; hepsi gündüz, akşam ve gece değişen bir renk geçişi üzerinde. Kartlardaki uygulamalar için serbest pencereli Android 9 veya daha yenisi gerekir; diğer ekranlarda kartlar StradaOS haritasını ve videolarını gösterir.
 Video	Video
+Botón de navegación en la barra	Çubukta navigasyon düğmesi
+El primero de la barra. Sin él se navega con «Ir a…», sobre el mapa	Çubuğun ilk düğmesi. Kapatırsanız haritadaki «Git…» ile gezinilir
+Bluetooth de la pantalla ({}): {}	Ünitenin Bluetooth’u ({}): {}
+avisos: {} · botones enviados: {}	bildirimler: {} · gönderilen düğmeler: {}
+último aviso: hace {} s	son bildirim: {} sn önce
+canción: {} — {}	şarkı: {} — {}
+celular: {} · {}	telefon: {} · {}
+escuchando	dinliyor
+otra versión de la app de fábrica	fabrika uygulamasının başka bir sürümü
+la app de fábrica no respondió	fabrika uygulaması yanıt vermedi
+fuente del sonido FYT: {} · devuelta después de un aviso: {} · {}	FYT ses kaynağı: {} · uyarıdan sonra geri verildi: {} · {}
+Microntek: botón {}	Microntek: {} düğmesi
+nFore: botón {}	nFore: {} düğmesi
+Goodocom: botón {}	Goodocom: {} düğmesi
+FYT: botón {}	FYT: {} düğmesi

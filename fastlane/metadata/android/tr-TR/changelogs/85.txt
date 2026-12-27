@@ -1,0 +1,1 @@
+StradaOS Google Play'e hazırlanıyor: GitHub'da ve Play Store'da aynı kodla çıkıyor. Play Store sürümü artık kurulum için Wi-Fi ya da ağ konumu istemiyor.

@@ -2560,3 +2560,18 @@ Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes pone
 Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	لتتمكن من تحريكه وإخفائه، أغلق التطبيق من التطبيقات الأخيرة وافتحه مجددًا من StradaOS
 Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	تطبيقان في الوقت نفسه، كل منهما في بطاقته: من الشريط تختار التطبيق لكل جانب، وتظهرهما أو تخفيهما أو تبدل جانبيهما أو تضع أحدهما فوق الآخر. ويمكنك أيضًا أن تضع في البطاقة خريطة StradaOS أو مقاطع الفيديو من ذاكرتك. ومن دون بطاقات تبقى لوحة قيادة أنيقة: عداد سرعة دائري مضاء بلونك، والساعة بالنقاط، وبيانات رحلتك أو المحرك، والصيانة والموسيقى، فوق تدرج لوني يتغير نهارًا ومساءً وليلًا. تتطلب التطبيقات في البطاقات Android 9 أو أحدث مع النوافذ الحرة؛ وفي الشاشات الأخرى تعرض البطاقات خريطة StradaOS ومقاطع الفيديو.
 Video	فيديو
+Botón de navegación en la barra	زر الملاحة في الشريط
+El primero de la barra. Sin él se navega con «Ir a…», sobre el mapa	الأول في الشريط. بدونه تتم الملاحة عبر «اذهب إلى…» فوق الخريطة
+Bluetooth de la pantalla ({}): {}	بلوتوث الشاشة ({}): {}
+avisos: {} · botones enviados: {}	الإشعارات: {} · الأزرار المرسلة: {}
+último aviso: hace {} s	آخر إشعار: قبل {} ث
+canción: {} — {}	الأغنية: {} — {}
+celular: {} · {}	الهاتف: {} · {}
+escuchando	يستمع
+otra versión de la app de fábrica	إصدار آخر من تطبيق المصنع
+la app de fábrica no respondió	لم يستجب تطبيق المصنع
+fuente del sonido FYT: {} · devuelta después de un aviso: {} · {}	مصدر الصوت FYT: {} · أُعيد بعد التنبيه: {} · {}
+Microntek: botón {}	Microntek: زر {}
+nFore: botón {}	nFore: زر {}
+Goodocom: botón {}	Goodocom: زر {}
+FYT: botón {}	FYT: زر {}

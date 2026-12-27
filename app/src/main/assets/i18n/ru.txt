@@ -2561,3 +2561,18 @@ Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes pone
 Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	Чтобы его можно было перемещать и скрывать, закройте приложение в «Недавних» и откройте снова из StradaOS
 Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	Два приложения одновременно, каждое в своей карточке: на панели вы выбираете, какое будет с каждой стороны, показываете их, скрываете, меняете местами или ставите одно над другим. В карточке также можно показать карту StradaOS или видео из памяти. Без карточек остаётся чистая приборная панель: кольцевой спидометр с подсветкой вашего цвета, время из точек, данные поездки или двигателя, обслуживание и музыка на градиенте, который меняется днём, вечером и ночью. Для приложений в карточках нужен Android 9 или новее со свободными окнами; на других экранах карточки показывают карту и видео StradaOS.
 Video	Видео
+Botón de navegación en la barra	Кнопка навигации на панели
+El primero de la barra. Sin él se navega con «Ir a…», sobre el mapa	Первая на панели. Без неё навигация через «Перейти к…» на карте
+Bluetooth de la pantalla ({}): {}	Bluetooth магнитолы ({}): {}
+avisos: {} · botones enviados: {}	уведомления: {} · отправлено кнопок: {}
+último aviso: hace {} s	последнее уведомление: {} с назад
+canción: {} — {}	трек: {} — {}
+celular: {} · {}	телефон: {} · {}
+escuchando	ожидание
+otra versión de la app de fábrica	другая версия заводского приложения
+la app de fábrica no respondió	заводское приложение не ответило
+fuente del sonido FYT: {} · devuelta después de un aviso: {} · {}	источник звука FYT: {} · возвращён после оповещения: {} · {}
+Microntek: botón {}	Microntek: кнопка {}
+nFore: botón {}	nFore: кнопка {}
+Goodocom: botón {}	Goodocom: кнопка {}
+FYT: botón {}	FYT: кнопка {}

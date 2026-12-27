@@ -77,6 +77,9 @@ final class FytBt implements ServiceConnection {
     /** Botones: -1 anterior, 1 siguiente, 0 play/pausa. false si no se pudo (quedan las teclas multimedia). */
     static boolean command(int dir) {
         FytBt f = inst;
+        // 2.58 (#127, Sp1ke08, TS18): la canción llega por el launcher y el módulo de com.syu.ms no atiende: la orden se
+        // perdía sin avisar. com.syu.bt trae tres servicios para los botones del inicio, que sirven en los dos modos.
+        if (f != null && byWidget && !testOff) return f.widgetCommand(dir);
         IBinder m = f != null ? f.mod : null;
         if (m == null) return false;
         Parcel d = Parcel.obtain();
@@ -108,8 +111,28 @@ final class FytBt implements ServiceConnection {
         if (p >= 0) posMs = p;
         if (x.containsKey("btav_playpause")) playState = "1".equals(String.valueOf(x.getString("btav_playpause")).trim()) ? 1 : 0;
         if (a2dp == 0 && title != null) a2dp = -1;   // si suena con título, el celular está conectado
+        if (!byModule && title != null && title.length() > 0) byWidget = true;
         widgetGot++;
         widgetAt = SystemClock.elapsedRealtime();
+    }
+
+    /** true = la última canción llegó por el launcher (y nunca por el módulo de com.syu.ms). */
+    private static volatile boolean byWidget, byModule;
+    /** Solo para la regresión (gancho «fyt-botones:0»): como antes de la 2.58. */
+    static boolean testOff;
+
+    private boolean widgetCommand(int dir) {
+        try {
+            Intent i = new Intent(dir > 0 ? "com.syu.bt.byav.widgetNext" : dir < 0 ? "com.syu.bt.byav.widgetPrev" : "com.syu.bt.byav.widgetPlayPause");
+            i.setClassName(BT_PKG, dir > 0 ? "com.syu.broadcast.BtavNextService" : dir < 0 ? "com.syu.broadcast.BtavPrevService"
+                : "com.syu.broadcast.BtavPlayPauseService");
+            boolean ok = ctx.startService(i) != null;
+            BtBridge.log("FYT: botón " + (dir > 0 ? "siguiente" : dir < 0 ? "anterior" : "play/pausa") + (ok ? "" : ": no disponible"));
+            return ok;
+        } catch (Throwable e) {
+            Guard.log("FYT BT, botón: " + e);
+            return false;
+        }
     }
 
     private static long num(String s) {
@@ -224,7 +247,10 @@ final class FytBt implements ServiceConnection {
         String s = strs != null && strs.length > 0 ? strs[0] : null;
         int v = ints != null && ints.length > 0 ? ints[0] : Integer.MIN_VALUE;
         switch (code) {
-            case U_TITLE: title = s; break;
+            case U_TITLE:
+                title = s;
+                if (s != null && s.length() > 0) { byModule = true; byWidget = false; }
+                break;
             case U_ARTIST: artist = s; break;
             case U_ALBUM: album = s; break;
             case U_TOTAL: if (v != Integer.MIN_VALUE) durMs = v; break;

@@ -2560,3 +2560,18 @@ Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes pone
 Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	Pour pouvoir la déplacer et la masquer, fermez l’appli dans Récents et rouvrez-la depuis StradaOS
 Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	Deux applis à la fois, chacune dans sa carte : depuis la barre, vous choisissez laquelle va de chaque côté, vous les affichez, les masquez, les changez de côté ou les mettez l’une au-dessus de l’autre. Une carte peut aussi afficher le plan de StradaOS ou les vidéos de votre mémoire. Sans cartes, il reste un tableau de bord épuré : le compteur en anneau éclairé à votre couleur, l’heure en points, les données de votre trajet ou du moteur, vos entretiens et la musique, sur un dégradé qui change le jour, le soir et la nuit. Les applis dans les cartes nécessitent Android 9 ou plus récent avec les fenêtres libres ; sur les autres écrans, les cartes affichent le plan et les vidéos de StradaOS.
 Video	Vidéo
+Botón de navegación en la barra	Bouton de navigation dans la barre
+El primero de la barra. Sin él se navega con «Ir a…», sobre el mapa	Le premier de la barre. Sans lui, on navigue avec « Aller à… » sur la carte
+Bluetooth de la pantalla ({}): {}	Bluetooth de l’autoradio ({}) : {}
+avisos: {} · botones enviados: {}	avis : {} · boutons envoyés : {}
+último aviso: hace {} s	dernier avis : il y a {} s
+canción: {} — {}	titre : {} — {}
+celular: {} · {}	téléphone : {} · {}
+escuchando	à l’écoute
+otra versión de la app de fábrica	autre version de l’appli d’usine
+la app de fábrica no respondió	l’appli d’usine n’a pas répondu
+fuente del sonido FYT: {} · devuelta después de un aviso: {} · {}	source audio FYT : {} · rendue après une alerte : {} · {}
+Microntek: botón {}	Microntek: bouton {}
+nFore: botón {}	nFore: bouton {}
+Goodocom: botón {}	Goodocom: bouton {}
+FYT: botón {}	FYT: bouton {}

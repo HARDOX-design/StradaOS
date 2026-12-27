@@ -1,0 +1,1 @@
+Üst çubukta motor verileri: her temada, gösterme/gizleme düğmesiyle 4'e kadar canlı değer (akü, soğutma suyu, anlık ve yol ortalaması tüketim, devir ve daha fazlası). Tarayıcıda İngiliz ölçü birimleri (°F, mph, psi, mpg). Sürekli bağlanıp kopan Wi-Fi tarayıcılar düzeltildi.

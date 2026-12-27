@@ -1989,7 +1989,7 @@ Con {} las tarjetas tienen un lugar fijo	A(z) {} témában a kártyák helye rö
 {} siempre muestra tu vehículo	A(z) {} mindig mutatja a járművedet
 {} no tiene tarjeta del vehículo	A(z) {} témában nincs járműkártya
 {} tiene su propio velocímetro	A(z) {} témának saját sebességmérője van
-Con {} se navega con «Ir a…» del mapa	A(z) {} témában a térkép „Ugrás ide…” mezőjével navigálsz
+Con {} se navega con «Ir a…» del mapa	A(z) {} témában a térkép „Úti cél…” mezőjével navigálsz
 La barra de {} no tiene espacio para los nombres	A(z) {} sávjában nincs hely a neveknek
 {} tiene su propia tarjeta de mantenimientos	A(z) {} témának saját karbantartási kártyája van
 Tema en uso: {}	Használt téma: {}
@@ -2545,3 +2545,18 @@ Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes pone
 Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	Hogy mozgatni és elrejteni lehessen, zárd be az alkalmazást a Legutóbbiak között, majd nyisd meg újra a StradaOS-ből
 Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	Két alkalmazás egyszerre, mindegyik a saját kártyáján: a sávból kiválasztod, melyik melyik oldalra kerüljön, megjeleníted, elrejted, felcseréled vagy egymás fölé teszed őket. Egy kártyára a StradaOS térképét vagy a tárhelyeden lévő videókat is teheted. Kártyák nélkül letisztult műszerfal marad: a színeddel megvilágított gyűrűs sebességmérő, a pontokból álló óra, az utad vagy a motor adatai, a karbantartásaid és a zene, nappal, este és éjszaka változó színátmeneten. A kártyákon futó alkalmazásokhoz Android 9 vagy újabb kell szabad ablakokkal; a többi kijelzőn a kártyák a StradaOS térképét és videóit mutatják.
 Video	Videó
+Botón de navegación en la barra	Navigációs gomb a sávban
+El primero de la barra. Sin él se navega con «Ir a…», sobre el mapa	A sáv első gombja. Nélküle a térkép „Úti cél…” mezőjével navigálsz
+Bluetooth de la pantalla ({}): {}	A fejegység Bluetooth-a ({}): {}
+avisos: {} · botones enviados: {}	értesítések: {} · elküldött gombok: {}
+último aviso: hace {} s	utolsó értesítés: {} mp-e
+canción: {} — {}	dal: {} — {}
+celular: {} · {}	telefon: {} · {}
+escuchando	figyel
+otra versión de la app de fábrica	a gyári alkalmazás más verziója
+la app de fábrica no respondió	a gyári alkalmazás nem válaszolt
+fuente del sonido FYT: {} · devuelta después de un aviso: {} · {}	FYT hangforrás: {} · figyelmeztetés után visszaadva: {} · {}
+Microntek: botón {}	Microntek: {} gomb
+nFore: botón {}	nFore: {} gomb
+Goodocom: botón {}	Goodocom: {} gomb
+FYT: botón {}	FYT: {} gomb

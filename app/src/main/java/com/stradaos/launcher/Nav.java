@@ -2465,6 +2465,7 @@ public class Nav {
     @SuppressWarnings("deprecation")
     private static void requestNavFocus(Context c, int approxMs) {
         if (c == null) return;
+        FytSound.hold(Math.max(2500, approxMs), tts);   // 2.58 (#129): solo FYT; en las demás no hace nada
         try {
             if (duckAm == null) duckAm = (AudioManager) c.getApplicationContext().getSystemService(Context.AUDIO_SERVICE);
             if (duckAm == null) return;

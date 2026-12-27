@@ -2539,3 +2539,18 @@ Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes pone
 Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	Aby można było ją przesuwać i ukrywać, zamknij aplikację w Ostatnich i otwórz ją ponownie ze StradaOS
 Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	Dwie aplikacje naraz, każda na swojej karcie: na pasku wybierasz, która trafi na którą stronę, pokazujesz je, ukrywasz, zamieniasz stronami albo ustawiasz jedną nad drugą. Na karcie możesz też umieścić mapę StradaOS lub filmy z pamięci. Bez kart zostaje czysty pulpit: prędkościomierz w kształcie pierścienia podświetlony twoim kolorem, godzina z punktów, dane podróży lub silnika, przeglądy i muzyka, na gradiencie zmieniającym się w dzień, wieczorem i w nocy. Aplikacje na kartach wymagają Androida 9 lub nowszego z oknami swobodnymi; na innych ekranach karty pokazują mapę i filmy StradaOS.
 Video	Wideo
+Botón de navegación en la barra	Przycisk nawigacji na pasku
+El primero de la barra. Sin él se navega con «Ir a…», sobre el mapa	Pierwszy na pasku. Bez niego nawigujesz przez „Jedź do…” na mapie
+Bluetooth de la pantalla ({}): {}	Bluetooth radia ({}): {}
+avisos: {} · botones enviados: {}	powiadomienia: {} · wysłane przyciski: {}
+último aviso: hace {} s	ostatnie powiadomienie: {} s temu
+canción: {} — {}	utwór: {} — {}
+celular: {} · {}	telefon: {} · {}
+escuchando	nasłuchuje
+otra versión de la app de fábrica	inna wersja aplikacji fabrycznej
+la app de fábrica no respondió	aplikacja fabryczna nie odpowiedziała
+fuente del sonido FYT: {} · devuelta después de un aviso: {} · {}	źródło dźwięku FYT: {} · przywrócone po ostrzeżeniu: {} · {}
+Microntek: botón {}	Microntek: przycisk {}
+nFore: botón {}	nFore: przycisk {}
+Goodocom: botón {}	Goodocom: przycisk {}
+FYT: botón {}	FYT: przycisk {}

@@ -2564,3 +2564,18 @@ Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes pone
 Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	To be able to move and hide it, close the app in Recents and open it again from StradaOS
 Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	Two apps at once, each in its own card: from the bar you choose which one goes on each side, show them, hide them, switch sides or put one above the other. A card can also hold the StradaOS map or the videos in your storage. Without cards you get a clean dashboard: the ring speedometer lit in your color, the time in dots, your trip or engine data, your maintenance and the music, over a gradient that changes by day, evening and night. Apps in cards require Android 9 or newer with free-form windows; on other head units, the cards show the StradaOS map and videos.
 Video	Video
+Botón de navegación en la barra	Navigation button in the bar
+El primero de la barra. Sin él se navega con «Ir a…», sobre el mapa	The first one in the bar. Without it, you navigate with “Go to…” on the map
+Bluetooth de la pantalla ({}): {}	Head unit Bluetooth ({}): {}
+avisos: {} · botones enviados: {}	events: {} · buttons sent: {}
+último aviso: hace {} s	last event: {} s ago
+canción: {} — {}	song: {} — {}
+celular: {} · {}	phone: {} · {}
+escuchando	listening
+otra versión de la app de fábrica	different version of the factory app
+la app de fábrica no respondió	the factory app did not respond
+fuente del sonido FYT: {} · devuelta después de un aviso: {} · {}	FYT sound source: {} · given back after an alert: {} · {}
+Microntek: botón {}	Microntek: {} button
+nFore: botón {}	nFore: {} button
+Goodocom: botón {}	Goodocom: {} button
+FYT: botón {}	FYT: {} button

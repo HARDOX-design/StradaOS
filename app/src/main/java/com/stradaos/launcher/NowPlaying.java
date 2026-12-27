@@ -27,6 +27,7 @@ public class NowPlaying {
         public boolean artSet;           // true si este aviso trae carátula (o la borra)
         public boolean clear;            // no hay nada sonando
         public String origin = "bc";     // rcc = control remoto del sistema, bt = Bluetooth, unit = apps del equipo, bc = reproductores
+        public boolean factory;          // 2.58: del Bluetooth de fábrica por su servicio (ver FactoryBt)
         public boolean polled;           // leído al servicio Bluetooth (no aviso del celular): su play/pausa es local, no del A2DP real
     }
 
@@ -124,12 +125,41 @@ public class NowPlaying {
         if (NwdBt.check(ctx)) NwdBt.bind(ctx);
         active = this;
         if (nwdMusic) ui.postDelayed(nwdMusicAsk, 1500);
+        FytSound.start(ctx);                               // 2.58 (#129): solo pantallas FYT
+        // 2.58 (#167, #169, #132): Microntek, nFore y Goodocom, solo si está su app de fábrica (ver FactoryBt)
+        if (FactoryBt.check(ctx)) FactoryBt.start(ctx, new FactoryBt.Listener() { public void onFactoryBt() { handleFactoryBt(); } });
         if (FytBt.check(ctx)) FytBt.start(ctx, new FytBt.Listener() { public void onFytBt() { handleFytBt(); } });
     }
 
     /** 2.49: el NowPlaying que está escuchando (para FytMusicService). */
     static volatile NowPlaying active;
     private boolean fytShown;
+
+    /** 2.58: canción, tiempos y estado del Bluetooth de fábrica (Microntek, nFore, Goodocom; ver FactoryBt). */
+    private void handleFactoryBt() {
+        Track t = new Track();
+        t.origin = "bt";
+        t.source = "Bluetooth";
+        t.factory = true;
+        if (!FactoryBt.hasSong()) {
+            if (!FactoryBt.shown) return;
+            FactoryBt.shown = false;
+            btTitle = null; btArtist = null;
+            t.clear = true;
+            t.playing = false;
+            emit(t);
+            return;
+        }
+        FactoryBt.shown = true;
+        t.title = FactoryBt.title;
+        t.artist = FactoryBt.artist;
+        t.album = FactoryBt.album;
+        btTitle = t.title; btArtist = t.artist;
+        if (FactoryBt.durMs > 0) t.durationMs = FactoryBt.durMs;
+        if (FactoryBt.posMs >= 0) { t.positionMs = FactoryBt.posMs; FactoryBt.posMs = -1; }   // cada tiempo se usa una vez
+        t.playing = FactoryBt.playing;
+        emit(t);
+    }
 
     /** Bluetooth FYT: título/artista/tiempos/estado de com.syu.bt (ver FytBt). */
     private void handleFytBt() {
@@ -201,6 +231,8 @@ public class NowPlaying {
     public void stop() {
         if (active == this) active = null;
         FytBt.stop();
+        FytSound.stop();
+        FactoryBt.stop();
         ui.removeCallbacks(twAsk);
         ui.removeCallbacks(twPause);
         ui.removeCallbacks(nwdMusicAsk);

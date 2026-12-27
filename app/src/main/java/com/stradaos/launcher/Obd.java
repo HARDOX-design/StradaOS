@@ -1012,13 +1012,35 @@ public class Obd {
     /** Valor de un PID del modo 01 a partir de sus bytes de datos (ver {@link Elm#value}). */
     static Float decode(int pid, byte[] b) { return Elm.value(pid, b); }
 
+    /**
+     * 2.58 (PR #166, rhaulh): límites del aire de admisión según la temperatura exterior. Con mucho calor (más de 35 °C) la
+     * admisión sube sola y el aviso de fábrica (60/75 °C) saltaba sin haber nada malo. Solo se corren hacia arriba (hasta
+     * 80/95 °C), nunca avisa antes que los de fábrica, y no se tocan si el usuario puso los suyos o el auto no manda la
+     * temperatura exterior. Devuelve {aviso, crítico}.
+     */
+    static float[] intakeLimits(float hi1, float hi2, float def1, float def2, float ambient) {
+        if (Float.isNaN(ambient) || ambient < -40 || ambient > 60 || hi1 != def1 || hi2 != def2) return new float[]{hi1, hi2};
+        float warn = Math.max(def1, Math.min(80f, ambient + 25f));
+        float crit = Math.max(def2, Math.min(95f, Math.max(warn + 10f, ambient + 40f)));
+        return new float[]{warn, crit};
+    }
+
+    /** Nivel del aire de admisión con los límites de arriba (la temperatura exterior sirve si es de los últimos 5 min). */
+    private static int intakeLevel() {
+        if (!INTAKE.has()) return OK;
+        boolean fresh = AMBIENT.has() && AMBIENT.at > 0 && android.os.SystemClock.elapsedRealtime() - AMBIENT.at < 5 * 60 * 1000L;
+        float[] d = INTAKE.def != null ? INTAKE.def : new float[]{INTAKE.hi1, INTAKE.hi2};
+        float[] l = intakeLimits(INTAKE.hi1, INTAKE.hi2, d[0], d[1], fresh ? AMBIENT.value : Float.NaN);
+        return INTAKE.value >= l[1] ? CRIT : INTAKE.value >= l[0] ? WARN : OK;
+    }
+
     /** Decide las alertas con los valores actuales. */
     private static void evaluate() {
         long now = System.currentTimeMillis();
         boolean engineOn = RPM.has() && RPM.value > 400;
         boolean warm = COOLANT.has() && COOLANT.value > 70;
         for (Sensor s : ALL) {
-            int raw = s.rawLevel();
+            int raw = s == INTAKE ? intakeLevel() : s.rawLevel();
             // el voltaje bajo con el motor apagado es normal; la mezcla solo cuenta con el motor caliente
             if (s == VOLT && !engineOn && s.value > 11.8f) raw = OK;
             if ((s == STFT || s == LTFT) && !(engineOn && warm)) raw = OK;
@@ -1026,7 +1048,9 @@ public class Obd {
             if (!s.enabled) raw = OK;
             if (raw == OK) { s.badSince = 0; s.level = OK; continue; }
             if (s.badSince == 0) s.badSince = now;
-            if (now - s.badSince < s.holdS * 1000L) continue;
+            // detenido o en un trancón la admisión sube unos segundos y vuelve a bajar: ahí se espera más (PR #166)
+            int hold = s == INTAKE && SPEED.has() && SPEED.value < 10 ? Math.max(s.holdS, 45) : s.holdS;
+            if (now - s.badSince < hold * 1000L) continue;
             s.level = raw;
             Alert a = raise(s.key, raw, title(s, raw), advice(s, raw));
             if (a != null) synchronized (alerts) { a.label = s.label; }
@@ -1138,7 +1162,8 @@ public class Obd {
 
     private static void initVoice() {
         if (tts != null) return;
-        try {
+        // 2.58 (#129): en las FYT ese canal calla la radio y el Bluetooth de la pantalla: ahí suena como los demás avisos (Beep)
+        if (!Fyt.detect(app)) try {
             tone = new ToneGenerator(AudioManager.STREAM_NOTIFICATION, 90);
         } catch (Throwable ignored) { }
         try {
@@ -1160,6 +1185,10 @@ public class Obd {
         try {
             if (tone != null && level > OK) tone.startTone(level == CRIT ? ToneGenerator.TONE_CDMA_EMERGENCY_RINGBACK : ToneGenerator.TONE_PROP_BEEP2, level == CRIT ? 900 : 300);
         } catch (Throwable ignored) { }
+        if (level > OK && app != null && Fyt.detect(app)) {
+            final int kind = level == CRIT ? Beep.TWO : Beep.ONE, ms = level == CRIT ? 600 : 300;
+            new Handler(Looper.getMainLooper()).post(new Runnable() { public void run() { Beep.play(app, kind, ms); } });
+        }
         if (app == null || !prefs(app).getBoolean("obd_voice", true) || tts == null || !ttsReady) return;
         try {
             // la voz toma el idioma de StradaOS de ahora: si el usuario cambió de idioma, leía los números en el anterior
@@ -1167,6 +1196,7 @@ public class Obd {
             HashMap<String, String> p = new HashMap<String, String>();
             p.put(TextToSpeech.Engine.KEY_PARAM_STREAM, String.valueOf(AudioManager.STREAM_MUSIC));
             sleepQuiet(level > OK ? 700 : 0);
+            FytSound.hold(2500 + text.length() * 70L, tts);   // solo FYT; en las demás no hace nada
             //noinspection deprecation (la versión con Bundle es API 21; StradaOS corre desde 4.1)
             tts.speak(text, level == CRIT ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD, p);
         } catch (Throwable ignored) { }

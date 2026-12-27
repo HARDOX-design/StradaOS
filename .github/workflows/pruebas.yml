@@ -75,8 +75,9 @@ jobs:
           path: capturas/
 
   publicar:
-    needs: emulador
-    if: always() && needs.build.result == 'success'
+    # hacía falta «build» aquí: sin él, needs.build.result siempre venía vacío y las capturas nunca se subían (PR #150, nisrulz)
+    needs: [build, emulador]
+    if: always() && github.repository == 'lordnordic-debug/StradaOS' && needs.build.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4

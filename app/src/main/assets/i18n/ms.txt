@@ -2560,3 +2560,18 @@ Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes pone
 Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	Untuk mengalih dan menyembunyikannya, tutup aplikasi dalam Terkini dan buka semula dari StradaOS
 Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	Dua aplikasi serentak, setiap satu dalam kadnya sendiri: dari bar anda memilih aplikasi bagi setiap sisi, menunjukkannya, menyembunyikannya, menukar sisi atau meletakkan satu di atas satu lagi. Dalam satu kad anda juga boleh meletakkan peta StradaOS atau video dalam storan anda. Tanpa kad, yang tinggal ialah papan pemuka yang kemas: meter kelajuan gelang yang menyala dengan warna anda, jam bertitik, data perjalanan atau enjin, penyelenggaraan anda dan muzik, di atas gradien yang berubah pada waktu siang, petang dan malam. Aplikasi dalam kad memerlukan Android 9 atau lebih baharu dengan tetingkap bebas; pada skrin lain, kad menunjukkan peta dan video StradaOS.
 Video	Video
+Botón de navegación en la barra	Butang navigasi di bar
+El primero de la barra. Sin él se navega con «Ir a…», sobre el mapa	Yang pertama di bar. Tanpanya, navigasi dibuat dengan «Pergi ke…» pada peta
+Bluetooth de la pantalla ({}): {}	Bluetooth unit ({}): {}
+avisos: {} · botones enviados: {}	makluman: {} · butang dihantar: {}
+último aviso: hace {} s	makluman terakhir: {} s lalu
+canción: {} — {}	lagu: {} — {}
+celular: {} · {}	telefon: {} · {}
+escuchando	sedang mendengar
+otra versión de la app de fábrica	versi lain aplikasi kilang
+la app de fábrica no respondió	aplikasi kilang tidak menjawab
+fuente del sonido FYT: {} · devuelta después de un aviso: {} · {}	sumber bunyi FYT: {} · dipulangkan selepas amaran: {} · {}
+Microntek: botón {}	Microntek: butang {}
+nFore: botón {}	nFore: butang {}
+Goodocom: botón {}	Goodocom: butang {}
+FYT: botón {}	FYT: butang {}

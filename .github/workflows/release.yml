@@ -15,6 +15,8 @@ permissions:
 
 jobs:
   release:
+    # 2.58 (PR #150, nisrulz): en las copias (forks) no hay nada que publicar; sin esto les fallaba en cada actualización
+    if: github.repository == 'lordnordic-debug/StradaOS'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

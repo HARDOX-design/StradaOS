@@ -39,16 +39,18 @@ final class Beep {
         if (c == null) return;
         int route = 0;
         try { route = c.getSharedPreferences("launcher", 0).getInt("beep_route", 0); } catch (Throwable ignored) { }
+        // 2.58 (#129): solo pantallas FYT con la radio, el Bluetooth o el AUX sonando: al terminar se les devuelve el sonido
+        boolean fyt = FytSound.hold(1400 + ms, null);
         if (route == 1) { old(kind, ms); return; }
         try {
             if (am == null) am = (AudioManager) c.getApplicationContext().getSystemService(Context.AUDIO_SERVICE);
             UI.removeCallbacks(DONE);
             stopTrack();
-            if (!focused) {
+            if (!focused && !fyt) {
                 int r = am.requestAudioFocus(FOCUS, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK);
                 focused = r == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
             }
-            short[] pcm = tone(kind, ms, 260);   // 260 ms de silencio antes: el equipo cambia de canal sin cortar el pitido
+            short[] pcm = tone(kind, ms, fyt ? 500 : 260);   // 260 ms de silencio antes: el equipo cambia de canal sin cortar el pitido
             AudioTrack t = Build.VERSION.SDK_INT >= 21 ? BeepModern.track(pcm.length * 2)
                 : new AudioTrack(AudioManager.STREAM_MUSIC, RATE, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT,
                     pcm.length * 2, AudioTrack.MODE_STATIC);

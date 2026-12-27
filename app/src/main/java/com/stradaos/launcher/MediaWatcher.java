@@ -278,9 +278,12 @@ public class MediaWatcher {
         return zlSince != 0;
     }
 
+    private static boolean blank(String v) { return v != null && "Not Provided".equalsIgnoreCase(v.trim()); }
+
     private void emit() {
         final NowPlaying.Track t = new NowPlaying.Track();
         t.origin = "ms";
+        boolean noSong = false;
         // 2.54 r2: Z-Link con la sesión vacía
         boolean zl = zlEmpty(current);
         boolean on = zl && musicOn();
@@ -321,6 +324,11 @@ public class MediaWatcher {
                 t.artist = m.getString(MediaMetadata.METADATA_KEY_ARTIST);
                 if (t.artist == null) t.artist = m.getString(MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE);
                 t.album = m.getString(MediaMetadata.METADATA_KEY_ALBUM);
+                // 2.58 (#110): el Bluetooth de Android pone «Not Provided» cuando el celular no dice qué suena; no es una canción
+                if (blank(t.title) && (t.artist == null || t.artist.trim().length() == 0 || blank(t.artist))) {
+                    t.title = t.artist = t.album = null;
+                    noSong = true;
+                }
                 long d = m.getLong(MediaMetadata.METADATA_KEY_DURATION);
                 if (d > 0) t.durationMs = d;
                 Bitmap art = m.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
@@ -340,6 +348,8 @@ public class MediaWatcher {
                 }
             }
         }
+        // en pausa y sin canción: no se muestra nada (si otra fuente puso una canción, showTrack no la borra)
+        if (noSong && !Boolean.TRUE.equals(t.playing)) { t.clear = true; t.artSet = true; }
         listener.onTrack(t);
     }
 

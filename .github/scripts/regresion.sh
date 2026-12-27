@@ -1353,6 +1353,110 @@ if part 3; then
   step hora-fin hora-demo: 2; step hora-normal pref:clock= 4; step hora-sin-premium tema-premium: 6
   cat $AT
 fi
+# ════ 2.58: Bluetooth de fábrica Microntek (#167), nFore (#169) y Goodocom (#132), y FYT TS18 (#127, #129) ════
+# SOPORTE A UNA PANTALLA, con apps falsas que usan los mismos avisos y números que las de verdad (bt-falso). En cada una:
+# «ANTES» (bt-fabrica:0) no sale la canción; ARREGLO: canción, siguiente/anterior/pausa/play, canción nueva y desconexión.
+# Otra versión de nFore (con otros números) no debe recibir NADA. En las pantallas sin esas apps no se conecta nada.
+if part 2 || [ "$PART" = bt ]; then   # «bt» = solo este bloque (regresion.yml con solo=bt, para corregir rápido)
+  BF=$OUT/bt-fabrica.txt; : > $BF
+  bf_mando() { local p=$1; shift; adb shell am broadcast -f 32 -n $p/com.falso.bt.Mando "$@" >/dev/null 2>&1; sleep 2; }
+  bf_marca() { adb shell log -p i -t BTFALSO "== $1 =="; }
+  bf_desde() { adb logcat -d -s BTFALSO:I | tr -d '\r' | awk -v m="== $1 ==" 'index($0,m){f=1;next} f' | sed -E 's/^.*BTFALSO[^:]*: //' | grep -E "$2" | tr '\n' ' ' | sed 's/ $//'; }
+  bf_debe() { local v=FALLA; [ "$2" = "$3" ] && v=BIEN; echo "$v | $1: ${2:-nada} (debe ser: ${3:-nada})" | tee -a $BF; }
+  bf_ve() {   # ¿la tarjeta muestra $1? $2 = si | no, $3 = descripción
+    local r=no v=BIEN l; BFK=$((${BFK:-0}+1)); adb shell log -p i -t StradaPista "== bf $BFK =="
+    adb shell am start -n $ACT --es prueba pista-visible >/dev/null 2>&1; sleep 2
+    l=$(adb logcat -d -s StradaPista:I | tr -d '\r' | awk -v m="== bf $BFK ==" 'index($0,m){f=1;next} f' | head -1 | sed 's/^.*StradaPista[^:]*: //')
+    [ -z "$l" ] && r=sin-lectura; echo "$l" | grep -q "$1" && r=si
+    [ "$r" != "$2" ] && v=FALLA
+    echo "$v | $3: «$1»: $r (debe ser: $2) | tarjeta: $l" | tee -a $BF
+  }
+  step bf-limpio musica-reiniciar 4
+  step bf-sin-apps diag-reproductor 5 1
+  for m in nfore:com.nforetek.bt goc:com.goodocom.gocsdkfinal mtc:android.microntek.mtcser; do
+    k=${m%%:*}; p=${m#*:}; T="Cancion_$(echo $p | tr . _)"
+    # la Microntek de verdad es Android 6; en Android 14 el sistema congela la app falsa y sus avisos no salen
+    [ $k = mtc ] && [ "$API" -ge 26 ] && continue
+    { bash .github/scripts/bt-falso/build.sh /tmp/bf-$k.apk $p && adb install -r /tmp/bf-$k.apk; } >> $BF 2>&1
+    [ $k = mtc ] && { bash .github/scripts/bt-falso/build.sh /tmp/bf-mtc2.apk com.microntek.btmusic && adb install -r /tmp/bf-mtc2.apk; } >> $BF 2>&1
+    adb shell am start -n $p/com.falso.bt.Z >/dev/null 2>&1; sleep 3
+    step bf-$k-antes bt-fabrica:0 5
+    step bf-$k-antes-inicio inicio 3; bf_ve "$T" no "$k ANTES (2.57.0)"
+    step bf-$k-arreglo bt-fabrica:1 12
+    step bf-$k-inicio inicio 3; bf_ve "$T" si "$k ARREGLO, canción que ya sonaba"
+    bf_marca $k
+    step bf-$k-siguiente boton-musica:1 3
+    step bf-$k-anterior boton-musica:-1 3
+    step bf-$k-pausa boton-musica:0 4
+    step bf-$k-play boton-musica:0 4
+    case $k in nfore) Q="boton 14 boton 15 boton 13 boton 11";; goc) Q="boton 12 boton 11 boton 9 boton 10";; mtc) Q="boton next boton btprev boton btplaypause boton btplaypause";; esac
+    bf_debe "$k, botones" "$(bf_desde $k 'boton|ORDEN')" "$Q"
+    bf_mando $p --es titulo Otra_$k; bf_ve Otra_$k si "$k, canción nueva"
+    step bf-$k-diag diag-reproductor 5 1
+    bf_mando $p --ei conecta 0; bf_ve Otra_$k no "$k, el celular se desconecta"
+    bf_mando $p --ei conecta 1; bf_mando $p --es titulo Vuelve_$k; bf_ve Vuelve_$k si "$k, se vuelve a conectar"
+    adb uninstall $p >/dev/null 2>&1; [ $k = mtc ] && adb uninstall com.microntek.btmusic >/dev/null 2>&1; sleep 3
+    step bf-$k-fin musica-reiniciar 4
+  done
+  # otra versión de fábrica de nFore: ni oyente ni botones
+  { bash .github/scripts/bt-falso/build.sh /tmp/bf-otra.apk com.nforetek.bt otra && adb install -r /tmp/bf-otra.apk; } >> $BF 2>&1
+  adb shell am start -n com.nforetek.bt/com.falso.bt.Z >/dev/null 2>&1; sleep 2
+  # Android 4 recuerda la app de antes mientras StradaOS siga abierta (en una pantalla real no se reinstala sola)
+  adb shell am force-stop $PKG; sleep 1; adb shell am start -n $ACT --es prueba inicio >/dev/null 2>&1; sleep 12
+  bf_marca otra; step bf-otra musica-reiniciar 8; step bf-otra-siguiente boton-musica:1 3
+  bf_ve Cancion_com_nforetek_bt no "nFore de otra versión: no se usa"; bf_debe "nFore de otra versión, botones" "$(bf_desde otra 'boton')" ""
+  step bf-otra-diag diag-reproductor 5 1
+  adb uninstall com.nforetek.bt >/dev/null 2>&1; sleep 2
+  # ── FYT TS18 ── (la detección FYT se hace una vez: hay que abrir StradaOS de nuevo)
+  { bash .github/scripts/bt-falso/build.sh /tmp/bf-ms.apk com.syu.ms && adb install -r /tmp/bf-ms.apk \
+    && bash .github/scripts/bt-falso/build.sh /tmp/bf-sbt.apk com.syu.bt && adb install -r /tmp/bf-sbt.apk; } >> $BF 2>&1
+  adb shell am start -n com.syu.ms/com.falso.bt.Z >/dev/null 2>&1; sleep 2
+  adb shell am force-stop $PKG; sleep 1; adb shell am start -n $ACT --es prueba inicio >/dev/null 2>&1; sleep 15
+  bf_mando com.syu.ms --ei fuente 1
+  # #129: con la radio (1) suena un pitido y la pantalla cambia de fuente. Se espera a que StradaOS anote el pitido (el gancho
+  # tarda un par de segundos) y se mira qué fuente queda al final, que es lo que oye el usuario
+  bf_pita() {   # $1 = fuente que sonaba, $2 = fuente a la que cambia la pantalla durante el pitido, $3 = la que debe quedar, $4 = qué es
+    bf_mando com.syu.ms --ei fuente $1
+    local n=$(adb logcat -d -s StradaFyt:I | grep -c "aviso con la fuente") k
+    adb shell am start -n $ACT --es prueba pitido:0 >/dev/null 2>&1
+    for k in $(seq 1 25); do [ "$(adb logcat -d -s StradaFyt:I | grep -c 'aviso con la fuente')" -gt "$n" ] && break; sleep 0.2; done
+    bf_mando com.syu.ms --ei fuente $2; sleep 5
+    bf_debe "#129 $4, fuente al final" "$(adb logcat -d -s StradaFyt:I | tr -d '\r' | grep -oE ': fuente [0-9]+' | tail -1 | grep -oE '[0-9]+')" "$3"
+  }
+  bf_pita 1 10 1 "pitido con la radio: vuelve la radio"
+  bf_pita 3 10 3 "pitido con el Bluetooth: vuelve el Bluetooth"
+  bf_pita 1 2 2 "entra una llamada durante el pitido: no se toca"
+  bf_pita 10 10 10 "suena una app de Android: no se toca"
+  # #127: la canción llega por el launcher y los botones van a los servicios de com.syu.bt
+  adb shell am startservice -n $PKG/com.stradaos.launcher.FytMusicService -a com.syu.widget.BtavService --es btav Cancion_FYT --es btav_art Artista_FYT --es btav_playpause 1 >/dev/null 2>&1; sleep 2
+  step bf-fyt-inicio inicio 3; bf_ve Cancion_FYT si "#127 canción por el launcher"
+  bf_marca fytantes; step bf-fyt-antes fyt-botones:0 2; step bf-fyt-antes-siguiente boton-musica:1 3
+  echo "DATO | #127 ANTES (2.57.0): $(bf_desde fytantes 'boton|orden 2') (la orden va al módulo 2, que en esa pantalla no contesta)" | tee -a $BF
+  step bf-fyt-arreglo fyt-botones:1 2; bf_marca fyt
+  step bf-fyt-siguiente boton-musica:1 3
+  step bf-fyt-anterior boton-musica:-1 3
+  step bf-fyt-play boton-musica:0 3
+  bf_debe "#127 ARREGLO, botones" "$(bf_desde fyt 'boton|orden 2')" "boton Next boton Prev boton PlayPause"
+  step bf-fyt-diag diag-reproductor 5 1
+  adb logcat -d -s BTFALSO:I StradaBt:I StradaFyt:I >> $BF 2>&1
+  adb uninstall com.syu.bt >/dev/null 2>&1; adb uninstall com.syu.ms >/dev/null 2>&1
+  adb shell am force-stop $PKG; sleep 1; adb shell am start -n $ACT --es prueba inicio >/dev/null 2>&1; sleep 12
+  # ── #164: Cristal sin el botón de navegación, y #160 el clima sin red no se repite a cada rato ──
+  step cristal-sin-nav-tema tema-premium:cristal 7
+  step cristal-sin-nav pref:cr_nav=false 5
+  step cristal-sin-nav-sin-barra pref:dock_mode=s:none 5
+  step cristal-sin-nav-vertical sim:6 7
+  step cristal-sin-nav-horizontal sim:0 7
+  step cristal-sin-nav-con-barra pref:dock_mode= 5
+  step cristal-con-nav pref:cr_nav= 5
+  step cristal-sin-nav-fin tema-premium: 6
+  # ── japonés (PR #168) ──
+  step japones idioma:ja 7
+  step japones-ajustes ajustes:1 5 1
+  step japones-fin idioma:es 6
+  grep -c '^FALLA' $BF | sed 's/^/fallas de bt-fabrica: /'; grep '^FALLA' $BF
+  adb logcat -d -s StradaFyt:I | tail -40
+fi
 # el asistente va al final: su primer paso (idioma) no se cierra con «atrás» y taparía los pasos siguientes
 if part 2; then step asistente asistente 5; fi
 sleep 3; kill $GEO $CR 2>/dev/null

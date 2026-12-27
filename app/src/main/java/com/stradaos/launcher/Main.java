@@ -334,6 +334,8 @@ public class Main extends Activity {
             winBoot(1500);
         }
         bt.onPhoneStarted = new Runnable() { public void run() { onPhoneStartedBt(); } };
+        // 2.58: pantallas donde Android no se entera de que el celular se conectó (ver FactoryBt); en las demás nunca llega
+        FactoryBt.onConnected = new Runnable() { public void run() { phoneLinked(); } };
         bt.onLost = new Runnable() { public void run() { btRouted = false; } };
         h.postDelayed(btTicker, 3000);
         try {
@@ -405,15 +407,19 @@ public class Main extends Activity {
                 if (st != 2) return; // 2 = conectado
             }
             if (isScanner(i)) return;      // 2.54: es el escáner OBD, no el celular (abría la app de música Bluetooth)
-            BtBridge.log("celular conectado por Bluetooth");
-            if (clwBt) { if (bt != null && btAutoOn()) bt.connect(); return; }
-            if (!prefs.getBoolean("bt_open_connect", false)) return;
-            long now = SystemClock.elapsedRealtime();
-            if (now - lastBtConnect < 20000) return;
-            lastBtConnect = now;
-            h.postDelayed(new Runnable() { public void run() { openBtAudioApp(false); } }, 4000);
+            phoneLinked();
         }
     };
+
+    private void phoneLinked() {
+        BtBridge.log("celular conectado por Bluetooth");
+        if (clwBt) { if (bt != null && btAutoOn()) bt.connect(); return; }
+        if (!prefs.getBoolean("bt_open_connect", false)) return;
+        long now = SystemClock.elapsedRealtime();
+        if (now - lastBtConnect < 20000) return;
+        lastBtConnect = now;
+        h.postDelayed(new Runnable() { public void run() { openBtAudioApp(false); } }, 4000);
+    }
 
     /** App de música Bluetooth de esta pantalla (la elegida o la que se detecta por el nombre). */
     private ComponentName btMusicApp() {
@@ -1043,6 +1049,12 @@ public class Main extends Activity {
                     // 2.55.1 (#157): «nwd-botones:0» = los botones como antes de la 2.55.1 (para ver el «antes»); 1 = el arreglo
                     NwdBt.testOff = "0".equals(v.substring(12));
                 }
+                else if (v.startsWith("bt-fabrica:")) {
+                    // 2.58 (#167, #169, #132): «bt-fabrica:0» = como antes de la 2.58; 1 = el arreglo
+                    FactoryBt.testOff = "0".equals(v.substring(11));
+                    try { nowPlaying.stop(); nowPlaying.start(); } catch (Throwable ignored) { }
+                }
+                else if (v.startsWith("fyt-botones:")) FytBt.testOff = "0".equals(v.substring(12));   // 2.58 (#127)
                 else if (v.startsWith("nwd-musica:")) {
                     // 2.56.1 (Jeffer): «nwd-musica:0» = la música USB de la NWD como antes de la 2.56.1; 1 = el arreglo
                     NwdMusic.testOff = "0".equals(v.substring(11));
@@ -1583,6 +1595,12 @@ public class Main extends Activity {
                     // 2.55.1 (#157): «nwd-botones:0» = los botones como antes de la 2.55.1 (para ver el «antes»); 1 = el arreglo
                     NwdBt.testOff = "0".equals(v.substring(12));
                 }
+                else if (v.startsWith("bt-fabrica:")) {
+                    // 2.58 (#167, #169, #132): «bt-fabrica:0» = como antes de la 2.58; 1 = el arreglo
+                    FactoryBt.testOff = "0".equals(v.substring(11));
+                    try { nowPlaying.stop(); nowPlaying.start(); } catch (Throwable ignored) { }
+                }
+                else if (v.startsWith("fyt-botones:")) FytBt.testOff = "0".equals(v.substring(12));   // 2.58 (#127)
                 else if (v.startsWith("nwd-musica:")) {
                     // 2.56.1 (Jeffer): «nwd-musica:0» = la música USB de la NWD como antes de la 2.56.1; 1 = el arreglo
                     NwdMusic.testOff = "0".equals(v.substring(11));
@@ -2352,6 +2370,7 @@ public class Main extends Activity {
                 Boolean a = bt != null ? bt.a2dp() : null;
                 return a != null && a ? 2 : 1;
             }
+            if (FactoryBt.present() && Boolean.TRUE.equals(FactoryBt.connected)) return 2;   // 2.58: solo esas pantallas
             android.bluetooth.BluetoothAdapter ad = android.bluetooth.BluetoothAdapter.getDefaultAdapter();
             if (ad == null) return -1;
             if (!ad.isEnabled()) return 0;
@@ -2367,6 +2386,8 @@ public class Main extends Activity {
         final android.net.wifi.WifiManager wm = wifiMgr();
         if (wm == null) return;
         final boolean on = wm.isWifiEnabled();
+        // 2.58 (#163, Andrés): en la versión de Play el interruptor está en el panel de Android; preguntar antes era un paso de más
+        if (wifiByPanel() && wifiPanel()) { h.postDelayed(statusRefresh, 3000); return; }
         if (on && wifiState() == 2) {
             new TB(this, dlg()).setTitle("¿Apagar el Wi-Fi?")
                 .setMessage("La pantalla se queda sin internet (mapa en vivo, clima y actualizaciones).")
@@ -2386,8 +2407,21 @@ public class Main extends Activity {
         h.postDelayed(statusRefresh, 3000);
     }
 
+    /**
+     * 2.58 (#163): la versión de Google Play va con targetSdk 36, y desde Android 10 el sistema no deja que esas apps prendan o
+     * apaguen el Wi-Fi: se abre su panel, con su interruptor. La versión de GitHub (targetSdk 28) sigue cambiándolo directo.
+     */
+    private boolean wifiByPanel() { return SDK >= 29 && getApplicationInfo().targetSdkVersion >= 29; }
+
+    /** El panel de Wi-Fi de Android 10+ (Settings.Panel.ACTION_WIFI). false si la pantalla no lo trae. */
+    private boolean wifiPanel() {
+        try { startActivity(new Intent("android.settings.panel.action.WIFI")); return true; }
+        catch (Throwable e) { return false; }
+    }
+
     private void toggleBt() {
         if (clwBt) { openSlot(1); return; }
+        if (FactoryBt.serial() && Boolean.TRUE.equals(FactoryBt.connected)) { openSlot(1); return; }   // 2.58: su Bluetooth no es el de Android
         final android.bluetooth.BluetoothAdapter ad;
         try { ad = android.bluetooth.BluetoothAdapter.getDefaultAdapter(); } catch (Throwable e) { return; }
         if (ad == null) return;
@@ -8241,7 +8275,9 @@ public class Main extends Activity {
         LinearLayout list = new LinearLayout(this);
         list.setOrientation(vertical ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
         list.setGravity(Gravity.CENTER);
-        int n = idx.size() + 1;
+        // 2.58 (#164): el botón de navegación, el primero, se puede quitar (Personalización → Ajustes de Cristal)
+        final int nav = prefs.getBoolean("cr_nav", true) ? 1 : 0;
+        int n = idx.size() + nav;
         float a0, avail;
         if (vertical) {
             place(g, timeTv, 14, crDockH / 2 - 22, 66, 25);
@@ -8255,14 +8291,14 @@ public class Main extends Activity {
             place(g, line, crRailW / 2 - 13, 62, 26, 1);
             a0 = 72; avail = crDockH - a0 - 2 * 56 - 16;
         }
-        float step = Math.min(isz + 12, avail / n);
+        float step = Math.min(isz + 12, avail / Math.max(1, n));
         boolean roll = step < 44;
         if (roll) step = 48;
         float is = Math.min(isz, step - 6);
         for (int k = 0; k < n; k++) {
-            final int i = k == 0 ? -1 : idx.get(k - 1);
-            View v = crDockItem(k == 0 ? "fn:nav" : dockTarget(i), is);
-            v.setContentDescription(k == 0 ? I18n.t("Navegación") : I18n.t(dockName(i)));
+            final int i = k < nav ? -1 : idx.get(k - nav);
+            View v = crDockItem(i < 0 ? "fn:nav" : dockTarget(i), is);
+            v.setContentDescription(i < 0 ? I18n.t("Navegación") : I18n.t(dockName(i)));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams((int) (is * s), (int) (is * s));
             int m = (int) ((step - is) / 2 * s);
             if (vertical) lp.leftMargin = lp.rightMargin = m; else lp.topMargin = lp.bottomMargin = m;
@@ -15596,6 +15632,8 @@ public class Main extends Activity {
                 if (!done && "unit".equals(curOrigin) && NowPlaying.fytMusicAt > 0
                         && SystemClock.elapsedRealtime() - NowPlaying.fytMusicAt < 60000) done = fytMusicCommand(which);
                 if (!done && which == 0) done = startMusicApp();
+                // 2.58: sin nada en la tarjeta y con el celular conectado al Bluetooth de fábrica (solo esas pantallas)
+                if (!done && curOrigin == null && FactoryBt.ready()) done = FactoryBt.command(which);
                 if (!done && !sendBtCommand(code)) sendMediaKey(code);
                 h.postDelayed(new Runnable() { public void run() { updatePlayIcon(); } }, 600);
             }
@@ -15687,6 +15725,8 @@ public class Main extends Activity {
         // 2.55.1 (#157): pantallas con el Bluetooth NWD com.bt.bc03 + «Musica BT» com.nwd.bt.music y la canción de ese
         // Bluetooth: por su servicio (en las demás pantallas NwdBt devuelve false y todo sigue igual)
         if ("bt".equals(curOrigin) && NwdBt.command(this, code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) return true;
+        // 2.58 (#167, #169, #132): solo si la canción la puso el Bluetooth de fábrica de esas pantallas
+        if ("bt".equals(curOrigin) && FactoryBt.shown && FactoryBt.command(code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) return true;
         if (!clwBt) return false; // sin la app de Clinkway (issue #30)
         String a = code == KeyEvent.KEYCODE_MEDIA_NEXT ? "com.clw.btmusic.next"
                 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? "com.clw.btmusic.previous" : "com.clw.btmusic.togglepause";
@@ -15763,6 +15803,8 @@ public class Main extends Activity {
 
     private void showTrack(NowPlaying.Track t) {
         long now = SystemClock.elapsedRealtime();
+        // 2.58: el celular en pausa no le quita la tarjeta a lo que está sonando en la pantalla (solo Bluetooth de fábrica)
+        if (t.factory && !t.clear && !Boolean.TRUE.equals(t.playing) && curOrigin != null && !"bt".equals(curOrigin)) return;
         if ("bt".equals(t.origin) && t.positionMs >= 0) { btPosMs = t.positionMs; btPosAt = now; }
         if (NwdMusic.present && nwdMusicHold(t, now)) return;   // 2.56.1: solo pantallas con la «Música» de fábrica NWD
         // Pantalla HCN con una canción local sonando (issue #5): el celular conectado por Bluetooth manda su canción
@@ -16084,7 +16126,8 @@ public class Main extends Activity {
                     + "\nSesiones multimedia: " + MediaWatcher.report())
                 + "\n\n" + Hcn.report()
                 + "\n" + Tw.report() + (Tw.present ? "\n  StradaOS " + appVersion() : "")
-                + "\n" + FytBt.report()
+                + FactoryBt.report()
+                + "\n" + FytBt.report() + FytSound.report()
                 + (Fyt.detect(this) ? "\nMúsica USB FYT (com.syu.music): " + NowPlaying.fytMusicGot + " avisos" + (NowPlaying.fytMusicAt > 0 ? ", el último hace " + ((SystemClock.elapsedRealtime() - NowPlaying.fytMusicAt) / 1000) + " s: " + NowPlaying.fytMusicLast : "") : "")
                 + "\nBluetooth del sistema (AVRCP): " + (NowPlaying.avrcpAt == 0 ? "ningún aviso"
                     : NowPlaying.avrcpCount + " avisos, el último hace " + ((SystemClock.elapsedRealtime() - NowPlaying.avrcpAt) / 1000)
@@ -17634,18 +17677,26 @@ public class Main extends Activity {
 
     private void maybeWeather() {
         if (!prefs.getBoolean("weather_on", true) || Double.isNaN(wLat)) { showWeather(); return; }
-        if (SystemClock.elapsedRealtime() - weatherAt < 30 * 60 * 1000L && weatherNow != null) return;
-        weatherAt = SystemClock.elapsedRealtime();
+        if (!weatherDue()) return;
+        // mientras no haya ningún dato, si la respuesta no llega en 2 min se puede volver a pedir
+        weatherAt = SystemClock.elapsedRealtime() - (weatherNow == null ? 28 * 60 * 1000L : 0);
         Weather.fetch(this, wLat, wLon, new Weather.Listener() {
             public void onWeather(final Weather.Now n, String err) {
                 h.post(new Runnable() { public void run() {
                     if (n != null) weatherNow = n;
-                    // sin datos, o con el pronóstico guardado (#46): reintenta en 5 min para traer el de internet
-                    if (n == null || n.cachedAt > 0) weatherAt = SystemClock.elapsedRealtime() - 25 * 60 * 1000L;
+                    // con el pronóstico guardado (#46): reintenta en 5 min para traer el de internet; sin ningún dato, en 1 min
+                    // (2.58, #160: antes, sin internet, se volvía a pedir cada vez que se regresaba al inicio)
+                    long ago = n != null && n.cachedAt <= 0 ? 0 : weatherNow != null ? 25 : 29;
+                    weatherAt = SystemClock.elapsedRealtime() - ago * 60 * 1000L;
                     showWeather();
                 }});
             }
         });
+    }
+
+    /** ¿Toca pedir el clima? 0 = nunca se ha pedido o se cambió la ciudad o la unidad: enseguida, aunque la pantalla acabe de encender. */
+    private boolean weatherDue() {
+        return weatherAt == 0 || SystemClock.elapsedRealtime() - weatherAt >= 30 * 60 * 1000L;
     }
 
     private void refreshWeatherNow() { weatherAt = 0; weatherNow = null; maybeWeather(); }
@@ -18828,6 +18879,10 @@ public class Main extends Activity {
             segmented(pn, "Panel", "También deslizándolo con el dedo hacia el otro lado", new String[]{"Izquierda", "Derecha"},
                 "right".equals(prefs.getString("cr_side", "left")) ? 1 : 0, new IntCb() { public void on(int i) {
                     prefs.edit().putString("cr_side", i == 1 ? "right" : "left").putBoolean("cr_hidden", false).apply(); rebuild(); showSettings(settingsCat);
+                }});
+            toggle(pn, "Botón de navegación en la barra", "El primero de la barra. Sin él se navega con «Ir a…», sobre el mapa",
+                prefs.getBoolean("cr_nav", true), new IntCb() { public void on(int i) {
+                    prefs.edit().putBoolean("cr_nav", i == 1).apply(); rebuild(); showSettings(settingsCat);
                 }});
             if (SDK >= 31) toggle(pn, "Vidrio en vivo", "El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta",
                 prefs.getBoolean("cr_live", true), new IntCb() { public void on(int i) {

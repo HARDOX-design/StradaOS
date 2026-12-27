@@ -1,0 +1,7 @@
+The community release.
+
+Song and buttons for the factory Bluetooth on Microntek (PX5), nFore, Goodocom and FYT TS18 units. On the TS18, alerts no longer leave the radio silent.
+
+Japanese: now 14 languages.
+
+Fairer OBD alerts in very hot weather. In Cristal you can remove the navigation button. The Wi-Fi button opens its panel without leaving the home screen. Weather is no longer requested too often without internet.
