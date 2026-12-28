@@ -1042,6 +1042,8 @@ public class Obd {
         for (Sensor s : ALL) {
             int raw = s == INTAKE ? intakeLevel() : s.rawLevel();
             // el voltaje bajo con el motor apagado es normal; la mezcla solo cuenta con el motor caliente
+            // con menos de 6 V el escáner ni prendería: es una lectura falsa (al poner el contacto decía «0,0 V» y avisaba cada 20 s)
+            if (s == VOLT && s.value < 6f) raw = OK;
             if (s == VOLT && !engineOn && s.value > 11.8f) raw = OK;
             if ((s == STFT || s == LTFT) && !(engineOn && warm)) raw = OK;
             if (s == LOAD && !engineOn) raw = OK;
