@@ -689,7 +689,11 @@ public class Obd {
                 if (v != null) { s.push(v); got++; }
             }
             // consumo: el dato del auto (PID 5E), el MAF o, en los Kia/Hyundai sin MAF, la presión del múltiple
-            float lph = fuelRateLph();
+            // con el motor apagado los sensores conservan su última lectura: si se sigue sumando, el viaje gasta gasolina que no existe
+            // y nunca llega a estar 30 minutos sin datos para empezar de cero
+            boolean engine = got > 1 && (!RPM.has() || RPM.value > 200);
+            float lph = engine ? fuelRateLph() : Float.NaN;
+            if (RPM.has() && RPM.value <= 200) tripPause();   // una vuelta sin respuestas no es el motor apagado
             if (!Float.isNaN(lph)) {
                 FUEL_H.push(lph);
                 if (SPEED.has() && SPEED.value > 3)
@@ -792,7 +796,10 @@ public class Obd {
         tripLast = now;
     }
 
-    /** Suma lo que gastó el motor desde la vuelta anterior (litros por hora × tiempo; huecos de más de 5 s no cuentan). */
+    /** Motor apagado: lo que pase hasta la próxima lectura no es gasolina gastada. */
+    private static void tripPause() { synchronized (TRIP) { tripFuelAt = 0; } }
+
+    /** Suma lo que gastó el motor desde la vuelta anterior (litros por hora × tiempo; huecos de más de {@link #DIST_GAP_MS} no cuentan). */
     private static void tripFuel(float lph) {
         if (lph < 0 || lph > 100) return;
         long now = android.os.SystemClock.elapsedRealtime();
@@ -800,7 +807,7 @@ public class Obd {
             tripTouch();
             if (tripFuelAt > 0) {
                 float dt = (now - tripFuelAt) / 1000f;
-                if (dt > 0 && dt <= 5) tripL += lph * dt / 3600f;
+                if (dt > 0 && dt <= DIST_GAP_MS / 1000f) tripL += lph * dt / 3600f;
             }
             tripFuelAt = now;
         }
