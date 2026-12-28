@@ -85,7 +85,7 @@ final class Lic {
         return cachedThemes.contains(theme);
     }
 
-    /** Temas de la licencia si la firma es buena y es de esta pantalla; si no, null. */
+    /** Temas de la licencia si la firma es buena y es de esta pantalla; si no, null. Con c = null no se mira de qué pantalla es (solo para avisar, ver lost). */
     static List<String> valid(Context c, String rec) {
         try {
             String id = null, temas = null, fecha = null, firma = null;
@@ -99,7 +99,7 @@ final class Lic {
                 else if (line.startsWith("firma=")) firma = line.substring(6).trim();
             }
             if (!head || id == null || temas == null || fecha == null || firma == null) return null;
-            if (!id.equals(id(c))) return null;
+            if (c != null && !id.equals(id(c))) return null;
             PublicKey k = KeyFactory.getInstance("RSA").generatePublic(new X509EncodedKeySpec(Base64.decode(PUB, Base64.DEFAULT)));
             Signature sg = Signature.getInstance("SHA256withRSA");
             sg.initVerify(k);
@@ -111,6 +111,33 @@ final class Lic {
         } catch (Throwable e) {
             return null;
         }
+    }
+
+    /** 2.60: une las licencias de una copia con las que ya tiene esta pantalla, sin repetir: restaurar nunca quita un tema. */
+    static String merge(String a, String b) {
+        java.util.LinkedHashSet<String> all = new java.util.LinkedHashSet<String>();
+        for (String s : new String[]{a, b}) if (s != null)
+            for (String r : s.replace("\r", "").split("\n\n")) if (r.trim().length() > 0) all.add(r.trim());
+        StringBuilder sb = new StringBuilder();
+        for (String r : all) { if (sb.length() > 0) sb.append("\n\n"); sb.append(r); }
+        return sb.toString();
+    }
+
+    /**
+     * 2.60 (Nicholas, Ko-fi): licencias buenas pero de otro ID, que en esta pantalla no sirven (antes se ignoraban sin decir
+     * nada). Devuelve tema → ID como se muestra (XXXX-XXXX).
+     */
+    static java.util.LinkedHashMap<String, String> lost(Context c) {
+        java.util.LinkedHashMap<String, String> out = new java.util.LinkedHashMap<String, String>();
+        for (String r : c.getSharedPreferences("launcher", 0).getString("lic_records", "").split("\n\n")) {
+            List<String> th = valid(null, r);
+            if (th == null) continue;
+            String i = "";
+            for (String line : r.split("\n")) if (line.trim().startsWith("id=")) i = line.trim().substring(3).trim();
+            if (i.length() == 8) i = i.substring(0, 4) + "-" + i.substring(4);
+            for (String t : th) if (!has(c, t)) out.put(t, i);
+        }
+        return out;
     }
 
     /** Guarda una licencia buena (sin repetirla). Devuelve sus temas o null si no sirve en esta pantalla. */
