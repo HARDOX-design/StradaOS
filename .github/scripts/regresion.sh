@@ -1493,19 +1493,20 @@ if part casos; then
   python3 - $LICF <<'PY'
 import json, sys, time
 lic = open(sys.argv[1], encoding='utf-8').read().replace('\r', '').strip()
-def copia(ruta, con):
-    prefs = {'user_name': {'t': 's', 'v': 'Prueba'}}
+def copia(ruta, con, idioma='es'):
+    prefs = {'user_name': {'t': 's', 'v': 'Prueba'}, 'lang': {'t': 's', 'v': idioma}}
     if con: prefs['lic_records'] = {'t': 's', 'v': lic}
     json.dump({'app': 'StradaOS', 'format': 1, 'version': '2.59.0', 'created': int(time.time() * 1000), 'device': 'Otra pantalla', 'prefs': prefs}, open(ruta, 'w'))
 copia('/tmp/copia-otra.json', True); copia('/tmp/copia-sin.json', False)
+for l in ('de', 'ar', 'ja'): copia('/tmp/copia-%s.json' % l, True, l)
 PY
   adb shell mkdir -p $MEM/Download >/dev/null 2>&1
-  for f in otra sin; do adb push /tmp/copia-$f.json $MEM/Download/copia-$f.json >/dev/null 2>&1; done
+  for f in otra sin de ar ja; do adb push /tmp/copia-$f.json $MEM/Download/copia-$f.json >/dev/null 2>&1; done
   step c260-id lic-id 4; ID1=$(idve)
   caso "copia con un tema de otro ID: se avisa cuál falta" "temas de otro ID: Faro" copia-otro-id copia-abrir:$MEM/Download/copia-otra.json 8
   scroll; shot "$(printf %03d $N)-c260-copia-otro-id-abajo"; atras
   step c260-acerca ajustes:10 5; scroll; shot "$(printf %03d $N)-c260-acerca-abajo"
-  for l in de ar ja; do step "c260-$l" idioma:$l 6; step "c260-$l-copia" copia-abrir:$MEM/Download/copia-otra.json 7; atras; done; step c260-es idioma:es 6
+  for l in de ar ja; do step "c260-$l" idioma:$l 6; step "c260-$l-copia" copia-abrir:$MEM/Download/copia-$l.json 7; atras; done; step c260-es idioma:es 6
   # ¿dónde queda la copia? Android 10 o más nuevo la deja en la carpeta que se borra al desinstalar: hay que decirlo
   FB=false; [ "$API" -ge 29 ] && FB=true
   caso "copia a mano: carpeta que se borra al desinstalar=$FB" "copia hecha en .* frágil=$FB" copia-hecha copia-hacer:StradaOS-backup-caso.json 6; atras
@@ -1530,8 +1531,8 @@ PY
   step c260-lic-fin lic-prueba:0 3
   # ── íconos que llenan el círculo: primero como siempre y después con la opción (se revisan en las capturas) ──
   step c260-iconos-1 pref:dock_style=apps 3; step c260-iconos-2 pref:dock_0=app:com.android.settings/com.android.settings.Settings 3
-  step c260-iconos-antes tema-premium: 7
-  step c260-iconos-3 pref:dock_fill=true 3; step c260-iconos-lleno tema-premium: 7
+  step c260-iconos-antes-tema tema-premium: 6; step c260-iconos-antes inicio 5
+  step c260-iconos-3 pref:dock_fill=true 3; step c260-iconos-lleno-tema tema-premium: 6; step c260-iconos-lleno inicio 5
   step c260-iconos-ajuste ajustes:4 5
   step c260-iconos-4 pref:dock_fill= 3; step c260-iconos-5 pref:dock_0= 3; step c260-iconos-6 pref:dock_style= 3; step c260-iconos-fin tema-premium: 7
   # ── la nota de Halo antes de comprarlo ──
@@ -1664,8 +1665,17 @@ PY
     # 2.60: ventanas libres recién encendidas, sin reiniciar la pantalla: se explica (antes solo salía un aviso corto)
     adb shell am force-stop $PKG; sleep 1; step c260-ventana-limpio inicio 14
     step c260-ventana-cristal tema-premium:cristal 8
-    caso "ventanas encendidas sin reiniciar: se explica" "encendida y nunca ha funcionado" ventana-nunca "ventana:app=$AJ" 14
-    vuelve; pref "la explicación ya salió" map_win_tip no; sleep 2; N=$((N+1)); shot "$(printf %03d $N)-c260-ventana-explica"; atras
+    if [ "$API" = 28 ]; then
+      # Android 9 no las enciende hasta reiniciar: la app sale a pantalla completa y se explica al primer intento
+      caso "ventanas encendidas sin reiniciar: se explica al primer intento" "encendida y nunca ha funcionado" ventana-nunca "ventana:app=$AJ" 14
+      vuelve; pref "la explicación ya salió" map_win_tip no
+    else
+      # Android 14 las enciende de una vez: la ventana sale y no hay nada que explicar
+      step c260-ventana-directa "ventana:app=$AJ" 20
+      pref "ventanas encendidas sin reiniciar: en este Android la ventana sale" map_win_ok sí
+      [ "$(van "encendida y nunca ha funcionado")" = 0 ] && bien "y no sale la explicación" "sin aviso" || mal "y no sale la explicación" "salió"
+    fi
+    sleep 2; N=$((N+1)); shot "$(printf %03d $N)-c260-ventana-explica"; atras
     # normal: donde ya se vio una ventana, un fallo suelto sigue con el aviso corto de siempre
     step c260-ventana-ya pref:map_win_ok=true 4; n0=$(van "encendida y nunca ha funcionado"); step c260-ventana-ya-falla "ventana:app=$AJ" 20
     [ "$(van "encendida y nunca ha funcionado")" = "$n0" ] && bien "donde ya funcionó no sale la explicación" "sin aviso" || mal "donde ya funcionó no sale la explicación" "salió"
@@ -1688,7 +1698,7 @@ PY
     caso "Cristal forzado en una pantalla que sí puede: queda probado" "forzada: funciona" ventana-si "ventana:app=$AJ" 20
     pref "y la marca sigue" map_win_force sí; pref "y queda anotado que funciona" map_win_proved sí
     pref "2.60: en esta pantalla sí se ha visto una ventana" map_win_ok sí
-    step c260-cajon cajon 7; caso "Cristal con otra app en el mapa: el cajón sigue abierto" "cajón abierto" cajon-sigue cajon-info 2
+    caso "Cristal con otra app en el mapa: el cajón sigue abierto" "a los 8 s el cajón está abierto" cajon-sigue cajon-vigila 10
     step c260-cajon-fin inicio 5
     step caso-ventana-si-fin ventana:app= 5
   fi

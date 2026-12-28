@@ -1040,9 +1040,11 @@ public class Main extends Activity {
                     // (título «-» = solo estado; estado 3 sonando, 2 en pausa, -1 sin estado)
                     String[] a = v.substring(10).split(",", -1);
                     String ti = "-".equals(a[0]) ? null : a[0].replace('_', ' ');
-                    sendBroadcast(AvrcpMeta.testIntent(ti, a.length > 1 ? a[1].replace('_', ' ') : null,
+                    Intent sim = AvrcpMeta.testIntent(ti, a.length > 1 ? a[1].replace('_', ' ') : null,
                             a.length > 2 ? Integer.parseInt(a[2]) : 3, a.length > 3 ? Long.parseLong(a[3]) * 1000 : 0,
-                            a.length > 4 ? Long.parseLong(a[4]) * 1000 : 0));
+                            a.length > 4 ? Long.parseLong(a[4]) * 1000 : 0);
+                    // Android 9 o más nuevo solo deja que el sistema mande ese aviso: ahí se entrega directo a quien lo recibe
+                    try { sendBroadcast(sim); } catch (SecurityException e) { nowPlaying.simAvrcp(sim); }
                 }
                 else if (v.startsWith("zlink-sonido:") && SDK >= 21) {
                     // 2.54 r2: «zlink-sonido:1|0|real»: fuerza si hay sonido para la sesión vacía de Z-Link (el emulador va sin audio)
@@ -1099,6 +1101,10 @@ public class Main extends Activity {
                 }
                 else if ("fuente-elegir".equals(v)) pickPlayerApp();
                 else if (v.startsWith("cajon-cristal:")) crOldDrawer = "0".equals(v.substring(14));
+                else if ("cajon-vigila".equals(v)) {   // lo abre y a los 8 s dice si sigue abierto (volver a llamar a StradaOS lo cierra)
+                    openDrawer();
+                    h.postDelayed(new Runnable() { public void run() { android.util.Log.i("StradaCaso", "a los 8 s el cajón está " + (drawer != null ? "abierto" : "cerrado")); } }, 8000);
+                }
                 else if (v.startsWith("cajon-info")) android.util.Log.i("StradaCaso", "cajón " + (drawer != null ? "abierto" : "cerrado"));
                 else if ("lic-id".equals(v)) android.util.Log.i("StradaCaso", "ID " + Lic.shown(Main.this) + " faro=" + Lic.has(Main.this, Faro.ID));
                 else if (v.startsWith("copia-abrir:")) {   // restaura ese archivo sin preguntar
@@ -7408,8 +7414,9 @@ public class Main extends Activity {
                 h.postDelayed(new Runnable() { public void run() { if (!winStarted && winSent != null) MapWin.move(Main.this, p, winSent, winForm()); } }, 400);
                 // «Probar de todas formas» (2.59): si a los 3 s sigue tapando todo, ese segundo intento tampoco sirvió. Antes, en las
                 // pantallas lentas, al volver a StradaOS se abría OTRA vez a pantalla completa y solo entonces se daba por fallido
-                if (winTrying()) h.postDelayed(new Runnable() { public void run() {
-                    if (winStarted || winFails != 1 || !winForceFailed()) return;
+                // 2.60: lo mismo con las ventanas libres encendidas en una pantalla donde nunca se ha visto una (winNever)
+                if (winTrying() || winNeverYet()) h.postDelayed(new Runnable() { public void run() {
+                    if (winStarted || winFails != 1 || !winForceFailed() && !winNever()) return;
                     winWant = false;
                 } }, 3000);
             } else {
@@ -7443,11 +7450,14 @@ public class Main extends Activity {
      * visto una ventana (map_win_ok), se explica al volver; hasta 3 veces, para no repetirlo en cada encendido.
      */
     private boolean winNever() {
-        int n = prefs.getInt("map_win_tip_n", 0);
-        if (!MapWin.supported(this) || prefs.getBoolean("map_win_ok", false) || n >= 3) return false;
-        prefs.edit().putBoolean("map_win_tip", true).putInt("map_win_tip_n", n + 1).commit();
+        if (!winNeverYet()) return false;
+        prefs.edit().putBoolean("map_win_tip", true).putInt("map_win_tip_n", prefs.getInt("map_win_tip_n", 0) + 1).commit();
         android.util.Log.i("StradaVentana", "encendida y nunca ha funcionado: se explica");
         return true;
+    }
+
+    private boolean winNeverYet() {
+        return MapWin.supported(this) && !prefs.getBoolean("map_win_ok", false) && prefs.getInt("map_win_tip_n", 0) < 3;
     }
 
     private void winProved() {
