@@ -2125,7 +2125,6 @@ Restaurar compras	Restore purchases
 Pago pendiente	Payment pending
 {} es tuyo. Gracias por apoyar StradaOS.	{} is yours. Thanks for supporting StradaOS.
 Buscando tus compras en Google Play…	Looking for your purchases on Google Play…
-No encontramos temas comprados con esta cuenta de Google.	We didn't find any themes bought with this Google account.
 Listo: tienes 1 tema comprado.	Done: you have 1 theme purchased.
 Listo: tienes {} temas comprados.	Done: you have {} themes purchased.
 Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	This theme isn't on sale on Google Play yet. Try again later.
@@ -2540,7 +2539,6 @@ Tu viaje (GPS)	Your trip (GPS)
 Motor (escáner OBD)	Engine (OBD scanner)
 Poner el viaje en cero	Reset the trip
 Datos del inicio	Home screen data
-Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Automatic: engine data when the OBD scanner is on; otherwise, your trip
 Ajustes de StradaOS	StradaOS settings
 Ajustes de la pantalla (Android)	Head unit settings (Android)
 Ajustar	Adjust
@@ -2579,3 +2577,16 @@ Microntek: botón {}	Microntek: {} button
 nFore: botón {}	nFore: {} button
 Goodocom: botón {}	Goodocom: {} button
 FYT: botón {}	FYT: {} button
+# 2.59: arreglos de casos reales
+Ocultar	Hide
+Para volver a verlos: Ajustes → Personalización → Ajustes de Halo	To see it again: Settings → Personalization → Halo settings
+Automático: los del motor con el escáner OBD conectado; si no, los de tu viaje	Automatic: engine data when the OBD scanner is connected; otherwise, your trip
+La app no se abrió en una ventana	The app didn't open in a window
+Se abrió a pantalla completa. Puede ser por tres razones:\n\n• Ya estaba abierta de antes. Ciérrala en Recientes y vuelve a intentarlo.\n• Faltan las ventanas libres. Se encienden en las opciones de desarrollador, y después hay que apagar y encender la pantalla.\n• Tu pantalla no las permite aunque las enciendas. Eso depende del fabricante y StradaOS no lo puede cambiar.\n\nPuedes seguir usando el mapa de StradaOS en el inicio y abrir la otra app a pantalla completa.	It opened in full screen. There are three possible reasons:\n\n• It was already open. Close it in Recents and try again.\n• Free-form windows are off. You turn them on in the developer options, and then restart the head unit.\n• Your head unit doesn't allow them even if you turn them on. That depends on the manufacturer and StradaOS can't change it.\n\nYou can keep using the StradaOS map on the home screen and open the other app in full screen.
+Ver cómo encenderlas	See how to turn them on
+Dejar el mapa de StradaOS	Keep the StradaOS map
+Hay conexión, pero la pantalla no pudo comprobar que es segura. Casi siempre es porque la fecha está mal. Tu pantalla dice: {}\n\nRevisa la fecha, la hora y el año en los ajustes de la pantalla y vuelve a intentarlo. También puedes pedir el archivo de licencia y pasarlo por USB.	There is a connection, but the head unit couldn't check that it is secure. This is almost always because the date is wrong. Your head unit says: {}\n\nCheck the date, time and year in the head unit's settings and try again. You can also ask for the license file and copy it via USB.
+No encontramos compras	No purchases found
+Google Play no tiene temas comprados con la cuenta que está usando ahora. Si ya compraste uno, revisa la cuenta, sobre todo si tienes varias:\n\n1. Abre Play Store y toca tu foto, arriba a la derecha.\n2. Elige la cuenta con la que compraste. Es la del correo donde te llegó el recibo de Google.\n3. Vuelve a StradaOS y toca «Restaurar compras» otra vez.\n\nSi todavía no sale, apaga y enciende la pantalla e inténtalo de nuevo.	Google Play has no themes bought with the account it is using right now. If you already bought one, check the account, especially if you have more than one:\n\n1. Open Play Store and tap your photo at the top right.\n2. Choose the account you bought it with. It's the email address where you got Google's receipt.\n3. Come back to StradaOS and tap “Restore purchases” again.\n\nIf it still doesn't show up, restart the head unit and try again.
+Abrir Play Store	Open Play Store
+Volumen de Android: {} · fijo: {} · último toque: {}	Android volume: {} · fixed: {} · last tap: {}

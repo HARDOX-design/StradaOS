@@ -2121,7 +2121,6 @@ Restaurar compras	Käufe wiederherstellen
 Pago pendiente	Zahlung ausstehend
 {} es tuyo. Gracias por apoyar StradaOS.	{} gehört dir. Danke, dass du StradaOS unterstützt.
 Buscando tus compras en Google Play…	Suche deine Käufe bei Google Play…
-No encontramos temas comprados con esta cuenta de Google.	Mit diesem Google-Konto wurden keine Designs gekauft.
 Listo: tienes 1 tema comprado.	Fertig: Du hast 1 Design gekauft.
 Listo: tienes {} temas comprados.	Fertig: Du hast {} Designs gekauft.
 Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	Dieses Design ist noch nicht bei Google Play erhältlich. Versuche es später erneut.
@@ -2536,7 +2535,6 @@ Tu viaje (GPS)	Deine Fahrt (GPS)
 Motor (escáner OBD)	Motor (OBD-Scanner)
 Poner el viaje en cero	Fahrt zurücksetzen
 Datos del inicio	Daten auf dem Startbildschirm
-Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Automatisch: Motordaten bei eingeschaltetem OBD-Scanner, sonst die Daten deiner Fahrt
 Ajustes de StradaOS	StradaOS-Einstellungen
 Ajustes de la pantalla (Android)	Geräteeinstellungen (Android)
 Ajustar	Anpassen
@@ -2575,3 +2573,16 @@ Microntek: botón {}	Microntek: Taste {}
 nFore: botón {}	nFore: Taste {}
 Goodocom: botón {}	Goodocom: Taste {}
 FYT: botón {}	FYT: Taste {}
+# 2.59: arreglos de casos reales
+Ocultar	Ausblenden
+Para volver a verlos: Ajustes → Personalización → Ajustes de Halo	So werden sie wieder angezeigt: Einstellungen → Personalisierung → Einstellungen von Halo
+Automático: los del motor con el escáner OBD conectado; si no, los de tu viaje	Automatisch: Motordaten bei verbundenem OBD-Scanner, sonst die Daten deiner Fahrt
+La app no se abrió en una ventana	Die App wurde nicht in einem Fenster geöffnet
+Se abrió a pantalla completa. Puede ser por tres razones:\n\n• Ya estaba abierta de antes. Ciérrala en Recientes y vuelve a intentarlo.\n• Faltan las ventanas libres. Se encienden en las opciones de desarrollador, y después hay que apagar y encender la pantalla.\n• Tu pantalla no las permite aunque las enciendas. Eso depende del fabricante y StradaOS no lo puede cambiar.\n\nPuedes seguir usando el mapa de StradaOS en el inicio y abrir la otra app a pantalla completa.	Sie wurde im Vollbild geöffnet. Dafür gibt es drei mögliche Gründe:\n\n• Sie war schon vorher geöffnet. Schließe sie unter „Zuletzt verwendet“ und versuche es noch einmal.\n• Freie Fenster sind ausgeschaltet. Du schaltest sie in den Entwickleroptionen ein und startest das Gerät danach neu.\n• Dein Gerät erlaubt sie nicht, auch wenn du sie einschaltest. Das hängt vom Hersteller ab, StradaOS kann es nicht ändern.\n\nDu kannst weiter die StradaOS-Karte auf dem Startbildschirm nutzen und die andere App im Vollbild öffnen.
+Ver cómo encenderlas	So schaltest du sie ein
+Dejar el mapa de StradaOS	StradaOS-Karte behalten
+Hay conexión, pero la pantalla no pudo comprobar que es segura. Casi siempre es porque la fecha está mal. Tu pantalla dice: {}\n\nRevisa la fecha, la hora y el año en los ajustes de la pantalla y vuelve a intentarlo. También puedes pedir el archivo de licencia y pasarlo por USB.	Es gibt eine Verbindung, aber das Gerät konnte nicht prüfen, ob sie sicher ist. Fast immer liegt das an einem falschen Datum. Dein Gerät zeigt: {}\n\nPrüfe Datum, Uhrzeit und Jahr in den Geräteeinstellungen und versuch es noch einmal. Du kannst dir auch die Lizenzdatei schicken lassen und sie per USB kopieren.
+No encontramos compras	Keine Käufe gefunden
+Google Play no tiene temas comprados con la cuenta que está usando ahora. Si ya compraste uno, revisa la cuenta, sobre todo si tienes varias:\n\n1. Abre Play Store y toca tu foto, arriba a la derecha.\n2. Elige la cuenta con la que compraste. Es la del correo donde te llegó el recibo de Google.\n3. Vuelve a StradaOS y toca «Restaurar compras» otra vez.\n\nSi todavía no sale, apaga y enciende la pantalla e inténtalo de nuevo.	Google Play findet mit dem Konto, das es gerade verwendet, keine gekauften Designs. Wenn du schon eines gekauft hast, prüfe das Konto, vor allem wenn du mehrere hast:\n\n1. Öffne den Play Store und tippe oben rechts auf dein Foto.\n2. Wähle das Konto, mit dem du gekauft hast. Es ist die E-Mail-Adresse, an die Google den Beleg geschickt hat.\n3. Geh zurück zu StradaOS und tippe noch einmal auf „Käufe wiederherstellen“.\n\nWenn es immer noch nicht erscheint, starte das Gerät neu und versuche es noch einmal.
+Abrir Play Store	Play Store öffnen
+Volumen de Android: {} · fijo: {} · último toque: {}	Android-Lautstärke: {} · fest: {} · letztes Tippen: {}

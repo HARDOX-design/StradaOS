@@ -32,11 +32,15 @@ final class HaloWin {
         void focus(boolean ours);
         /** Se abrió a pantalla completa: esta pantalla no deja ventanas, o esa app no las acepta. */
         void failed(int k);
+        /** La ventana lleva un buen rato puesta con StradaOS detrás: esta pantalla sí puede. */
+        void works();
         /** Ya estaba abierta por fuera de StradaOS y Android no deja moverla. */
         void tell(String pkg);
     }
 
     static final int MOVE = 450;
+    /** Cuánto debe durar una ventana para dar por hecho que la pantalla puede (Android tarda hasta 10 s en avisar que la app tapó todo). */
+    static final int PROVED = 15000;
     private static final int SDK = Build.VERSION.SDK_INT;
     private static final String TAG = "StradaHalo";
 
@@ -160,7 +164,10 @@ final class HaloWin {
         pkg[k] = p;
         sent[k] = r;
         shown[k] = e == null;
-        openAt[k] = first ? SystemClock.elapsedRealtime() : 0;   // una que solo se devuelve ya se sabe que acepta ventana
+        final long at = openAt[k] = first ? SystemClock.elapsedRealtime() : 0;   // una que solo se devuelve ya se sabe que acepta ventana
+        if (first && e == null) h.postDelayed(new Runnable() { public void run() {
+            if (!dead && started && shown[k] && p.equals(pkg[k]) && openAt[k] == at) o.works();
+        } }, PROVED);
         Log.i(TAG, (first ? "abrir " : "devolver ") + p + " en " + r.toShortString() + (e == null ? "" : " ERROR " + e));
         // Android 12: el primer pedido la saca de pantalla completa con el tamaño viejo; el segundo la pone en su hueco
         final boolean twice = !first && full && SDK < 34;

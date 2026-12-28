@@ -2121,7 +2121,6 @@ Restaurar compras	Pulihkan pembelian
 Pago pendiente	Pembayaran belum selesai
 {} es tuyo. Gracias por apoyar StradaOS.	{} milik anda. Terima kasih kerana menyokong StradaOS.
 Buscando tus compras en Google Play…	Mencari pembelian anda di Google Play…
-No encontramos temas comprados con esta cuenta de Google.	Tiada tema yang dibeli dengan akaun Google ini.
 Listo: tienes 1 tema comprado.	Selesai: anda ada 1 tema yang dibeli.
 Listo: tienes {} temas comprados.	Selesai: anda ada {} tema yang dibeli.
 Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	Tema ini belum dijual di Google Play. Cuba lagi nanti.
@@ -2536,7 +2535,6 @@ Tu viaje (GPS)	Perjalanan anda (GPS)
 Motor (escáner OBD)	Enjin (pengimbas OBD)
 Poner el viaje en cero	Set semula perjalanan
 Datos del inicio	Data skrin utama
-Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Automatik: data enjin apabila pengimbas OBD dihidupkan; jika tidak, data perjalanan anda
 Ajustes de StradaOS	Tetapan StradaOS
 Ajustes de la pantalla (Android)	Tetapan skrin kereta (Android)
 Ajustar	Laraskan
@@ -2575,3 +2573,16 @@ Microntek: botón {}	Microntek: butang {}
 nFore: botón {}	nFore: butang {}
 Goodocom: botón {}	Goodocom: butang {}
 FYT: botón {}	FYT: butang {}
+# 2.59: arreglos de casos reales
+Ocultar	Sembunyikan
+Para volver a verlos: Ajustes → Personalización → Ajustes de Halo	Untuk melihatnya semula: Tetapan → Pemperibadian → Tetapan Halo
+Automático: los del motor con el escáner OBD conectado; si no, los de tu viaje	Automatik: data enjin apabila pengimbas OBD disambungkan; jika tidak, data perjalanan anda
+La app no se abrió en una ventana	Aplikasi tidak dibuka dalam tetingkap
+Se abrió a pantalla completa. Puede ser por tres razones:\n\n• Ya estaba abierta de antes. Ciérrala en Recientes y vuelve a intentarlo.\n• Faltan las ventanas libres. Se encienden en las opciones de desarrollador, y después hay que apagar y encender la pantalla.\n• Tu pantalla no las permite aunque las enciendas. Eso depende del fabricante y StradaOS no lo puede cambiar.\n\nPuedes seguir usando el mapa de StradaOS en el inicio y abrir la otra app a pantalla completa.	Aplikasi dibuka dalam skrin penuh. Ada tiga kemungkinan sebab:\n\n• Aplikasi itu sudah dibuka sebelum ini. Tutup di Terkini dan cuba lagi.\n• Tetingkap bebas belum dihidupkan. Hidupkannya dalam pilihan pembangun, kemudian mulakan semula skrin.\n• Skrin anda tidak membenarkannya walaupun dihidupkan. Ini bergantung pada pengeluar dan StradaOS tidak dapat mengubahnya.\n\nAnda boleh terus menggunakan peta StradaOS di skrin utama dan membuka aplikasi lain dalam skrin penuh.
+Ver cómo encenderlas	Lihat cara menghidupkannya
+Dejar el mapa de StradaOS	Kekalkan peta StradaOS
+Hay conexión, pero la pantalla no pudo comprobar que es segura. Casi siempre es porque la fecha está mal. Tu pantalla dice: {}\n\nRevisa la fecha, la hora y el año en los ajustes de la pantalla y vuelve a intentarlo. También puedes pedir el archivo de licencia y pasarlo por USB.	Ada sambungan, tetapi skrin tidak dapat memastikan sambungan itu selamat. Hampir selalu puncanya tarikh yang salah. Skrin anda menunjukkan: {}\n\nSemak tarikh, masa dan tahun dalam tetapan skrin dan cuba lagi. Anda juga boleh minta fail lesen dan salin melalui USB.
+No encontramos compras	Tiada pembelian ditemui
+Google Play no tiene temas comprados con la cuenta que está usando ahora. Si ya compraste uno, revisa la cuenta, sobre todo si tienes varias:\n\n1. Abre Play Store y toca tu foto, arriba a la derecha.\n2. Elige la cuenta con la que compraste. Es la del correo donde te llegó el recibo de Google.\n3. Vuelve a StradaOS y toca «Restaurar compras» otra vez.\n\nSi todavía no sale, apaga y enciende la pantalla e inténtalo de nuevo.	Google Play tiada tema yang dibeli dengan akaun yang sedang digunakan. Jika anda sudah membeli tema, semak akaun itu, terutamanya jika anda ada beberapa akaun:\n\n1. Buka Play Store dan ketik foto anda di penjuru kanan atas.\n2. Pilih akaun yang digunakan semasa membeli. Itulah alamat e-mel yang menerima resit Google.\n3. Kembali ke StradaOS dan ketik “Pulihkan pembelian” sekali lagi.\n\nJika masih tidak muncul, mulakan semula skrin dan cuba lagi.
+Abrir Play Store	Buka Play Store
+Volumen de Android: {} · fijo: {} · último toque: {}	Kelantangan Android: {} · tetap: {} · ketikan terakhir: {}

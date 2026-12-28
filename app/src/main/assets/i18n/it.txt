@@ -2121,7 +2121,6 @@ Restaurar compras	Ripristina acquisti
 Pago pendiente	Pagamento in sospeso
 {} es tuyo. Gracias por apoyar StradaOS.	{} è tuo. Grazie per sostenere StradaOS.
 Buscando tus compras en Google Play…	Ricerca dei tuoi acquisti su Google Play…
-No encontramos temas comprados con esta cuenta de Google.	Non abbiamo trovato temi acquistati con questo account Google.
 Listo: tienes 1 tema comprado.	Fatto: hai 1 tema acquistato.
 Listo: tienes {} temas comprados.	Fatto: hai {} temi acquistati.
 Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	Questo tema non è ancora in vendita su Google Play. Riprova più tardi.
@@ -2536,7 +2535,6 @@ Tu viaje (GPS)	Il tuo viaggio (GPS)
 Motor (escáner OBD)	Motore (scanner OBD)
 Poner el viaje en cero	Azzera il viaggio
 Datos del inicio	Dati della schermata home
-Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Automatico: quelli del motore con lo scanner OBD acceso; altrimenti, quelli del tuo viaggio
 Ajustes de StradaOS	Impostazioni di StradaOS
 Ajustes de la pantalla (Android)	Impostazioni dello schermo (Android)
 Ajustar	Modifica
@@ -2575,3 +2573,16 @@ Microntek: botón {}	Microntek: pulsante {}
 nFore: botón {}	nFore: pulsante {}
 Goodocom: botón {}	Goodocom: pulsante {}
 FYT: botón {}	FYT: pulsante {}
+# 2.59: arreglos de casos reales
+Ocultar	Nascondi
+Para volver a verlos: Ajustes → Personalización → Ajustes de Halo	Per rivederli: Impostazioni → Personalizzazione → Impostazioni di Halo
+Automático: los del motor con el escáner OBD conectado; si no, los de tu viaje	Automatico: quelli del motore con lo scanner OBD collegato; altrimenti, quelli del tuo viaggio
+La app no se abrió en una ventana	L’app non si è aperta in una finestra
+Se abrió a pantalla completa. Puede ser por tres razones:\n\n• Ya estaba abierta de antes. Ciérrala en Recientes y vuelve a intentarlo.\n• Faltan las ventanas libres. Se encienden en las opciones de desarrollador, y después hay que apagar y encender la pantalla.\n• Tu pantalla no las permite aunque las enciendas. Eso depende del fabricante y StradaOS no lo puede cambiar.\n\nPuedes seguir usando el mapa de StradaOS en el inicio y abrir la otra app a pantalla completa.	Si è aperta a schermo intero. I motivi possibili sono tre:\n\n• Era già aperta. Chiudila da Recenti e riprova.\n• Le finestre libere sono disattivate. Si attivano nelle opzioni sviluppatore, poi bisogna riavviare lo schermo.\n• Il tuo schermo non le permette, anche se le attivi. Dipende dal produttore e StradaOS non può cambiarlo.\n\nPuoi continuare a usare la mappa di StradaOS nella schermata iniziale e aprire l’altra app a schermo intero.
+Ver cómo encenderlas	Vedi come attivarle
+Dejar el mapa de StradaOS	Tieni la mappa di StradaOS
+Hay conexión, pero la pantalla no pudo comprobar que es segura. Casi siempre es porque la fecha está mal. Tu pantalla dice: {}\n\nRevisa la fecha, la hora y el año en los ajustes de la pantalla y vuelve a intentarlo. También puedes pedir el archivo de licencia y pasarlo por USB.	La connessione c’è, ma lo schermo non ha potuto verificare che sia sicura. Quasi sempre succede perché la data è sbagliata. Il tuo schermo indica: {}\n\nControlla la data, l’ora e l’anno nelle impostazioni dello schermo e riprova. Puoi anche chiedere il file di licenza e copiarlo da USB.
+No encontramos compras	Nessun acquisto trovato
+Google Play no tiene temas comprados con la cuenta que está usando ahora. Si ya compraste uno, revisa la cuenta, sobre todo si tienes varias:\n\n1. Abre Play Store y toca tu foto, arriba a la derecha.\n2. Elige la cuenta con la que compraste. Es la del correo donde te llegó el recibo de Google.\n3. Vuelve a StradaOS y toca «Restaurar compras» otra vez.\n\nSi todavía no sale, apaga y enciende la pantalla e inténtalo de nuevo.	Google Play non ha temi acquistati con l’account che sta usando adesso. Se ne hai già comprato uno, controlla l’account, soprattutto se ne hai più di uno:\n\n1. Apri il Play Store e tocca la tua foto, in alto a destra.\n2. Scegli l’account con cui hai comprato. È l’indirizzo email dove è arrivata la ricevuta di Google.\n3. Torna su StradaOS e tocca di nuovo «Ripristina acquisti».\n\nSe ancora non appare, riavvia lo schermo e riprova.
+Abrir Play Store	Apri il Play Store
+Volumen de Android: {} · fijo: {} · último toque: {}	Volume di Android: {} · fisso: {} · ultimo tocco: {}

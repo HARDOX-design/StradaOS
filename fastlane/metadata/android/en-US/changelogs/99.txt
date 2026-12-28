@@ -1,0 +1,9 @@
+Fixes that come from real cases. Thank you for writing!
+
+Halo: if the OBD scanner doesn't connect, it shows your trip data instead of “—”. You can also hide it.
+
+Restore purchases: if it doesn't find your themes, it explains how to check the Google account.
+
+Waze or Maps in Cristal and Halo: if the app opens in full screen, StradaOS explains why and shows the help again.
+
+Arabic: OBD data now shows in the top bar.

@@ -2121,7 +2121,6 @@ Restaurar compras	恢复购买
 Pago pendiente	付款处理中
 {} es tuyo. Gracias por apoyar StradaOS.	{} 已归你所有。感谢支持 StradaOS。
 Buscando tus compras en Google Play…	正在 Google Play 中查找你的购买…
-No encontramos temas comprados con esta cuenta de Google.	此 Google 账号没有已购买的主题。
 Listo: tienes 1 tema comprado.	完成：你已购买 1 个主题。
 Listo: tienes {} temas comprados.	完成：你已购买 {} 个主题。
 Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	此主题尚未在 Google Play 上架。请稍后再试。
@@ -2536,7 +2535,6 @@ Tu viaje (GPS)	您的行程（GPS）
 Motor (escáner OBD)	发动机（OBD 扫描仪）
 Poner el viaje en cero	行程清零
 Datos del inicio	主屏幕数据
-Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	自动：OBD 扫描仪开启时显示发动机数据，否则显示您的行程
 Ajustes de StradaOS	StradaOS 设置
 Ajustes de la pantalla (Android)	车机设置（Android）
 Ajustar	调整
@@ -2575,3 +2573,16 @@ Microntek: botón {}	Microntek: 按键 {}
 nFore: botón {}	nFore: 按键 {}
 Goodocom: botón {}	Goodocom: 按键 {}
 FYT: botón {}	FYT: 按键 {}
+# 2.59: arreglos de casos reales
+Ocultar	隐藏
+Para volver a verlos: Ajustes → Personalización → Ajustes de Halo	要重新显示：设置 → 个性化 → Halo 设置
+Automático: los del motor con el escáner OBD conectado; si no, los de tu viaje	自动：OBD 扫描仪已连接时显示发动机数据，否则显示您的行程
+La app no se abrió en una ventana	应用没有在窗口中打开
+Se abrió a pantalla completa. Puede ser por tres razones:\n\n• Ya estaba abierta de antes. Ciérrala en Recientes y vuelve a intentarlo.\n• Faltan las ventanas libres. Se encienden en las opciones de desarrollador, y después hay que apagar y encender la pantalla.\n• Tu pantalla no las permite aunque las enciendas. Eso depende del fabricante y StradaOS no lo puede cambiar.\n\nPuedes seguir usando el mapa de StradaOS en el inicio y abrir la otra app a pantalla completa.	应用以全屏方式打开了。可能有三个原因：\n\n• 应用之前已经打开。请在最近任务中关闭它，然后重试。\n• 自由窗口尚未开启。请在开发者选项中开启，然后重启车机。\n• 即使开启，您的车机也不允许使用自由窗口。这取决于制造商，StradaOS 无法更改。\n\n您可以继续在主屏幕使用 StradaOS 地图，并以全屏方式打开另一个应用。
+Ver cómo encenderlas	查看开启方法
+Dejar el mapa de StradaOS	保留 StradaOS 地图
+Hay conexión, pero la pantalla no pudo comprobar que es segura. Casi siempre es porque la fecha está mal. Tu pantalla dice: {}\n\nRevisa la fecha, la hora y el año en los ajustes de la pantalla y vuelve a intentarlo. También puedes pedir el archivo de licencia y pasarlo por USB.	网络已连接，但车机无法确认连接是否安全。这几乎都是因为日期不正确。您的车机显示：{}\n\n请在车机设置中检查日期、时间和年份，然后重试。您也可以索取许可证文件并通过 USB 导入。
+No encontramos compras	未找到购买记录
+Google Play no tiene temas comprados con la cuenta que está usando ahora. Si ya compraste uno, revisa la cuenta, sobre todo si tienes varias:\n\n1. Abre Play Store y toca tu foto, arriba a la derecha.\n2. Elige la cuenta con la que compraste. Es la del correo donde te llegó el recibo de Google.\n3. Vuelve a StradaOS y toca «Restaurar compras» otra vez.\n\nSi todavía no sale, apaga y enciende la pantalla e inténtalo de nuevo.	Google Play 当前使用的账号没有购买过主题。如果您已经购买过，请检查账号，尤其是有多个账号时：\n\n1. 打开 Play 商店，点按右上角的头像。\n2. 选择购买时使用的账号，也就是收到 Google 收据的邮箱。\n3. 返回 StradaOS，再次点按“恢复购买”。\n\n如果仍未显示，请重启车机后重试。
+Abrir Play Store	打开 Play 商店
+Volumen de Android: {} · fijo: {} · último toque: {}	Android 音量：{} · 固定：{} · 上次点按：{}

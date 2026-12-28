@@ -2121,7 +2121,6 @@ Restaurar compras	استعادة المشتريات
 Pago pendiente	الدفع قيد الانتظار
 {} es tuyo. Gracias por apoyar StradaOS.	{} أصبحت لك. شكرًا لدعمك StradaOS.
 Buscando tus compras en Google Play…	جارٍ البحث عن مشترياتك في Google Play…
-No encontramos temas comprados con esta cuenta de Google.	لم نجد سمات مشتراة بحساب Google هذا.
 Listo: tienes 1 tema comprado.	تم: لديك سمة واحدة مشتراة.
 Listo: tienes {} temas comprados.	تم: لديك {} سمات مشتراة.
 Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	هذه السمة غير معروضة للبيع في Google Play بعد. حاول لاحقًا.
@@ -2536,7 +2535,6 @@ Tu viaje (GPS)	رحلتك (GPS)
 Motor (escáner OBD)	المحرك (ماسح OBD)
 Poner el viaje en cero	تصفير الرحلة
 Datos del inicio	بيانات الشاشة الرئيسية
-Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	تلقائي: بيانات المحرك عند تشغيل ماسح OBD، وإلا فبيانات رحلتك
 Ajustes de StradaOS	إعدادات StradaOS
 Ajustes de la pantalla (Android)	إعدادات الشاشة (Android)
 Ajustar	تعديل
@@ -2575,3 +2573,16 @@ Microntek: botón {}	Microntek: زر {}
 nFore: botón {}	nFore: زر {}
 Goodocom: botón {}	Goodocom: زر {}
 FYT: botón {}	FYT: زر {}
+# 2.59: arreglos de casos reales
+Ocultar	إخفاء
+Para volver a verlos: Ajustes → Personalización → Ajustes de Halo	لإظهارها مجددًا: الإعدادات → التخصيص → إعدادات Halo
+Automático: los del motor con el escáner OBD conectado; si no, los de tu viaje	تلقائي: بيانات المحرك عند اتصال ماسح OBD، وإلا فبيانات رحلتك
+La app no se abrió en una ventana	لم يُفتح التطبيق في نافذة
+Se abrió a pantalla completa. Puede ser por tres razones:\n\n• Ya estaba abierta de antes. Ciérrala en Recientes y vuelve a intentarlo.\n• Faltan las ventanas libres. Se encienden en las opciones de desarrollador, y después hay que apagar y encender la pantalla.\n• Tu pantalla no las permite aunque las enciendas. Eso depende del fabricante y StradaOS no lo puede cambiar.\n\nPuedes seguir usando el mapa de StradaOS en el inicio y abrir la otra app a pantalla completa.	فُتح بملء الشاشة. هناك ثلاثة أسباب محتملة:\n\n• كان التطبيق مفتوحًا من قبل. أغلقه من التطبيقات الأخيرة وحاول مجددًا.\n• النوافذ الحرة غير مفعّلة. فعّلها من خيارات المطور، ثم أعد تشغيل الشاشة.\n• شاشتك لا تسمح بها حتى لو فعّلتها. هذا يعتمد على الشركة المصنّعة ولا يستطيع StradaOS تغييره.\n\nيمكنك مواصلة استخدام خريطة StradaOS في الشاشة الرئيسية وفتح التطبيق الآخر بملء الشاشة.
+Ver cómo encenderlas	اعرف كيف تفعّلها
+Dejar el mapa de StradaOS	الإبقاء على خريطة StradaOS
+Hay conexión, pero la pantalla no pudo comprobar que es segura. Casi siempre es porque la fecha está mal. Tu pantalla dice: {}\n\nRevisa la fecha, la hora y el año en los ajustes de la pantalla y vuelve a intentarlo. También puedes pedir el archivo de licencia y pasarlo por USB.	يوجد اتصال، لكن الشاشة لم تتمكن من التحقق من أنه آمن. السبب في الغالب أن التاريخ غير صحيح. شاشتك تعرض: {}\n\nراجع التاريخ والوقت والسنة في إعدادات الشاشة وحاول مجددًا. يمكنك أيضًا طلب ملف الترخيص ونسخه عبر USB.
+No encontramos compras	لم نجد مشتريات
+Google Play no tiene temas comprados con la cuenta que está usando ahora. Si ya compraste uno, revisa la cuenta, sobre todo si tienes varias:\n\n1. Abre Play Store y toca tu foto, arriba a la derecha.\n2. Elige la cuenta con la que compraste. Es la del correo donde te llegó el recibo de Google.\n3. Vuelve a StradaOS y toca «Restaurar compras» otra vez.\n\nSi todavía no sale, apaga y enciende la pantalla e inténtalo de nuevo.	لا توجد في Google Play سمات مشتراة بالحساب المستخدم حاليًا. إذا سبق أن اشتريت سمة، فراجع الحساب، خصوصًا إذا كان لديك أكثر من حساب:\n\n1. افتح متجر Play واضغط على صورتك في أعلى الشاشة.\n2. اختر الحساب الذي اشتريت به. إنه البريد الإلكتروني الذي وصلك عليه إيصال Google.\n3. ارجع إلى StradaOS واضغط على «استعادة المشتريات» مرة أخرى.\n\nإذا لم تظهر بعد، فأعد تشغيل الشاشة وحاول مجددًا.
+Abrir Play Store	فتح متجر Play
+Volumen de Android: {} · fijo: {} · último toque: {}	مستوى صوت Android: {} · ثابت: {} · آخر ضغطة: {}

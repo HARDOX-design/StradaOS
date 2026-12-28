@@ -2100,7 +2100,6 @@ Restaurar compras	Przywróć zakupy
 Pago pendiente	Płatność oczekuje
 {} es tuyo. Gracias por apoyar StradaOS.	{} jest Twój. Dziękujemy za wsparcie StradaOS.
 Buscando tus compras en Google Play…	Szukam Twoich zakupów w Google Play…
-No encontramos temas comprados con esta cuenta de Google.	Nie znaleziono motywów kupionych na tym koncie Google.
 Listo: tienes 1 tema comprado.	Gotowe: masz 1 kupiony motyw.
 Listo: tienes {} temas comprados.	Gotowe: kupione motywy: {}.
 Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	Ten motyw nie jest jeszcze w sprzedaży w Google Play. Spróbuj później.
@@ -2515,7 +2514,6 @@ Tu viaje (GPS)	Twoja podróż (GPS)
 Motor (escáner OBD)	Silnik (skaner OBD)
 Poner el viaje en cero	Wyzeruj podróż
 Datos del inicio	Dane na ekranie głównym
-Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Automatycznie: dane silnika przy włączonym skanerze OBD; w przeciwnym razie dane podróży
 Ajustes de StradaOS	Ustawienia StradaOS
 Ajustes de la pantalla (Android)	Ustawienia ekranu (Android)
 Ajustar	Dostosuj
@@ -2554,3 +2552,16 @@ Microntek: botón {}	Microntek: przycisk {}
 nFore: botón {}	nFore: przycisk {}
 Goodocom: botón {}	Goodocom: przycisk {}
 FYT: botón {}	FYT: przycisk {}
+# 2.59: arreglos de casos reales
+Ocultar	Ukryj
+Para volver a verlos: Ajustes → Personalización → Ajustes de Halo	Aby pokazać je ponownie: Ustawienia → Personalizacja → Ustawienia: Halo
+Automático: los del motor con el escáner OBD conectado; si no, los de tu viaje	Automatycznie: dane silnika przy połączonym skanerze OBD; w przeciwnym razie dane podróży
+La app no se abrió en una ventana	Aplikacja nie otworzyła się w oknie
+Se abrió a pantalla completa. Puede ser por tres razones:\n\n• Ya estaba abierta de antes. Ciérrala en Recientes y vuelve a intentarlo.\n• Faltan las ventanas libres. Se encienden en las opciones de desarrollador, y después hay que apagar y encender la pantalla.\n• Tu pantalla no las permite aunque las enciendas. Eso depende del fabricante y StradaOS no lo puede cambiar.\n\nPuedes seguir usando el mapa de StradaOS en el inicio y abrir la otra app a pantalla completa.	Otworzyła się na pełnym ekranie. Możliwe są trzy powody:\n\n• Była już wcześniej otwarta. Zamknij ją w Ostatnich i spróbuj ponownie.\n• Swobodne okna są wyłączone. Włącza się je w opcjach programisty, a potem trzeba ponownie uruchomić ekran.\n• Twój ekran na nie nie pozwala, nawet po włączeniu. To zależy od producenta i StradaOS nie może tego zmienić.\n\nMożesz dalej używać mapy StradaOS na ekranie głównym i otwierać drugą aplikację na pełnym ekranie.
+Ver cómo encenderlas	Zobacz, jak je włączyć
+Dejar el mapa de StradaOS	Zostaw mapę StradaOS
+Hay conexión, pero la pantalla no pudo comprobar que es segura. Casi siempre es porque la fecha está mal. Tu pantalla dice: {}\n\nRevisa la fecha, la hora y el año en los ajustes de la pantalla y vuelve a intentarlo. También puedes pedir el archivo de licencia y pasarlo por USB.	Połączenie jest, ale ekran nie mógł sprawdzić, czy jest bezpieczne. Prawie zawsze powodem jest zła data. Twój ekran pokazuje: {}\n\nSprawdź datę, godzinę i rok w ustawieniach ekranu i spróbuj ponownie. Możesz też poprosić o plik licencji i skopiować go przez USB.
+No encontramos compras	Nie znaleziono zakupów
+Google Play no tiene temas comprados con la cuenta que está usando ahora. Si ya compraste uno, revisa la cuenta, sobre todo si tienes varias:\n\n1. Abre Play Store y toca tu foto, arriba a la derecha.\n2. Elige la cuenta con la que compraste. Es la del correo donde te llegó el recibo de Google.\n3. Vuelve a StradaOS y toca «Restaurar compras» otra vez.\n\nSi todavía no sale, apaga y enciende la pantalla e inténtalo de nuevo.	Google Play nie ma motywów kupionych na koncie, którego teraz używa. Jeśli już kupiłeś motyw, sprawdź konto, zwłaszcza gdy masz ich kilka:\n\n1. Otwórz Sklep Play i dotknij swojego zdjęcia w prawym górnym rogu.\n2. Wybierz konto użyte do zakupu. To adres e-mail, na który przyszło potwierdzenie od Google.\n3. Wróć do StradaOS i ponownie dotknij „Przywróć zakupy”.\n\nJeśli nadal go nie ma, uruchom ekran ponownie i spróbuj jeszcze raz.
+Abrir Play Store	Otwórz Sklep Play
+Volumen de Android: {} · fijo: {} · último toque: {}	Głośność Androida: {} · stała: {} · ostatnie dotknięcie: {}

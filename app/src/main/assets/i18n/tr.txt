@@ -2123,7 +2123,6 @@ Restaurar compras	Satın alımları geri yükle
 Pago pendiente	Ödeme beklemede
 {} es tuyo. Gracias por apoyar StradaOS.	{} artık sizin. StradaOS'u desteklediğiniz için teşekkürler.
 Buscando tus compras en Google Play…	Google Play'deki satın alımlarınız aranıyor…
-No encontramos temas comprados con esta cuenta de Google.	Bu Google hesabıyla satın alınmış tema bulunamadı.
 Listo: tienes 1 tema comprado.	Tamam: satın alınmış 1 temanız var.
 Listo: tienes {} temas comprados.	Tamam: satın alınmış {} temanız var.
 Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	Bu tema henüz Google Play'de satışta değil. Daha sonra tekrar deneyin.
@@ -2538,7 +2537,6 @@ Tu viaje (GPS)	Yolculuğun (GPS)
 Motor (escáner OBD)	Motor (OBD tarayıcı)
 Poner el viaje en cero	Yolculuğu sıfırla
 Datos del inicio	Ana ekran verileri
-Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Otomatik: OBD tarayıcı açıkken motor verileri; değilse yolculuğunun verileri
 Ajustes de StradaOS	StradaOS ayarları
 Ajustes de la pantalla (Android)	Ekranın ayarları (Android)
 Ajustar	Düzenle
@@ -2577,3 +2575,16 @@ Microntek: botón {}	Microntek: {} düğmesi
 nFore: botón {}	nFore: {} düğmesi
 Goodocom: botón {}	Goodocom: {} düğmesi
 FYT: botón {}	FYT: {} düğmesi
+# 2.59: arreglos de casos reales
+Ocultar	Gizle
+Para volver a verlos: Ajustes → Personalización → Ajustes de Halo	Yeniden görmek için: Ayarlar → Kişiselleştirme → Halo ayarları
+Automático: los del motor con el escáner OBD conectado; si no, los de tu viaje	Otomatik: OBD tarayıcı bağlıyken motor verileri; değilse yolculuğunun verileri
+La app no se abrió en una ventana	Uygulama bir pencerede açılmadı
+Se abrió a pantalla completa. Puede ser por tres razones:\n\n• Ya estaba abierta de antes. Ciérrala en Recientes y vuelve a intentarlo.\n• Faltan las ventanas libres. Se encienden en las opciones de desarrollador, y después hay que apagar y encender la pantalla.\n• Tu pantalla no las permite aunque las enciendas. Eso depende del fabricante y StradaOS no lo puede cambiar.\n\nPuedes seguir usando el mapa de StradaOS en el inicio y abrir la otra app a pantalla completa.	Tam ekran açıldı. Bunun üç nedeni olabilir:\n\n• Uygulama önceden açıktı. Son Uygulamalar’dan kapatıp yeniden dene.\n• Serbest pencereler kapalı. Geliştirici seçeneklerinden açılır, ardından ekranı yeniden başlatmak gerekir.\n• Ekranın, açsan bile buna izin vermiyor. Bu üreticiye bağlıdır ve StradaOS bunu değiştiremez.\n\nAna ekranda StradaOS haritasını kullanmaya devam edebilir, diğer uygulamayı tam ekran açabilirsin.
+Ver cómo encenderlas	Nasıl açılacağını gör
+Dejar el mapa de StradaOS	StradaOS haritası kalsın
+Hay conexión, pero la pantalla no pudo comprobar que es segura. Casi siempre es porque la fecha está mal. Tu pantalla dice: {}\n\nRevisa la fecha, la hora y el año en los ajustes de la pantalla y vuelve a intentarlo. También puedes pedir el archivo de licencia y pasarlo por USB.	Bağlantı var, ancak ekran bunun güvenli olduğunu doğrulayamadı. Bunun nedeni neredeyse her zaman yanlış tarihtir. Ekranın gösterdiği: {}\n\nEkranın ayarlarından tarihi, saati ve yılı kontrol edip yeniden dene. Lisans dosyasını isteyip USB ile de kopyalayabilirsin.
+No encontramos compras	Satın alım bulunamadı
+Google Play no tiene temas comprados con la cuenta que está usando ahora. Si ya compraste uno, revisa la cuenta, sobre todo si tienes varias:\n\n1. Abre Play Store y toca tu foto, arriba a la derecha.\n2. Elige la cuenta con la que compraste. Es la del correo donde te llegó el recibo de Google.\n3. Vuelve a StradaOS y toca «Restaurar compras» otra vez.\n\nSi todavía no sale, apaga y enciende la pantalla e inténtalo de nuevo.	Google Play'in şu anda kullandığı hesapla satın alınmış tema yok. Daha önce satın aldıysan hesabı kontrol et, özellikle birden fazla hesabın varsa:\n\n1. Play Store'u aç ve sağ üstteki fotoğrafına dokun.\n2. Satın alırken kullandığın hesabı seç. Google makbuzunun geldiği e-posta adresidir.\n3. StradaOS'a dön ve «Satın alımları geri yükle» seçeneğine yeniden dokun.\n\nHâlâ görünmüyorsa ekranı yeniden başlatıp tekrar dene.
+Abrir Play Store	Play Store'u aç
+Volumen de Android: {} · fijo: {} · último toque: {}	Android ses düzeyi: {} · sabit: {} · son dokunuş: {}

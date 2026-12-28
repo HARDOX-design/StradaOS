@@ -2124,7 +2124,6 @@ Restaurar compras	Restaurar compras
 Pago pendiente	Pagamento pendente
 {} es tuyo. Gracias por apoyar StradaOS.	{} é seu. Obrigado por apoiar o StradaOS.
 Buscando tus compras en Google Play…	Procurando suas compras no Google Play…
-No encontramos temas comprados con esta cuenta de Google.	Não encontramos temas comprados com esta conta do Google.
 Listo: tienes 1 tema comprado.	Pronto: você tem 1 tema comprado.
 Listo: tienes {} temas comprados.	Pronto: você tem {} temas comprados.
 Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	Este tema ainda não está à venda no Google Play. Tente mais tarde.
@@ -2539,7 +2538,6 @@ Tu viaje (GPS)	Sua viagem (GPS)
 Motor (escáner OBD)	Motor (scanner OBD)
 Poner el viaje en cero	Zerar a viagem
 Datos del inicio	Dados da tela inicial
-Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Automático: os do motor com o scanner OBD ligado; se não, os da sua viagem
 Ajustes de StradaOS	Ajustes do StradaOS
 Ajustes de la pantalla (Android)	Configurações da central (Android)
 Ajustar	Ajustar
@@ -2578,3 +2576,16 @@ Microntek: botón {}	Microntek: botão {}
 nFore: botón {}	nFore: botão {}
 Goodocom: botón {}	Goodocom: botão {}
 FYT: botón {}	FYT: botão {}
+# 2.59: arreglos de casos reales
+Ocultar	Ocultar
+Para volver a verlos: Ajustes → Personalización → Ajustes de Halo	Para vê-los de novo: Ajustes → Personalização → Ajustes do Halo
+Automático: los del motor con el escáner OBD conectado; si no, los de tu viaje	Automático: os do motor com o scanner OBD conectado; se não, os da sua viagem
+La app no se abrió en una ventana	O app não abriu em uma janela
+Se abrió a pantalla completa. Puede ser por tres razones:\n\n• Ya estaba abierta de antes. Ciérrala en Recientes y vuelve a intentarlo.\n• Faltan las ventanas libres. Se encienden en las opciones de desarrollador, y después hay que apagar y encender la pantalla.\n• Tu pantalla no las permite aunque las enciendas. Eso depende del fabricante y StradaOS no lo puede cambiar.\n\nPuedes seguir usando el mapa de StradaOS en el inicio y abrir la otra app a pantalla completa.	Ele abriu em tela cheia. Há três motivos possíveis:\n\n• Ele já estava aberto. Feche-o em Recentes e tente de novo.\n• Falta ativar as janelas livres. Elas são ativadas nas opções do desenvolvedor, e depois é preciso reiniciar a central.\n• Sua central não permite, mesmo que você ative. Isso depende do fabricante e o StradaOS não pode mudar.\n\nVocê pode continuar usando o mapa do StradaOS no início e abrir o outro app em tela cheia.
+Ver cómo encenderlas	Ver como ativar
+Dejar el mapa de StradaOS	Manter o mapa do StradaOS
+Hay conexión, pero la pantalla no pudo comprobar que es segura. Casi siempre es porque la fecha está mal. Tu pantalla dice: {}\n\nRevisa la fecha, la hora y el año en los ajustes de la pantalla y vuelve a intentarlo. También puedes pedir el archivo de licencia y pasarlo por USB.	Há conexão, mas a central não conseguiu verificar se ela é segura. Quase sempre é porque a data está errada. Sua central mostra: {}\n\nConfira a data, a hora e o ano nos ajustes da central e tente de novo. Você também pode pedir o arquivo de licença e passar por USB.
+No encontramos compras	Nenhuma compra encontrada
+Google Play no tiene temas comprados con la cuenta que está usando ahora. Si ya compraste uno, revisa la cuenta, sobre todo si tienes varias:\n\n1. Abre Play Store y toca tu foto, arriba a la derecha.\n2. Elige la cuenta con la que compraste. Es la del correo donde te llegó el recibo de Google.\n3. Vuelve a StradaOS y toca «Restaurar compras» otra vez.\n\nSi todavía no sale, apaga y enciende la pantalla e inténtalo de nuevo.	O Google Play não tem temas comprados com a conta que está usando agora. Se você já comprou um, confira a conta, principalmente se tiver mais de uma:\n\n1. Abra a Play Store e toque na sua foto, no canto superior direito.\n2. Escolha a conta usada na compra. É o e-mail em que chegou o recibo do Google.\n3. Volte ao StradaOS e toque em “Restaurar compras” de novo.\n\nSe ainda não aparecer, reinicie a central e tente de novo.
+Abrir Play Store	Abrir a Play Store
+Volumen de Android: {} · fijo: {} · último toque: {}	Volume do Android: {} · fixo: {} · último toque: {}

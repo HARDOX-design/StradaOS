@@ -2106,7 +2106,6 @@ Restaurar compras	Vásárlások visszaállítása
 Pago pendiente	Függő fizetés
 {} es tuyo. Gracias por apoyar StradaOS.	A(z) {} a tiéd. Köszönjük, hogy támogatod a StradaOS-t.
 Buscando tus compras en Google Play…	Vásárlásaid keresése a Google Playen…
-No encontramos temas comprados con esta cuenta de Google.	Ezzel a Google-fiókkal nem vásároltál témát.
 Listo: tienes 1 tema comprado.	Kész: 1 megvásárolt témád van.
 Listo: tienes {} temas comprados.	Kész: {} megvásárolt témád van.
 Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	Ez a téma még nem kapható a Google Playen. Próbáld később.
@@ -2521,7 +2520,6 @@ Tu viaje (GPS)	Az utad (GPS)
 Motor (escáner OBD)	Motor (OBD-olvasó)
 Poner el viaje en cero	Út nullázása
 Datos del inicio	A kezdőképernyő adatai
-Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Automatikus: bekapcsolt OBD-olvasónál a motor adatai, különben az utadé
 Ajustes de StradaOS	StradaOS beállításai
 Ajustes de la pantalla (Android)	A kijelző beállításai (Android)
 Ajustar	Módosítás
@@ -2560,3 +2558,16 @@ Microntek: botón {}	Microntek: {} gomb
 nFore: botón {}	nFore: {} gomb
 Goodocom: botón {}	Goodocom: {} gomb
 FYT: botón {}	FYT: {} gomb
+# 2.59: arreglos de casos reales
+Ocultar	Elrejtés
+Para volver a verlos: Ajustes → Personalización → Ajustes de Halo	Így láthatod újra: Beállítások → Személyre szabás → Halo beállításai
+Automático: los del motor con el escáner OBD conectado; si no, los de tu viaje	Automatikus: csatlakoztatott OBD-olvasónál a motor adatai, különben az utadé
+La app no se abrió en una ventana	Az alkalmazás nem ablakban nyílt meg
+Se abrió a pantalla completa. Puede ser por tres razones:\n\n• Ya estaba abierta de antes. Ciérrala en Recientes y vuelve a intentarlo.\n• Faltan las ventanas libres. Se encienden en las opciones de desarrollador, y después hay que apagar y encender la pantalla.\n• Tu pantalla no las permite aunque las enciendas. Eso depende del fabricante y StradaOS no lo puede cambiar.\n\nPuedes seguir usando el mapa de StradaOS en el inicio y abrir la otra app a pantalla completa.	Teljes képernyőn nyílt meg. Ennek három oka lehet:\n\n• Már korábban is nyitva volt. Zárd be a Legutóbbiak között, és próbáld újra.\n• A szabad ablakok ki vannak kapcsolva. A fejlesztői beállításokban kapcsolhatod be őket, utána indítsd újra a kijelzőt.\n• A kijelződ akkor sem engedi, ha bekapcsolod. Ez a gyártótól függ, a StradaOS nem tudja megváltoztatni.\n\nA kezdőképernyőn továbbra is használhatod a StradaOS térképét, a másik alkalmazást pedig teljes képernyőn nyithatod meg.
+Ver cómo encenderlas	Így kapcsolhatod be
+Dejar el mapa de StradaOS	Maradjon a StradaOS-térkép
+Hay conexión, pero la pantalla no pudo comprobar que es segura. Casi siempre es porque la fecha está mal. Tu pantalla dice: {}\n\nRevisa la fecha, la hora y el año en los ajustes de la pantalla y vuelve a intentarlo. También puedes pedir el archivo de licencia y pasarlo por USB.	Van kapcsolat, de a kijelző nem tudta ellenőrizni, hogy biztonságos-e. Ennek szinte mindig a rossz dátum az oka. A kijelződ ezt mutatja: {}\n\nEllenőrizd a dátumot, az időt és az évet a kijelző beállításaiban, majd próbáld újra. A licencfájlt is elkérheted, és átmásolhatod USB-ről.
+No encontramos compras	Nem találtunk vásárlást
+Google Play no tiene temas comprados con la cuenta que está usando ahora. Si ya compraste uno, revisa la cuenta, sobre todo si tienes varias:\n\n1. Abre Play Store y toca tu foto, arriba a la derecha.\n2. Elige la cuenta con la que compraste. Es la del correo donde te llegó el recibo de Google.\n3. Vuelve a StradaOS y toca «Restaurar compras» otra vez.\n\nSi todavía no sale, apaga y enciende la pantalla e inténtalo de nuevo.	A Google Playen nincs olyan téma, amelyet a most használt fiókkal vettek. Ha már vásároltál, ellenőrizd a fiókot, főleg ha több is van:\n\n1. Nyisd meg a Play Áruházat, és koppints a fényképedre a jobb felső sarokban.\n2. Válaszd ki azt a fiókot, amellyel vásároltál. Ez az az e-mail-cím, ahová a Google nyugtája érkezett.\n3. Térj vissza a StradaOS-be, és koppints újra a „Vásárlások visszaállítása” gombra.\n\nHa még mindig nem jelenik meg, indítsd újra a kijelzőt, és próbáld meg ismét.
+Abrir Play Store	Play Áruház megnyitása
+Volumen de Android: {} · fijo: {} · último toque: {}	Android hangereje: {} · rögzített: {} · utolsó koppintás: {}

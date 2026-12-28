@@ -2125,7 +2125,6 @@ Restaurar compras	購入を復元
 Pago pendiente	支払い保留中
 {} es tuyo. Gracias por apoyar StradaOS.	{}は購入済みです。StradaOSを応援していただきありがとうございます。
 Buscando tus compras en Google Play…	Google Playで購入履歴を検索中…
-No encontramos temas comprados con esta cuenta de Google.	このGoogleアカウントで購入したテーマは見つかりませんでした。
 Listo: tienes 1 tema comprado.	完了：購入済みテーマが1件あります。
 Listo: tienes {} temas comprados.	完了：購入済みテーマが{}件あります。
 Este tema todavía no está a la venta en Google Play. Inténtalo más tarde.	このテーマはまだGoogle Playで販売されていません。後でもう一度お試しください。
@@ -2541,7 +2540,6 @@ Tu viaje (GPS)	今回の走行（GPS）
 Motor (escáner OBD)	エンジン（OBDスキャナー）
 Poner el viaje en cero	走行データをリセット
 Datos del inicio	ホーム画面のデータ
-Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	自動：OBDスキャナーがオンのときはエンジンのデータ、それ以外は今回の走行データを表示します
 Ajustes de StradaOS	StradaOSの設定
 Ajustes de la pantalla (Android)	車載機の設定（Android）
 Ajustar	調整
@@ -2579,3 +2577,16 @@ Microntek: botón {}	Microntek: ボタン {}
 nFore: botón {}	nFore: ボタン {}
 Goodocom: botón {}	Goodocom: ボタン {}
 FYT: botón {}	FYT: ボタン {}
+# 2.59: arreglos de casos reales
+Ocultar	非表示
+Para volver a verlos: Ajustes → Personalización → Ajustes de Halo	再表示するには：設定 → カスタマイズ → Haloの設定
+Automático: los del motor con el escáner OBD conectado; si no, los de tu viaje	自動：OBDスキャナーが接続されているときはエンジンのデータ、それ以外は今回の走行データを表示します
+La app no se abrió en una ventana	アプリがウィンドウで開きませんでした
+Se abrió a pantalla completa. Puede ser por tres razones:\n\n• Ya estaba abierta de antes. Ciérrala en Recientes y vuelve a intentarlo.\n• Faltan las ventanas libres. Se encienden en las opciones de desarrollador, y después hay que apagar y encender la pantalla.\n• Tu pantalla no las permite aunque las enciendas. Eso depende del fabricante y StradaOS no lo puede cambiar.\n\nPuedes seguir usando el mapa de StradaOS en el inicio y abrir la otra app a pantalla completa.	全画面で開きました。考えられる理由は3つあります：\n\n• アプリがすでに開いていました。最近使ったアプリから閉じて、もう一度お試しください。\n• フリーフォームウィンドウがオフになっています。開発者向けオプションでオンにしてから、車載機を再起動してください。\n• オンにしても、お使いの車載機では許可されていません。これはメーカーによるもので、StradaOSでは変更できません。\n\nホーム画面では引き続きStradaOSの地図を使い、ほかのアプリは全画面で開くことができます。
+Ver cómo encenderlas	オンにする方法を見る
+Dejar el mapa de StradaOS	StradaOSの地図のままにする
+Hay conexión, pero la pantalla no pudo comprobar que es segura. Casi siempre es porque la fecha está mal. Tu pantalla dice: {}\n\nRevisa la fecha, la hora y el año en los ajustes de la pantalla y vuelve a intentarlo. También puedes pedir el archivo de licencia y pasarlo por USB.	接続はありますが、安全な接続かどうかを車載機が確認できませんでした。ほとんどの場合、日付が間違っていることが原因です。車載機の表示：{}\n\n車載機の設定で日付、時刻、年を確認して、もう一度お試しください。ライセンスファイルを請求してUSB経由でコピーすることもできます。
+No encontramos compras	購入が見つかりませんでした
+Google Play no tiene temas comprados con la cuenta que está usando ahora. Si ya compraste uno, revisa la cuenta, sobre todo si tienes varias:\n\n1. Abre Play Store y toca tu foto, arriba a la derecha.\n2. Elige la cuenta con la que compraste. Es la del correo donde te llegó el recibo de Google.\n3. Vuelve a StradaOS y toca «Restaurar compras» otra vez.\n\nSi todavía no sale, apaga y enciende la pantalla e inténtalo de nuevo.	Google Playが現在使用しているアカウントで購入したテーマはありません。すでに購入済みの場合は、アカウントを確認してください。複数のアカウントがある場合は特にご注意ください：\n\n1. Playストアを開き、右上の写真をタップします。\n2. 購入に使ったアカウントを選びます。Googleの領収書が届いたメールアドレスです。\n3. StradaOSに戻り、もう一度「購入を復元」をタップします。\n\nそれでも表示されない場合は、車載機を再起動してもう一度お試しください。
+Abrir Play Store	Playストアを開く
+Volumen de Android: {} · fijo: {} · último toque: {}	Androidの音量：{} · 固定：{} · 最後のタップ：{}
