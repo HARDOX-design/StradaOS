@@ -91,7 +91,10 @@ public class I18n {
                 if (tab <= 0) continue;
                 String k = line.substring(0, tab).replace("\\n", "\n");
                 String t = line.substring(tab + 1).replace("\\n", "\n");
-                if (k.contains("{}")) addPattern(k, t);
+                // 2.60: los textos con {} y {1} los completa quien los pide; como patrón, {1} salía con lo mismo que {}
+                // («prueba Faro gratis durante Faro minutos», «se activó con el ID Faro»)
+                if (k.contains("{}") && k.contains("{1}")) map.put(k, t);
+                else if (k.contains("{}")) addPattern(k, t);
                 else map.put(k, t);
             }
             r.close();

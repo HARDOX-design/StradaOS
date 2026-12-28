@@ -1101,6 +1101,10 @@ public class Main extends Activity {
                 }
                 else if ("fuente-elegir".equals(v)) pickPlayerApp();
                 else if (v.startsWith("cajon-cristal:")) crOldDrawer = "0".equals(v.substring(14));
+                else if ("textos-marcas".equals(v)) {   // los textos de la prueba de temas conservan {} y {1} al traducirse
+                    String a = I18n.t("Mira un anuncio corto en tu celular y prueba {} gratis durante {1} minutos en esta pantalla. Así apoyas a StradaOS sin pagar."), b = I18n.t("¡Listo! Prueba de {} por {1} minutos.");
+                    android.util.Log.i("StradaCaso", "textos en " + I18n.lang + ": marcas=" + (a.contains("{}") && a.contains("{1}") && b.contains("{}") && b.contains("{1}")) + " " + b);
+                }
                 else if ("cajon-vigila".equals(v)) {   // lo abre y a los 8 s dice si sigue abierto (volver a llamar a StradaOS lo cierra)
                     openDrawer();
                     h.postDelayed(new Runnable() { public void run() { android.util.Log.i("StradaCaso", "a los 8 s el cajón está " + (drawer != null ? "abierto" : "cerrado")); } }, 8000);
@@ -20476,11 +20480,10 @@ public class Main extends Activity {
         }
         android.util.Log.i("StradaCaso", "temas de otro ID: " + (names.length() == 0 ? "ninguno" : names.toString()));
         if (names.length() == 0) return false;
-        new TB(this, dlg()).raw()
-            .setTitle(I18n.t("Faltan temas por activar"))
-            .setMessage(I18n.t("Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.")
-                .replace("{1}", ids).replace("{2}", Lic.shown(this)).replace("{}", names))
-            .setPositiveButton("OK", null).show();
+        String msg = I18n.t("Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.")
+                .replace("{1}", ids).replace("{2}", Lic.shown(this)).replace("{}", names);
+        android.util.Log.i("StradaCaso", "aviso de temas en " + I18n.lang + ": los dos ID=" + (msg.contains(ids) && msg.contains(Lic.shown(this)) && msg.contains(names)));
+        new TB(this, dlg()).raw().setTitle(I18n.t("Faltan temas por activar")).setMessage(msg).setPositiveButton("OK", null).show();
         return true;
     }
 

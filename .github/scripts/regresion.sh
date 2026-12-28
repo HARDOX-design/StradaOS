@@ -1506,7 +1506,7 @@ PY
   caso "copia con un tema de otro ID: se avisa cuál falta" "temas de otro ID: Faro" copia-otro-id copia-abrir:$MEM/Download/copia-otra.json 8
   scroll; shot "$(printf %03d $N)-c260-copia-otro-id-abajo"; atras
   step c260-acerca ajustes:10 5; scroll; shot "$(printf %03d $N)-c260-acerca-abajo"
-  for l in de ar ja; do step "c260-$l" idioma:$l 6; step "c260-$l-copia" copia-abrir:$MEM/Download/copia-$l.json 7; atras; done; step c260-es idioma:es 6
+  for l in de ar ja; do step "c260-$l" idioma:$l 6; caso "aviso de temas en «$l»: trae los dos ID" "aviso de temas en $l: los dos ID=true" "copia-$l" copia-abrir:$MEM/Download/copia-$l.json 7; atras; caso "prueba de temas en «$l»: nombre y minutos" "textos en $l: marcas=true" "marcas-$l" textos-marcas; done; step c260-es idioma:es 6
   # ¿dónde queda la copia? Android 10 o más nuevo la deja en la carpeta que se borra al desinstalar: hay que decirlo
   FB=false; [ "$API" -ge 29 ] && FB=true
   caso "copia a mano: carpeta que se borra al desinstalar=$FB" "copia hecha en .* frágil=$FB" copia-hecha copia-hacer:StradaOS-backup-caso.json 6; atras
