@@ -234,8 +234,8 @@ public class Backup {
             os.close();
         }
         if (tmp.length() != data.length) { tmp.delete(); throw new java.io.IOException("la memoria no guardó el archivo completo"); }
-        // Reemplazo en el mismo directorio. Si falla, conservar la copia anterior.
-        if (!tmp.renameTo(f)) { tmp.delete(); throw new java.io.IOException("no se pudo guardar " + f); }
+        // si no se puede reemplazar, la copia anterior queda en su sitio
+        if (!ReplaceFile.replace(tmp, f)) { tmp.delete(); throw new java.io.IOException("no se pudo guardar " + f); }
         return f;
     }
 
@@ -369,39 +369,21 @@ public class Backup {
             SharedPreferences.Editor e = p.edit();
             // se quita lo actual (menos lo propio de este equipo) y se pone lo de la copia
             Map<String, ?> before = p.getAll();
-            for (String k : before.keySet()) if (!skip(k)) e.remove(k);
+            Set<String> gone = new HashSet<String>(before.keySet());
+            int used = 0, left = 0;
             Iterator<String> it = pr.keys();
             while (it.hasNext()) {
                 String k = it.next();
                 if (skip(k)) continue;
-                JSONObject o = pr.optJSONObject(k);
-                if (o == null) return "La copia está dañada o incompleta";
-                String t = o.optString("t");
-                Object old = before.get(k);
-                if (("lang".equals(k) || old instanceof String) && !"s".equals(t)
-                        || ("map_heading".equals(k) || old instanceof Boolean) && !"b".equals(t)
-                        || ("map_car_pos".equals(k) || old instanceof Integer) && !"i".equals(t)
-                        || old instanceof Long && !"l".equals(t) || old instanceof Float && !"f".equals(t)
-                        || old instanceof Set && !"ss".equals(t)) return "La copia está dañada o incompleta";
-                if ("s".equals(t)) e.putString(k, o.getString("v"));
-                else if ("b".equals(t)) e.putBoolean(k, o.getBoolean("v"));
-                else if ("i".equals(t)) e.putInt(k, o.getInt("v"));
-                else if ("l".equals(t)) e.putLong(k, o.getLong("v"));
-                else if ("f".equals(t)) {
-                    float value = Float.parseFloat(o.getString("v"));
-                    if (Float.isNaN(value) || Float.isInfinite(value)) return "La copia está dañada o incompleta";
-                    e.putFloat(k, value);
-                }
-                else if ("ss".equals(t)) {
-                    JSONArray a = o.getJSONArray("v");
-                    HashSet<String> set = new HashSet<String>();
-                    for (int i = 0; i < a.length(); i++) set.add(a.getString(i));
-                    e.putStringSet(k, set);
-                } else return "La copia está dañada o incompleta";
+                gone.remove(k);
+                // un dato que no sirve se omite (se queda el de esta pantalla) y el resto de la copia sí se restaura
+                if (put(e, k, pr.optJSONObject(k), before.get(k))) used++; else left++;
             }
+            if (used == 0 && left > 0) return "La copia está dañada o incompleta";
+            for (String k : gone) if (!skip(k)) e.remove(k);
             // 2.60: las licencias que ya tenía esta pantalla se quedan (antes, restaurar una copia sin ellas quitaba los temas)
             JSONObject lr = pr.optJSONObject("lic_records");
-            String lic = Lic.merge(lr != null ? lr.optString("v", "") : "", p.getString("lic_records", ""));
+            String lic = Lic.merge(lr != null && "s".equals(lr.optString("t")) ? lr.optString("v", "") : "", p.getString("lic_records", ""));
             if (lic.length() > 0) e.putString("lic_records", lic);
             e.putBoolean("setup_done", true);   // quien restaura ya configuró: no se repite el asistente
             String photo = root.optString("photo", "");
@@ -412,8 +394,14 @@ public class Backup {
             if (ic != null) {
                 icons = new LinkedHashMap<String, byte[]>();
                 Iterator<String> ik = ic.keys();
-                while (ik.hasNext()) { String n = ik.next(); icons.put(n, Base64.decode(ic.getString(n), Base64.DEFAULT)); }
+                while (ik.hasNext()) {
+                    String n = ik.next();
+                    byte[] png = iconName(n) && ic.opt(n) instanceof String ? icon(ic.optString(n)) : null;
+                    if (png != null) icons.put(n, png); else left++;
+                }
+                if (icons.isEmpty() && ic.length() > 0) icons = null;   // ninguno sirve: se quedan los de ahora
             }
+            if (left > 0) Guard.log("Restaurar copia: se omitieron " + left + " datos que no sirven");
             if (!RestoreFiles.save(c, data, icons, p, e, before)) return "No se pudo guardar la configuración";
             if (data != null) photoCache = null;
             return null;
@@ -421,5 +409,46 @@ public class Backup {
             Guard.log("Restaurar copia: " + ex);
             return "La copia está dañada o incompleta";
         }
+    }
+
+    /** Pone un ajuste de la copia; false = no sirve (sin tipo, de otro tipo que el de esta pantalla o con el valor dañado). */
+    private static boolean put(SharedPreferences.Editor e, String k, JSONObject o, Object old) {
+        if (o == null) return false;
+        String t = o.optString("t");
+        if (("lang".equals(k) || "lic_records".equals(k) || old instanceof String) && !"s".equals(t)
+                || ("map_heading".equals(k) || old instanceof Boolean) && !"b".equals(t)
+                || ("map_car_pos".equals(k) || old instanceof Integer) && !"i".equals(t)
+                || old instanceof Long && !"l".equals(t) || old instanceof Float && !"f".equals(t)
+                || old instanceof Set && !"ss".equals(t)) return false;
+        try {
+            if ("s".equals(t)) e.putString(k, o.getString("v"));
+            else if ("b".equals(t)) e.putBoolean(k, o.getBoolean("v"));
+            else if ("i".equals(t)) e.putInt(k, o.getInt("v"));
+            else if ("l".equals(t)) e.putLong(k, o.getLong("v"));
+            else if ("f".equals(t)) {
+                float value = Float.parseFloat(o.getString("v"));
+                if (Float.isNaN(value) || Float.isInfinite(value)) return false;
+                e.putFloat(k, value);
+            } else if ("ss".equals(t)) {
+                JSONArray a = o.getJSONArray("v");
+                HashSet<String> set = new HashSet<String>();
+                for (int i = 0; i < a.length(); i++) set.add(a.getString(i));
+                e.putStringSet(k, set);
+            } else return false;
+            return true;
+        } catch (org.json.JSONException bad) { return false; }
+        catch (NumberFormatException bad) { return false; }
+    }
+
+    /** Solo nombres de ícono, nada de rutas: la copia es un archivo que el usuario puede tocar. */
+    private static boolean iconName(String n) {
+        return n.endsWith(".png") && !n.startsWith(".") && n.indexOf('/') < 0 && n.indexOf('\\') < 0 && n.length() <= 200;
+    }
+
+    private static byte[] icon(String text) {
+        try {
+            byte[] b = Base64.decode(text, Base64.DEFAULT);
+            return b.length > 0 ? b : null;
+        } catch (IllegalArgumentException bad) { return null; }
     }
 }

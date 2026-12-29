@@ -295,14 +295,14 @@ public class MapDownload {
                 }
                 if (ok) {
                     if (total > 0 && part.length() != total) throw new java.io.IOException(I18n.t("el archivo quedó incompleto"));
-                    // Validar antes de tocar el mapa actual. Nunca borrar el destino para forzar un cambio de nombre.
+                    // Validar antes de tocar el mapa actual.
                     try { OfflineMap.open(part).close(); }
                     catch (java.io.IOException bad) {
                         part.delete();
                         p.edit().remove("map_dl_etag").remove("map_dl_total").apply();
                         throw bad;
                     }
-                    if (!part.renameTo(dest)) throw new java.io.IOException(I18n.t("no se pudo guardar el archivo"));
+                    if (!ReplaceFile.replace(part, dest)) throw new java.io.IOException(I18n.t("no se pudo guardar el archivo"));
                     p.edit().remove("map_dl_path").remove("map_dl_name").remove("map_dl_dest").remove("map_dl_etag").remove("map_dl_total")
                             .putString("map_file", dest.getAbsolutePath()).apply();
                 }
