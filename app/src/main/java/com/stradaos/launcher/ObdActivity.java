@@ -105,10 +105,10 @@ public class ObdActivity extends Activity implements Obd.Listener {
         hs.setHorizontalScrollBarEnabled(false);
         LinearLayout chips = new LinearLayout(this);
         chips.setPadding(0, px(8), 0, px(8));
-        for (final Obd.Sensor x : Obd.ALL) {
+        for (final Obd.Sensor x : Obd.all()) {
             if (!x.has() && !sel.contains(x)) continue;
             boolean on = sel.contains(x);
-            TextView c = pill((on ? "✓ " : "") + I18n.t(x.label), on ? Main.RED : Main.BTN, on ? 0xFFFFFFFF : Main.TEXT);
+            TextView c = pill((on ? "✓ " : "") + x.name(), on ? Main.RED : Main.BTN, on ? 0xFFFFFFFF : Main.TEXT);
             c.setTextSize(0, px(14));
             c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
                 if (sel.contains(x)) { if (sel.size() > 1) sel.remove(x); }

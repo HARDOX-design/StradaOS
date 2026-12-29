@@ -1633,6 +1633,86 @@ PY
   step caso-barra-ar-sin-tema tema-premium: 6; caso "#174 barra del OBD en árabe, sin tema de pago" "barra obd se ve" barra-ar-clasico-info obd-barra-info 2 8
   step caso-barra-ar-vertical sim:6 7; step caso-barra-ar-horizontal sim:0 7
   step caso-barra-es idioma:es 6; step caso-barra-off obd-barra:0 3; step caso-obd-off obd-off 4; step caso-obd-panel-fin pref:obd_panel_auto= 4
+  # ════ 2.61 ════ datos propios del OBD (#152), aviso de voltaje y consumo (#180) y Topway (#181)
+  adb shell am force-stop $PKG; sleep 1; step c261-inicio inicio 14
+  step c261-sin-panel pref:obd_panel_auto=false 4; step c261-limpio propio-borrar 2
+  step c261-demo obd-demo 20
+  # normal: sin datos propios la barra y los ajustes no cambian
+  caso "#152 sin datos propios no hay ninguno y el motor se lee" "propio info · guardados=0 pausa=false rpm=[0-9].*estado=vivo" sin-propios propio-info
+  step c261-pagina-vacia obd-ajustes:obd_own 4; scroll; shot "$(printf %03d $N)-c261-pagina-vacia-abajo"
+  caso "#152 los cuatro ejemplos entran" "propio importar ok=4 escriben=0 malos=0 repetidos=0 encendidos=true" ejemplos propio-ejemplos; atras
+  sleep 12
+  caso "#152 los cuatro contestan" "propio info · ATF=[0-9]+ [^ ]*C · TC=[0-9]+ [^ ]*C · Fuel=[0-9.,]+ L · AdjAmb=1[34] [^ ]*C.*rpm=[0-9].*estado=vivo" cuatro propio-info 3 25
+  step c261-pagina obd-ajustes:obd_own 4; scroll; shot "$(printf %03d $N)-c261-pagina-abajo"
+  caso "#152 importarlos otra vez no los repite" "propio importar ok=0 escriben=0 malos=0 repetidos=4" repetidos propio-ejemplos; atras
+  step c261-editar propio-editar:0 4 1; step c261-nuevo propio-nuevo 4 1; step c261-ayuda propio-ayuda 4; scroll; shot "$(printf %03d $N)-c261-ayuda-abajo"; atras
+  caso "#152 probar uno: responde con su valor" "propio probar 7E1 21D9 = Prueba: [0-9]+" probar "propio-probar:7E1:21D9:E-40"; shot "$(printf %03d $N)-c261-probar"; atras; atras
+  caso "#152 probar uno que no existe: lo explica" "propio probar 7E1 21FF = " probar-no "propio-probar:7E1:21FF:A"; atras; atras
+  n0=$(van "propio probar 7C0 3BAC40"); step c261-escribe "propio-probar:7C0:3BAC40:A" 6; [ "$(van "propio probar 7C0 3BAC40")" = "$n0" ] && bien "#152 un código que cambia algo en el auto no se envía" "no se pidió" || mal "#152 un código que cambia algo en el auto no se envía" "se pidió"; atras; atras
+  # archivo de Torque Pro con de todo: 2 buenos, 1 que escribe, 1 con una función que no se entiende, 1 repetido
+  printf 'Name,ShortName,ModeAndPID,Equation,Min Value,Max Value,Units,Header\n"Caja, prueba",C,21d9,E-41,-40,215,C,0x7E1\nTanque,T,0x2129,A/2+1,0,130,L,7C0\nPitido,P,3BAC40,A,0,1,,7C0\nRaro,R,2101,VAL{X},0,1,,7E0\nATF otra vez,A,21D9,e - 40,-40,215,C,7E1\n' > /tmp/torque.csv
+  if [ "$API" -lt 34 ]; then
+    adb push /tmp/torque.csv $MEM/Download/torque-prueba.csv >/dev/null 2>&1 || { adb shell mkdir -p $MEM/Download; adb push /tmp/torque.csv $MEM/Download/torque-prueba.csv >/dev/null 2>&1; }
+    caso "#152 archivo de Torque Pro: entran los de lectura y se descartan los demás" "propio importar ok=2 escriben=1 malos=1 repetidos=1 encendidos=true" csv "propio-csv:$MEM/Download/torque-prueba.csv"; shot "$(printf %03d $N)-c261-csv"; atras
+    step c261-buscar propio-buscar 9 1
+  fi
+  # en el panel, los datos en vivo, los avisos y la barra de cada tema
+  step c261-panel obd-panel 5 1; step c261-vivo obd-ajustes:obd_live 4; scroll; scroll; step c261-avisos obd-ajustes:obd_alerts 4; scroll; scroll; scroll
+  OWN=$(adb shell run-as $PKG cat shared_prefs/launcher.xml 2>/dev/null | tr -d '\r' | grep -oE 'id&quot;:&quot;[0-9a-z]+' | sed 's/.*&quot;//' | head -4)
+  O1=$(echo "$OWN" | sed -n 1p); O3=$(echo "$OWN" | sed -n 3p); O4=$(echo "$OWN" | sed -n 4p)
+  step c261-barra-items "pref:obd_bar_items=volt,own_$O1,own_$O3,own_$O4" 4; step c261-barra obd-barra:1 4
+  caso "#152 en la barra de arriba" "barra=\[volt, own_$O1, own_$O3, own_$O4\]" en-barra propio-info
+  for t in aurora faro cards cockpit mirage cristal halo; do step "c261-barra-$t" "tema-premium:$t" 7; done; step c261-barra-sin tema-premium: 6
+  step c261-barra-ajustes obd-ajustes:obd_bar 4; scroll; scroll
+  # un aviso puesto por el usuario
+  step c261-aviso "propio-aviso:$O1:20" 3
+  caso "#152 avisa cuando pasa el límite que puso el usuario" "propio viaje .*alertas=\[.*own_$O1" aviso propio-viaje 6 20
+  step c261-panel-aviso obd-panel 4 1
+  # la copia de seguridad los guarda (y no deja entrar uno que escriba)
+  step c261-pausa propio-pausa 3; step c261-pausa-ver obd-ajustes:obd_own 4
+  caso "#152 en pausa: el monitor sigue" "pausa=true rpm=[0-9].*estado=vivo" pausa propio-info
+  for l in ar de ja; do step "c261-$l" "idioma:$l" 6; step "c261-$l-pagina" obd-ajustes:obd_own 4; step "c261-$l-nuevo" propio-nuevo 4 1; step "c261-$l-panel" obd-panel 4 1; done; step c261-es idioma:es 6
+  step c261-vertical sim:6 7; step c261-vertical-pagina obd-ajustes:obd_own 4; step c261-vertical-panel obd-panel 4 1; step c261-horizontal sim:0 7
+  # ── contra el ELM327 simulado, que respeta la cabecera y el filtro ──
+  echo multi > /tmp/elm-mode; python3 .github/scripts/elm327sim.py > $OUT/elm-sim.txt 2>&1 & SIMP=$!; sleep 2
+  step c261-despausa propio-reintentar 2
+  step c261-elm obd-addr:tcp:10.0.2.2:35000 26
+  caso "#152 con un ELM327 (simulado): los cuatro contestan y la lectura normal sigue" "propio info · ATF=[0-9]+ [^ ]*C · TC=[0-9]+ [^ ]*C · Fuel=[0-9.,]+ L · AdjAmb=1[34] [^ ]*C.*rpm=[0-9].*estado=vivo" elm propio-info 3 30
+  [ "$(grep -cE '"c": "(3B|2E|2F|04|14|31|10|11|27)' /tmp/elm-log.jsonl)" = 0 ] && bien "#152 al escáner solo le llegaron pedidos de lectura" "0 de escritura" || mal "#152 al escáner solo le llegaron pedidos de lectura" "$(grep -E '"c": "(3B|2E|2F|04|14|31)' /tmp/elm-log.jsonl | head -1)"
+  echo "DATO  | consultas en 20 s: $(python3 - <<'PY'
+import json
+r=[json.loads(l) for l in open('/tmp/elm-log.jsonl')]; t=r[-1]['t']; w=[x['c'] for x in r if x['t']>t-20]
+print('modo 01:',sum(c.startswith('01') for c in w),'· propias:',sum(c[:2] in('21','22') for c in w))
+PY
+)" | tee -a $CA
+  echo dropown > /tmp/elm-mode; sleep 40
+  caso "#152 un escáner que se corta con los datos propios: quedan en pausa y el monitor vuelve" "pausa=true rpm=[0-9].*estado=vivo" se-corta propio-info 3 60
+  echo nofilter > /tmp/elm-mode; step c261-reintenta propio-reintentar 14
+  caso "#152 un clon muy básico: los de 7E1 salen y los demás lo explican" "propio info · ATF=[0-9]+ [^ ]*C.*Fuel=—.*estado=vivo" basico propio-info 3 40; step c261-basico-pagina obd-ajustes:obd_own 4
+  cp /tmp/elm-log.jsonl $OUT/elm-log.jsonl; kill $SIMP 2>/dev/null
+  # ── #180: con 0 V no avisa y con el motor apagado no suma gasolina ──
+  step c261-borra propio-borrar 2; step c261-volt-0 propio-volt:0 2; step c261-demo-2 obd-demo 45
+  caso "#180 0,0 V no es batería baja" "propio viaje .*volt=0[.,]0 alertas=\[[^v]*\]" volt propio-viaje
+  step c261-volt-bajo propio-volt:11.2 40
+  caso "#180 normal: 11,2 V con el motor andando sí avisa" "propio viaje .*volt=11[.,]2 alertas=\[.*volt" volt-bajo propio-viaje 3 30
+  step c261-volt-fin propio-volt: 2; step c261-apaga propio-motor:0 6
+  litros() { adb shell am start -n $ACT --es prueba propio-viaje >/dev/null 2>&1; sleep 3; tr -d '\r' < $CL | grep -oE "litros=[0-9.]+" | tail -1 | cut -d= -f2; }
+  L1=$(litros); sleep 12; L2=$(litros); [ -n "$L1" ] && [ "$L1" = "$L2" ] && bien "#180 motor apagado: no suma gasolina" "$L1 → $L2" || mal "#180 motor apagado: no suma gasolina" "$L1 → $L2"
+  step c261-prende propio-motor:1 8; L3=$(litros); python3 -c "import sys; sys.exit(0 if float('${L3:-0}')>float('${L2:-0}') else 1)" && bien "#180 normal: con el motor andando sí suma" "$L2 → $L3" || mal "#180 normal: con el motor andando sí suma" "$L2 → $L3"
+  step c261-obd-off obd-off 4; step c261-barra-off obd-barra:0 3; step c261-items-fin pref:obd_bar_items= 3; step c261-panel-fin pref:obd_panel_auto= 3
+  # ── #181: Topway. «Desconocido»/«Unavailable» de com.tw.bt no es una canción; de otra app, sí (no cambia) ──
+  if [ "$API" -ge 23 ]; then
+    { bash .github/scripts/zlink-falso/build.sh /tmp/twses.apk com.tw.bt && bash .github/scripts/zlink-falso/build.sh /tmp/otra.apk com.falso.otra; } > $OUT/tw-181.txt 2>&1
+    if [ "$API" -ge 27 ]; then adb shell cmd notification allow_listener $PKG/com.stradaos.launcher.MediaListener; else adb shell settings put secure enabled_notification_listeners $PKG/com.stradaos.launcher.MediaListener; fi; sleep 2
+    prueba181() {   # paquete, patrón que debe salir, qué es
+      adb install -r $4 >> $OUT/tw-181.txt 2>&1; adb shell am start -n $1/com.falso.zlink.Z --es estado pausa --es titulo Desconocido --es artista Unavailable >/dev/null 2>&1; sleep 4
+      step "c261-$1" musica-reiniciar 6; step "c261-$1-inicio" inicio 4; caso "$3" "$2" "pista-$1" pista-visible 3 15
+      adb shell am start -n $1/com.falso.zlink.Z --es fin 1 >/dev/null 2>&1; sleep 2; adb uninstall $1 >/dev/null 2>&1; sleep 2
+    }
+    prueba181 com.falso.otra "«Desconocido» — «Unavailable»" "#181 normal: en otra app se muestra como siempre" /tmp/otra.apk
+    prueba181 com.tw.bt "«null» — «null»" "#181 en com.tw.bt no es una canción" /tmp/twses.apk
+    step c261-musica-fin musica-reiniciar 5
+  fi
   # ── (4) Cristal y Halo: «Probar de todas formas» en una pantalla sin ventanas libres (Android 9+) ──
   if [ "$API" -ge 28 ]; then
     AJ=com.android.settings

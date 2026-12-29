@@ -2581,3 +2581,76 @@ Faltan temas por activar	Są motywy do aktywowania
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	Twoje ustawienia wróciły. Pozostało aktywować: {}.\n\nAktywowano je z ID {1}, a ten ekran ma teraz ID {2}. ID zmienia się po przywróceniu ustawień fabrycznych lub po przeniesieniu kopii na inny ekran.\n\nNapisz do nas przez stradaos.org (Kontakt), podając oba ID, a aktywujemy je ponownie bez opłat.
 ID de esta pantalla	ID tego ekranu
 Te lo pedimos si escribes por un tema que ya tenías	Poprosimy o nie, jeśli napiszesz w sprawie motywu, który już miałeś
+# 2.61: datos propios del OBD (#152)
+Datos propios	Własne dane
+Avanzado: agrega los de tu marca (caja, tanque…) o importa una lista de Torque Pro	Zaawansowane: dodaj dane swojej marki (skrzynia, zbiornik…) lub zaimportuj listę Torque Pro
+En pausa	Wstrzymane
+Volver a intentar	Spróbuj ponownie
+El escáner se desconectó dos veces al leer tus datos, así que StradaOS los dejó en pausa. Lo demás sigue funcionando	Skaner dwukrotnie rozłączył się podczas odczytu Twoich danych, więc StradaOS je wstrzymał. Reszta działa dalej
+Tus datos	Twoje dane
+También salen en el panel del vehículo, en «Datos en vivo» y, si los eliges, en la barra de arriba. Para que uno avise, tócalo y elige «Avisos»	Pojawiają się też w panelu pojazdu, w „Dane na żywo” i, jeśli je wybierzesz, na górnym pasku. Aby któraś ostrzegała, dotknij jej i wybierz „Powiadomienia”
+Agregar un dato	Dodaj daną
+Con su cabecera, su PID y su fórmula	Z nagłówkiem, PID i wzorem
+Importar una lista de Torque Pro	Importuj listę Torque Pro
+Un archivo .csv de la memoria o de una USB	Plik .csv z pamięci lub USB
+Agregar ejemplos	Dodaj przykłady
+Cuatro datos que contesta el auto simulado, para conocer la función	Cztery dane, na które odpowiada symulowany samochód, aby poznać funkcję
+Eliminar todos	Usuń wszystkie
+Qué son y de dónde salen	Czym są i skąd się biorą
+StradaOS solo lee: nunca cambia nada en el auto	StradaOS tylko odczytuje: nigdy nic nie zmienia w samochodzie
+Buscando listas…	Szukanie list…
+No se encontró ninguna lista	Nie znaleziono listy
+Copia el archivo .csv de Torque Pro en la memoria de la pantalla o en una USB y vuelve a intentarlo.	Skopiuj plik .csv z Torque Pro do pamięci ekranu lub na USB i spróbuj ponownie.
+Elige la lista	Wybierz listę
+Sin aviso	Bez powiadomienia
+Quitar los avisos	Usuń powiadomienia
+Revisa el dato	Sprawdź daną
+Cabecera (computador)	Nagłówek (sterownik)
+General	Ogólny
+Fórmula	Wzór
+Mínimo	Minimum
+Máximo	Maksimum
+Leerlo	Odczytuj
+Eliminar	Usuń
+Ya hay {} encendidos: apaga uno primero	Włączonych jest już {}: najpierw wyłącz jedną
+PID (en hexadecimal)	PID (szesnastkowo)
+Aceite de la caja	Olej w skrzyni
+7E0 = motor · 7E1 = caja · vacío = general	7E0 = silnik · 7E1 = skrzynia · puste = ogólny
+21D9 o 221E1C	21D9 lub 221E1C
+El máximo tiene que ser mayor que el mínimo	Maksimum musi być większe niż minimum
+Ya hay {} datos guardados: elimina alguno	Zapisanych danych jest już {}: usuń niektóre
+Quedó guardado, pero apagado: ya hay {} encendidos	Zapisano, ale wyłączone: włączonych jest już {}
+¿Eliminar este dato?	Usunąć tę daną?
+¿Eliminar todos tus datos?	Usunąć wszystkie Twoje dane?
+Se borran de esta pantalla. En el auto no cambia nada.	Zostaną usunięte z tego ekranu. W samochodzie nic się nie zmieni.
+Preguntándole al auto…	Odpytywanie samochodu…
+Está fuera del mínimo y el máximo que pusiste: revisa la fórmula	Poza ustawionym minimum i maksimum: sprawdź wzór
+El auto contestó. Falta la fórmula	Samochód odpowiedział. Brakuje wzoru
+Respuesta	Odpowiedź
+El auto contestó	Samochód odpowiedział
+No salió el dato	Nie udało się odczytać danej
+El escáner no contestó a tiempo. Vuelve a intentarlo	Skaner nie odpowiedział na czas. Spróbuj ponownie
+Este archivo no es una lista de Torque Pro. Tiene que ser un .csv con las columnas Name, ModeAndPID y Equation.	Ten plik nie jest listą Torque Pro. Musi to być plik .csv z kolumnami Name, ModeAndPID i Equation.
+Datos agregados: {}	Dodane dane: {}
+Quedaron apagados: enciende los que quieras ver, hasta {} a la vez.	Pozostały wyłączone: włącz te, które chcesz widzieć, maksymalnie {} naraz.
+No se agregaron porque pueden cambiar algo en el auto: {}	Nie dodano, bo mogą coś zmienić w samochodzie: {}
+No se agregaron porque StradaOS no entiende su código o su fórmula: {}	Nie dodano, bo StradaOS nie rozumie ich kodu lub wzoru: {}
+Ya los tenías: {}	Już je masz: {}
+Lista de Torque Pro	Lista Torque Pro
+Además de los datos estándar, muchos autos entregan otros que cambian con la marca y el modelo: la temperatura de la caja automática, los litros del tanque, la presión de un turbo…\n\nPara leer uno hacen falta su cabecera (el computador), su PID y su fórmula. Los publican otros dueños en foros de tu modelo, casi siempre como listas para Torque Pro (.csv): puedes importarlas aquí.\n\n1. Agrega el dato o importa la lista.\n2. Tócalo y elige «Probar» con el motor en marcha.\n3. Compáralo con otro escáner o con lo esperable: una fórmula de otro modelo puede dar un número equivocado.\n\nStradaOS solo lee. Los códigos que pueden cambiar algo en el auto no se envían.	Oprócz danych standardowych wiele samochodów podaje inne, zależne od marki i modelu: temperaturę automatycznej skrzyni, litry w zbiorniku, ciśnienie turbo…\n\nDo odczytu potrzebne są nagłówek (sterownik), PID i wzór. Inni właściciele publikują je na forach Twojego modelu, prawie zawsze jako listy dla Torque Pro (.csv): możesz je tu zaimportować.\n\n1. Dodaj daną lub zaimportuj listę.\n2. Dotknij jej i wybierz „Test” przy pracującym silniku.\n3. Porównaj z innym skanerem lub z oczekiwaną wartością: wzór z innego modelu może dać błędną liczbę.\n\nStradaOS tylko odczytuje. Kody, które mogą coś zmienić w samochodzie, nie są wysyłane.
+Este escáner no deja usar esa cabecera (les pasa a algunos ELM327 muy básicos)	Ten skaner nie pozwala użyć tego nagłówka (zdarza się w bardzo prostych ELM327)
+Este auto no usa CAN: aquí solo se pueden leer datos propios sin cabecera	Ten samochód nie używa CAN: tutaj można odczytać tylko własne dane bez nagłówka
+Este auto usa cabeceras de 29 bits, como 18DA10F1	Ten samochód używa nagłówków 29-bitowych, np. 18DA10F1
+Este auto usa cabeceras de 3 cifras, como 7E0	Ten samochód używa nagłówków 3-cyfrowych, np. 7E0
+Este escáner no vuelve bien a la lectura normal después de usar esa cabecera, así que StradaOS no la usa	Po użyciu tego nagłówka skaner nie wraca poprawnie do zwykłego odczytu, więc StradaOS go nie używa
+El escáner no volvió a la lectura normal	Skaner nie wrócił do zwykłego odczytu
+Se cortó la conexión con el escáner al pedir este dato	Połączenie ze skanerem zostało przerwane podczas odczytu tej danej
+El PID va en hexadecimal: 4 cifras (21D9) o 6 (221E1C)	PID podaje się szesnastkowo: 4 cyfry (21D9) lub 6 (221E1C)
+Ese código puede cambiar algo en el auto. StradaOS solo lee, así que no lo envía	Ten kod może coś zmienić w samochodzie. StradaOS tylko odczytuje, więc go nie wysyła
+La cabecera debe ser de diagnóstico: 3 cifras (7E1) o, en autos de 29 bits, 18DAxxF1	Nagłówek musi być diagnostyczny: 3 cyfry (7E1) lub, w samochodach 29-bitowych, 18DAxxF1
+El auto no tiene ese dato (lo rechazó)	Samochód nie ma tej danej (odrzucił ją)
+El auto no contestó. Revisa la cabecera y el PID, y que el motor esté encendido	Samochód nie odpowiedział. Sprawdź nagłówek i PID oraz czy silnik pracuje
+No entiendo la fórmula. Ejemplo: A*256+B o (A-40)/2	Nie rozumiem wzoru. Przykład: A*256+B lub (A-40)/2
+StradaOS todavía no entiende esta función de Torque: {}	StradaOS nie rozumie jeszcze tej funkcji Torque: {}
+La fórmula usa {}, pero la respuesta del auto no trae tantos bytes	Wzór używa {}, ale odpowiedź samochodu nie zawiera tylu bajtów
+La fórmula no da un número con esta respuesta	Wzór nie daje liczby przy tej odpowiedzi

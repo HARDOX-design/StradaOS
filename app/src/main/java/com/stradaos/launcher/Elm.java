@@ -42,6 +42,8 @@ public class Elm {
     private Demo demo;
     /** Protocolo CAN (ISO 15765): cambia cómo vienen los códigos de falla. */
     boolean can;
+    /** CAN con cabeceras de 29 bits (18DA…); si no, de 11 (7E0). */
+    boolean can29;
     String protocol = "";
     String version = "";
     /** Protocolo forzado desde Ajustes: «auto» o el número de ATSP (6 = CAN 11 bits/500 kbps). */
@@ -315,6 +317,7 @@ public class Elm {
             throw new IOException("El escáner no logra hablar con el auto. ¿Está el contacto puesto?");
         String dp = cmd("ATDPN", 1500).replace("A", "");
         can = dp.length() > 0 && dp.charAt(0) >= '6' && dp.charAt(0) <= '9';
+        can29 = can && (dp.charAt(0) == '7' || dp.charAt(0) == '9');
         protocol = cmd("ATDP", 1500);
         java.util.Arrays.fill(supported, false);
         java.util.Arrays.fill(responders, 0);
@@ -408,7 +411,10 @@ public class Elm {
      * Como {@link #cmd}, pero si no llega el «>» no cuenta como respuesta perdida: devuelve null después de comprobar
      * que el escáner sigue vivo. Solo lanza la excepción si tampoco contesta a eso.
      */
-    private synchronized String soft(String c, int timeoutMs) throws IOException {
+    private String soft(String c, int timeoutMs) throws IOException { return soft(c, timeoutMs, false); }
+
+    /** «own»: es un dato propio (2.61); si el escáner se corta, no es culpa de la consulta agrupada. */
+    private synchronized String soft(String c, int timeoutMs, boolean own) throws IOException {
         Obd.beat();
         if (demo != null) return demo.answer(c);
         if (out == null) throw new IOException("Sin conexión");
@@ -419,11 +425,11 @@ public class Elm {
             out.flush();
             r = readPrompt(timeoutMs);
         } catch (IOException e) {
-            groupDied = true;                      // 2.52 (#137): el escáner cortó la conexión con la consulta agrupada
+            if (!own) groupDied = true;            // 2.52 (#137): el escáner cortó la conexión con la consulta agrupada
             throw e;
         }
         if (r == null) {
-            if (!resync()) { groupDied = true; throw new IOException("El escáner no responde"); }
+            if (!resync()) { if (!own) groupDied = true; throw new IOException("El escáner no responde"); }
             return null;
         }
         String s = r.toUpperCase(Locale.US).replace("SEARCHING...", "").replace(" ", "");
@@ -513,6 +519,80 @@ public class Elm {
             case 0xA6: return b.length >= 4 ? ((long) a << 24 | (long) c << 16 | (long) (b[2] & 0xFF) << 8 | (b[3] & 0xFF)) / 10f : null;
             default: return null;
         }
+    }
+
+    // ───────────────────────── 2.61 (#152): datos propios ─────────────────────────
+
+    /** El escáner se cortó o quedó mal mientras leía un dato propio (Obd avisa a {@link Own}). */
+    boolean ownDied;
+    /** Ya se comprobó en esta conexión que la lectura de siempre vuelve después de usar otra cabecera. */
+    boolean ownChecked;
+    /** Se reconecta porque la lectura de siempre no volvió después de usar otra cabecera (no es un corte del escáner). */
+    boolean ownStuck;
+    /** Cabeceras cuya respuesta no llega en «cabecera + 8» (Nissan y otros): se escucha toda la zona de diagnóstico. */
+    private final java.util.HashSet<String> openFilter = new java.util.HashSet<String>();
+    /** Cabeceras con respuestas largas a las que hay que decirles cómo seguir (control de flujo). */
+    private final java.util.HashSet<String> flow = new java.util.HashSet<String>();
+
+    static final String NO_FILTER = "Este escáner no deja usar esa cabecera (les pasa a algunos ELM327 muy básicos)";
+
+    /** true si la cabecera es la de los computadores estándar (7E0-7E7): no hay que tocar el filtro del escáner. */
+    static boolean std(String header) { return header.length() == 0 || OwnPid.wide(header) || header.matches("7E[0-7]"); }
+
+    /**
+     * Un dato propio: le pregunta a un computador en particular y deja el escáner exactamente como estaba (cabecera 7DF y
+     * filtro 7E8-7EF), para que la lectura de siempre no cambie. SOLO LECTURA: {@link OwnPid#refuse} se revisa aquí otra vez,
+     * porque la lista guardada puede venir de una copia de seguridad o de otro archivo.
+     */
+    synchronized OwnPid.Reply ask(String header, String c) throws IOException {
+        OwnPid.Reply r = new OwnPid.Reply();
+        r.why = OwnPid.refuse(header, c);
+        if (r.why != null) return r;
+        if (header.length() > 0 && !can) { r.why = "Este auto no usa CAN: aquí solo se pueden leer datos propios sin cabecera"; return r; }
+        if (header.length() > 0 && OwnPid.wide(header) != can29) {
+            r.why = can29 ? "Este auto usa cabeceras de 29 bits, como 18DA10F1" : "Este auto usa cabeceras de 3 cifras, como 7E0";
+            return r;
+        }
+        try {
+            if (header.length() == 0) return OwnPid.parse(soft(c, 3000, true), c);
+            boolean std = std(header);
+            try {
+                cmd("ATSH" + (header.length() == 8 ? header.substring(2) : header), 1500);
+                if (std) return OwnPid.parse(soft(c, 3000, true), c);
+                if (!filter(header, openFilter.contains(header))) { r.why = NO_FILTER; return r; }
+                r = answer(header, c);
+                if (r.data == null && !r.raw.startsWith("7F") && !openFilter.contains(header)) {
+                    filter(header, true);
+                    OwnPid.Reply w = answer(header, c);
+                    if (w.data != null) { openFilter.add(header); r = w; }
+                }
+                if (r.cut && flow.add(header)) {
+                    OwnPid.Reply w = answer(header, c);
+                    if (w.data != null && !w.cut) r = w; else flow.remove(header);
+                }
+                return r;
+            } finally {
+                if (!std) { cmd("ATCF7E8", 1500); cmd("ATCM7F8", 1500); }
+                cmd(can29 ? "ATSHDB33F1" : "ATSH7DF", 1500);
+            }
+        } catch (IOException e) {
+            ownDied = true;
+            throw e;
+        }
+    }
+
+    private OwnPid.Reply answer(String header, String c) throws IOException {
+        boolean f = flow.contains(header);
+        if (f) { cmd("ATFCSH" + header, 1500); cmd("ATFCSD300000", 1500); cmd("ATFCSM1", 1500); }
+        OwnPid.Reply r = OwnPid.parse(soft(c, 3000, true), c);
+        if (f) cmd("ATFCSM0", 1500);
+        return r;
+    }
+
+    /** Escuchar solo «cabecera + 8» o, con «open», toda la zona (6xx o 7xx). false si el escáner no lo entiende. */
+    private boolean filter(String header, boolean open) throws IOException {
+        String id = open ? header.charAt(0) + "00" : String.format(Locale.US, "%03X", (Integer.parseInt(header, 16) + 8) & 0x7FF);
+        return !cmd("ATCF" + id, 1500).contains("?") && !cmd("ATCM" + (open ? "700" : "7FF"), 1500).contains("?");
     }
 
     /** Todas las respuestas a un PID (una por computador que contesta). */
@@ -689,16 +769,36 @@ public class Elm {
     static class Demo {
         final long t0 = System.currentTimeMillis();
         boolean cleared;
+        /** 2.61: cabecera y filtro puestos; si algo los deja cambiados, la lectura de siempre no contesta (así se nota). */
+        private String head = "7DF", filter = "7E8";
+        /** Solo para la regresión (#180): voltaje fijo (NaN = el normal) y motor apagado con el contacto puesto. */
+        static float testVolt = Float.NaN;
+        static boolean testStopped;
 
         double t() { return (System.currentTimeMillis() - t0) / 1000.0; }
 
         String answer(String c) {
             try { Thread.sleep(25); } catch (InterruptedException ignored) { }
             double t = t();
-            double volt = t > 100 ? Math.max(11.6, 14.2 - (t - 100) * 0.04) : 14.2;
+            double volt = !Float.isNaN(testVolt) ? testVolt : t > 100 ? Math.max(11.6, 14.2 - (t - 100) * 0.04) : 14.2;
             if (c.equals("ATRV")) return String.format(Locale.US, "%.1fV", volt);
+            if (c.startsWith("ATSH")) head = c.substring(4);
+            if (c.startsWith("ATCF")) filter = c.substring(4);
             if (c.startsWith("AT")) return c.equals("ATZ") ? "ELM327v1.5(demo)" : c.equals("ATDPN") ? "A6" : c.equals("ATDP") ? "ISO15765-4(CAN11/500)" : "OK";
             double climb = t > 40 && t < 140 ? 1 : 0;
+            if (head.startsWith("7C")) {
+                // aire acondicionado (7C4) y tablero (7C0) de un Toyota: contestan en 7CC y 7C8
+                if (!filter.equals("700") && !filter.equals(head.equals("7C4") ? "7CC" : "7C8")) return "NODATA";
+                if (head.equals("7C4") && c.equals("213D")) return "613D" + hex1((14 + 23.44) * 255 / 147);
+                if (head.equals("7C0") && c.equals("2129")) return "6129" + hex1(Math.max(5, 40 - t * 0.05) * 2);
+                return "NODATA";
+            }
+            if (!filter.equals("7E8")) return "NODATA";
+            if (head.equals("7E1") && c.equals("21D9")) {
+                double atf = Math.min(30 + t, 80) + climb * Math.min(35, Math.max(0, t - 60) * 0.5);
+                return "00A\r0:61D900112233\r1:" + hex1(atf + 40) + "00" + hex2((atf + 9 + 40) * 256) + "000000";
+            }
+            if (head.equals("7E1") && c.startsWith("01")) return "NODATA";
             if (c.equals("0100")) return "4100BE3FA813";
             if (c.equals("0120")) return "41208003A011";
             if (c.equals("0140")) return "4140F4000004";   // incluye 5E (consumo del motor)
@@ -734,7 +834,7 @@ public class Elm {
             }
             if (c.length() != 4 || !c.startsWith("01")) return "NODATA";
             int pid = Integer.parseInt(c.substring(2), 16);
-            double rpm = 1900 + climb * 1500 + 120 * Math.sin(t / 3);
+            double rpm = testStopped ? 0 : 1900 + climb * 1500 + 120 * Math.sin(t / 3);
             // calienta hasta 90 °C, en la cuesta sube hasta 110 °C y después baja de nuevo a 90 °C
             double cool = t < 60 ? Math.min(25 + t * 3, 90) : t < 140 ? 90 + (t - 60) * 0.25 : Math.max(90, 110 - (t - 140) * 0.5);
             switch (pid) {

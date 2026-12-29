@@ -12,7 +12,14 @@ Modo (se lee en cada comando del archivo MODE_FILE, así el guion lo cambia sin 
   noodo    como multi, pero el auto no tiene odómetro (PID A6); se aplica al conectar (lee los PIDs disponibles)
   hang     nunca contesta una consulta de más de un PID (ni el «>»), como el ELM327 v1.5 clon del #77
   dropmulti  corta la conexión TCP con una consulta de más de un PID (2.52, #137: Wi-Fi que se desconecta sin parar)
+  nofilter contesta «?» a ATCF y ATCM (clon muy básico): los datos propios con cabecera 7Cx no se pueden leer (2.61)
+  stuck    después de cambiar el filtro, la lectura normal no vuelve hasta reiniciar con ATZ o ATD (2.61)
+  dropown  corta la conexión TCP con un dato propio, servicio 21 (2.61)
   dropz    corta la conexión TCP al recibir ATZ (2.52, #137: Wi-Fi que se reinicia entero); ATI/ATD sí contesta
+
+Datos propios (2.61, #152): 7E1/21D9 (respuesta larga: aceite de la caja), 7C0/2129 y 7C4/213D contestan en cabecera + 8, y
+797/2101 en 79A (como Nissan). La cabecera y el filtro se respetan de verdad: si StradaOS no los deja como estaban (7DF y
+7E8-7EF), la lectura de siempre contesta NO DATA.
 
 Cada comando recibido queda en LOG_FILE como una línea JSON: {"t": segundos, "c": comando, "m": modo}.
 La velocidad sube y baja entre 0 y 80 km/h (o fija con SPEED_FILE); el odómetro suma lo recorrido.
@@ -129,7 +136,42 @@ def frames(payload):
 CLOSE = "CLOSE"
 
 
-def answer(c, m, counter):
+def own(c, st):
+    """Datos propios de la marca: (cabecera, pedido) → (desde qué dirección contesta, datos)."""
+    t = time.time() - T0
+    atf = 78 + int(t / 5) % 10
+    table = {
+        ("7E1", "21D9"): ("7E9", "61D900112233%02X00%04X" % (atf + 40, (atf + 9 + 40) * 256)),
+        ("7C0", "2129"): ("7C8", "6129%02X" % 80),
+        ("7C4", "213D"): ("7CC", "613D%02X" % 65),
+        ("797", "2101"): ("79A", "6101%02X" % 100),
+        ("7DF", "22F40C"): ("7E8", "62F40C1F40"),
+    }
+    hit = table.get((st["head"], c))
+    if not hit or (int(hit[0], 16) & st["mask"]) != (st["filter"] & st["mask"]):
+        return ["NO DATA"]
+    return frames(hit[1])
+
+
+def answer(c, m, counter, st):
+    if c.startswith("ATSH"):
+        st["head"] = c[4:]
+        return ["OK"]
+    if c.startswith(("ATCF", "ATCM")) and len(c) == 7:
+        if m == "nofilter":
+            return ["?"]
+        if c[2:4] == "CF" and c[4:] != "7E8":
+            st["touched"] = True
+        st["filter" if c[2:4] == "CF" else "mask"] = int(c[4:], 16)
+        return ["OK"]
+    if c in ("ATZ", "ATD", "ATWS"):
+        st.update(head="7DF", filter=0x7E8, mask=0x7F8, touched=False)
+    if c.startswith(("21", "22", "09")) or (c.startswith("01") and st["head"] not in ("7DF", "7E0")):
+        if m == "dropown" and c.startswith("21"):
+            return CLOSE
+        return own(c, st)
+    if c[:2] in ("01", "03", "07", "0A") and (st["filter"] != 0x7E8 or st["mask"] != 0x7F8 or (m == "stuck" and st["touched"])):
+        return ["NO DATA"]
     if c == "ATZ" and m == "dropz":
         return CLOSE
     if c.startswith("AT"):
@@ -182,6 +224,7 @@ def log(c, m):
 def client(conn):
     buf = b""
     counter = 0
+    st = {"head": "7DF", "filter": 0x7E8, "mask": 0x7F8, "touched": False}
     conn.settimeout(None)
     with conn:
         while True:
@@ -199,7 +242,7 @@ def client(conn):
                     continue
                 m = mode()
                 log(c, m)
-                r = answer(c, m, counter)
+                r = answer(c, m, counter, st)
                 if c.startswith("01"):
                     counter += 1
                 if r is None:

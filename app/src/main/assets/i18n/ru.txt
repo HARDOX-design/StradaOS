@@ -2603,3 +2603,76 @@ Faltan temas por activar	Есть темы, которые нужно актив
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	Ваши настройки восстановлены. Осталось активировать: {}.\n\nОни были активированы с ID {1}, а у этого экрана теперь ID {2}. ID меняется после сброса до заводских настроек или при переносе копии на другой экран.\n\nНапишите нам через stradaos.org (Контакты), указав оба ID, и мы бесплатно активируем их снова.
 ID de esta pantalla	ID этого экрана
 Te lo pedimos si escribes por un tema que ya tenías	Мы попросим его, если вы напишете о теме, которая у вас уже была
+# 2.61: datos propios del OBD (#152)
+Datos propios	Свои данные
+Avanzado: agrega los de tu marca (caja, tanque…) o importa una lista de Torque Pro	Для опытных: добавьте данные своей марки (коробка, бак…) или импортируйте список Torque Pro
+En pausa	На паузе
+Volver a intentar	Повторить
+El escáner se desconectó dos veces al leer tus datos, así que StradaOS los dejó en pausa. Lo demás sigue funcionando	Сканер дважды отключился при чтении ваших данных, поэтому StradaOS поставил их на паузу. Всё остальное продолжает работать
+Tus datos	Ваши данные
+También salen en el panel del vehículo, en «Datos en vivo» y, si los eliges, en la barra de arriba. Para que uno avise, tócalo y elige «Avisos»	Они также отображаются на панели авто, в разделе «Данные в реальном времени» и, если вы их выберете, на верхней панели. Чтобы получать предупреждение, нажмите на значение и выберите «Уведомления»
+Agregar un dato	Добавить значение
+Con su cabecera, su PID y su fórmula	С заголовком, PID и формулой
+Importar una lista de Torque Pro	Импортировать список Torque Pro
+Un archivo .csv de la memoria o de una USB	Файл .csv из памяти или с USB
+Agregar ejemplos	Добавить примеры
+Cuatro datos que contesta el auto simulado, para conocer la función	Четыре значения, на которые отвечает симулированный автомобиль, чтобы познакомиться с функцией
+Eliminar todos	Удалить все
+Qué son y de dónde salen	Что это и откуда они берутся
+StradaOS solo lee: nunca cambia nada en el auto	StradaOS только читает: он никогда ничего не меняет в автомобиле
+Buscando listas…	Поиск списков…
+No se encontró ninguna lista	Список не найден
+Copia el archivo .csv de Torque Pro en la memoria de la pantalla o en una USB y vuelve a intentarlo.	Скопируйте файл .csv из Torque Pro в память экрана или на USB и повторите попытку.
+Elige la lista	Выберите список
+Sin aviso	Без уведомления
+Quitar los avisos	Убрать уведомления
+Revisa el dato	Проверьте значение
+Cabecera (computador)	Заголовок (блок управления)
+General	Общий
+Fórmula	Формула
+Mínimo	Минимум
+Máximo	Максимум
+Leerlo	Считывать
+Eliminar	Удалить
+Ya hay {} encendidos: apaga uno primero	Уже включено {}: сначала отключите одно
+PID (en hexadecimal)	PID (в шестнадцатеричном виде)
+Aceite de la caja	Масло коробки
+7E0 = motor · 7E1 = caja · vacío = general	7E0 = двигатель · 7E1 = коробка · пусто = общий
+21D9 o 221E1C	21D9 или 221E1C
+El máximo tiene que ser mayor que el mínimo	Максимум должен быть больше минимума
+Ya hay {} datos guardados: elimina alguno	Уже сохранено значений: {}. Удалите некоторые
+Quedó guardado, pero apagado: ya hay {} encendidos	Сохранено, но отключено: уже включено {}
+¿Eliminar este dato?	Удалить это значение?
+¿Eliminar todos tus datos?	Удалить все ваши данные?
+Se borran de esta pantalla. En el auto no cambia nada.	Они удаляются с этого экрана. В автомобиле ничего не меняется.
+Preguntándole al auto…	Запрос к автомобилю…
+Está fuera del mínimo y el máximo que pusiste: revisa la fórmula	Значение вне заданных минимума и максимума: проверьте формулу
+El auto contestó. Falta la fórmula	Автомобиль ответил. Не хватает формулы
+Respuesta	Ответ
+El auto contestó	Автомобиль ответил
+No salió el dato	Значение не получено
+El escáner no contestó a tiempo. Vuelve a intentarlo	Сканер не ответил вовремя. Повторите попытку
+Este archivo no es una lista de Torque Pro. Tiene que ser un .csv con las columnas Name, ModeAndPID y Equation.	Этот файл не является списком Torque Pro. Нужен файл .csv со столбцами Name, ModeAndPID и Equation.
+Datos agregados: {}	Добавлено значений: {}
+Quedaron apagados: enciende los que quieras ver, hasta {} a la vez.	Они отключены: включите те, которые хотите видеть, до {} одновременно.
+No se agregaron porque pueden cambiar algo en el auto: {}	Не добавлены, так как могут что-то изменить в автомобиле: {}
+No se agregaron porque StradaOS no entiende su código o su fórmula: {}	Не добавлены, так как StradaOS не понимает их код или формулу: {}
+Ya los tenías: {}	Уже были: {}
+Lista de Torque Pro	Список Torque Pro
+Además de los datos estándar, muchos autos entregan otros que cambian con la marca y el modelo: la temperatura de la caja automática, los litros del tanque, la presión de un turbo…\n\nPara leer uno hacen falta su cabecera (el computador), su PID y su fórmula. Los publican otros dueños en foros de tu modelo, casi siempre como listas para Torque Pro (.csv): puedes importarlas aquí.\n\n1. Agrega el dato o importa la lista.\n2. Tócalo y elige «Probar» con el motor en marcha.\n3. Compáralo con otro escáner o con lo esperable: una fórmula de otro modelo puede dar un número equivocado.\n\nStradaOS solo lee. Los códigos que pueden cambiar algo en el auto no se envían.	Помимо стандартных данных многие автомобили передают другие, зависящие от марки и модели: температуру автоматической коробки, литры в баке, давление турбины…\n\nЧтобы прочитать такое значение, нужны его заголовок (блок управления), PID и формула. Другие владельцы публикуют их на форумах вашей модели, почти всегда в виде списков для Torque Pro (.csv): их можно импортировать здесь.\n\n1. Добавьте значение или импортируйте список.\n2. Нажмите на него и выберите «Проверить» при работающем двигателе.\n3. Сравните с другим сканером или с ожидаемым значением: формула от другой модели может дать неверное число.\n\nStradaOS только читает. Коды, которые могут что-то изменить в автомобиле, не отправляются.
+Este escáner no deja usar esa cabecera (les pasa a algunos ELM327 muy básicos)	Этот сканер не позволяет использовать такой заголовок (бывает у очень простых ELM327)
+Este auto no usa CAN: aquí solo se pueden leer datos propios sin cabecera	Этот автомобиль не использует CAN: здесь можно читать только свои данные без заголовка
+Este auto usa cabeceras de 29 bits, como 18DA10F1	Этот автомобиль использует 29-битные заголовки, например 18DA10F1
+Este auto usa cabeceras de 3 cifras, como 7E0	Этот автомобиль использует трёхзначные заголовки, например 7E0
+Este escáner no vuelve bien a la lectura normal después de usar esa cabecera, así que StradaOS no la usa	После этого заголовка сканер не возвращается к обычному чтению, поэтому StradaOS его не использует
+El escáner no volvió a la lectura normal	Сканер не вернулся к обычному чтению
+Se cortó la conexión con el escáner al pedir este dato	Соединение со сканером прервалось при запросе этого значения
+El PID va en hexadecimal: 4 cifras (21D9) o 6 (221E1C)	PID указывается в шестнадцатеричном виде: 4 знака (21D9) или 6 (221E1C)
+Ese código puede cambiar algo en el auto. StradaOS solo lee, así que no lo envía	Этот код может что-то изменить в автомобиле. StradaOS только читает, поэтому не отправляет его
+La cabecera debe ser de diagnóstico: 3 cifras (7E1) o, en autos de 29 bits, 18DAxxF1	Заголовок должен быть диагностическим: 3 знака (7E1) или, для 29-битных автомобилей, 18DAxxF1
+El auto no tiene ese dato (lo rechazó)	В автомобиле нет такого значения (запрос отклонён)
+El auto no contestó. Revisa la cabecera y el PID, y que el motor esté encendido	Автомобиль не ответил. Проверьте заголовок и PID и убедитесь, что двигатель работает
+No entiendo la fórmula. Ejemplo: A*256+B o (A-40)/2	Не удалось понять формулу. Пример: A*256+B или (A-40)/2
+StradaOS todavía no entiende esta función de Torque: {}	StradaOS пока не понимает эту функцию Torque: {}
+La fórmula usa {}, pero la respuesta del auto no trae tantos bytes	В формуле используется {}, но в ответе автомобиля нет столько байтов
+La fórmula no da un número con esta respuesta	С этим ответом формула не даёт числа

@@ -2606,3 +2606,76 @@ Faltan temas por activar	Some themes still need activating
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	Your settings are back. Still to activate: {}.\n\nThey were activated with ID {1} and this screen now has ID {2}. The ID changes after a factory reset or when you move the backup to another screen.\n\nWrite to us at stradaos.org (Contact) with both IDs and we will activate them again at no cost.
 ID de esta pantalla	This screen's ID
 Te lo pedimos si escribes por un tema que ya tenías	We ask for it if you write about a theme you already had
+# 2.61: datos propios del OBD (#152)
+Datos propios	Custom data
+Avanzado: agrega los de tu marca (caja, tanque…) o importa una lista de Torque Pro	Advanced: add the ones for your make (gearbox, tank…) or import a Torque Pro list
+En pausa	Paused
+Volver a intentar	Try again
+El escáner se desconectó dos veces al leer tus datos, así que StradaOS los dejó en pausa. Lo demás sigue funcionando	The scanner disconnected twice while reading your data, so StradaOS paused it. Everything else keeps working
+Tus datos	Your data
+También salen en el panel del vehículo, en «Datos en vivo» y, si los eliges, en la barra de arriba. Para que uno avise, tócalo y elige «Avisos»	They also appear in the vehicle panel, in “Live data” and, if you choose them, in the top bar. To get an alert from one, tap it and choose “Alerts”
+Agregar un dato	Add a value
+Con su cabecera, su PID y su fórmula	With its header, its PID and its formula
+Importar una lista de Torque Pro	Import a Torque Pro list
+Un archivo .csv de la memoria o de una USB	A .csv file from storage or a USB drive
+Agregar ejemplos	Add examples
+Cuatro datos que contesta el auto simulado, para conocer la función	Four values the simulated car answers, to get to know the feature
+Eliminar todos	Delete all
+Qué son y de dónde salen	What they are and where they come from
+StradaOS solo lee: nunca cambia nada en el auto	StradaOS only reads: it never changes anything in the car
+Buscando listas…	Looking for lists…
+No se encontró ninguna lista	No list was found
+Copia el archivo .csv de Torque Pro en la memoria de la pantalla o en una USB y vuelve a intentarlo.	Copy the Torque Pro .csv file to the screen's storage or a USB drive and try again.
+Elige la lista	Choose the list
+Sin aviso	No alert
+Quitar los avisos	Remove the alerts
+Revisa el dato	Check the value
+Cabecera (computador)	Header (computer)
+General	General
+Fórmula	Formula
+Mínimo	Minimum
+Máximo	Maximum
+Leerlo	Read it
+Eliminar	Delete
+Ya hay {} encendidos: apaga uno primero	{} are already on: turn one off first
+PID (en hexadecimal)	PID (in hexadecimal)
+Aceite de la caja	Gearbox oil
+7E0 = motor · 7E1 = caja · vacío = general	7E0 = engine · 7E1 = gearbox · empty = general
+21D9 o 221E1C	21D9 or 221E1C
+El máximo tiene que ser mayor que el mínimo	The maximum must be higher than the minimum
+Ya hay {} datos guardados: elimina alguno	There are already {} saved values: delete some
+Quedó guardado, pero apagado: ya hay {} encendidos	Saved, but turned off: {} are already on
+¿Eliminar este dato?	Delete this value?
+¿Eliminar todos tus datos?	Delete all your data?
+Se borran de esta pantalla. En el auto no cambia nada.	They are removed from this screen. Nothing changes in the car.
+Preguntándole al auto…	Asking the car…
+Está fuera del mínimo y el máximo que pusiste: revisa la fórmula	It is outside the minimum and maximum you set: check the formula
+El auto contestó. Falta la fórmula	The car answered. The formula is missing
+Respuesta	Answer
+El auto contestó	The car answered
+No salió el dato	No value came out
+El escáner no contestó a tiempo. Vuelve a intentarlo	The scanner didn't answer in time. Try again
+Este archivo no es una lista de Torque Pro. Tiene que ser un .csv con las columnas Name, ModeAndPID y Equation.	This file is not a Torque Pro list. It must be a .csv with the columns Name, ModeAndPID and Equation.
+Datos agregados: {}	Values added: {}
+Quedaron apagados: enciende los que quieras ver, hasta {} a la vez.	They were left off: turn on the ones you want to see, up to {} at a time.
+No se agregaron porque pueden cambiar algo en el auto: {}	Not added because they can change something in the car: {}
+No se agregaron porque StradaOS no entiende su código o su fórmula: {}	Not added because StradaOS doesn't understand their code or formula: {}
+Ya los tenías: {}	You already had them: {}
+Lista de Torque Pro	Torque Pro list
+Además de los datos estándar, muchos autos entregan otros que cambian con la marca y el modelo: la temperatura de la caja automática, los litros del tanque, la presión de un turbo…\n\nPara leer uno hacen falta su cabecera (el computador), su PID y su fórmula. Los publican otros dueños en foros de tu modelo, casi siempre como listas para Torque Pro (.csv): puedes importarlas aquí.\n\n1. Agrega el dato o importa la lista.\n2. Tócalo y elige «Probar» con el motor en marcha.\n3. Compáralo con otro escáner o con lo esperable: una fórmula de otro modelo puede dar un número equivocado.\n\nStradaOS solo lee. Los códigos que pueden cambiar algo en el auto no se envían.	Besides the standard data, many cars provide other values that depend on the make and model: automatic gearbox temperature, litres in the tank, turbo pressure…\n\nTo read one you need its header (the computer), its PID and its formula. Other owners publish them in forums for your model, almost always as Torque Pro lists (.csv): you can import them here.\n\n1. Add the value or import the list.\n2. Tap it and choose “Test” with the engine running.\n3. Compare it with another scanner or with what you'd expect: a formula from another model can give a wrong number.\n\nStradaOS only reads. Codes that can change something in the car are not sent.
+Este escáner no deja usar esa cabecera (les pasa a algunos ELM327 muy básicos)	This scanner doesn't allow that header (it happens with some very basic ELM327 units)
+Este auto no usa CAN: aquí solo se pueden leer datos propios sin cabecera	This car doesn't use CAN: only custom data without a header can be read here
+Este auto usa cabeceras de 29 bits, como 18DA10F1	This car uses 29-bit headers, such as 18DA10F1
+Este auto usa cabeceras de 3 cifras, como 7E0	This car uses 3-digit headers, such as 7E0
+Este escáner no vuelve bien a la lectura normal después de usar esa cabecera, así que StradaOS no la usa	This scanner doesn't return properly to normal reading after using that header, so StradaOS doesn't use it
+El escáner no volvió a la lectura normal	The scanner didn't return to normal reading
+Se cortó la conexión con el escáner al pedir este dato	The connection with the scanner was lost while asking for this value
+El PID va en hexadecimal: 4 cifras (21D9) o 6 (221E1C)	The PID goes in hexadecimal: 4 digits (21D9) or 6 (221E1C)
+Ese código puede cambiar algo en el auto. StradaOS solo lee, así que no lo envía	That code can change something in the car. StradaOS only reads, so it doesn't send it
+La cabecera debe ser de diagnóstico: 3 cifras (7E1) o, en autos de 29 bits, 18DAxxF1	The header must be a diagnostic one: 3 digits (7E1) or, in 29-bit cars, 18DAxxF1
+El auto no tiene ese dato (lo rechazó)	The car doesn't have that value (it rejected it)
+El auto no contestó. Revisa la cabecera y el PID, y que el motor esté encendido	The car didn't answer. Check the header and the PID, and that the engine is running
+No entiendo la fórmula. Ejemplo: A*256+B o (A-40)/2	I don't understand the formula. Example: A*256+B or (A-40)/2
+StradaOS todavía no entiende esta función de Torque: {}	StradaOS doesn't understand this Torque function yet: {}
+La fórmula usa {}, pero la respuesta del auto no trae tantos bytes	The formula uses {}, but the car's answer doesn't have that many bytes
+La fórmula no da un número con esta respuesta	The formula doesn't give a number with this answer

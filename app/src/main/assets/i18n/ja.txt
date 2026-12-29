@@ -2606,3 +2606,76 @@ Faltan temas por activar	有効化が必要なテーマがあります
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	設定は元に戻りました。有効化が必要：{}。\n\nこれらは ID {1} で有効化されましたが、この画面の ID は現在 {2} です。ID は、画面を初期化したときや、バックアップを別の画面に移したときに変わります。\n\nstradaos.org（お問い合わせ）から両方の ID をお知らせください。無料で再度有効化します。
 ID de esta pantalla	この画面の ID
 Te lo pedimos si escribes por un tema que ya tenías	すでにお持ちのテーマについてご連絡いただく際にお尋ねします
+# 2.61: datos propios del OBD (#152)
+Datos propios	カスタムデータ
+Avanzado: agrega los de tu marca (caja, tanque…) o importa una lista de Torque Pro	上級者向け：お使いのメーカー独自のデータ（変速機、燃料タンクなど）を追加するか、Torque Proのリストを読み込みます
+En pausa	一時停止中
+Volver a intentar	再試行
+El escáner se desconectó dos veces al leer tus datos, así que StradaOS los dejó en pausa. Lo demás sigue funcionando	データの読み取り中にスキャナーが2回切断されたため、StradaOSは一時停止しました。その他の機能は引き続き動作します
+Tus datos	あなたのデータ
+También salen en el panel del vehículo, en «Datos en vivo» y, si los eliges, en la barra de arriba. Para que uno avise, tócalo y elige «Avisos»	車両パネルと「ライブデータ」にも表示され、選択すれば上部バーにも表示されます。通知を受け取るには、データをタップして「お知らせ」を選んでください
+Agregar un dato	データを追加
+Con su cabecera, su PID y su fórmula	ヘッダー、PID、計算式を指定
+Importar una lista de Torque Pro	Torque Proのリストを読み込む
+Un archivo .csv de la memoria o de una USB	ストレージまたはUSBの.csvファイル
+Agregar ejemplos	例を追加
+Cuatro datos que contesta el auto simulado, para conocer la función	機能を試すための、シミュレーション車両が応答する4つのデータ
+Eliminar todos	すべて削除
+Qué son y de dónde salen	データの内容と入手方法
+StradaOS solo lee: nunca cambia nada en el auto	StradaOSは読み取り専用です。車両を変更することは一切ありません
+Buscando listas…	リストを検索中…
+No se encontró ninguna lista	リストが見つかりません
+Copia el archivo .csv de Torque Pro en la memoria de la pantalla o en una USB y vuelve a intentarlo.	Torque Proの.csvファイルを画面のストレージまたはUSBにコピーして、もう一度お試しください。
+Elige la lista	リストを選択
+Sin aviso	通知なし
+Quitar los avisos	通知を解除
+Revisa el dato	データを確認してください
+Cabecera (computador)	ヘッダー（制御ユニット）
+General	共通
+Fórmula	計算式
+Mínimo	最小値
+Máximo	最大値
+Leerlo	読み取る
+Eliminar	削除
+Ya hay {} encendidos: apaga uno primero	すでに{}件がオンです。先に1つオフにしてください
+PID (en hexadecimal)	PID（16進数）
+Aceite de la caja	変速機オイル
+7E0 = motor · 7E1 = caja · vacío = general	7E0 = エンジン · 7E1 = 変速機 · 空欄 = 共通
+21D9 o 221E1C	21D9 または 221E1C
+El máximo tiene que ser mayor que el mínimo	最大値は最小値より大きくしてください
+Ya hay {} datos guardados: elimina alguno	すでに{}件のデータが保存されています。いくつか削除してください
+Quedó guardado, pero apagado: ya hay {} encendidos	保存しましたがオフです。すでに{}件がオンです
+¿Eliminar este dato?	このデータを削除しますか？
+¿Eliminar todos tus datos?	すべてのデータを削除しますか？
+Se borran de esta pantalla. En el auto no cambia nada.	この画面から削除されます。車両には何も変更はありません。
+Preguntándole al auto…	車両に問い合わせ中…
+Está fuera del mínimo y el máximo que pusiste: revisa la fórmula	設定した最小値と最大値の範囲外です。計算式を確認してください
+El auto contestó. Falta la fórmula	車両が応答しました。計算式がありません
+Respuesta	応答
+El auto contestó	車両が応答しました
+No salió el dato	データを取得できませんでした
+El escáner no contestó a tiempo. Vuelve a intentarlo	スキャナーが時間内に応答しませんでした。もう一度お試しください
+Este archivo no es una lista de Torque Pro. Tiene que ser un .csv con las columnas Name, ModeAndPID y Equation.	このファイルはTorque Proのリストではありません。Name、ModeAndPID、Equationの列を含む.csvが必要です。
+Datos agregados: {}	追加したデータ: {}
+Quedaron apagados: enciende los que quieras ver, hasta {} a la vez.	オフの状態です。表示したいものをオンにしてください（同時に最大{}件）。
+No se agregaron porque pueden cambiar algo en el auto: {}	車両を変更する可能性があるため追加しませんでした: {}
+No se agregaron porque StradaOS no entiende su código o su fórmula: {}	StradaOSがコードまたは計算式を認識できないため追加しませんでした: {}
+Ya los tenías: {}	すでにあります: {}
+Lista de Torque Pro	Torque Proのリスト
+Además de los datos estándar, muchos autos entregan otros que cambian con la marca y el modelo: la temperatura de la caja automática, los litros del tanque, la presión de un turbo…\n\nPara leer uno hacen falta su cabecera (el computador), su PID y su fórmula. Los publican otros dueños en foros de tu modelo, casi siempre como listas para Torque Pro (.csv): puedes importarlas aquí.\n\n1. Agrega el dato o importa la lista.\n2. Tócalo y elige «Probar» con el motor en marcha.\n3. Compáralo con otro escáner o con lo esperable: una fórmula de otro modelo puede dar un número equivocado.\n\nStradaOS solo lee. Los códigos que pueden cambiar algo en el auto no se envían.	標準データのほかに、多くの車両はメーカーや車種によって異なるデータを提供します。自動変速機の温度、燃料タンクの残量（リットル）、ターボ圧などです。\n\n読み取るには、ヘッダー（制御ユニット）、PID、計算式が必要です。ほかのオーナーが車種別のフォーラムで、多くはTorque Pro用のリスト（.csv）として公開しており、ここで読み込めます。\n\n1. データを追加するか、リストを読み込みます。\n2. エンジンをかけた状態でデータをタップし、「テスト」を選びます。\n3. ほかのスキャナーや想定される値と比べてください。別の車種の計算式では誤った数値になることがあります。\n\nStradaOSは読み取り専用です。車両を変更する可能性のあるコードは送信しません。
+Este escáner no deja usar esa cabecera (les pasa a algunos ELM327 muy básicos)	このスキャナーではそのヘッダーを使用できません（ごく基本的なELM327で起こることがあります）
+Este auto no usa CAN: aquí solo se pueden leer datos propios sin cabecera	この車両はCANを使用していません。ここではヘッダーなしのカスタムデータのみ読み取れます
+Este auto usa cabeceras de 29 bits, como 18DA10F1	この車両は18DA10F1のような29ビットのヘッダーを使用します
+Este auto usa cabeceras de 3 cifras, como 7E0	この車両は7E0のような3桁のヘッダーを使用します
+Este escáner no vuelve bien a la lectura normal después de usar esa cabecera, así que StradaOS no la usa	このスキャナーはそのヘッダーの使用後に通常の読み取りへ正しく戻らないため、StradaOSでは使用しません
+El escáner no volvió a la lectura normal	スキャナーが通常の読み取りに戻りませんでした
+Se cortó la conexión con el escáner al pedir este dato	このデータの要求中にスキャナーとの接続が切れました
+El PID va en hexadecimal: 4 cifras (21D9) o 6 (221E1C)	PIDは16進数で入力します: 4桁（21D9）または6桁（221E1C）
+Ese código puede cambiar algo en el auto. StradaOS solo lee, así que no lo envía	そのコードは車両を変更する可能性があります。StradaOSは読み取り専用のため送信しません
+La cabecera debe ser de diagnóstico: 3 cifras (7E1) o, en autos de 29 bits, 18DAxxF1	ヘッダーは診断用である必要があります: 3桁（7E1）、29ビットの車両では18DAxxF1
+El auto no tiene ese dato (lo rechazó)	車両にそのデータはありません（拒否されました）
+El auto no contestó. Revisa la cabecera y el PID, y que el motor esté encendido	車両が応答しませんでした。ヘッダーとPID、エンジンがかかっていることを確認してください
+No entiendo la fórmula. Ejemplo: A*256+B o (A-40)/2	計算式を認識できません。例: A*256+B または (A-40)/2
+StradaOS todavía no entiende esta función de Torque: {}	StradaOSはこのTorque関数にまだ対応していません: {}
+La fórmula usa {}, pero la respuesta del auto no trae tantos bytes	計算式は{}を使用していますが、車両の応答にはそれだけのバイトがありません
+La fórmula no da un número con esta respuesta	この応答では計算式から数値が得られません

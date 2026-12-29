@@ -1,0 +1,7 @@
+More data from your car, if you use an OBD-II scanner.
+
+Custom data (advanced): add the values of your make, such as gearbox temperature, or import a Torque Pro list. They appear in the panel, the charts and the top bar. StradaOS only reads: it never changes anything in the car.
+
+No more false battery alert when turning the ignition on, and consumption no longer adds up with the engine off.
+
+Topway units: "Desconocido" no longer shows up as a song.

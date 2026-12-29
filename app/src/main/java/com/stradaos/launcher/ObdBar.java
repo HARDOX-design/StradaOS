@@ -51,7 +51,8 @@ public class ObdBar extends View implements Obd.Listener {
         if ("intake".equals(key)) return "Aire de admisión";
         if ("ambient".equals(key)) return "Temperatura exterior";
         if ("load".equals(key)) return "Carga del motor";
-        return key;
+        Obd.Sensor o = Own.cached(key);          // 2.61: dato propio, con el nombre que le puso el usuario
+        return o != null ? o.label : key;
     }
 
     static String icon(String key) {
@@ -65,6 +66,9 @@ public class ObdBar extends View implements Obd.Listener {
         if ("intake".equals(key)) return "air";
         if ("ambient".equals(key)) return "wb_sunny";
         if ("load".equals(key)) return "tune";
+        Obd.Sensor o = Own.cached(key);
+        if (o != null) return "°C".equals(o.unit) || "°F".equals(o.unit) ? "thermostat" : "V".equals(o.unit) ? "battery_charging_full"
+            : "L".equals(o.unit) || "gal".equals(o.unit) ? "local_gas_station" : "tune";
         return "speed";
     }
 
@@ -80,12 +84,13 @@ public class ObdBar extends View implements Obd.Listener {
         if ("intake".equals(key)) return Obd.INTAKE;
         if ("ambient".equals(key)) return Obd.AMBIENT;
         if ("load".equals(key)) return Obd.LOAD;
-        return null;
+        return Own.cached(key);
     }
 
     /** Lo elegido (sin repetidos ni claves viejas, como mucho {@link #MAX}). */
     static List<String> chosen(SharedPreferences p) {
         List<String> out = new ArrayList<String>();
+        Own.on(p);                               // que los datos propios estén leídos
         String v = p.getString("obd_bar_items", DEFAULT);
         for (String k : v.split(",")) {
             k = k.trim();
@@ -101,6 +106,11 @@ public class ObdBar extends View implements Obd.Listener {
         if ("volt".equals(key) || "cons".equals(key) || "avg".equals(key)) return "88,8";
         if ("rpm".equals(key)) return "8888";
         if ("ambient".equals(key)) return "-88";
+        Obd.Sensor o = Own.cached(key);
+        if (o != null) {
+            String a = o.fmt(o.min).replaceAll("[0-9]", "8"), b = o.fmt(o.max).replaceAll("[0-9]", "8");
+            return a.length() > b.length() ? a : b;
+        }
         return "888";
     }
 
@@ -207,7 +217,7 @@ public class ObdBar extends View implements Obd.Listener {
     private static boolean live() { return Obd.running() && Obd.status == Obd.LIVE; }
 
     private static boolean fresh(Obd.Sensor s) {
-        return s.has() && s.at > 0 && SystemClock.elapsedRealtime() - s.at < 10000;
+        return s.has() && s.at > 0 && SystemClock.elapsedRealtime() - s.at < (s.own ? 30000 : 10000);   // los propios se leen de a uno
     }
 
     /** El consumo instantáneo: en L/100 km (o mpg) andando; detenido, lo que gasta por hora. */

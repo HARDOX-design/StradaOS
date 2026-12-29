@@ -2602,3 +2602,76 @@ Faltan temas por activar	Mancano temi da attivare
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	Le tue impostazioni sono tornate. Resta da attivare: {}.\n\nSono stati attivati con l'ID {1} e questo schermo ora ha l'ID {2}. L'ID cambia quando ripristini lo schermo alle impostazioni di fabbrica o passi il backup a un altro schermo.\n\nScrivici da stradaos.org (Contatti) con i due ID e te li riattiviamo gratis.
 ID de esta pantalla	ID di questo schermo
 Te lo pedimos si escribes por un tema que ya tenías	Te lo chiediamo se scrivi per un tema che avevi già
+# 2.61: datos propios del OBD (#152)
+Datos propios	Dati personalizzati
+Avanzado: agrega los de tu marca (caja, tanque…) o importa una lista de Torque Pro	Avanzato: aggiungi quelli della tua marca (cambio, serbatoio…) o importa una lista di Torque Pro
+En pausa	In pausa
+Volver a intentar	Riprova
+El escáner se desconectó dos veces al leer tus datos, así que StradaOS los dejó en pausa. Lo demás sigue funcionando	Lo scanner si è disconnesso due volte leggendo i tuoi dati, quindi StradaOS li ha messi in pausa. Il resto continua a funzionare
+Tus datos	I tuoi dati
+También salen en el panel del vehículo, en «Datos en vivo» y, si los eliges, en la barra de arriba. Para que uno avise, tócalo y elige «Avisos»	Compaiono anche nel pannello del veicolo, in «Dati in diretta» e, se li scegli, nella barra in alto. Per ricevere un avviso da uno di essi, toccalo e scegli «Avvisi»
+Agregar un dato	Aggiungi un dato
+Con su cabecera, su PID y su fórmula	Con la sua intestazione, il suo PID e la sua formula
+Importar una lista de Torque Pro	Importa una lista di Torque Pro
+Un archivo .csv de la memoria o de una USB	Un file .csv dalla memoria o da una USB
+Agregar ejemplos	Aggiungi esempi
+Cuatro datos que contesta el auto simulado, para conocer la función	Quattro dati a cui risponde l'auto simulata, per conoscere la funzione
+Eliminar todos	Elimina tutti
+Qué son y de dónde salen	Cosa sono e da dove vengono
+StradaOS solo lee: nunca cambia nada en el auto	StradaOS legge soltanto: non cambia mai nulla nell'auto
+Buscando listas…	Ricerca delle liste…
+No se encontró ninguna lista	Nessuna lista trovata
+Copia el archivo .csv de Torque Pro en la memoria de la pantalla o en una USB y vuelve a intentarlo.	Copia il file .csv di Torque Pro nella memoria dello schermo o su una USB e riprova.
+Elige la lista	Scegli la lista
+Sin aviso	Nessun avviso
+Quitar los avisos	Rimuovi gli avvisi
+Revisa el dato	Controlla il dato
+Cabecera (computador)	Intestazione (centralina)
+General	Generale
+Fórmula	Formula
+Mínimo	Minimo
+Máximo	Massimo
+Leerlo	Leggilo
+Eliminar	Elimina
+Ya hay {} encendidos: apaga uno primero	Ce ne sono già {} accesi: prima spegnine uno
+PID (en hexadecimal)	PID (in esadecimale)
+Aceite de la caja	Olio del cambio
+7E0 = motor · 7E1 = caja · vacío = general	7E0 = motore · 7E1 = cambio · vuoto = generale
+21D9 o 221E1C	21D9 o 221E1C
+El máximo tiene que ser mayor que el mínimo	Il massimo deve essere maggiore del minimo
+Ya hay {} datos guardados: elimina alguno	Ci sono già {} dati salvati: eliminane qualcuno
+Quedó guardado, pero apagado: ya hay {} encendidos	Salvato, ma spento: ce ne sono già {} accesi
+¿Eliminar este dato?	Eliminare questo dato?
+¿Eliminar todos tus datos?	Eliminare tutti i tuoi dati?
+Se borran de esta pantalla. En el auto no cambia nada.	Vengono rimossi da questo schermo. Nell'auto non cambia nulla.
+Preguntándole al auto…	Chiedo all'auto…
+Está fuera del mínimo y el máximo que pusiste: revisa la fórmula	È fuori dal minimo e dal massimo che hai impostato: controlla la formula
+El auto contestó. Falta la fórmula	L'auto ha risposto. Manca la formula
+Respuesta	Risposta
+El auto contestó	L'auto ha risposto
+No salió el dato	Il dato non è uscito
+El escáner no contestó a tiempo. Vuelve a intentarlo	Lo scanner non ha risposto in tempo. Riprova
+Este archivo no es una lista de Torque Pro. Tiene que ser un .csv con las columnas Name, ModeAndPID y Equation.	Questo file non è una lista di Torque Pro. Deve essere un .csv con le colonne Name, ModeAndPID ed Equation.
+Datos agregados: {}	Dati aggiunti: {}
+Quedaron apagados: enciende los que quieras ver, hasta {} a la vez.	Sono rimasti spenti: accendi quelli che vuoi vedere, fino a {} alla volta.
+No se agregaron porque pueden cambiar algo en el auto: {}	Non aggiunti perché possono cambiare qualcosa nell'auto: {}
+No se agregaron porque StradaOS no entiende su código o su fórmula: {}	Non aggiunti perché StradaOS non capisce il loro codice o la loro formula: {}
+Ya los tenías: {}	Li avevi già: {}
+Lista de Torque Pro	Lista di Torque Pro
+Además de los datos estándar, muchos autos entregan otros que cambian con la marca y el modelo: la temperatura de la caja automática, los litros del tanque, la presión de un turbo…\n\nPara leer uno hacen falta su cabecera (el computador), su PID y su fórmula. Los publican otros dueños en foros de tu modelo, casi siempre como listas para Torque Pro (.csv): puedes importarlas aquí.\n\n1. Agrega el dato o importa la lista.\n2. Tócalo y elige «Probar» con el motor en marcha.\n3. Compáralo con otro escáner o con lo esperable: una fórmula de otro modelo puede dar un número equivocado.\n\nStradaOS solo lee. Los códigos que pueden cambiar algo en el auto no se envían.	Oltre ai dati standard, molte auto ne forniscono altri che cambiano con la marca e il modello: la temperatura del cambio automatico, i litri nel serbatoio, la pressione di un turbo…\n\nPer leggerne uno servono la sua intestazione (la centralina), il suo PID e la sua formula. Li pubblicano altri proprietari nei forum del tuo modello, quasi sempre come liste per Torque Pro (.csv): puoi importarle qui.\n\n1. Aggiungi il dato o importa la lista.\n2. Toccalo e scegli «Prova» con il motore acceso.\n3. Confrontalo con un altro scanner o con il valore atteso: la formula di un altro modello può dare un numero sbagliato.\n\nStradaOS legge soltanto. I codici che possono cambiare qualcosa nell'auto non vengono inviati.
+Este escáner no deja usar esa cabecera (les pasa a algunos ELM327 muy básicos)	Questo scanner non permette di usare quell'intestazione (succede con alcuni ELM327 molto semplici)
+Este auto no usa CAN: aquí solo se pueden leer datos propios sin cabecera	Questa auto non usa CAN: qui si possono leggere solo dati personalizzati senza intestazione
+Este auto usa cabeceras de 29 bits, como 18DA10F1	Questa auto usa intestazioni a 29 bit, come 18DA10F1
+Este auto usa cabeceras de 3 cifras, como 7E0	Questa auto usa intestazioni di 3 cifre, come 7E0
+Este escáner no vuelve bien a la lectura normal después de usar esa cabecera, así que StradaOS no la usa	Questo scanner non torna correttamente alla lettura normale dopo aver usato quell'intestazione, quindi StradaOS non la usa
+El escáner no volvió a la lectura normal	Lo scanner non è tornato alla lettura normale
+Se cortó la conexión con el escáner al pedir este dato	La connessione con lo scanner si è interrotta chiedendo questo dato
+El PID va en hexadecimal: 4 cifras (21D9) o 6 (221E1C)	Il PID va in esadecimale: 4 cifre (21D9) o 6 (221E1C)
+Ese código puede cambiar algo en el auto. StradaOS solo lee, así que no lo envía	Quel codice può cambiare qualcosa nell'auto. StradaOS legge soltanto, quindi non lo invia
+La cabecera debe ser de diagnóstico: 3 cifras (7E1) o, en autos de 29 bits, 18DAxxF1	L'intestazione deve essere di diagnosi: 3 cifre (7E1) o, nelle auto a 29 bit, 18DAxxF1
+El auto no tiene ese dato (lo rechazó)	L'auto non ha quel dato (lo ha rifiutato)
+El auto no contestó. Revisa la cabecera y el PID, y que el motor esté encendido	L'auto non ha risposto. Controlla l'intestazione e il PID, e che il motore sia acceso
+No entiendo la fórmula. Ejemplo: A*256+B o (A-40)/2	Non capisco la formula. Esempio: A*256+B o (A-40)/2
+StradaOS todavía no entiende esta función de Torque: {}	StradaOS non capisce ancora questa funzione di Torque: {}
+La fórmula usa {}, pero la respuesta del auto no trae tantos bytes	La formula usa {}, ma la risposta dell'auto non ha così tanti byte
+La fórmula no da un número con esta respuesta	La formula non dà un numero con questa risposta
