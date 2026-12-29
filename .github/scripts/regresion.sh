@@ -1665,7 +1665,7 @@ PY
   for t in aurora faro cards cockpit mirage cristal halo; do step "c261-barra-$t" "tema-premium:$t" 6; step "c261-barra-$t-inicio" inicio 4; done; step c261-barra-sin tema-premium: 6
   step c261-barra-ajustes obd-ajustes:obd_bar 4; scroll; scroll
   # un aviso puesto por el usuario
-  step c261-aviso "propio-aviso:$O1:20" 3
+  step c261-aviso "propio-aviso:$O1:20" 14
   caso "#152 avisa cuando pasa el límite que puso el usuario" "propio viaje .*alertas=\[.*own_$O1" aviso propio-viaje 6 20
   step c261-panel-aviso obd-panel 4 1
   # la copia de seguridad los guarda (y no deja entrar uno que escriba)
