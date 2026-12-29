@@ -221,7 +221,7 @@ public class Backup {
     /** 2.60: quedó en la carpeta propia de StradaOS (Android/data/…), que Android borra al desinstalar. */
     static boolean fragile(String path) { return path != null && path.contains("/Android/data/"); }
 
-    private static File writeFile(File dir, String name, String json) throws Exception {
+    private static synchronized File writeFile(File dir, String name, String json) throws Exception {
         if (!dir.isDirectory() && !dir.mkdirs() && !dir.isDirectory()) throw new java.io.IOException("no se pudo crear " + dir);
         File tmp = new File(dir, name + ".tmp"), f = new File(dir, name);
         byte[] data = json.getBytes("UTF-8");
@@ -234,7 +234,7 @@ public class Backup {
             os.close();
         }
         if (tmp.length() != data.length) { tmp.delete(); throw new java.io.IOException("la memoria no guardó el archivo completo"); }
-        if (f.exists()) f.delete();
+        // Reemplazo en el mismo directorio. Si falla, conservar la copia anterior.
         if (!tmp.renameTo(f)) { tmp.delete(); throw new java.io.IOException("no se pudo guardar " + f); }
         return f;
     }
@@ -374,8 +374,9 @@ public class Backup {
                 String k = it.next();
                 if (skip(k)) continue;
                 JSONObject o = pr.optJSONObject(k);
-                if (o == null) continue;
+                if (o == null) return "La copia está dañada o incompleta";
                 String t = o.optString("t");
+                if ("lang".equals(k) && !"s".equals(t)) return "La copia está dañada o incompleta";
                 if ("s".equals(t)) e.putString(k, o.getString("v"));
                 else if ("b".equals(t)) e.putBoolean(k, o.getBoolean("v"));
                 else if ("i".equals(t)) e.putInt(k, o.getInt("v"));
@@ -386,7 +387,7 @@ public class Backup {
                     HashSet<String> set = new HashSet<String>();
                     for (int i = 0; i < a.length(); i++) set.add(a.getString(i));
                     e.putStringSet(k, set);
-                }
+                } else return "La copia está dañada o incompleta";
             }
             // 2.60: las licencias que ya tenía esta pantalla se quedan (antes, restaurar una copia sin ellas quitaba los temas)
             JSONObject lr = pr.optJSONObject("lic_records");
