@@ -18922,7 +18922,10 @@ public class Main extends Activity {
         // 2.60 (sashabeep): solo la barra clásica tiene círculos
         if (themeId() == null) toggle(ic, "Llenar el círculo con el ícono", "El fondo del ícono llega hasta el borde del círculo. Los íconos sin fondo quedan igual",
             prefs.getBoolean("dock_fill", false), new IntCb() { public void on(int i) {
-                prefs.edit().putBoolean("dock_fill", i == 1).apply(); rebuild(); showSettings(settingsCat);
+                prefs.edit().putBoolean("dock_fill", i == 1).apply();
+                // los íconos de StradaOS no traen fondo: sin «Apps» no se notaba nada (Andrés, al probarla)
+                if (i == 1 && !"apps".equals(prefs.getString("dock_style", "circle"))) prefs.edit().putString("dock_style", "apps").apply();
+                rebuild(); showSettings(settingsCat);
             }});
         final List<String[]> packs = IconPack.installed(this);
         String curPack = prefs.getString("icon_pack", "");

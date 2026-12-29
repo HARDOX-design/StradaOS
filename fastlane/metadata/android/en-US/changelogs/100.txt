@@ -1,0 +1,11 @@
+Fixes that come from real cases. Thank you for writing!
+
+Player source: choose an app and the card keeps its song (Android 5+).
+
+Backup: warns you if a theme needs activating or if the folder is deleted when uninstalling.
+
+Cristal and Halo: more help if an app doesn't open in a window. In Cristal, the app drawer no longer closes by itself.
+
+Icons that fill the circle, with the Classic theme.
+
+Steadier GPS on Android 14 and fixed texts in other languages.
