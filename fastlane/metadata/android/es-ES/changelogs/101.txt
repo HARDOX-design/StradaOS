@@ -2,6 +2,6 @@ Más datos de tu carro, si usas un escáner OBD-II.
 
 Datos propios (avanzado): agrega los de tu marca, como la temperatura de la caja, o importa una lista de Torque Pro. Salen en el panel, los gráficos y la barra de arriba. StradaOS solo lee: nunca cambia nada en el carro.
 
-Sin aviso falso de batería al poner el contacto, y el consumo ya no suma con el motor apagado.
+Sin aviso falso de batería al poner el contacto, y el consumo ya no suma con el motor en 0 rpm.
 
 Pantallas Topway: «Desconocido» ya no sale como canción.
