@@ -200,21 +200,4 @@ public class AppIcons {
         }
         return out;
     }
-
-    /** Restaurar una copia: se reemplazan todos los íconos propios por los de la copia. */
-    static synchronized void replaceAll(Context c, Map<String, byte[]> files) throws Exception {
-        File d = dir(c);
-        File[] old = d.listFiles();
-        if (old != null) for (File f : old) f.delete();
-        try {
-            for (Map.Entry<String, byte[]> e : files.entrySet()) {
-                String n = e.getKey();
-                // solo nombres de ícono (nada de rutas): la copia es un archivo que el usuario puede tocar
-                if (!n.endsWith(".png") || n.indexOf('/') >= 0 || n.indexOf('\\') >= 0 || n.startsWith(".")) continue;
-                if (!d.isDirectory() && !d.mkdirs()) throw new Exception("No se pudo crear " + d);
-                FileOutputStream os = new FileOutputStream(new File(d, n));
-                try { os.write(e.getValue()); } finally { os.close(); }
-            }
-        } finally { reload(); }
-    }
 }

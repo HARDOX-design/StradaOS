@@ -60,7 +60,7 @@ public class Backup {
     private static long photoStamp = -1;
 
     /** El texto de la copia (JSON). */
-    static String build(Context c) throws Exception {
+    static synchronized String build(Context c) throws Exception {
         SharedPreferences p = c.getSharedPreferences("launcher", 0);
         JSONObject root = new JSONObject();
         root.put("app", "StradaOS");
@@ -356,7 +356,7 @@ public class Backup {
      * Reemplaza la configuración por la de la copia. Devuelve null si salió bien, o el motivo (en español, se
      * traduce al mostrarlo). No toca nada si el archivo no sirve.
      */
-    static String apply(Context c, String json) {
+    static synchronized String apply(Context c, String json) {
         JSONObject root, pr;
         try {
             root = new JSONObject(json);
@@ -368,7 +368,8 @@ public class Backup {
             SharedPreferences p = c.getSharedPreferences("launcher", 0);
             SharedPreferences.Editor e = p.edit();
             // se quita lo actual (menos lo propio de este equipo) y se pone lo de la copia
-            for (String k : p.getAll().keySet()) if (!skip(k)) e.remove(k);
+            Map<String, ?> before = p.getAll();
+            for (String k : before.keySet()) if (!skip(k)) e.remove(k);
             Iterator<String> it = pr.keys();
             while (it.hasNext()) {
                 String k = it.next();
@@ -376,12 +377,21 @@ public class Backup {
                 JSONObject o = pr.optJSONObject(k);
                 if (o == null) return "La copia está dañada o incompleta";
                 String t = o.optString("t");
-                if ("lang".equals(k) && !"s".equals(t)) return "La copia está dañada o incompleta";
+                Object old = before.get(k);
+                if (("lang".equals(k) || old instanceof String) && !"s".equals(t)
+                        || ("map_heading".equals(k) || old instanceof Boolean) && !"b".equals(t)
+                        || ("map_car_pos".equals(k) || old instanceof Integer) && !"i".equals(t)
+                        || old instanceof Long && !"l".equals(t) || old instanceof Float && !"f".equals(t)
+                        || old instanceof Set && !"ss".equals(t)) return "La copia está dañada o incompleta";
                 if ("s".equals(t)) e.putString(k, o.getString("v"));
                 else if ("b".equals(t)) e.putBoolean(k, o.getBoolean("v"));
                 else if ("i".equals(t)) e.putInt(k, o.getInt("v"));
                 else if ("l".equals(t)) e.putLong(k, o.getLong("v"));
-                else if ("f".equals(t)) e.putFloat(k, Float.parseFloat(o.getString("v")));
+                else if ("f".equals(t)) {
+                    float value = Float.parseFloat(o.getString("v"));
+                    if (Float.isNaN(value) || Float.isInfinite(value)) return "La copia está dañada o incompleta";
+                    e.putFloat(k, value);
+                }
                 else if ("ss".equals(t)) {
                     JSONArray a = o.getJSONArray("v");
                     HashSet<String> set = new HashSet<String>();
@@ -404,12 +414,8 @@ public class Backup {
                 Iterator<String> ik = ic.keys();
                 while (ik.hasNext()) { String n = ik.next(); icons.put(n, Base64.decode(ic.getString(n), Base64.DEFAULT)); }
             }
-            if (!e.commit()) return "No se pudo guardar la configuración";
-            if (data != null && data.length > 0) {
-                FileOutputStream os = new FileOutputStream(new File(c.getFilesDir(), CarPhoto.FILE));
-                try { os.write(data); } finally { os.close(); }
-            }
-            if (icons != null) AppIcons.replaceAll(c, icons);
+            if (!RestoreFiles.save(c, data, icons, p, e, before)) return "No se pudo guardar la configuración";
+            if (data != null) photoCache = null;
             return null;
         } catch (Throwable ex) {
             Guard.log("Restaurar copia: " + ex);
