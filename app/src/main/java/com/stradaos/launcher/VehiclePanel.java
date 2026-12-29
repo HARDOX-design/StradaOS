@@ -53,6 +53,8 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
     private final View dim;
     private final LinearLayout sheet;
     private final float sheetW;
+    /** Medidas del inicio con las que se armó: si la pantalla giró después, hay que armarlo de nuevo. */
+    final float forW, forH;
     private final TextView status;
     private final Ring[] rings = new Ring[BIG.length];
     private final LinearLayout minis, mine, alertsBox, codesBox;
@@ -66,6 +68,7 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         this.k = scale;
         this.host = host;
         this.left = left;
+        forW = boardW; forH = boardH;
         setVisibility(GONE);
         setClickable(true);
 

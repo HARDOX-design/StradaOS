@@ -166,8 +166,12 @@ final class Own {
 
     static void step(Elm elm, SharedPreferences p, String addr) throws IOException {
         Obd.Sensor[] now = on(p);
-        if (now.length == 0 || paused) return;
+        if (now.length == 0) return;
         long t = SystemClock.elapsedRealtime();
+        if (paused) {   // en pausa: lo último que se leyó no se queda en el panel como si fuera de ahora
+            for (Obd.Sensor s : now) if (s.has() && t - s.at > 5000) { s.value = Float.NaN; s.pushes++; }
+            return;
+        }
         // entre un pedido y el siguiente la lectura de siempre (velocidad, alertas) tiene su tiempo; más si cambió el filtro
         if (t - lastAsk < (elm.multi ? 500 : 1200) + (lastStd ? 0 : 500)) return;
         List<OwnPid> l;

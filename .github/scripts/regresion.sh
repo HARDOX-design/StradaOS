@@ -1662,7 +1662,7 @@ PY
   O1=$(echo "$OWN" | sed -n 1p); O3=$(echo "$OWN" | sed -n 3p); O4=$(echo "$OWN" | sed -n 4p)
   step c261-barra-items "pref:obd_bar_items=volt,own_$O1,own_$O3,own_$O4" 4; step c261-barra obd-barra:1 4
   caso "#152 en la barra de arriba" "barra=\[volt, own_$O1, own_$O3, own_$O4\]" en-barra propio-info
-  for t in aurora faro cards cockpit mirage cristal halo; do step "c261-barra-$t" "tema-premium:$t" 7; done; step c261-barra-sin tema-premium: 6
+  for t in aurora faro cards cockpit mirage cristal halo; do step "c261-barra-$t" "tema-premium:$t" 6; step "c261-barra-$t-inicio" inicio 4; done; step c261-barra-sin tema-premium: 6
   step c261-barra-ajustes obd-ajustes:obd_bar 4; scroll; scroll
   # un aviso puesto por el usuario
   step c261-aviso "propio-aviso:$O1:20" 3
@@ -1670,7 +1670,7 @@ PY
   step c261-panel-aviso obd-panel 4 1
   # la copia de seguridad los guarda (y no deja entrar uno que escriba)
   step c261-pausa propio-pausa 3; step c261-pausa-ver obd-ajustes:obd_own 4
-  caso "#152 en pausa: el monitor sigue" "pausa=true rpm=[0-9].*estado=vivo" pausa propio-info
+  caso "#152 en pausa: no queda un valor viejo y el monitor sigue" "propio info · ATF=— · TC=—.*pausa=true rpm=[0-9].*estado=vivo" pausa propio-info
   for l in ar de ja; do step "c261-$l" "idioma:$l" 6; step "c261-$l-pagina" obd-ajustes:obd_own 4; step "c261-$l-nuevo" propio-nuevo 4 1; step "c261-$l-panel" obd-panel 4 1; done; step c261-es idioma:es 6
   step c261-vertical sim:6 7; step c261-vertical-pagina obd-ajustes:obd_own 4; step c261-vertical-panel obd-panel 4 1; step c261-horizontal sim:0 7
   # ── contra el ELM327 simulado, que respeta la cabecera y el filtro ──

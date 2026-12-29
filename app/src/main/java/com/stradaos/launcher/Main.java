@@ -23407,7 +23407,8 @@ public class Main extends Activity {
         if (!obdOn()) { settingsSub = null; showSettings(C_VEHICLE); toast(I18n.t("Enciende el monitor del motor en «Escáner OBD-II»")); return; }
         if (settingsView != null) closeSettings();
         closeDrawer();
-        if (vpanel == null) attachVehicle();
+        // si la pantalla giró después de armarlo, quedaba con el ancho de antes y se salía por un lado
+        if (vpanel == null || root != null && this.s > 0 && (Math.abs(vpanel.forW - root.getWidth() / this.s) > 1 || Math.abs(vpanel.forH - root.getHeight() / this.s) > 1)) attachVehicle();
         if (ppanel != null && ppanel.isOpen()) ppanel.closeNow();
         if (vpanel != null) vpanel.open();
     }
