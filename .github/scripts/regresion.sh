@@ -1642,7 +1642,7 @@ PY
   step c261-pagina-vacia obd-ajustes:obd_own 4; scroll; shot "$(printf %03d $N)-c261-pagina-vacia-abajo"
   caso "#152 los cuatro ejemplos entran" "propio importar ok=4 escriben=0 malos=0 repetidos=0 encendidos=true" ejemplos propio-ejemplos; atras
   sleep 12
-  caso "#152 los cuatro contestan" "propio info · ATF=[0-9]+ [^ ]*C · TC=[0-9]+ [^ ]*C · Fuel=[0-9.,]+ L · AdjAmb=1[34] [^ ]*C.*rpm=[0-9].*estado=vivo" cuatro propio-info 3 25
+  caso "#152 los cuatro contestan" "propio info · ATF=[0-9]+ [^ ]*C[!0-9]* · TC=[0-9]+ [^ ]*C[!0-9]* · Fuel=[0-9.,]+ L[!0-9]* · AdjAmb=1[34] [^ ]*C.*rpm=[0-9].*estado=vivo" cuatro propio-info 3 25
   step c261-pagina obd-ajustes:obd_own 4; scroll; shot "$(printf %03d $N)-c261-pagina-abajo"
   caso "#152 importarlos otra vez no los repite" "propio importar ok=0 escriben=0 malos=0 repetidos=4" repetidos propio-ejemplos; atras
   step c261-editar propio-editar:0 4 1; step c261-nuevo propio-nuevo 4 1; step c261-ayuda propio-ayuda 4; scroll; shot "$(printf %03d $N)-c261-ayuda-abajo"; atras
@@ -1677,7 +1677,7 @@ PY
   echo multi > /tmp/elm-mode; python3 .github/scripts/elm327sim.py > $OUT/elm-sim.txt 2>&1 & SIMP=$!; sleep 2
   step c261-despausa propio-reintentar 2
   step c261-elm obd-addr:tcp:10.0.2.2:35000 26
-  caso "#152 con un ELM327 (simulado): los cuatro contestan y la lectura normal sigue" "propio info · ATF=[0-9]+ [^ ]*C · TC=[0-9]+ [^ ]*C · Fuel=[0-9.,]+ L · AdjAmb=1[34] [^ ]*C.*rpm=[0-9].*estado=vivo" elm propio-info 3 30
+  caso "#152 con un ELM327 (simulado): los cuatro contestan y la lectura normal sigue" "propio info · ATF=[0-9]+ [^ ]*C[!0-9]* · TC=[0-9]+ [^ ]*C[!0-9]* · Fuel=[0-9.,]+ L[!0-9]* · AdjAmb=1[34] [^ ]*C.*rpm=[0-9].*estado=vivo" elm propio-info 3 30
   [ "$(grep -cE '"c": "(3B|2E|2F|04|14|31|10|11|27)' /tmp/elm-log.jsonl)" = 0 ] && bien "#152 al escáner solo le llegaron pedidos de lectura" "0 de escritura" || mal "#152 al escáner solo le llegaron pedidos de lectura" "$(grep -E '"c": "(3B|2E|2F|04|14|31)' /tmp/elm-log.jsonl | head -1)"
   echo "DATO  | consultas en 20 s: $(python3 - <<'PY'
 import json
@@ -1696,7 +1696,7 @@ PY
   step c261-volt-bajo propio-volt:11.2 40
   caso "#180 normal: 11,2 V con el motor andando sí avisa" "propio viaje .*volt=11[.,]2 alertas=\[.*volt" volt-bajo propio-viaje 3 30
   step c261-volt-fin propio-volt: 2; step c261-apaga propio-motor:0 6
-  litros() { adb shell am start -n $ACT --es prueba propio-viaje >/dev/null 2>&1; sleep 3; tr -d '\r' < $CL | grep -oE "litros=[0-9.]+" | tail -1 | cut -d= -f2; }
+  litros() { local n=$(van "propio viaje"); adb shell am start -n $ACT --es prueba propio-viaje >/dev/null 2>&1; for _ in 1 2 3 4 5 6 7 8 9 10; do sleep 2; [ "$(van "propio viaje")" != "$n" ] && break; done; tr -d '\r' < $CL | grep -oE "litros=[0-9.]+" | tail -1 | cut -d= -f2; }
   L1=$(litros); sleep 12; L2=$(litros); [ -n "$L1" ] && [ "$L1" = "$L2" ] && bien "#180 motor apagado: no suma gasolina" "$L1 → $L2" || mal "#180 motor apagado: no suma gasolina" "$L1 → $L2"
   step c261-prende propio-motor:1 8; L3=$(litros); python3 -c "import sys; sys.exit(0 if float('${L3:-0}')>float('${L2:-0}') else 1)" && bien "#180 normal: con el motor andando sí suma" "$L2 → $L3" || mal "#180 normal: con el motor andando sí suma" "$L2 → $L3"
   step c261-obd-off obd-off 4; step c261-barra-off obd-barra:0 3; step c261-items-fin pref:obd_bar_items= 3; step c261-panel-fin pref:obd_panel_auto= 3

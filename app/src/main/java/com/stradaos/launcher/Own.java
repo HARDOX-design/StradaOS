@@ -131,14 +131,15 @@ final class Own {
 
     private static final class Ask { int fails; long nextAt; String why; }
     private static final HashMap<String, Ask> asks = new HashMap<String, Ask>();
-    private static int turn, deaths;
+    private static int deaths;
     private static long lastAsk;
+    private static boolean lastStd = true;
     static volatile boolean paused;
 
     /** Al encender el monitor. */
     static void reset(SharedPreferences p) {
         synchronized (asks) { asks.clear(); }
-        turn = 0; lastAsk = 0;
+        lastAsk = 0;
         for (Obd.Sensor s : on(p)) { s.value = Float.NaN; s.level = Obd.OK; s.clearHistory(); s.badSince = 0; }
     }
 
@@ -167,7 +168,8 @@ final class Own {
         Obd.Sensor[] now = on(p);
         if (now.length == 0 || paused) return;
         long t = SystemClock.elapsedRealtime();
-        if (t - lastAsk < (elm.multi ? 350 : 900)) return;
+        // entre un pedido y el siguiente la lectura de siempre (velocidad, alertas) tiene su tiempo; más si cambió el filtro
+        if (t - lastAsk < (elm.multi ? 500 : 1200) + (lastStd ? 0 : 500)) return;
         List<OwnPid> l;
         synchronized (Own.class) { l = list; }
         // el siguiente pedido al que le toca
@@ -183,9 +185,19 @@ final class Own {
             }
         }
         if (due.isEmpty()) return;
-        OwnPid x = due.get(turn++ % due.size());
-        lastAsk = t;
+        // el que lleva más tiempo esperando (con un turno por posición, la lista cambia de tamaño y alguno no salía nunca)
+        OwnPid x = due.get(0);
+        synchronized (asks) {
+            long oldest = Long.MAX_VALUE;
+            for (OwnPid d : due) {
+                Ask a = asks.get(d.header + " " + d.cmd);
+                long at = a == null ? 0 : a.nextAt;
+                if (at < oldest) { oldest = at; x = d; }
+            }
+        }
+        lastStd = Elm.std(x.header);
         OwnPid.Reply r = read(elm, p, addr, x);
+        lastAsk = SystemClock.elapsedRealtime();
         int got = 0;
         String why = r.why;
         for (OwnPid y : l) {
