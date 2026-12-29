@@ -296,7 +296,7 @@ public class Backup {
         HashSet<String> seen = new HashSet<String>();
         for (File d : dirs) {
             File[] fs = null;
-            try { fs = d.listFiles(); } catch (Throwable ignored) { }
+            try { ReplaceFile.recover(d, PREFIX, EXT); fs = d.listFiles(); } catch (Throwable ignored) { }
             if (fs == null) continue;
             for (File f : fs) {
                 String n = f.getName();
@@ -329,7 +329,7 @@ public class Backup {
             if (f.isDirectory()) {
                 if (n.equals("Android") || n.equals("obb") || n.equals("asec") || n.equals("secure") || n.equals("runtime") || n.equals("DCIM")) continue;
                 walk(f, depth + 1, dirs, seen, budget);
-            } else if (n.startsWith(PREFIX) && n.endsWith(EXT)) has = true;
+            } else if (n.startsWith(PREFIX) && (n.endsWith(EXT) || n.endsWith(EXT + ReplaceFile.ASIDE))) has = true;
         }
         if (has) dirs.add(d);
     }
@@ -396,7 +396,7 @@ public class Backup {
                 Iterator<String> ik = ic.keys();
                 while (ik.hasNext()) {
                     String n = ik.next();
-                    byte[] png = iconName(n) && ic.opt(n) instanceof String ? icon(ic.optString(n)) : null;
+                    byte[] png = AppIcons.validName(n) && ic.opt(n) instanceof String ? icon(ic.optString(n)) : null;
                     if (png != null) icons.put(n, png); else left++;
                 }
                 if (icons.isEmpty() && ic.length() > 0) icons = null;   // ninguno sirve: se quedan los de ahora
@@ -438,11 +438,6 @@ public class Backup {
             return true;
         } catch (org.json.JSONException bad) { return false; }
         catch (NumberFormatException bad) { return false; }
-    }
-
-    /** Solo nombres de ícono, nada de rutas: la copia es un archivo que el usuario puede tocar. */
-    private static boolean iconName(String n) {
-        return n.endsWith(".png") && !n.startsWith(".") && n.indexOf('/') < 0 && n.indexOf('\\') < 0 && n.length() <= 200;
     }
 
     private static byte[] icon(String text) {

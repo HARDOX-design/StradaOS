@@ -200,4 +200,13 @@ public class AppIcons {
         }
         return out;
     }
+
+    /**
+     * Nombre de ícono que se puede restaurar: nada de rutas, porque la copia es un archivo que el usuario puede tocar, y de no más
+     * de 255 bytes, que es lo que aguanta Android en un nombre (una letra con tilde ocupa dos).
+     */
+    static boolean validName(String n) {
+        if (!n.endsWith(".png") || n.startsWith(".") || n.indexOf('/') >= 0 || n.indexOf('\\') >= 0 || n.indexOf('\0') >= 0) return false;
+        try { return n.getBytes("UTF-8").length <= 255; } catch (java.io.UnsupportedEncodingException e) { return false; }
+    }
 }

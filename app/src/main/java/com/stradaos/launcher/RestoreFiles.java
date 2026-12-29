@@ -32,8 +32,7 @@ final class RestoreFiles {
                     if (!nextIcons.mkdir() || currentIcons.exists() && !currentIcons.isDirectory()) throw new IOException("Carpeta de íconos inválida");
                     for (Map.Entry<String, byte[]> item : icons.entrySet()) {
                         String name = item.getKey();
-                        if (!name.endsWith(".png") || name.startsWith(".") || name.indexOf('/') >= 0 || name.indexOf('\\') >= 0)
-                            throw new IOException("Nombre de ícono inválido");
+                        if (!AppIcons.validName(name)) throw new IOException("Nombre de ícono inválido");
                         write(new File(nextIcons, name), item.getValue());
                     }
                 }
