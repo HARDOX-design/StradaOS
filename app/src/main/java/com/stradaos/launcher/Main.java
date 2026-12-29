@@ -23383,7 +23383,9 @@ public class Main extends Activity {
         if (vpanel != null) { vpanel.closeNow(); root.removeView(vpanel); vpanel = null; }
         if (!obdOn() || root.getWidth() <= 0 || s <= 0) return;
         boolean left = vehicleLeft();
-        vpanel = new VehiclePanel(this, s, root.getWidth() / s, root.getHeight() / s, left, vhost);
+        // sin los márgenes negros de la pantalla simulada (en una pantalla real son 0)
+        vpanel = new VehiclePanel(this, s, (root.getWidth() - root.getPaddingLeft() - root.getPaddingRight()) / s,
+            (root.getHeight() - root.getPaddingTop() - root.getPaddingBottom()) / s, left, vhost);
         int at = settingsView != null && settingsView.getParent() == root ? root.indexOfChild(settingsView) : -1;
         if (at >= 0) root.addView(vpanel, at, new FrameLayout.LayoutParams(-1, -1));
         else root.addView(vpanel, new FrameLayout.LayoutParams(-1, -1));
@@ -23407,8 +23409,7 @@ public class Main extends Activity {
         if (!obdOn()) { settingsSub = null; showSettings(C_VEHICLE); toast(I18n.t("Enciende el monitor del motor en «Escáner OBD-II»")); return; }
         if (settingsView != null) closeSettings();
         closeDrawer();
-        // si la pantalla giró después de armarlo, quedaba con el ancho de antes y se salía por un lado
-        if (vpanel == null || root != null && this.s > 0 && (Math.abs(vpanel.forW - root.getWidth() / this.s) > 1 || Math.abs(vpanel.forH - root.getHeight() / this.s) > 1)) attachVehicle();
+        if (vpanel == null) attachVehicle();
         if (ppanel != null && ppanel.isOpen()) ppanel.closeNow();
         if (vpanel != null) vpanel.open();
     }
