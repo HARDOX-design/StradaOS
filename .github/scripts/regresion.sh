@@ -1466,7 +1466,7 @@ if part casos; then
   # El registro se va guardando en un archivo y se cuentan los renglones: con el cambio de fecha Android los desordena y
   # «logcat -c» a veces no borra, así que no se puede confiar en «el último».
   CL=$OUT/casos-registro.txt; : > $CL
-  oye() { adb logcat -v brief -s StradaCaso:I StradaVentana:I >> $CL 2>/dev/null & LC=$!; sleep 1; }
+  oye() { adb logcat -v brief -s StradaCaso:I StradaVentana:I StradaPista:I >> $CL 2>/dev/null & LC=$!; sleep 1; }
   oye
   van() { tr -d '\r' < $CL | grep -cE "$1"; }
   bien() { echo "BIEN  | $1 | $2" | tee -a $CA; }
@@ -1482,6 +1482,97 @@ if part casos; then
   pref() { local k; for k in $(seq 1 15); do [ "$(hay $2)" = "$3" ] && { bien "$1" "$2: $3"; return; }; sleep 2; done; mal "$1" "$2 debía quedar en «$3»"; }
   datos() { caso "Halo: $2" "halo datos=$3 " "halo-$1" halo:datos; }
   atras() { adb shell input keyevent 4; sleep 2; }
+  # ════ 2.60 ════ (agregado con el permiso de Andrés, 28 dic. 2026). Toda falla queda en el informe: aquí no se borra ninguna.
+  # ── copia de seguridad y temas de Ko-fi. Licencia de prueba del repo: ID P0ZQ-SX0M, tema Faro ──
+  LICF=/tmp/lic-prueba.txt; curl -sS -f --retry 3 -o $LICF https://raw.githubusercontent.com/lordnordic-debug/StradaOS/licencias/l/d6712d203ce2cee861b532b10263bfc6.txt || mal "bajar la licencia de prueba" "sin ella no se puede probar la copia"
+  idve() { tr -d '\r' < $CL | grep -oE "ID [0-9A-Z]{4}-[0-9A-Z]{4} faro" | tail -1 | cut -d' ' -f2; }
+  instala() { if [ "$API" -ge 23 ]; then adb install -r -g "$APK" 2>&1 | tail -1; else adb install -r "$APK" 2>&1 | tail -1; fi; }
+  # desinstalar e instalar de nuevo, como lo haría un usuario (se borran los ajustes y las licencias)
+  reinstala() { adb uninstall $PKG >/dev/null 2>&1; echo "reinstalación $1: $(instala)" | tee -a $OUT/pasos.txt; adb shell am start -n $ACT --es prueba saltar >/dev/null 2>&1; sleep 25; step "c260-$1-idioma" idioma:es 6; step "c260-$1-lic" lic-prueba:1 3; }
+  MEM=/sdcard; [ "$API" -le 18 ] && MEM=/mnt/sdcard
+  python3 - $LICF <<'PY'
+import json, sys, time
+lic = open(sys.argv[1], encoding='utf-8').read().replace('\r', '').strip()
+def copia(ruta, con, idioma='es'):
+    prefs = {'user_name': {'t': 's', 'v': 'Prueba'}, 'lang': {'t': 's', 'v': idioma}}
+    if con: prefs['lic_records'] = {'t': 's', 'v': lic}
+    json.dump({'app': 'StradaOS', 'format': 1, 'version': '2.59.0', 'created': int(time.time() * 1000), 'device': 'Otra pantalla', 'prefs': prefs}, open(ruta, 'w'))
+copia('/tmp/copia-otra.json', True); copia('/tmp/copia-sin.json', False)
+for l in ('de', 'ar', 'ja'): copia('/tmp/copia-%s.json' % l, True, l)
+PY
+  adb shell mkdir -p $MEM/Download >/dev/null 2>&1
+  for f in otra sin de ar ja; do adb push /tmp/copia-$f.json $MEM/Download/copia-$f.json >/dev/null 2>&1; done
+  step c260-id lic-id 4; ID1=$(idve)
+  caso "copia con un tema de otro ID: se avisa cuál falta" "temas de otro ID: Faro" copia-otro-id copia-abrir:$MEM/Download/copia-otra.json 8
+  scroll; shot "$(printf %03d $N)-c260-copia-otro-id-abajo"; atras
+  step c260-acerca ajustes:10 5; scroll; shot "$(printf %03d $N)-c260-acerca-abajo"
+  for l in de ar ja; do step "c260-$l" idioma:$l 6; caso "aviso de temas en «$l»: trae los dos ID" "aviso de temas en $l: los dos ID=true" "copia-$l" copia-abrir:$MEM/Download/copia-$l.json 7; atras; caso "prueba de temas en «$l»: nombre y minutos" "textos en $l: marcas=true" "marcas-$l" textos-marcas; done; step c260-es idioma:es 6
+  # ¿dónde queda la copia? Android 10 o más nuevo la deja en la carpeta que se borra al desinstalar: hay que decirlo
+  FB=false; [ "$API" -ge 29 ] && FB=true
+  caso "copia a mano: carpeta que se borra al desinstalar=$FB" "copia hecha en .* frágil=$FB" copia-hecha copia-hacer:StradaOS-backup-caso.json 6; atras
+  step c260-copia-auto-on pref:backup_auto=true 4
+  caso "copia automática: carpeta que se borra al desinstalar=$FB" "copia automática frágil=$FB" copia-auto copia-auto 8
+  step c260-sistema ajustes:9 5; for k in 1 2 3; do scroll; shot "$(printf %03d $N)-c260-sistema-$k"; done; step c260-copia-auto-fin pref:backup_auto= 4
+  # el ID no cambia al desinstalar y volver a instalar en la misma pantalla (por eso los temas pueden volver con la copia)
+  reinstala reinstalada; step c260-id2 lic-id 4; ID2=$(idve)
+  [ -n "$ID1" ] && [ "$ID1" = "$ID2" ] && bien "el ID es el mismo después de reinstalar" "sí" || mal "el ID es el mismo después de reinstalar" "antes «$ID1», después «$ID2»"
+  if [ "$API" = 23 ]; then
+    # de punta a punta: código → copia → desinstalar → instalar → restaurar
+    AID=$(adb shell settings get secure android_id | tr -d '\r'); adb shell settings put secure android_id a1b2c3d4e5f60718; reinstala punta
+    step c260-punta-codigo lic-codigo:STRD-X3KM-H3GD 15 1
+    caso "el código desbloquea Faro" "ID P0ZQ-SX0M faro=true" punta-id lic-id
+    step c260-punta-copia copia-hacer:StradaOS-backup-punta.json 6 1
+    caso "restaurar una copia sin temas no quita el que ya tenía" "copia abierta: bien faro=true" punta-sin copia-abrir:$MEM/Download/copia-sin.json 6
+    reinstala punta-otra-vez
+    caso "recién reinstalada, todavía sin el tema" "ID P0ZQ-SX0M faro=false" punta-limpia lic-id
+    caso "al restaurar la copia vuelve Faro" "copia abierta: bien faro=true" punta-vuelve copia-abrir:$MEM/StradaOS/StradaOS-backup-punta.json 6
+    adb shell settings put secure android_id $AID; reinstala punta-fin
+  fi
+  step c260-lic-fin lic-prueba:0 3
+  # ── íconos que llenan el círculo: primero como siempre y después con la opción (se revisan en las capturas) ──
+  step c260-iconos-1 pref:dock_style=apps 3; step c260-iconos-2 pref:dock_0=app:com.android.settings/com.android.settings.Settings 3
+  step c260-iconos-antes-tema tema-premium: 6; step c260-iconos-antes inicio 5
+  step c260-iconos-3 pref:dock_fill=true 3; step c260-iconos-lleno-tema tema-premium: 6; step c260-iconos-lleno inicio 5
+  step c260-iconos-ajuste ajustes:4 5
+  step c260-iconos-4 pref:dock_fill= 3; step c260-iconos-5 pref:dock_0= 3; step c260-iconos-6 pref:dock_style= 3; step c260-iconos-fin tema-premium: 7
+  # ── la nota de Halo antes de comprarlo ──
+  step c260-halo-nota desbloquear:halo 5; scroll; shot "$(printf %03d $N)-c260-halo-nota-abajo"; atras
+  # ── fuente del reproductor: suena una app de la pantalla y el celular manda otra canción por Bluetooth ──
+  if [ "$API" -ge 21 ]; then
+    { bash .github/scripts/zlink-falso/build.sh /tmp/pantalla.apk com.falso.pantalla && adb install -r /tmp/pantalla.apk; } > $OUT/c260-fuente.txt 2>&1
+    LSN=$PKG/com.stradaos.launcher.MediaListener
+    if [ "$API" -ge 27 ]; then adb shell cmd notification allow_listener $LSN; else adb shell settings put secure enabled_notification_listeners $LSN; fi
+    falsa() { adb shell am start -n com.falso.pantalla/com.falso.zlink.Z --es $1 $2 >/dev/null 2>&1; sleep 5; }
+    celu() { step "c260-$1-celular" avrcp-sim:Video_del_celular,Celular,3,5,200 3; }
+    sleep 4; falsa estado sonando; step c260-fuente-reinicio musica-reiniciar 6
+    celu auto; caso "fuente automática, como siempre: entra lo del celular" "StradaPista.*«Video del celular»" fuente-auto pista-visible 2
+    step c260-fuente-elegir fuente-elegir 5 1
+    caso "app elegida: la tarjeta pasa a su canción" "fuente elegida=com.falso.pantalla tarjeta=ms .*«Cancion de la pantalla" fuente-si fuente:com.falso.pantalla 4
+    celu si; caso "app elegida: lo del celular no la quita" "StradaPista.*«Cancion de la pantalla.* ms /" fuente-si-queda pista-visible 2
+    adb shell log -p i -t ZLINKFALSO "== c260 =="; step c260-fuente-siguiente boton-musica:1 5
+    adb logcat -d -s ZLINKFALSO:I | tr -d '\r' | awk 'index($0,"== c260 =="){f=1;next} f' | grep -q "com.falso.pantalla: control siguiente" && bien "app elegida: «siguiente» le llega a ella" "sí" || mal "app elegida: «siguiente» le llega a ella" "no le llegó"
+    step c260-fuente-pausa boton-musica:0 5
+    celu pausa; caso "app elegida en pausa: sigue en la tarjeta" "StradaPista.*«Cancion de la pantalla.* ms /.*pausa" fuente-pausa pista-visible 2
+    step c260-fuente-diag diag-reproductor 5 1; step c260-fuente-ajuste ajustes:8 5
+    falsa fin 1; celu cerrada; caso "app elegida cerrada: sigue en automática y entra lo del celular" "StradaPista.*«Video del celular»" fuente-cerrada pista-visible 2
+    falsa estado sonando; step c260-fuente-vuelve-inicio inicio 5
+    caso "app elegida: al abrirla otra vez recupera la tarjeta" "StradaPista.*«Cancion de la pantalla.* ms /" fuente-vuelve pista-visible 2
+    step c260-fuente-fin fuente: 4; celu fin; caso "otra vez automática: entra lo del celular" "StradaPista.*«Video del celular»" fuente-auto-fin pista-visible 2
+    falsa fin 1; adb uninstall com.falso.pantalla >/dev/null 2>&1
+    if [ "$API" -ge 27 ]; then adb shell cmd notification disallow_listener $LSN; else adb shell settings delete secure enabled_notification_listeners; fi
+    sleep 2; step c260-fuente-limpia musica-reiniciar 5
+  fi
+  # ── GPS: apagarlo y encenderlo seguido. En Android 14, con el orden de antes, el sistema se trababa y se reiniciaba a los 65 s ──
+  gpsv() { caso "GPS: vuelve la señal $1" "gps encendido=true .*señal hace 1?[0-9] s" "gps-$2" gps-estado 3 12; }
+  ss() { adb shell ps -A 2>/dev/null | tr -d '\r' | awk '$NF=="system_server" {print $2}' | head -1; }
+  step c260-gps-inicio inicio 8; gpsv "al abrir" abrir
+  step c260-gps-ciclo gps-ciclo:3 18; gpsv "después de apagarlo y encenderlo 3 veces" ciclo
+  adb shell input keyevent 3; sleep 9; step c260-gps-salir inicio 8; gpsv "al salir de StradaOS y volver" salir
+  if [ "$API" = 34 ]; then
+    S1=$(ss); step c260-gps-14 gps-ciclo:14 72; sleep 75; S2=$(ss)
+    [ -n "$S1" ] && [ "$S1" = "$S2" ] && bien "Android 14: 14 veces seguidas y el sistema no se reinicia" "sí" || mal "Android 14: 14 veces seguidas y el sistema no se reinicia" "system_server «$S1» → «$S2»"
+    gpsv "después de 14 veces" catorce
+  fi
   # ── (1) Halo sin el escáner conectado ──
   step caso-halo tema-premium:halo 8
   datos sin-escaner "escáner apagado: el viaje, como siempre" viaje
@@ -1571,6 +1662,25 @@ if part casos; then
     sleep 2; N=$((N+1)); shot "$(printf %03d $N)-caso-halo-explica"; atras
     # y donde sí funciona: ventanas libres encendidas, pero la pantalla no las declara («soporta=0»)
     adb shell settings put global enable_freeform_support 1; adb shell settings put global force_resizable_activities 1
+    # 2.60: ventanas libres recién encendidas, sin reiniciar la pantalla: se explica (antes solo salía un aviso corto)
+    adb shell am force-stop $PKG; sleep 1; step c260-ventana-limpio inicio 14
+    step c260-ventana-cristal tema-premium:cristal 8
+    if [ "$API" = 28 ]; then
+      # Android 9 no las enciende hasta reiniciar: la app sale a pantalla completa y se explica al primer intento
+      caso "ventanas encendidas sin reiniciar: se explica al primer intento" "encendida y nunca ha funcionado" ventana-nunca "ventana:app=$AJ" 14
+      vuelve; pref "la explicación ya salió" map_win_tip no
+    else
+      # Android 14 las enciende de una vez: la ventana sale y no hay nada que explicar
+      step c260-ventana-directa "ventana:app=$AJ" 20
+      pref "ventanas encendidas sin reiniciar: en este Android la ventana sale" map_win_ok sí
+      [ "$(van "encendida y nunca ha funcionado")" = 0 ] && bien "y no sale la explicación" "sin aviso" || mal "y no sale la explicación" "salió"
+    fi
+    sleep 2; N=$((N+1)); shot "$(printf %03d $N)-c260-ventana-explica"; atras
+    # normal: donde ya se vio una ventana, un fallo suelto sigue con el aviso corto de siempre
+    step c260-ventana-ya pref:map_win_ok=true 4; n0=$(van "encendida y nunca ha funcionado"); step c260-ventana-ya-falla "ventana:app=$AJ" 20
+    [ "$(van "encendida y nunca ha funcionado")" = "$n0" ] && bien "donde ya funcionó no sale la explicación" "sin aviso" || mal "donde ya funcionó no sale la explicación" "salió"
+    vuelve; step c260-ventana-ya-fin pref:map_win_ok= 4
+    step c260-ventana-ajustes ajustes:7 5; ui_tap "¿se ven las barras de android\\?"; sleep 2; shot "$(printf %03d $N)-c260-barras"; adb shell input keyevent 4; sleep 2; step c260-ventana-sin ventana:app= 5
     # una app que no se haya abierto: si ya estaba a pantalla completa, Android no la pasa a ventana
     for a in com.android.deskclock com.android.calendar com.android.contacts com.android.calculator2; do
       adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER $a 2>/dev/null | grep -q "$a/" && { AJ=$a; break; }
@@ -1587,6 +1697,9 @@ if part casos; then
     step caso-ventana-si-forzar pref:map_win_force=true 5
     caso "Cristal forzado en una pantalla que sí puede: queda probado" "forzada: funciona" ventana-si "ventana:app=$AJ" 20
     pref "y la marca sigue" map_win_force sí; pref "y queda anotado que funciona" map_win_proved sí
+    pref "2.60: en esta pantalla sí se ha visto una ventana" map_win_ok sí
+    caso "Cristal con otra app en el mapa: el cajón sigue abierto" "a los 8 s el cajón está abierto" cajon-sigue cajon-vigila 10
+    step c260-cajon-fin inicio 5
     step caso-ventana-si-fin ventana:app= 5
   fi
   step caso-fin tema-premium: 6

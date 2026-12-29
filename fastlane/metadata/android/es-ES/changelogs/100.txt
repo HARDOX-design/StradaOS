@@ -1,0 +1,11 @@
+Arreglos que salen de casos reales. ¡Gracias por escribir!
+
+Fuente del reproductor: elige una app y la tarjeta se queda con su canción (Android 5+).
+
+Copia de seguridad: avisa si falta activar un tema o si la carpeta se borra al desinstalar.
+
+Cristal y Halo: más ayuda si una app no se abre en ventana. En Cristal, el cajón ya no se cierra solo.
+
+Íconos que llenan el círculo, con el tema Clásico.
+
+GPS más estable en Android 14 y textos corregidos en otros idiomas.

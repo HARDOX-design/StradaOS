@@ -2586,3 +2586,19 @@ No encontramos compras	未找到购买记录
 Google Play no tiene temas comprados con la cuenta que está usando ahora. Si ya compraste uno, revisa la cuenta, sobre todo si tienes varias:\n\n1. Abre Play Store y toca tu foto, arriba a la derecha.\n2. Elige la cuenta con la que compraste. Es la del correo donde te llegó el recibo de Google.\n3. Vuelve a StradaOS y toca «Restaurar compras» otra vez.\n\nSi todavía no sale, apaga y enciende la pantalla e inténtalo de nuevo.	Google Play 当前使用的账号没有购买过主题。如果您已经购买过，请检查账号，尤其是有多个账号时：\n\n1. 打开 Play 商店，点按右上角的头像。\n2. 选择购买时使用的账号，也就是收到 Google 收据的邮箱。\n3. 返回 StradaOS，再次点按“恢复购买”。\n\n如果仍未显示，请重启车机后重试。
 Abrir Play Store	打开 Play 商店
 Volumen de Android: {} · fijo: {} · último toque: {}	Android 音量：{} · 固定：{} · 上次点按：{}
+Se abrió a pantalla completa, aunque las ventanas libres están encendidas. Prueba en este orden:\n\n1. Apaga y enciende la pantalla. Después de encender las ventanas libres hace falta una vez.\n2. Cierra la app en Recientes y vuelve a abrirla desde StradaOS.\n3. Prueba con otra app: algunas no aceptan ventanas.\n\nSi ninguna se abre en ventana, tu pantalla no las permite. Eso depende del fabricante y StradaOS no lo puede cambiar.	自由窗口已开启，但应用仍以全屏打开。请按以下顺序尝试：\n\n1. 关闭并重新开启屏幕。开启自由窗口后需要重启一次。\n2. 在“最近”中关闭该应用，再从 StradaOS 重新打开。\n3. 换一个应用试试：有些应用不支持窗口。\n\n如果都无法以窗口打开，说明您的屏幕不允许。这取决于制造商，StradaOS 无法更改。
+¿Se ven las barras de Android?	看到 Android 的系统栏了吗？
+Al tener otra app en una ventana	当另一个应用在窗口中时
+Mientras haya otra app en una ventana, Android muestra sus barras y StradaOS no siempre las puede esconder. Al quitar la ventana, la de arriba (la hora y los avisos) se esconde sola.\n\nLa barra con Atrás, Inicio y Recientes se esconde en Ajustes → Sistema → «Ocultar la barra del sistema». Algunas pantallas la dejan fija.	只要有另一个应用在窗口中，Android 就会显示自己的系统栏，StradaOS 不一定能隐藏。移除窗口后，顶部的栏（时间和通知）会自动隐藏。\n\n带有返回、主页和最近的栏可在 设置 → 系统 →“隐藏系统栏”中隐藏。有些屏幕会一直显示。
+Ojo: para ver otras apps en las tarjetas hace falta Android 9 o más nuevo con ventanas libres, y algunas pantallas no las permiten. El mapa y los videos de StradaOS se ven en todas.	注意：要在卡片中显示其他应用，需要 Android 9 或更高版本并支持自由窗口，有些屏幕不允许。StradaOS 的地图和视频在所有屏幕上都能显示。
+Llenar el círculo con el ícono	用图标填满圆圈
+El fondo del ícono llega hasta el borde del círculo. Los íconos sin fondo quedan igual	图标背景延伸到圆圈边缘。没有背景的图标保持不变
+Fuente del reproductor	播放器来源
+Automática: lo que suene. Si eliges una app, la tarjeta se queda con la canción de esa app aunque el celular mande otra por Bluetooth. Mientras esa app no tenga canción, sigue en automática	自动：正在播放的内容。如果选择某个应用，即使手机通过蓝牙发送另一首歌，卡片也会保持该应用的歌曲。该应用没有歌曲时仍为自动
+Ojo: Android borra esta copia si desinstalas StradaOS. Antes de desinstalarlo usa «Guardar una copia» → «Elegir otra carpeta…»	注意：卸载 StradaOS 时 Android 会删除此备份。卸载前请使用“保存备份”→“选择其他文件夹…”
+Ojo: Android borra esa carpeta si desinstalas StradaOS. Si vas a desinstalarlo, guarda otra copia con «Elegir otra carpeta…» o copia este archivo a otro lugar.	注意：卸载 StradaOS 时 Android 会删除该文件夹。如果要卸载，请用“选择其他文件夹…”再保存一份备份，或把此文件复制到别处。
+Si la guardaste antes de reinstalar StradaOS, Android no la muestra aquí: búscala en la carpeta StradaOS de la memoria o en tu USB	如果是在重新安装 StradaOS 之前保存的，Android 不会在此显示：请在存储中的 StradaOS 文件夹或您的 USB 中查找
+Faltan temas por activar	有主题需要激活
+Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	您的设置已恢复。尚需激活：{}。\n\n它们是用 ID {1} 激活的，而此屏幕现在的 ID 是 {2}。恢复出厂设置或把备份转到另一块屏幕时，ID 会改变。\n\n请通过 stradaos.org（联系）把两个 ID 发给我们，我们会免费重新激活。
+ID de esta pantalla	此屏幕的 ID
+Te lo pedimos si escribes por un tema que ya tenías	如果您就已拥有的主题联系我们，我们会需要它
