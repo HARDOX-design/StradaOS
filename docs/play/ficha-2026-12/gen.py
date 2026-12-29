@@ -37,7 +37,7 @@ def dev(img,x,y,w,ratio=None,b=13,r=26,cls="",h=None):
 def h1(t,card,top,color,size=104): return f'<h1 style="left:{75+card*W}px;top:{top}px;color:{color};font-size:{size}px">{t}</h1>'
 if __name__=="__main__":
     import pares
-    langs=["es","en"] if sys.argv[1]=="all" else [sys.argv[1]]
+    langs=["es","en"] if sys.argv[1]=="all" else sys.argv[1].split(",")
     os.makedirs("out",exist_ok=True)
     with sync_playwright() as p:
         b=p.chromium.launch(); pg=b.new_page(viewport={"width":2160,"height":1920})

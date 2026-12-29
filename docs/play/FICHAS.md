@@ -15,7 +15,7 @@ Política de privacidad: https://stradaos.org/privacidad.html
 StradaOS: launcher para carro
 
 **Descripción breve (máx. 80):**
-Inicio moderno para la pantalla Android de tu carro. Sin anuncios ni cuentas.
+Launcher para radio Android de carro: mapa, música, OBD2, velocímetro y temas.
 
 **Descripción completa (máx. 4000):**
 StradaOS le da una nueva vida a la pantalla Android de tu carro: reemplaza el menú genérico de fábrica por una pantalla de inicio moderna, clara y fácil de usar, sin tocar el sistema.
@@ -52,7 +52,7 @@ Nota: StradaOS no está afiliado a Google, Apple ni a ningún fabricante de veh�
 StradaOS: Car Launcher
 
 **Short description (max 80):**
-A modern home screen for your Android car screen. No ads, no accounts.
+Car launcher for Android head units: map, music, OBD2, speedometer and themes.
 
 **Full description (max 4000):**
 StradaOS gives your Android car screen a new life: it replaces the generic factory menu with a modern, clean and easy home screen, without touching the system.
@@ -83,7 +83,83 @@ StradaOS is open source (GPL-3.0): github.com/lordnordic-debug/StradaOS
 
 Note: StradaOS is not affiliated with Google, Apple or any vehicle maker. Android Auto is a trademark of Google LLC and CarPlay of Apple Inc.; using them requires your screen's matching app or adapter.
 
-**Gráficos:** ícono `strada/icon-512.png` · gráfico de funciones `strada/feature-es.png` / `feature-en.png` · capturas de teléfono (y de tablet de 7" y 10", las mismas) `strada/es/1-8.jpg` / `strada/en/1-8.jpg`.
+### Português (Brasil, pt-BR)
+
+**Nombre:**
+StradaOS: launcher para carro
+
+**Descripción breve:**
+Launcher para central multimídia Android: mapa, música, OBD2 e velocímetro.
+
+**Descripción completa:**
+StradaOS é um launcher para centrais multimídia e telas Android de carro. Ele troca o menu genérico de fábrica por uma tela inicial moderna, clara e fácil de usar, sem mexer no sistema.
+
+Funciona em centrais multimídia e telas Android de carro com Android 6 ou mais recente, e também em tablets.
+
+★ RECURSOS
+• Mapa ao vivo e offline: baixe o mapa do seu país pelo app e use sem internet.
+• Navegação guiada opcional: busque um destino e o StradaOS guia você por voz, com rotas alternativas e recálculo.
+• Sua música na tela inicial: título, artista, capa e controles do que está tocando.
+• Velocímetro por GPS, clima, relógio e a foto do seu veículo.
+• Lembretes de manutenção: troca de óleo, filtros, seguro e os que você criar.
+• Scanner OBD-II opcional (ELM327 por Bluetooth, Wi-Fi ou USB): temperatura, bateria, RPM, alertas por voz e códigos de falha explicados.
+• A tela do celular no carro com o app gratuito StradaOS Link (por Wi-Fi, sem cabos).
+• Atalhos para os apps de projeção da sua central (por exemplo, Open Headunit) e para seus apps favoritos.
+• Monte sua tela inicial: player à esquerda ou à direita, barra normal, compacta ou lateral, apps que podem ser ocultados.
+• Backup das suas configurações em um arquivo, sem nuvem.
+• 14 idiomas, modo escuro, claro ou automático e 10 cores de destaque.
+
+★ TEMAS
+Clássico, Aurora, Cobalto e Arco são gratuitos. Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass, Cristal e Halo são temas pagos: cada um é comprado uma única vez dentro do app.
+
+★ PRIVACIDADE
+Sem contas, sem anúncios, sem rastreadores. Seus dados ficam no seu aparelho.
+
+★ CÓDIGO ABERTO
+O StradaOS é de código aberto (GPL-3.0): github.com/lordnordic-debug/StradaOS
+
+Observação: o StradaOS não é afiliado ao Google, à Apple nem a nenhum fabricante de veículos. Android Auto é uma marca da Google LLC e CarPlay, da Apple Inc.; para usá-los você precisa do app ou do adaptador correspondente da sua central.
+
+### Italiano (it-IT)
+
+**Nombre:**
+StradaOS: launcher per auto
+
+**Descripción breve:**
+Launcher per autoradio Android: mappa, musica, OBD2, tachimetro e temi.
+
+**Descripción completa:**
+StradaOS è un launcher per autoradio e schermi Android da auto. Sostituisce il menu generico di fabbrica con una schermata iniziale moderna, chiara e facile da usare, senza toccare il sistema.
+
+Funziona su autoradio e schermi Android da auto con Android 6 o successivo, e anche su tablet.
+
+★ FUNZIONI
+• Mappa in tempo reale e offline: scarica la mappa del tuo Paese dall'app e usala senza internet.
+• Navigazione guidata opzionale: cerca una destinazione e StradaOS ti guida con la voce, con percorsi alternativi e ricalcolo.
+• La tua musica nella schermata iniziale: titolo, artista, copertina e comandi del brano in riproduzione.
+• Tachimetro GPS, meteo, orologio e la foto del tuo veicolo.
+• Promemoria di manutenzione: cambio olio, filtri, assicurazione e quelli che crei tu.
+• Scanner OBD-II opzionale (ELM327 via Bluetooth, Wi-Fi o USB): temperatura, batteria, giri motore, avvisi vocali e codici di errore spiegati.
+• Lo schermo del telefono in auto con l'app gratuita StradaOS Link (via Wi-Fi, senza cavi).
+• Collegamenti alle app di proiezione del tuo schermo (per esempio Open Headunit) e alle tue app preferite.
+• Componi la tua schermata iniziale: lettore a sinistra o a destra, barra normale, compatta o laterale, app nascondibili.
+• Backup delle impostazioni in un file, senza cloud.
+• 14 lingue, modalità scura, chiara o automatica e 10 colori d'accento.
+
+★ TEMI
+Classico, Aurora, Cobalto e Arco sono gratuiti. Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass, Cristal e Halo sono temi a pagamento: ognuno si acquista una sola volta nell'app.
+
+★ PRIVACY
+Nessun account, nessuna pubblicità, nessun tracciamento. I tuoi dati restano sul tuo dispositivo.
+
+★ CODICE APERTO
+StradaOS è open source (GPL-3.0): github.com/lordnordic-debug/StradaOS
+
+Nota: StradaOS non è affiliato a Google, Apple né ad alcun produttore di veicoli. Android Auto è un marchio di Google LLC e CarPlay di Apple Inc.; per usarli serve l'app o l'adattatore corrispondente del tuo schermo.
+
+_Ficha cambiada el 29 dic. 2026: descripción breve con lo que la gente busca (launcher, radio, OBD2), portugués e italiano, y Cristal y Halo en las dos primeras capturas (`ficha-2026-12/pares.py`). Los textos también están en `strada/textos.json`._
+
+**Gráficos:** ícono `strada/icon-512.png` · gráfico de funciones `strada/feature-es.png` / `feature-en.png` · capturas de teléfono (y de tablet de 7" y 10", las mismas) `strada/{es,en,pt,it}/1-8.jpg`.
 
 ---
 
