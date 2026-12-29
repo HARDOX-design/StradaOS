@@ -76,7 +76,7 @@ public class Restore {
  static String text(String p)throws Exception{return Files.exists(Paths.get(p))?Files.readString(Paths.get(p)):null;}
  static void files()throws Exception{
   Files.createDirectory(Paths.get("usb"));
-  String d="usb/copia.json",n=d+".tmp",o=d+".old";
+  String d="usb/copia.json",n=d+".tmp",o=d+ReplaceFile.ASIDE,mine=d+".old";
   Files.writeString(Paths.get(d),"vieja");Files.writeString(Paths.get(n),"nueva");
   ok("normal storage replaces at once",ReplaceFile.replace(new java.io.File(n),new java.io.File(d))&&"nueva".equals(text(d))&&text(n)==null&&text(o)==null);
   Files.writeString(Paths.get(d),"vieja");Files.writeString(Paths.get(n),"nueva");
@@ -88,6 +88,17 @@ public class Restore {
   ok("the old one cannot be moved: nothing changes",!ReplaceFile.replace(new Usb(n,false),new Usb(d,true))&&"vieja".equals(text(d))&&"nueva".equals(text(n))&&text(o)==null);
   Files.delete(Paths.get(d));Files.writeString(Paths.get(o),"apartada");
   ok("power cut halfway: the set-aside one is recovered",!ReplaceFile.replace(new Usb(n,true),new Usb(d,false))&&"apartada".equals(text(d))&&text(o)==null);
+  Files.delete(Paths.get(d));Files.writeString(Paths.get(o),"apartada");Files.writeString(Paths.get("usb/otra.json"+ReplaceFile.ASIDE),"ajena");
+  ReplaceFile.recover(new java.io.File("usb"),"copia",".json");
+  ok("looking for backups recovers it too, and only backups","apartada".equals(text(d))&&text(o)==null&&text("usb/otra.json")==null);
+  Files.writeString(Paths.get(o),"mas vieja");ReplaceFile.recover(new java.io.File("usb"),"copia",".json");
+  ok("recovery never overwrites","apartada".equals(text(d)));Files.delete(Paths.get(o));
+  Files.writeString(Paths.get("usb/m.map"+ReplaceFile.ASIDE),"no es un mapa");
+  try{OfflineMap.open(new java.io.File("usb/m.map"));}catch(java.io.IOException expected){}
+  ok("opening the map recovers it","no es un mapa".equals(text("usb/m.map")));
+  Files.writeString(Paths.get(mine),"del usuario");
+  ok("a .old file of the user is left alone",ReplaceFile.replace(new Usb(n,false),new Usb(d,false))&&"nueva".equals(text(d))&&"del usuario".equals(text(mine)));
+  Files.writeString(Paths.get(n),"nueva");
   Files.delete(Paths.get(d));
   ok("no previous file",ReplaceFile.replace(new Usb(n,false),new Usb(d,false))&&"nueva".equals(text(d)));
  }
@@ -117,6 +128,10 @@ public class Restore {
   Path old=Paths.get("iconos","old.png");Files.createDirectories(old.getParent());Files.writeString(old,"keep");
   check("no usable icon keeps the current ones",good+",\"icons\":{\"../x.png\":\"YWJj\",\"b.png\":\"***\",\"c.png\":7,\""+"a".repeat(260)+".png\":\"YWJj\"}",true);
   ok("current icon still there",Files.exists(old));
+  // 130 letras de dos bytes: 134 caracteres, 264 bytes
+  check("icon name too long in bytes is skipped",good+",\"icons\":{\""+"ñ".repeat(130)+".png\":\"YWJj\",\"old.png\":\"a2VlcA==\"}",true);
+  ok("the other icon is restored",Files.readString(old).equals("keep")&&Files.list(old.getParent()).count()==1);
+  ok("name limits",AppIcons.validName("ñ".repeat(125)+".png")&&!AppIcons.validName("ñ".repeat(126)+".png")&&!AppIcons.validName("a/b.png"));
   Path photo=Paths.get("car_custom.png");Files.writeString(photo,"original");
   String assets=good+",\"icons\":{\"../bad.png\":\"YWJj\",\"new.png\":\"YWJj\"},\"photo\":\"YWJj\"";
   rejectCommit=true;
