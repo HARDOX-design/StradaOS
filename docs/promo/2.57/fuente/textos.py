@@ -1,7 +1,7 @@
 P="https://play.google.com/store/apps/details?id=com.stradaos."; PLAY=P+"launcher"; LINK=P+"link"; G="https://github.com/lordnordic-debug/StradaOS"
 # (id, red, imágenes, nota, [(etiqueta, texto)])
 X=[
-("facebook","Facebook (español)","facebook-es","Va en el grupo «Claude Code en Español». Sube las 5 imágenes en orden.",[("Publicación",f"""La multitarea llega a mi app para la pantalla del carro 🚗
+("facebook","Facebook (español)","facebook-es","Va en el grupo «Claude Code en Español». Sube las 6 imágenes en este orden: 1, 2, prueba, 3, 4 y 5.",[("Publicación",f"""La multitarea llega a mi app para la pantalla del carro 🚗
 
 Para quien la ve por primera vez: StradaOS cambia el menú viejo de las pantallas Android de carro por uno moderno, con mapa, música, velocímetro y mantenimientos. Es gratis, sin anuncios y de código abierto. La programo con Claude Code.
 
@@ -33,7 +33,7 @@ Acaba de sacar Halo, un tema con dos tarjetas donde pones lo que quieras: dos ap
 
 Lo que aprendió haciéndolo, por si a alguien le sirve:"""),
 ("Primer comentario","⚠️ Descárgala solo de Google Play, stradaos.org o GitHub. stradaos[.]com no es nuestra.")]),
-("facebook-en","Facebook (inglés)","facebook-en","Para grupos en inglés de pantallas de carro o Android. Es la versión para Facebook del texto de Reddit: Facebook no muestra las negritas ni los enlaces con formato. Mira las reglas del grupo antes de publicar.",[("Publicación",f"""Two apps side by side on your car's Android screen 🚗
+("facebook-en","Facebook (inglés)","facebook-en","Para grupos en inglés de pantallas de carro o Android. Sube las 6 imágenes en este orden: 1, 2, prueba, 3, 4 y 5. Es la versión para Facebook del texto de Reddit: Facebook no muestra las negritas ni los enlaces con formato. Mira las reglas del grupo antes de publicar.",[("Publicación",f"""Two apps side by side on your car's Android screen 🚗
 
 I'm the developer of StradaOS, a free app that replaces the dated factory menu on Android head units. The new version brings multitasking.
 
@@ -58,7 +58,7 @@ Thank you to everyone who tried it, reported a bug or shared an idea this year. 
 
 Which two apps would you put side by side?"""),
 ("Primer comentario","⚠️ Please only download it from Google Play, stradaos.org or GitHub. stradaos[.]com isn't ours.")]),
-("reddit-en","Reddit (inglés)","en","Imágenes en-1 a en-5. Mira las reglas de la comunidad antes de publicar.",[("Título","My free, open-source launcher for Android head units can now show two apps side by side"),
+("reddit-en","Reddit (inglés)","en","Imágenes en-1 a en-5 y en-prueba, en este orden: 1, 2, prueba, 3, 4 y 5. Mira las reglas de la comunidad antes de publicar.",[("Título","My free, open-source launcher for Android head units can now show two apps side by side"),
 ("Texto",f"""I'm the developer of StradaOS, a launcher that replaces the dated factory menu on Android car head units. Version 2.57 brings multitasking.
 
 **Halo, the new theme**
@@ -90,7 +90,7 @@ Thank you for the bug reports and ideas this year. Two of the fixes in this vers
 
 Which two apps would you put side by side?"""),
 ("Primer comentario","Please only download StradaOS from Google Play, stradaos.org or GitHub. stradaos[.]com isn't ours.")]),
-("reddit-es","Reddit (español)","reddit-es","Imágenes reddit-es-1 a reddit-es-5.",[("Título","Mi launcher gratis y de código abierto para pantallas Android de carro ya muestra dos apps a la vez"),
+("reddit-es","Reddit (español)","reddit-es","Imágenes reddit-es-1 a reddit-es-5 y reddit-es-prueba, en este orden: 1, 2, prueba, 3, 4 y 5.",[("Título","Mi launcher gratis y de código abierto para pantallas Android de carro ya muestra dos apps a la vez"),
 ("Texto",f"""Soy el desarrollador de StradaOS, un launcher que reemplaza el menú viejo de fábrica de las pantallas Android de carro. La versión 2.57 trae la multitarea.
 
 **Halo, el tema nuevo**
@@ -122,7 +122,7 @@ Gracias por los reportes y las ideas de este año. Dos de los arreglos de esta v
 
 ¿Qué dos apps pondrían lado a lado?"""),
 ("Primer comentario","Descárguenla solo de Google Play, stradaos.org o GitHub. stradaos[.]com no es nuestra.")]),
-("x","X","en","Hilo de 5: publica la 1 y responde cada una con la siguiente. Usa las mismas imágenes de Reddit en inglés, una por publicación.",[("1 · imagen 1",f"""Multitasking comes to StradaOS 🚗
+("x","X","en","Hilo de 6: publica la 1 y responde cada una con la siguiente. Usa las mismas imágenes de Reddit en inglés, una por publicación.",[("1 · imagen 1",f"""Multitasking comes to StradaOS 🚗
 
 Halo, our new theme, puts two apps side by side on your Android car screen.
 
@@ -135,27 +135,32 @@ The background changes with the time of day.
 
 Two apps need Android 9+ and a screen that allows free-form windows. Map + videos work on any screen.
 
-Optional paid theme, 5 USD. Try it free for 20 minutes, no card."""),
-("3 · imagen 3",f"""StradaOS Link is on Google Play too 📱
+Optional paid theme, 5 USD."""),
+("3 · imagen prueba","""Try before you buy 🎁
+
+Each of our 7 paid themes is free for 20 minutes. No card, no internet needed. Once per theme.
+
+Settings → Personalization → Premium themes, from version 2.61."""),
+("4 · imagen 3",f"""StradaOS Link is on Google Play too 📱
 
 Your phone screen on your car screen, over Wi-Fi. No cables. Free.
 
 {LINK}"""),
-("4 · imagen 4",f"""New to StradaOS?
+("5 · imagen 4",f"""New to StradaOS?
 
 It replaces the dated menu on Android head units: offline maps with voice, music, speedometer, maintenance.
 
 Free. No ads. Open source. Works from Android 4.1.
 
 {G}"""),
-("5 · imagen 5","""Over 60,000 GitHub downloads in 2026.
+("6 · imagen 5","""Over 60,000 GitHub downloads in 2026.
 
 Thank you to everyone who installed it, reported a bug or shared an idea.
 
 Happy 2027! 🎉
 
 Which two apps would you put side by side?""")]),
-("tiktok","TikTok","tiktok-es","Carrusel con tiktok-es-1 a tiktok-es-5 y una canción de la biblioteca de TikTok.",[("Descripción","""Dos apps a la vez en la pantalla de tu carro 🚗 Halo es el tema nuevo de StradaOS: mapa y música, mapa y videos, o una sola en grande. Dos apps: Android 9 o más nuevo, si tu pantalla permite ventanas libres. Tema de pago opcional: pruébalo gratis 20 minutos, sin tarjeta. StradaOS es gratis y sin anuncios.
+("tiktok","TikTok","tiktok-es","Carrusel de 6 imágenes tiktok-es, en este orden: 1, 2, prueba, 3, 4 y 5. Ponle una canción de la biblioteca de TikTok.",[("Descripción","""Dos apps a la vez en la pantalla de tu carro 🚗 Halo es el tema nuevo de StradaOS: mapa y música, mapa y videos, o una sola en grande. Dos apps: Android 9 o más nuevo, si tu pantalla permite ventanas libres. Tema de pago opcional: pruébalo gratis 20 minutos, sin tarjeta. StradaOS es gratis y sin anuncios.
 
 📱 Y StradaOS Link ya está en Google Play: pasa la pantalla de tu celular a la del carro por Wi-Fi.
 
@@ -163,4 +168,39 @@ Which two apps would you put side by side?""")]),
 
 #StradaOS #AndroidAuto #carros #pantallaandroid #tecnologia"""),
 ("Primer comentario (déjalo fijado)","Descarga: stradaos.org o busca «StradaOS» en Google Play 📲 stradaos punto com NO es nuestra.")]),
+("solo-prueba","Solo la prueba gratis","","Para otro día, con la imagen «prueba» sola: facebook-es-prueba, facebook-en-prueba o en-prueba, y tiktok-es-prueba.",[("Facebook (español)",f"""Ya puedes probar los temas de pago de StradaOS antes de decidir 🎁
+
+Son 20 minutos gratis con cada uno: Halo, Cristal, Mirage Glass, Sport Cockpit, Faro, Carbono y Premium Cards.
+
+• Sin tarjeta y sin internet.
+• Una vez por tema. Los minutos solo cuentan con la pantalla encendida.
+• Si se acaban mientras manejas, el tema cambia cuando el carro se detenga.
+
+Está en Ajustes → Personalización → Temas premium, desde la versión 2.61.
+
+Si uno te gusta, cuesta 5 USD. Si no, sigues con los 4 temas gratis: StradaOS es gratis y sin anuncios.
+
+📲 Google Play: {PLAY}
+📦 APK para pantallas desde Android 4.1: https://stradaos.org
+
+¿Cuál vas a probar primero?"""),
+("Facebook y Reddit (inglés)",f"""You can now try StradaOS paid themes before you decide 🎁
+
+You get 20 free minutes with each one: Halo, Cristal, Mirage Glass, Sport Cockpit, Faro, Carbono and Premium Cards.
+
+• No card, no internet needed.
+• Once per theme. The minutes only count while the screen is on.
+• If they run out while you're driving, the theme changes when the car stops.
+
+Find it in Settings → Personalization → Premium themes, from version 2.61.
+
+If you like one, it's 5 USD. If not, you keep the 4 free themes: StradaOS is free with no ads.
+
+📲 Google Play: {PLAY}
+📦 APK for screens from Android 4.1: https://stradaos.org
+
+Which one will you try first?"""),
+("TikTok","""Prueba gratis los temas de pago de StradaOS 🎁 20 minutos con cada uno, sin tarjeta y sin internet. Una vez por tema. Está en Ajustes → Personalización → Temas premium, desde la versión 2.61. ¿Cuál vas a probar primero?
+
+#StradaOS #AndroidAuto #carros #pantallaandroid #tecnologia""")]),
 ]
