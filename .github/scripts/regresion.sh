@@ -798,30 +798,6 @@ if part 2; then
     step tw-ignora-diag diag-reproductor 5 1
     L=$(tw_llego "== tw ignora =="); v=FALLA; [ "$L" = "ignora:siguiente tecla:87" ] && v=BIEN
     echo "$v | r2, APP QUE IGNORA LOS CONTROLES: ${L:-nada} (debe ser ignora:siguiente tecla:87)" >> $TT
-    # ── 2.62 (#187, #170): TW de antes (com.tw.bt de 2021): no contesta GET_ID3_INFO; avisa con com.tw.btmusic.info y, al abrir,
-    # la canción se le pregunta al servicio del equipo. (#172): si el volumen de Android no se mueve, − y + van al servicio.
-    adb uninstall com.falso.pantalla >/dev/null 2>&1
-    tw_abre() { adb shell am force-stop $PKG; sleep 1; adb shell am start -n $ACT --es prueba inicio >/dev/null 2>&1; sleep 18; }
-    tw_viejo() { adb shell am broadcast -a com.tw.btmusic.info --es musicTitle $1 --es musicaArtist Artista_TW >/dev/null 2>&1; sleep 2; }
-    tw_suena() { adb shell am broadcast -a com.unisound.intent.action.BT_MUSIC_PLAYING_STATE --ei mPlayState $1 >/dev/null 2>&1; sleep 2; }
-    tw_debe() { local v=FALLA; [ "$2" = "$3" ] && v=BIEN; echo "$v | 2.62 $1: ${2:-nada} (debe ser: ${3:-nada})" >> $TT; }
-    tw_abre; nm_ve Cancion_que_ya_sonaba si "2.62 #187 la canción que ya sonaba al abrir"
-    step tw-viejo-antes tw-viejo:0 6; tw_viejo Cancion_vieja_0; nm_ve Cancion_vieja_0 no "2.62 #187 ANTES (2.61)"
-    step tw-viejo-arreglo tw-viejo:1 8; tw_suena 10; tw_viejo Cancion_vieja_1; nm_ve Cancion_vieja_1 si "2.62 #187 ARREGLO, canción nueva"
-    adb shell log -p i -t TWFALSO "== tw de antes =="
-    step tw-viejo-inicio inicio 2; step tw-viejo-pausa boton-musica:0 3; tw_suena 11; step tw-viejo-en-pausa inicio 2; step tw-viejo-siguiente boton-musica:1 3; step tw-viejo-anterior boton-musica:-1 3
-    tw_debe "#187 botones" "$(tw_llego "== tw de antes ==")" "tw:23 tw:25 tw:24"
-    step tw-viejo-diag diag-reproductor 5 1
-    adb shell am broadcast -a com.android.bt.disconnected >/dev/null 2>&1; sleep 2; nm_ve Cancion_vieja_1 no "2.62 #187 el celular se desconecta"
-    # volumen: normal, el de Android se mueve y al servicio no le llega nada; quieto (como en el #172), le llega
-    step tw-vol-tema tema-premium:arco 7; adb shell log -p i -t TWFALSO "== tw volumen normal =="
-    step tw-vol-normal volumen:-1 3; step tw-vol-normal-2 volumen:1 3; tw_debe "#172 normal, el volumen de Android sí se mueve" "$(tw_llego "== tw volumen normal ==")" ""
-    step tw-vol-quieto volumen-quieto:1 2; adb shell log -p i -t TWFALSO "== tw volumen quieto =="
-    step tw-vol-baja volumen:-1 3; step tw-vol-sube volumen:1 3; step tw-vol-sube-2 volumen:1 3; tw_debe "#172 ARREGLO, el de Android está quieto" "$(tw_llego "== tw volumen quieto ==")" "tw:41 tw:40 tw:40"
-    step tw-vol-diag diag-reproductor 5 1; step tw-vol-fin volumen-quieto:0 2; step tw-vol-tema-fin tema-premium: 6
-    # la TW de siempre (contesta SEND_ID3_INFO) no usa nada de lo anterior
-    tw_abre; tw_id3 5000; sleep 2; tw_viejo Cancion_que_no_va; nm_ve Cancion_que_no_va no "2.62 la TW de siempre no usa los avisos de las de antes"
-    adb uninstall com.tw.bt >/dev/null 2>&1; adb uninstall com.tw.service.xt >/dev/null 2>&1; tw_abre
     # r3: ya aprendió que a esta app le sirve la tecla: el siguiente va directo (sin «ignora»); y la pausa manda la tecla
     # exacta PAUSE (127), no la que alterna, y deja la app en pausa
     adb shell log -p i -t TWFALSO "== tw recuerda =="
@@ -854,6 +830,30 @@ if part 2; then
     step tw-antes-tapa-fin tw-tapa:1 2
     adb shell am broadcast -a com.unisound.intent.action.SEND_ID3_INFO --ei musicProgress 0 >/dev/null 2>&1
     adb shell am start -n com.falso.pantalla/com.falso.zlink.Z --es fin 1 >/dev/null 2>&1; sleep 3
+    # ── 2.62 (#187, #170): TW de antes (com.tw.bt de 2021): no contesta GET_ID3_INFO; avisa con com.tw.btmusic.info y, al abrir,
+    # la canción se le pregunta al servicio del equipo. (#172): si el volumen de Android no se mueve, − y + van al servicio.
+    adb uninstall com.falso.pantalla >/dev/null 2>&1
+    tw_abre() { adb shell am force-stop $PKG; sleep 1; adb shell am start -n $ACT --es prueba inicio >/dev/null 2>&1; sleep 18; }
+    tw_viejo() { adb shell am broadcast -a com.tw.btmusic.info --es musicTitle $1 --es musicaArtist Artista_TW >/dev/null 2>&1; sleep 2; }
+    tw_suena() { adb shell am broadcast -a com.unisound.intent.action.BT_MUSIC_PLAYING_STATE --ei mPlayState $1 >/dev/null 2>&1; sleep 2; }
+    tw_debe() { local v=FALLA; [ "$2" = "$3" ] && v=BIEN; echo "$v | 2.62 $1: ${2:-nada} (debe ser: ${3:-nada})" >> $TT; }
+    tw_abre; nm_ve Cancion_que_ya_sonaba si "2.62 #187 la canción que ya sonaba al abrir"
+    step tw-viejo-antes tw-viejo:0 6; tw_viejo Cancion_vieja_0; nm_ve Cancion_vieja_0 no "2.62 #187 ANTES (2.61)"
+    step tw-viejo-arreglo tw-viejo:1 8; tw_suena 10; tw_viejo Cancion_vieja_1; nm_ve Cancion_vieja_1 si "2.62 #187 ARREGLO, canción nueva"
+    adb shell log -p i -t TWFALSO "== tw de antes =="
+    step tw-viejo-inicio inicio 2; step tw-viejo-pausa boton-musica:0 3; tw_suena 11; step tw-viejo-en-pausa inicio 2; step tw-viejo-siguiente boton-musica:1 3; step tw-viejo-anterior boton-musica:-1 3
+    tw_debe "#187 botones" "$(tw_llego "== tw de antes ==")" "tw:23 tw:25 tw:24"
+    step tw-viejo-diag diag-reproductor 5 1
+    adb shell am broadcast -a com.android.bt.disconnected >/dev/null 2>&1; sleep 2; nm_ve Cancion_vieja_1 no "2.62 #187 el celular se desconecta"
+    # volumen: normal, el de Android se mueve y al servicio no le llega nada; quieto (como en el #172), le llega
+    step tw-vol-tema tema-premium:arco 7; adb shell log -p i -t TWFALSO "== tw volumen normal =="
+    step tw-vol-normal volumen:-1 3; step tw-vol-normal-2 volumen:1 3; tw_debe "#172 normal, el volumen de Android sí se mueve" "$(tw_llego "== tw volumen normal ==")" ""
+    step tw-vol-quieto volumen-quieto:1 2; adb shell log -p i -t TWFALSO "== tw volumen quieto =="
+    step tw-vol-baja volumen:-1 3; step tw-vol-sube volumen:1 3; step tw-vol-sube-2 volumen:1 3; tw_debe "#172 ARREGLO, el de Android está quieto" "$(tw_llego "== tw volumen quieto ==")" "tw:41 tw:40 tw:40"
+    step tw-vol-diag diag-reproductor 5 1; step tw-vol-fin volumen-quieto:0 2; step tw-vol-tema-fin tema-premium: 6
+    # la TW de siempre (contesta SEND_ID3_INFO) no usa nada de lo anterior
+    tw_abre; tw_id3 5000; sleep 2; tw_viejo Cancion_que_no_va; nm_ve Cancion_que_no_va no "2.62 la TW de siempre no usa los avisos de las de antes"
+    adb uninstall com.tw.bt >/dev/null 2>&1; adb uninstall com.tw.service.xt >/dev/null 2>&1; tw_abre
     for P in com.falso.pantalla com.tw.bt com.tw.service.xt; do adb uninstall $P >/dev/null 2>&1; done; sleep 2
     step tw-app-fin musica-reiniciar 5
     adb logcat -d -s TWFALSO:I >> $TT 2>&1
@@ -1640,6 +1640,7 @@ with zipfile.ZipFile('/tmp/r.kmz', 'w', zipfile.ZIP_DEFLATED) as z: z.writestr('
 open('/tmp/r.geojson', 'w').write('{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"GJ"},"geometry":{"type":"LineString","coordinates":[[-74.1,4.6],[-74.0,4.7]]}},{"type":"Feature","properties":{"name":"PGJ"},"geometry":{"type":"Point","coordinates":[-74.08,4.65]}}]}')
 open('/tmp/r-malo.gpx', 'w').write('<html><body>no es</body></html>')
 PY
+  rec_baja() { local k; for k in 1 2 3 4 5 6 7 8; do adb shell uiautomator dump /data/local/tmp/u.xml >/dev/null 2>&1; adb shell cat /data/local/tmp/u.xml 2>/dev/null | grep -q "Mapa KMZ" && break; adb shell input swipe 600 450 600 200 500; sleep 1; done; N=$((N+1)); shot "$(printf %03d $N)-c262-rec-seccion"; }
   RD=$MEM/Download; [ "$API" -ge 29 ] && RD=/data/local/tmp
   adb shell mkdir -p $RD >/dev/null 2>&1; for f in r.gpx r-cortado.gpx r.kmz r.geojson r-malo.gpx; do adb push /tmp/$f $RD/$f >/dev/null 2>&1; adb shell chmod 644 $RD/$f >/dev/null 2>&1; done
   step c262-rec-mapa inicio 6
@@ -1653,8 +1654,8 @@ PY
   caso "#102 GeoJSON" "recorrido ok: r . .*1 . vertices 2" rec-geojson "recorrido:$RD/r.geojson" 3
   caso "#102 un archivo que no es: lo explica" "recorrido error: El archivo no tiene recorridos ni puntos" rec-malo "recorrido:$RD/r-malo.gpx" 3; atras
   caso "#102 cuatro guardados" "recorridos 4 tramos" rec-cuatro recorrido:estado
-  step c262-rec-ajustes ajustes:7 5; ui_tap "Mapa KMZ"; sleep 2; N=$((N+1)); shot "$(printf %03d $N)-c262-rec-opciones"; atras
-  for l in ar de; do step "c262-rec-$l" "idioma:$l" 6; step "c262-rec-$l-ajustes" ajustes:7 5; ui_tap "Mapa KMZ"; sleep 2; N=$((N+1)); shot "$(printf %03d $N)-c262-rec-$l-opciones"; atras; done; step c262-rec-es idioma:es 6
+  step c262-rec-ajustes ajustes:7 5; rec_baja; ui_tap "Mapa KMZ"; sleep 2; N=$((N+1)); shot "$(printf %03d $N)-c262-rec-opciones"; atras
+  for l in ar de; do step "c262-rec-$l" "idioma:$l" 6; step "c262-rec-$l-ajustes" ajustes:7 5; rec_baja; ui_tap "Mapa KMZ"; sleep 2; N=$((N+1)); shot "$(printf %03d $N)-c262-rec-$l-opciones"; atras; done; step c262-rec-es idioma:es 6
   adb shell am force-stop $PKG; sleep 1; step c262-rec-reabre inicio 16
   caso "#102 al volver a abrir siguen ahí" "recorridos 4 tramos [1-9]" rec-siguen recorrido:estado
   step c262-rec-quitar recorrido:quitar 3; step c262-rec-quitados inicio 4
@@ -1802,7 +1803,7 @@ PY
     step c262-barra-4 "pref:obd_bar_items=coolant,volt,own_$E1,own_$E2" 4; step c262-barra-on obd-barra:1 5; step c262-barra-4-antes obd-nombres:0 4; step c262-barra-4-arreglo obd-nombres:1 4
     step c262-barra-8 "pref:obd_bar_items=coolant,volt,own_$E1,own_$E2,own_$E3,rpm,speed,load" 5
     caso "#152 ocho datos en la barra" "barra=\[coolant, volt, own_$E1, own_$E2, own_$E3, rpm, speed, load\]" elyes-ocho propio-info
-    for t in cobalto aurora arco faro carbono cards cockpit mirage cristal halo; do step "c262-barra-8-$t" "tema-premium:$t" 7; done; step c262-barra-8-sin tema-premium: 6
+    for t in cobalto aurora arco faro carbono cards cockpit mirage cristal halo; do step "c262-barra-8-$t" "tema-premium:$t" 6; step "c262-barra-8-$t-inicio" inicio 5; done; step c262-barra-8-sin tema-premium: 6; step c262-barra-8-sin-inicio inicio 4
     step c262-barra-8-vertical sim:6 7; step c262-barra-8-horizontal sim:0 7; step c262-barra-8-ajustes obd-ajustes:obd_bar 4; scroll; scroll; shot "$(printf %03d $N)-c262-barra-8-ajustes-abajo"
     step c262-borra propio-borrar 2
   fi

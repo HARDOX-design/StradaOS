@@ -330,7 +330,9 @@ final class Tracks {
                     depth--;
                 }
             }
-        } catch (org.xmlpull.v1.XmlPullParserException e) {
+        } catch (Bad e) {
+            throw e;
+        } catch (Exception e) {      // Android 4.1 avisa el final cortado con otro error (EOFException)
             // un archivo cortado (la grabación se interrumpió): sirve lo que alcanzó a leer
             pts.flush(r);
             if (r.lines.isEmpty() && r.points.isEmpty()) throw new Bad(root ? EMPTY : NOT_READ);

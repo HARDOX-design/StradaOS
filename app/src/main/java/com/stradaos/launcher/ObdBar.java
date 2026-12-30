@@ -86,9 +86,9 @@ public class ObdBar extends View implements Obd.Listener {
         if (n.length() <= 8) return n;
         int sp = n.indexOf(' ');
         if (sp >= 3 && sp <= 8) return n.substring(0, sp);
-        // sin partir una pareja de caracteres (emoji)
-        int end = Character.isHighSurrogate(n.charAt(7)) ? 7 : 8;
-        return n.substring(0, end).trim();
+        // abreviado con punto («Combust.»), sin partir una pareja de caracteres (emoji)
+        int end = Character.isHighSurrogate(n.charAt(6)) ? 6 : 7;
+        return n.substring(0, end).trim() + ".";
     }
     static boolean oldTags;   // solo StradaOS Prueba (gancho «obd-nombres:0»): con ícono, como la 2.61
 
@@ -359,7 +359,7 @@ public class ObdBar extends View implements Obd.Listener {
         // #152 (2.55): más grande y legible donde hay espacio (hasta 1,4 veces); si no cabe, como antes
         float[] scales = {1.4f, 1.3f, 1.2f, 1.1f, 1f, 0.92f, 0.85f, 0.78f};
         // 2.62: con más de 4 datos, dos filas en cualquier tema si el alto alcanza; con 4 o menos queda como estaba
-        boolean canTwo = twoRows && H >= 44 * k && keys.size() > 1 || keys.size() > 4 && H >= 34 * k;
+        boolean canTwo = twoRows && H >= 44 * k && keys.size() > 1 || keys.size() > 4 && H >= 28 * k;
         for (int nr = 1; nr <= (canTwo ? 2 : 1); nr++) {
             rows = nr;
             // en una fila, la letra no puede pasar del alto de la barra
