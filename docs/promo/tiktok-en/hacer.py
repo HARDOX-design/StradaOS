@@ -1,15 +1,17 @@
 import sys,json,subprocess,os,re,numpy as np,soundfile as sf
 from scipy.signal import resample_poly,lfilter
-V="/mnt/user-data/uploads/StradaOS - Promo Video/Biblioteca de vídeos para TikTok (inglés)/Vídeos reales - Picanto/"
+AQUI=os.path.dirname(os.path.abspath(__file__));RAIZ=os.path.abspath(AQUI+'/../../..')
+TRAB=os.environ.get('TRABAJO','/home/claude/tk/v');TTS=os.environ.get('TTS','/home/claude/prom/tts')
+V=os.environ.get('CLIPS',"/mnt/user-data/uploads/StradaOS - Promo Video/Biblioteca de vídeos para TikTok (inglés)/Vídeos reales - Picanto").rstrip('/')+'/'
 TM="scale=1080:1920:flags=lanczos,zscale=t=linear:npl=203,format=gbrpf32le,tonemap=mobius:desat=0,zscale=p=bt2020:t=bt709:m=bt709:r=tv,format=yuv420p,setparams=color_primaries=bt709,format=gbrp,colorchannelmixer=rr=.95:bb=1.05,eq=saturation=1.04,format=yuv420p"
-sr=48000;name=sys.argv[1];P=json.load(open(name+'.json'));vista='vista' in sys.argv
-W='/home/claude/tk/v/'+name;os.makedirs(W,exist_ok=True)
+sr=48000;name=sys.argv[1];P=json.load(open(f'{AQUI}/{name}.json'));vista='vista' in sys.argv
+W=TRAB+'/'+name;os.makedirs(W,exist_ok=True)
 def run(a): subprocess.run(['ffmpeg','-y','-loglevel','error']+a,check=True)
 # voz, frase por frase
 key=json.dumps([[f['voz'] for f in P['frases']],P.get('vel',1.08)])
 if not os.path.exists(W+'/voz.json') or json.load(open(W+'/voz.json'))['key']!=key:
     from kokoro_onnx import Kokoro
-    k=Kokoro('/home/claude/prom/tts/k.onnx','/home/claude/prom/tts/voices-v1.0.bin');D=[]
+    k=Kokoro(TTS+'/k.onnx',TTS+'/voices-v1.0.bin');D=[]
     for i,f in enumerate(P['frases']):
         a,s0=k.create(f['voz'],voice='af_heart',speed=P.get('vel',1.08),lang='en-us');z=np.where(np.abs(a)>.012)[0];a=a[max(0,z[0]-400):z[-1]+1400]
         sf.write(f'{W}/f{i}.wav',a,s0);D.append(len(a)/s0)
@@ -25,7 +27,7 @@ for i,c in enumerate(tom):
     if os.path.exists(o) and os.path.exists(o+'.k') and open(o+'.k').read()==sig: continue
     if c['clip']=='fin':
         from playwright.sync_api import sync_playwright
-        h=open('fin.html').read().replace('L1',P['fin'][0]).replace('L2',P['fin'][1])
+        h=open(AQUI+'/fin.html').read().replace('/home/claude/smain',RAIZ).replace('L1',P['fin'][0]).replace('L2',P['fin'][1])
         open(W+'/_fin.html','w').write(h)
         with sync_playwright() as p:
             b=p.chromium.launch(executable_path='/usr/bin/google-chrome');g=b.new_page(viewport={'width':1080,'height':1920});g.goto('file://'+W+'/_fin.html');g.wait_for_timeout(500)
@@ -97,6 +99,6 @@ v=np.zeros(m)
 for i in range(len(D)): a,s0=sf.read(f'{W}/f{i}.wav');a=resample_poly(a,sr,s0);q=int(ST[i]*sr);v[q:q+len(a)]+=a[:m-q]
 e=np.convolve(np.abs(v),np.ones(4800)/4800,'same');du=np.convolve(1-.6*np.clip(e/.03,0,1),np.ones(6000)/6000,'same')
 mx/=np.abs(mx).max();mx*=np.minimum(1,tt/.05)[:,None]*np.clip((T_-tt)/.8,0,1)[:,None];o=mx*.4*du[:,None]+(v/np.abs(v).max()*.85)[:,None];o/=max(1,np.abs(o).max()/.97);sf.write(W+'/a.wav',o,sr)
-out=f'/home/claude/tk/v/{P["salida"]}.mp4'
+out=f'{TRAB}/{P["salida"]}.mp4'
 run(['-i',W+'/c.mp4','-i',W+'/a.wav','-filter_complex',f"[0:v]ass={W}/s.ass[v];[1:a]loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000[a]",'-map','[v]','-map','[a]','-c:v','libx264','-crf','19','-preset','fast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',W+'/o.mp4']);os.replace(W+'/o.mp4',out)
 print(out,round(FIN,2),[round(x,2) for x in ST]);run(['-i',out,'-vf','fps=4/3,scale=216:-1,tile=9x4:padding=4','-frames:v','1',W+'/hoja.jpg'])

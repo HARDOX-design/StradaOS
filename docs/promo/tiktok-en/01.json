@@ -1,1 +1,173 @@
-{"salida": "StradaOS-EN-01-dont-buy-a-new-screen", "bpm": 110, "fin": ["Free. Open source. No ads.", "stradaos.org"], "frases": [{"voz": "Don't buy a new car screen yet."}, {"voz": "This is the menu it came with."}, {"voz": "And this is the same screen, with Strada O S.", "texto": "And this is the same screen, with StradaOS.", "pausa": 0.25}, {"voz": "You get live maps that also work offline."}, {"voz": "A speedometer."}, {"voz": "And a heads up when your oil change is due."}, {"voz": "Then you pick the look. Four themes are free, the rest are optional."}, {"voz": "It runs on Android car screens and tablets."}, {"voz": "Search Strada O S on Google Play.", "sin": 1}], "titulos": [[0, 2.0, "DON'T BUY A\\NNEW CAR SCREEN"]], "notas": [[5, 5, "App available in English and 13 more languages"], [6, 6, "Halo, Sport Cockpit and others are paid themes"]], "tomas": [{"clip": "20261105_101048", "de": 0.05, "vel": 0.52, "frase": 0, "zoom": [1.12, 1.3]}, {"clip": "20261105_101115", "de": 0.3, "frase": 2, "mas": 0.12, "golpe": 1, "zoom": [1.18, 1.18], "tapar": [[762, 600, 290, 38, 21]]}, {"clip": "20261228_172002", "de": 0.1, "frase": 3, "vel": 0.9}, {"clip": "20261223_112849", "de": 0.6, "frase": 4}, {"clip": "20261114_101520", "de": 0.1, "frase": 5, "zoom": [1.45, 1.45], "c": [1, 1]}, {"clip": "20261114_101520", "de": 3.3, "vel": 0.7, "frase": 5, "mas": 0.42, "zoom": [1, 1.06], "c": [0.3, 0.5]}, {"clip": "20261228_171822", "de": 0.5, "frase": 6}, {"clip": "20261228_171658", "de": 2.2, "frase": 6, "mas": 0.5}, {"clip": "20261228_172740", "de": 0.5, "frase": 7}, {"clip": "fin", "frase": 8}]}
+{
+ "salida": "StradaOS-EN-01-dont-buy-a-new-screen",
+ "bpm": 110,
+ "fin": [
+  "Free. Open source. No ads.",
+  "stradaos.org"
+ ],
+ "frases": [
+  {
+   "voz": "Don't buy a new car screen yet."
+  },
+  {
+   "voz": "This is the menu it came with."
+  },
+  {
+   "voz": "And this is the same screen, with Strada O S.",
+   "texto": "And this is the same screen, with StradaOS.",
+   "pausa": 0.25
+  },
+  {
+   "voz": "You get live maps that also work offline."
+  },
+  {
+   "voz": "A speedometer."
+  },
+  {
+   "voz": "And a heads up when your oil change is due."
+  },
+  {
+   "voz": "Then you pick the look. Four themes are free, the rest are optional."
+  },
+  {
+   "voz": "It runs on Android car screens and tablets."
+  },
+  {
+   "voz": "Search Strada O S on Google Play.",
+   "sin": 1
+  }
+ ],
+ "titulos": [
+  [
+   0,
+   2.0,
+   "DON'T BUY A\\NNEW CAR SCREEN"
+  ]
+ ],
+ "notas": [
+  [
+   5,
+   5,
+   "App available in English and 13 more languages"
+  ],
+  [
+   6,
+   6,
+   "Halo, Sport Cockpit and others are paid themes"
+  ]
+ ],
+ "tomas": [
+  {
+   "clip": "20261105_101048",
+   "de": 0.05,
+   "vel": 0.52,
+   "frase": 0,
+   "zoom": [
+    1.12,
+    1.3
+   ]
+  },
+  {
+   "clip": "20261105_101115",
+   "de": 0.3,
+   "frase": 2,
+   "mas": 0.12,
+   "golpe": 1,
+   "zoom": [
+    1.18,
+    1.18
+   ],
+   "tapar": [
+    [
+     762,
+     600,
+     290,
+     38,
+     21
+    ]
+   ]
+  },
+  {
+   "clip": "20261228_172002",
+   "de": 0.1,
+   "frase": 3,
+   "vel": 0.9
+  },
+  {
+   "clip": "20261223_112849",
+   "de": 0.6,
+   "frase": 4
+  },
+  {
+   "clip": "20261114_101520",
+   "de": 0.1,
+   "frase": 5,
+   "zoom": [
+    1.45,
+    1.45
+   ],
+   "c": [
+    1,
+    1
+   ]
+  },
+  {
+   "clip": "20261114_101520",
+   "de": 3.3,
+   "vel": 0.7,
+   "frase": 5,
+   "mas": 0.42,
+   "zoom": [
+    1,
+    1.06
+   ],
+   "c": [
+    0.3,
+    0.5
+   ]
+  },
+  {
+   "clip": "20261228_171822",
+   "de": 0.5,
+   "frase": 6
+  },
+  {
+   "clip": "20261228_171658",
+   "de": 2.2,
+   "frase": 6,
+   "mas": 0.5
+  },
+  {
+   "clip": "20261228_172740",
+   "de": 0.5,
+   "frase": 7
+  },
+  {
+   "clip": "fin",
+   "frase": 8
+  }
+ ],
+ "portada": {
+  "clip": "20261105_101115",
+  "t": 0.5,
+  "lineas": [
+   "DON'T BUY A",
+   "NEW CAR SCREEN"
+  ],
+  "zoom": 1.12,
+  "c": [
+   0.5,
+   0
+  ],
+  "y": 270,
+  "tam": 108,
+  "tapar": [
+   [
+    728,
+    718,
+    304,
+    44
+   ]
+  ]
+ }
+}
