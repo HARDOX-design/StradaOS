@@ -2689,3 +2689,26 @@ Cómo instalarla en mi pantalla	So installiere ich es im Auto
 Instalar StradaOS en la pantalla del carro	StradaOS auf dem Autobildschirm installieren
 1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. Öffne auf dem Autobildschirm Google Play und suche nach „StradaOS“.\n2. Installiere es und wähle es als Startbildschirm.\n3. Wenn du ein Design gekauft hast, melde dich dort mit demselben Google-Konto an und tippe auf „Käufe wiederherstellen“.\n\nDie vollständige Anleitung findest du auf stradaos.org.
 1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. Öffne auf dem Autobildschirm stradaos.org und lade StradaOS herunter. Du kannst es auch hier herunterladen und die Datei per USB-Stick übertragen.\n2. Öffne die Datei, um es zu installieren. Es läuft ab Android 4.1.\n3. Wähle StradaOS als Startbildschirm.
+Recorridos y puntos	Strecken und Punkte
+Agregar un archivo	Datei hinzufügen
+GPX, KML, KMZ o GeoJSON, de la memoria o de una USB: se ve sobre el mapa del inicio	GPX, KML, KMZ oder GeoJSON, vom Speicher oder USB-Stick: erscheint auf der Karte des Startbildschirms
+Puntos: {}	Punkte: {}
+El archivo no tiene recorridos ni puntos	Die Datei enthält weder Strecken noch Punkte
+El archivo es muy grande para esta pantalla	Die Datei ist zu groß für dieses Gerät
+Buscando recorridos…	Strecken werden gesucht…
+No se encontró ningún recorrido	Keine Strecken gefunden
+Copia el archivo .gpx, .kml, .kmz o .geojson en la memoria de la pantalla o en una USB y vuelve a intentarlo.	Kopiere die Datei (.gpx, .kml, .kmz oder .geojson) in den Gerätespeicher oder auf einen USB-Stick und versuche es erneut.
+Elige el recorrido	Strecke auswählen
+Ya hay {} archivos: quita uno primero	Es gibt schon {} Dateien: Entferne zuerst eine
+Ver en el mapa	Auf der Karte ansehen
+Mostrar en el mapa	Auf der Karte anzeigen
+Ir al inicio del recorrido	Zum Anfang der Strecke
+Ir a un punto…	Zu einem Punkt…
+Punto {}	Punkt {}
+Recorrido agregado: {}	Strecke hinzugefügt: {}
+Leyendo el archivo…	Datei wird gelesen…
+¿Quitar este recorrido?	Diese Strecke entfernen?
+Espera a que el mapa encuentre tu ubicación	Warte, bis die Karte deinen Standort findet
+Mostrar el saludo	Begrüßung anzeigen
+«Buenos días» y tu nombre, arriba en la pantalla de inicio	„Guten Morgen“ und dein Name, oben auf dem Startbildschirm
+{} no muestra el saludo	{} zeigt keine Begrüßung an

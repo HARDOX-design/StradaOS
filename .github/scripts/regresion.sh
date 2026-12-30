@@ -798,6 +798,30 @@ if part 2; then
     step tw-ignora-diag diag-reproductor 5 1
     L=$(tw_llego "== tw ignora =="); v=FALLA; [ "$L" = "ignora:siguiente tecla:87" ] && v=BIEN
     echo "$v | r2, APP QUE IGNORA LOS CONTROLES: ${L:-nada} (debe ser ignora:siguiente tecla:87)" >> $TT
+    # ── 2.62 (#187, #170): TW de antes (com.tw.bt de 2021): no contesta GET_ID3_INFO; avisa con com.tw.btmusic.info y, al abrir,
+    # la canción se le pregunta al servicio del equipo. (#172): si el volumen de Android no se mueve, − y + van al servicio.
+    adb uninstall com.falso.pantalla >/dev/null 2>&1
+    tw_abre() { adb shell am force-stop $PKG; sleep 1; adb shell am start -n $ACT --es prueba inicio >/dev/null 2>&1; sleep 18; }
+    tw_viejo() { adb shell am broadcast -a com.tw.btmusic.info --es musicTitle $1 --es musicaArtist Artista_TW >/dev/null 2>&1; sleep 2; }
+    tw_suena() { adb shell am broadcast -a com.unisound.intent.action.BT_MUSIC_PLAYING_STATE --ei mPlayState $1 >/dev/null 2>&1; sleep 2; }
+    tw_debe() { local v=FALLA; [ "$2" = "$3" ] && v=BIEN; echo "$v | 2.62 $1: ${2:-nada} (debe ser: ${3:-nada})" >> $TT; }
+    tw_abre; nm_ve Cancion_que_ya_sonaba si "2.62 #187 la canción que ya sonaba al abrir"
+    step tw-viejo-antes tw-viejo:0 6; tw_viejo Cancion_vieja_0; nm_ve Cancion_vieja_0 no "2.62 #187 ANTES (2.61)"
+    step tw-viejo-arreglo tw-viejo:1 8; tw_suena 10; tw_viejo Cancion_vieja_1; nm_ve Cancion_vieja_1 si "2.62 #187 ARREGLO, canción nueva"
+    adb shell log -p i -t TWFALSO "== tw de antes =="
+    step tw-viejo-inicio inicio 2; step tw-viejo-pausa boton-musica:0 3; tw_suena 11; step tw-viejo-en-pausa inicio 2; step tw-viejo-siguiente boton-musica:1 3; step tw-viejo-anterior boton-musica:-1 3
+    tw_debe "#187 botones" "$(tw_llego "== tw de antes ==")" "tw:23 tw:25 tw:24"
+    step tw-viejo-diag diag-reproductor 5 1
+    adb shell am broadcast -a com.android.bt.disconnected >/dev/null 2>&1; sleep 2; nm_ve Cancion_vieja_1 no "2.62 #187 el celular se desconecta"
+    # volumen: normal, el de Android se mueve y al servicio no le llega nada; quieto (como en el #172), le llega
+    step tw-vol-tema tema-premium:arco 7; adb shell log -p i -t TWFALSO "== tw volumen normal =="
+    step tw-vol-normal volumen:-1 3; step tw-vol-normal-2 volumen:1 3; tw_debe "#172 normal, el volumen de Android sí se mueve" "$(tw_llego "== tw volumen normal ==")" ""
+    step tw-vol-quieto volumen-quieto:1 2; adb shell log -p i -t TWFALSO "== tw volumen quieto =="
+    step tw-vol-baja volumen:-1 3; step tw-vol-sube volumen:1 3; step tw-vol-sube-2 volumen:1 3; tw_debe "#172 ARREGLO, el de Android está quieto" "$(tw_llego "== tw volumen quieto ==")" "tw:41 tw:40 tw:40"
+    step tw-vol-diag diag-reproductor 5 1; step tw-vol-fin volumen-quieto:0 2; step tw-vol-tema-fin tema-premium: 6
+    # la TW de siempre (contesta SEND_ID3_INFO) no usa nada de lo anterior
+    tw_abre; tw_id3 5000; sleep 2; tw_viejo Cancion_que_no_va; nm_ve Cancion_que_no_va no "2.62 la TW de siempre no usa los avisos de las de antes"
+    adb uninstall com.tw.bt >/dev/null 2>&1; adb uninstall com.tw.service.xt >/dev/null 2>&1; tw_abre
     # r3: ya aprendió que a esta app le sirve la tecla: el siguiente va directo (sin «ignora»); y la pausa manda la tecla
     # exacta PAUSE (127), no la que alterna, y deja la app en pausa
     adb shell log -p i -t TWFALSO "== tw recuerda =="
@@ -1406,12 +1430,13 @@ if part 2 || [ "$PART" = bt ]; then   # «bt» = solo este bloque (regresion.yml
   }
   step bf-limpio musica-reiniciar 4
   step bf-sin-apps diag-reproductor 5 1
-  for m in nfore:com.nforetek.bt goc:com.goodocom.gocsdkfinal mtc:android.microntek.mtcser; do
+  for m in nfore:com.nforetek.bt goc:com.goodocom.gocsdkfinal mtc:android.microntek.mtcser cars:com.car.service; do
     k=${m%%:*}; p=${m#*:}; T="Cancion_$(echo $p | tr . _)"
     # la Microntek de verdad es Android 6; en Android 14 el sistema congela la app falsa y sus avisos no salen
     [ $k = mtc ] && [ "$API" -ge 26 ] && continue
     { bash .github/scripts/bt-falso/build.sh /tmp/bf-$k.apk $p && adb install -r /tmp/bf-$k.apk; } >> $BF 2>&1
     [ $k = mtc ] && { bash .github/scripts/bt-falso/build.sh /tmp/bf-mtc2.apk com.microntek.btmusic && adb install -r /tmp/bf-mtc2.apk; } >> $BF 2>&1
+    [ $k = cars ] && { bash .github/scripts/bt-falso/build.sh /tmp/bf-cars2.apk com.car.bt && adb install -r /tmp/bf-cars2.apk; } >> $BF 2>&1   # 2.62 (#179)
     adb shell am start -n $p/com.falso.bt.Z >/dev/null 2>&1; sleep 3
     step bf-$k-antes bt-fabrica:0 5
     step bf-$k-antes-inicio inicio 3; bf_ve "$T" no "$k ANTES (2.57.0)"
@@ -1422,13 +1447,13 @@ if part 2 || [ "$PART" = bt ]; then   # «bt» = solo este bloque (regresion.yml
     step bf-$k-anterior boton-musica:-1 3
     step bf-$k-pausa boton-musica:0 4
     step bf-$k-play boton-musica:0 4
-    case $k in nfore) Q="boton 14 boton 15 boton 13 boton 11";; goc) Q="boton 12 boton 11 boton 9 boton 10";; mtc) Q="boton next boton btprev boton btplaypause boton btplaypause";; esac
+    case $k in nfore) Q="boton 14 boton 15 boton 13 boton 11";; goc) Q="boton 12 boton 11 boton 9 boton 10";; mtc) Q="boton next boton btprev boton btplaypause boton btplaypause";; cars) Q="boton bt.btavNext boton bt.btavPrev boton bt.btavPlayPause boton bt.btavPlayPause";; esac
     bf_debe "$k, botones" "$(bf_desde $k 'boton|ORDEN')" "$Q"
     bf_mando $p --es titulo Otra_$k; bf_ve Otra_$k si "$k, canción nueva"
     step bf-$k-diag diag-reproductor 5 1
     bf_mando $p --ei conecta 0; bf_ve Otra_$k no "$k, el celular se desconecta"
     bf_mando $p --ei conecta 1; bf_mando $p --es titulo Vuelve_$k; bf_ve Vuelve_$k si "$k, se vuelve a conectar"
-    adb uninstall $p >/dev/null 2>&1; [ $k = mtc ] && adb uninstall com.microntek.btmusic >/dev/null 2>&1; sleep 3
+    adb uninstall $p >/dev/null 2>&1; [ $k = mtc ] && adb uninstall com.microntek.btmusic >/dev/null 2>&1; [ $k = cars ] && adb uninstall com.car.bt >/dev/null 2>&1; sleep 3
     step bf-$k-fin musica-reiniciar 4
   done
   # otra versión de fábrica de nFore: ni oyente ni botones
@@ -1598,6 +1623,42 @@ PY
   ss() { adb shell ps -A 2>/dev/null | tr -d '\r' | awk '$NF=="system_server" {print $2}' | head -1; }
   step c260-gps-inicio inicio 8; gpsv "al abrir" abrir
   step c260-gps-ciclo gps-ciclo:3 18; gpsv "después de apagarlo y encenderlo 3 veces" ciclo
+  # 2.62: el sistema tarda 6 s en contestar (como en los bloqueos de Play Console): la pantalla sigue viva y la señal vuelve
+  step c262-gps-lento gps-lento:6000 2; adb shell am start -n $ACT --es prueba gps-ciclo:2 >/dev/null 2>&1; sleep 1
+  caso "2.62 GPS lento: la pantalla responde mientras tanto" "recorridos [0-9]+ tramos" gps-lento-vivo recorrido:estado 1 4
+  sleep 22; step c262-gps-normal gps-lento:0 2; gpsv "con el sistema lento, encendido y apagado seguido" lento
+  # ── 2.62 (#102): recorridos y puntos de un archivo ──
+  python3 - <<'PY'
+import math, zipfile
+P = [(4.6533 + 0.02 * math.sin(i / 400.0), -74.0836 + (i - 6000) * 5e-6) for i in range(12000)]
+g = '<?xml version="1.0"?><gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1"><metadata><name>Vuelta de prueba</name></metadata><wpt lat="4.6560" lon="-74.0800"><name>Taller &amp; café</name></wpt><wpt lat="4.6500" lon="-74.0870"><name>Mirador</name></wpt><trk><trkseg>'
+g += ''.join('<trkpt lat="%.6f" lon="%.6f"/>' % p for p in P) + '</trkseg></trk></gpx>'
+open('/tmp/r.gpx', 'w', encoding='utf-8').write(g)
+open('/tmp/r-cortado.gpx', 'w', encoding='utf-8').write(g[:len(g) // 2])
+k = '<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Mapa KMZ</name><Placemark><name>Linea</name><LineString><coordinates>-74.09,4.65,0 -74.07,4.66,0 -73.5,5.5,0</coordinates></LineString></Placemark><Placemark><Point><coordinates>-74.08,4.65</coordinates></Point><name>Punto KMZ</name></Placemark></Document></kml>'
+with zipfile.ZipFile('/tmp/r.kmz', 'w', zipfile.ZIP_DEFLATED) as z: z.writestr('doc.kml', k)
+open('/tmp/r.geojson', 'w').write('{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"GJ"},"geometry":{"type":"LineString","coordinates":[[-74.1,4.6],[-74.0,4.7]]}},{"type":"Feature","properties":{"name":"PGJ"},"geometry":{"type":"Point","coordinates":[-74.08,4.65]}}]}')
+open('/tmp/r-malo.gpx', 'w').write('<html><body>no es</body></html>')
+PY
+  RD=$MEM/Download; [ "$API" -ge 29 ] && RD=/data/local/tmp
+  adb shell mkdir -p $RD >/dev/null 2>&1; for f in r.gpx r-cortado.gpx r.kmz r.geojson r-malo.gpx; do adb push /tmp/$f $RD/$f >/dev/null 2>&1; adb shell chmod 644 $RD/$f >/dev/null 2>&1; done
+  step c262-rec-mapa inicio 6
+  caso "#102 sin archivos no se dibuja nada" "recorridos 0 tramos 0 puntos 0" rec-nada recorrido:estado
+  caso "#102 GPX de 12.000 puntos" "recorrido ok: Vuelta de prueba . .*2 . vertices [0-9]+" rec-gpx "recorrido:$RD/r.gpx" 4 60
+  step c262-rec-inicio inicio 6; caso "#102 se dibuja alrededor del carro" "recorridos 1 tramos [1-9][0-9]*" rec-dibuja recorrido:estado
+  step c262-rec-ver recorrido:ver 7; caso "#102 «Ver en el mapa»: todo a la vista, con sus puntos" "recorridos 1 tramos [1-9][0-9]* puntos 2" rec-todo recorrido:estado
+  step c262-rec-inicio-2 inicio 5; step c262-rec-3d mapa-3d:1 6; step c262-rec-rumbo pref:map_heading=true 6; step c262-rec-3d-fin mapa-3d:0 4; step c262-rec-rumbo-fin pref:map_heading= 4
+  caso "#102 GPX cortado a la mitad: sirve lo que alcanzó" "recorrido ok: Vuelta de prueba" rec-cortado "recorrido:$RD/r-cortado.gpx" 3 60
+  caso "#102 KMZ" "recorrido ok: Mapa KMZ .* vertices 3" rec-kmz "recorrido:$RD/r.kmz" 3
+  caso "#102 GeoJSON" "recorrido ok: r . .*1 . vertices 2" rec-geojson "recorrido:$RD/r.geojson" 3
+  caso "#102 un archivo que no es: lo explica" "recorrido error: El archivo no tiene recorridos ni puntos" rec-malo "recorrido:$RD/r-malo.gpx" 3; atras
+  caso "#102 cuatro guardados" "recorridos 4 tramos" rec-cuatro recorrido:estado
+  step c262-rec-ajustes ajustes:7 5; ui_tap "Mapa KMZ"; sleep 2; N=$((N+1)); shot "$(printf %03d $N)-c262-rec-opciones"; atras
+  for l in ar de; do step "c262-rec-$l" "idioma:$l" 6; step "c262-rec-$l-ajustes" ajustes:7 5; ui_tap "Mapa KMZ"; sleep 2; N=$((N+1)); shot "$(printf %03d $N)-c262-rec-$l-opciones"; atras; done; step c262-rec-es idioma:es 6
+  adb shell am force-stop $PKG; sleep 1; step c262-rec-reabre inicio 16
+  caso "#102 al volver a abrir siguen ahí" "recorridos 4 tramos [1-9]" rec-siguen recorrido:estado
+  step c262-rec-quitar recorrido:quitar 3; step c262-rec-quitados inicio 4
+  caso "#102 quitados: no queda ninguno" "recorridos 0 tramos 0" rec-sin recorrido:estado
   adb shell input keyevent 3; sleep 9; step c260-gps-salir inicio 8; gpsv "al salir de StradaOS y volver" salir
   if [ "$API" = 34 ]; then
     S1=$(ss); step c260-gps-14 gps-ciclo:14 72; sleep 75; S2=$(ss)
@@ -1730,6 +1791,21 @@ PY
   litros() { local n=$(van "propio viaje"); adb shell am start -n $ACT --es prueba propio-viaje >/dev/null 2>&1; for _ in 1 2 3 4 5 6 7 8 9 10; do sleep 2; [ "$(van "propio viaje")" != "$n" ] && break; done; tr -d '\r' < $CL | grep -oE "litros=[0-9.]+" | tail -1 | cut -d= -f2; }
   L1=$(litros); sleep 12; L2=$(litros); [ -n "$L1" ] && [ "$L1" = "$L2" ] && bien "#180 motor apagado: no suma gasolina" "$L1 → $L2" || mal "#180 motor apagado: no suma gasolina" "$L1 → $L2"
   step c261-prende propio-motor:1 8; L3=$(litros); python3 -c "import sys; sys.exit(0 if float('${L3:-0}')>float('${L2:-0}') else 1)" && bien "#180 normal: con el motor andando sí suma" "$L2 → $L3" || mal "#180 normal: con el motor andando sí suma" "$L2 → $L3"
+  # ── 2.62 (#152, ELYES): unidad «C°», nombres cortos en vez del mismo termómetro, y hasta 8 datos ──
+  if [ "$API" -lt 34 ]; then
+    printf 'Name,ShortName,ModeAndPID,Equation,Min Value,Max Value,Units,Header\nATF tem,A,21D9,E-40,-40,215,C°,7E1\nAT Conv,B,21D9,((G*256)+H)/256-40,-40,215,°C,7E1\nCombustible del tanque,T,2129,A*500/3785*3.785,0,127.5,L,7C0\n' > /tmp/c262.csv
+    adb push /tmp/c262.csv $MEM/Download/c262.csv >/dev/null 2>&1
+    caso "#152 lista con «C°»" "propio importar ok=3" elyes "propio-csv:$MEM/Download/c262.csv"; atras
+    caso "#152 «C°» es °C (sin decimal, como las demás)" "propio info · ATF tem=[0-9]+ [^ ]*C[!0-9]* · AT Conv=[0-9]+ [^ ]*C[!0-9]* · " elyes-unidad propio-info 3 25
+    OWN=$(adb shell run-as $PKG cat shared_prefs/launcher.xml 2>/dev/null | tr -d '\r' | grep -oE 'id&quot;:&quot;[0-9a-z]+' | sed 's/.*&quot;//' | head -3)
+    E1=$(echo "$OWN" | sed -n 1p); E2=$(echo "$OWN" | sed -n 2p); E3=$(echo "$OWN" | sed -n 3p)
+    step c262-barra-4 "pref:obd_bar_items=coolant,volt,own_$E1,own_$E2" 4; step c262-barra-on obd-barra:1 5; step c262-barra-4-antes obd-nombres:0 4; step c262-barra-4-arreglo obd-nombres:1 4
+    step c262-barra-8 "pref:obd_bar_items=coolant,volt,own_$E1,own_$E2,own_$E3,rpm,speed,load" 5
+    caso "#152 ocho datos en la barra" "barra=\[coolant, volt, own_$E1, own_$E2, own_$E3, rpm, speed, load\]" elyes-ocho propio-info
+    for t in cobalto aurora arco faro carbono cards cockpit mirage cristal halo; do step "c262-barra-8-$t" "tema-premium:$t" 7; done; step c262-barra-8-sin tema-premium: 6
+    step c262-barra-8-vertical sim:6 7; step c262-barra-8-horizontal sim:0 7; step c262-barra-8-ajustes obd-ajustes:obd_bar 4; scroll; scroll; shot "$(printf %03d $N)-c262-barra-8-ajustes-abajo"
+    step c262-borra propio-borrar 2
+  fi
   step c261-obd-off obd-off 4; step c261-barra-off obd-barra:0 3; step c261-items-fin pref:obd_bar_items= 3; step c261-panel-fin pref:obd_panel_auto= 3
   # ── #181: Topway. «Desconocido»/«Unavailable» de com.tw.bt no es una canción; de otra app, sí (no cambia) ──
   if [ "$API" -ge 23 ]; then

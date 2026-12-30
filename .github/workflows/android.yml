@@ -46,7 +46,6 @@ jobs:
         with:
           name: StradaOS-debug
           path: app/build/outputs/apk/debug/*.apk
-      - run: bash .github/scripts/copia-jvm.sh
       - name: Publicar en el Release «prueba»
         # en main al hacer push, o a mano desde cualquier rama (para probar una versión antes de publicarla)
         # y solo en el repositorio original, no en las copias (forks) (PR #150, nisrulz)

@@ -37,8 +37,8 @@ android {
         minSdk play ? 23 : 16
         // 28 a propósito: mantiene el comportamiento probado en pantallas viejas y nuevas (Play exige 36).
         targetSdk play ? 36 : 28
-        versionCode 101
-        versionName '2.61.0'
+        versionCode 102
+        versionName '2.62.0'
         manifestPlaceholders = [appLabel: 'StradaOS']
     }
 
@@ -142,6 +142,7 @@ dependencies {
     // Necesita -Pandroid.useAndroidX=true (lo pasan play.yml y regresion-play.yml).
     if (play) {
         implementation 'com.android.billingclient:billing:9.1.0'
+        implementation 'com.google.android.play:review:2.0.2'   // 2.62: ventana de calificación (solo Play)
         // la librería trae kotlin-stdlib 1.8 y, por otra dependencia, kotlin-stdlib-jdk8 1.6 (clases repetidas): se alinean
         implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
     }

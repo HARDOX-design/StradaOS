@@ -39,7 +39,7 @@ public class Backup {
     static final String[] SKIP = {"map_dl_", "map_file", "map_provider", "upd_last", "sim_screen", "city_key", "city_name",
         "opens", "donate_url", "backup_", "first_use", "enjoy_", "theme_last_dark", "ai_key", "lic_seed", "lic_test", "obd_speed_demo",
         "map_win_proved", "map_win_failed", "map_win_ok", "map_win_tip",
-        "try_", "phone_tip"};   // lo que se sabe de ESTA pantalla
+        "try_", "phone_tip", "rate_"};   // lo que se sabe de ESTA pantalla
 
     static boolean skip(String k) {
         for (String p : SKIP) if (k.startsWith(p)) return true;

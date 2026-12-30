@@ -2692,3 +2692,26 @@ Cómo instalarla en mi pantalla	Como instalar na minha tela
 Instalar StradaOS en la pantalla del carro	Instalar o StradaOS na tela do carro
 1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. Na tela do carro, abra o Google Play e procure por “StradaOS”.\n2. Instale e escolha como tela inicial.\n3. Se você comprou um tema, entre lá com a mesma conta do Google e toque em “Restaurar compras”.\n\nO guia completo está em stradaos.org.
 1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. Na tela do carro, abra stradaos.org e baixe o StradaOS. Você também pode baixar aqui e passar o arquivo com um pendrive.\n2. Abra o arquivo para instalar. Funciona a partir do Android 4.1.\n3. Escolha o StradaOS como tela inicial.
+Recorridos y puntos	Trajetos e pontos
+Agregar un archivo	Adicionar um arquivo
+GPX, KML, KMZ o GeoJSON, de la memoria o de una USB: se ve sobre el mapa del inicio	GPX, KML, KMZ ou GeoJSON, da memória ou de um pen drive: aparece no mapa da tela inicial
+Puntos: {}	Pontos: {}
+El archivo no tiene recorridos ni puntos	O arquivo não tem trajetos nem pontos
+El archivo es muy grande para esta pantalla	O arquivo é grande demais para esta tela
+Buscando recorridos…	Procurando trajetos…
+No se encontró ningún recorrido	Nenhum trajeto encontrado
+Copia el archivo .gpx, .kml, .kmz o .geojson en la memoria de la pantalla o en una USB y vuelve a intentarlo.	Copie o arquivo .gpx, .kml, .kmz ou .geojson para a memória da tela ou para um pen drive e tente de novo.
+Elige el recorrido	Escolha o trajeto
+Ya hay {} archivos: quita uno primero	Já há {} arquivos: remova um primeiro
+Ver en el mapa	Ver no mapa
+Mostrar en el mapa	Mostrar no mapa
+Ir al inicio del recorrido	Ir para o início do trajeto
+Ir a un punto…	Ir para um ponto…
+Punto {}	Ponto {}
+Recorrido agregado: {}	Trajeto adicionado: {}
+Leyendo el archivo…	Lendo o arquivo…
+¿Quitar este recorrido?	Remover este trajeto?
+Espera a que el mapa encuentre tu ubicación	Aguarde o mapa encontrar sua localização
+Mostrar el saludo	Mostrar a saudação
+«Buenos días» y tu nombre, arriba en la pantalla de inicio	“Bom dia” e seu nome, no alto da tela inicial
+{} no muestra el saludo	{} não mostra a saudação

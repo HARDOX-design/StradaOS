@@ -2674,3 +2674,26 @@ Cómo instalarla en mi pantalla	Hogyan telepítsem a kijelzőmre
 Instalar StradaOS en la pantalla del carro	A StradaOS telepítése az autó kijelzőjére
 1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. Az autó kijelzőjén nyisd meg a Google Playt, és keresd meg a „StradaOS” alkalmazást.\n2. Telepítsd, és válaszd kezdőképernyőnek.\n3. Ha vettél témát, jelentkezz be ott ugyanazzal a Google-fiókkal, és koppints a „Vásárlások visszaállítása” gombra.\n\nA teljes útmutató a stradaos.org oldalon található.
 1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. Az autó kijelzőjén nyisd meg a stradaos.org oldalt, és töltsd le a StradaOS-t. Itt is letöltheted, és pendrive-on átviheted a fájlt.\n2. A telepítéshez nyisd meg a fájlt. Android 4.1-től működik.\n3. Válaszd a StradaOS-t kezdőképernyőnek.
+Recorridos y puntos	Útvonalak és pontok
+Agregar un archivo	Fájl hozzáadása
+GPX, KML, KMZ o GeoJSON, de la memoria o de una USB: se ve sobre el mapa del inicio	GPX, KML, KMZ vagy GeoJSON a tárhelyről vagy USB-ről: a kezdőképernyő térképén látszik
+Puntos: {}	Pontok: {}
+El archivo no tiene recorridos ni puntos	A fájlban nincs útvonal vagy pont
+El archivo es muy grande para esta pantalla	A fájl túl nagy ehhez a készülékhez
+Buscando recorridos…	Útvonalak keresése…
+No se encontró ningún recorrido	Nem található útvonal
+Copia el archivo .gpx, .kml, .kmz o .geojson en la memoria de la pantalla o en una USB y vuelve a intentarlo.	Másold a .gpx, .kml, .kmz vagy .geojson fájlt a készülék tárhelyére vagy egy USB-re, és próbáld újra.
+Elige el recorrido	Válaszd ki az útvonalat
+Ya hay {} archivos: quita uno primero	Már van {} fájl: előbb távolíts el egyet
+Ver en el mapa	Megnézés a térképen
+Mostrar en el mapa	Megjelenítés a térképen
+Ir al inicio del recorrido	Ugrás az útvonal elejére
+Ir a un punto…	Ugrás egy ponthoz…
+Punto {}	{}. pont
+Recorrido agregado: {}	Útvonal hozzáadva: {}
+Leyendo el archivo…	Fájl beolvasása…
+¿Quitar este recorrido?	Eltávolítod ezt az útvonalat?
+Espera a que el mapa encuentre tu ubicación	Várd meg, amíg a térkép megtalálja a helyzeted
+Mostrar el saludo	Üdvözlés megjelenítése
+«Buenos días» y tu nombre, arriba en la pantalla de inicio	„Jó reggelt” és a neved a kezdőképernyő tetején
+{} no muestra el saludo	{}: nem jelenik meg az üdvözlés

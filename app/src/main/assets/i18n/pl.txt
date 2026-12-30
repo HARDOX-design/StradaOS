@@ -2668,3 +2668,26 @@ Cómo instalarla en mi pantalla	Jak zainstalować na moim ekranie
 Instalar StradaOS en la pantalla del carro	Instalacja StradaOS na ekranie samochodu
 1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. Na ekranie samochodu otwórz Google Play i wyszukaj „StradaOS”.\n2. Zainstaluj i wybierz jako ekran główny.\n3. Jeśli kupiono motyw, zaloguj się tam na to samo konto Google i dotknij „Przywróć zakupy”.\n\nPełny poradnik znajdziesz na stradaos.org.
 1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. Na ekranie samochodu otwórz stradaos.org i pobierz StradaOS. Możesz też pobrać go tutaj i przenieść plik na pendrivie.\n2. Otwórz plik, aby zainstalować. Działa od Androida 4.1.\n3. Wybierz StradaOS jako ekran główny.
+Recorridos y puntos	Trasy i punkty
+Agregar un archivo	Dodaj plik
+GPX, KML, KMZ o GeoJSON, de la memoria o de una USB: se ve sobre el mapa del inicio	GPX, KML, KMZ lub GeoJSON z pamięci albo z USB: widoczny na mapie ekranu głównego
+Puntos: {}	Punkty: {}
+El archivo no tiene recorridos ni puntos	Plik nie zawiera tras ani punktów
+El archivo es muy grande para esta pantalla	Plik jest za duży dla tego urządzenia
+Buscando recorridos…	Szukanie tras…
+No se encontró ningún recorrido	Nie znaleziono tras
+Copia el archivo .gpx, .kml, .kmz o .geojson en la memoria de la pantalla o en una USB y vuelve a intentarlo.	Skopiuj plik .gpx, .kml, .kmz lub .geojson do pamięci urządzenia albo na USB i spróbuj ponownie.
+Elige el recorrido	Wybierz trasę
+Ya hay {} archivos: quita uno primero	Jest już {} plików: najpierw usuń jeden
+Ver en el mapa	Zobacz na mapie
+Mostrar en el mapa	Pokaż na mapie
+Ir al inicio del recorrido	Jedź na początek trasy
+Ir a un punto…	Jedź do punktu…
+Punto {}	Punkt {}
+Recorrido agregado: {}	Dodano trasę: {}
+Leyendo el archivo…	Odczytywanie pliku…
+¿Quitar este recorrido?	Usunąć tę trasę?
+Espera a que el mapa encuentre tu ubicación	Poczekaj, aż mapa ustali twoją lokalizację
+Mostrar el saludo	Pokaż powitanie
+«Buenos días» y tu nombre, arriba en la pantalla de inicio	„Dzień dobry” i twoje imię u góry ekranu głównego
+{} no muestra el saludo	{} nie pokazuje powitania

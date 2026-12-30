@@ -2693,3 +2693,26 @@ Cómo instalarla en mi pantalla	車の画面へのインストール方法
 Instalar StradaOS en la pantalla del carro	車の画面にStradaOSをインストールする
 1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. 車の画面でGoogle Playを開き、「StradaOS」を検索します。\n2. インストールして、ホーム画面に設定します。\n3. テーマを購入済みの場合は、同じGoogleアカウントでログインし、「購入を復元」をタップします。\n\n詳しいガイドはstradaos.orgにあります。
 1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. 車の画面でstradaos.orgを開き、StradaOSをダウンロードします。ここでダウンロードして、USBメモリでファイルを移すこともできます。\n2. ファイルを開いてインストールします。Android 4.1以降で動作します。\n3. ホーム画面にStradaOSを設定します。
+Recorridos y puntos	軌跡と地点
+Agregar un archivo	ファイルを追加
+GPX, KML, KMZ o GeoJSON, de la memoria o de una USB: se ve sobre el mapa del inicio	本体または USB の GPX、KML、KMZ、GeoJSON：ホーム画面の地図に表示します
+Puntos: {}	地点：{}
+El archivo no tiene recorridos ni puntos	ファイルに軌跡も地点もありません
+El archivo es muy grande para esta pantalla	ファイルが大きすぎて、この画面では使えません
+Buscando recorridos…	軌跡を探しています…
+No se encontró ningún recorrido	軌跡が見つかりません
+Copia el archivo .gpx, .kml, .kmz o .geojson en la memoria de la pantalla o en una USB y vuelve a intentarlo.	.gpx、.kml、.kmz、.geojson のファイルを本体または USB にコピーして、もう一度お試しください。
+Elige el recorrido	軌跡を選択
+Ya hay {} archivos: quita uno primero	すでに {} 個のファイルがあります。先に 1 つ削除してください
+Ver en el mapa	地図で見る
+Mostrar en el mapa	地図に表示
+Ir al inicio del recorrido	軌跡の始点へ行く
+Ir a un punto…	地点へ行く…
+Punto {}	地点 {}
+Recorrido agregado: {}	軌跡を追加しました：{}
+Leyendo el archivo…	ファイルを読み込んでいます…
+¿Quitar este recorrido?	この軌跡を削除しますか？
+Espera a que el mapa encuentre tu ubicación	地図が現在地を見つけるまでお待ちください
+Mostrar el saludo	あいさつを表示
+«Buenos días» y tu nombre, arriba en la pantalla de inicio	ホーム画面の上部に「おはようございます」と名前を表示します
+{} no muestra el saludo	{} ではあいさつは表示されません

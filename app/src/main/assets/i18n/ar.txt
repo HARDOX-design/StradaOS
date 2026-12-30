@@ -2689,3 +2689,26 @@ Cómo instalarla en mi pantalla	كيف أثبّته على شاشة سيارتي
 Instalar StradaOS en la pantalla del carro	تثبيت StradaOS على شاشة السيارة
 1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. على شاشة السيارة، افتح Google Play وابحث عن «StradaOS».\n2. ثبّته واختره شاشةً رئيسية.\n3. إذا اشتريت سمة، فسجّل الدخول هناك بحساب Google نفسه واضغط «استعادة المشتريات».\n\nالدليل الكامل على stradaos.org.
 1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. على شاشة السيارة، افتح stradaos.org ونزّل StradaOS. يمكنك أيضًا تنزيله هنا ونقل الملف بذاكرة USB.\n2. افتح الملف لتثبيته. يعمل من Android 4.1 فما فوق.\n3. اختر StradaOS شاشةً رئيسية.
+Recorridos y puntos	المسارات والنقاط
+Agregar un archivo	إضافة ملف
+GPX, KML, KMZ o GeoJSON, de la memoria o de una USB: se ve sobre el mapa del inicio	ملف GPX أو KML أو KMZ أو GeoJSON من الذاكرة أو من USB: يظهر على خريطة الشاشة الرئيسية
+Puntos: {}	النقاط: {}
+El archivo no tiene recorridos ni puntos	لا يحتوي الملف على مسارات أو نقاط
+El archivo es muy grande para esta pantalla	الملف كبير جدًا على هذه الشاشة
+Buscando recorridos…	جارٍ البحث عن المسارات…
+No se encontró ningún recorrido	لم يُعثر على أي مسار
+Copia el archivo .gpx, .kml, .kmz o .geojson en la memoria de la pantalla o en una USB y vuelve a intentarlo.	انسخ الملف بصيغة ‎.gpx أو ‎.kml أو ‎.kmz أو ‎.geojson إلى ذاكرة الشاشة أو إلى USB ثم حاول مرة أخرى.
+Elige el recorrido	اختر المسار
+Ya hay {} archivos: quita uno primero	يوجد {} ملفات بالفعل: أزل واحدًا أولًا
+Ver en el mapa	عرض على الخريطة
+Mostrar en el mapa	إظهار على الخريطة
+Ir al inicio del recorrido	الذهاب إلى بداية المسار
+Ir a un punto…	الذهاب إلى نقطة…
+Punto {}	النقطة {}
+Recorrido agregado: {}	تمت إضافة المسار: {}
+Leyendo el archivo…	جارٍ قراءة الملف…
+¿Quitar este recorrido?	هل تريد إزالة هذا المسار؟
+Espera a que el mapa encuentre tu ubicación	انتظر حتى تجد الخريطة موقعك
+Mostrar el saludo	إظهار التحية
+«Buenos días» y tu nombre, arriba en la pantalla de inicio	«صباح الخير» واسمك في أعلى الشاشة الرئيسية
+{} no muestra el saludo	{} لا يعرض التحية

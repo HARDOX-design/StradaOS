@@ -326,6 +326,8 @@ public class Main extends Activity {
         } catch (Throwable ignored) { }
         maybeWelcomeAtBoot();
         maybeBootApp();
+        h.postDelayed(new Runnable() { public void run() { Tracks.load(Main.this, new Runnable() { public void run() {   // 2.62 (#102)
+            h.post(new Runnable() { public void run() { LiveMapView.redrawAll(); } }); }}); }}, 2500);
         Dlg.open = 0;
         Dlg.onChange = new Runnable() { public void run() { winCheck(); } };
         if (MapWin.possible()) {
@@ -506,6 +508,7 @@ public class Main extends Activity {
         try { stopGps(); } catch (Throwable ignored) { }   // 2.47.2: onPause ya no lo apaga al instante
         if (Canal.PLAY) Pay.end();
         if (stateThread != null) { stateThread.quit(); stateThread = null; }
+        if (gpsThread != null) { gpsThread.quit(); gpsThread = null; }
         removeWelcome();
         try { if (welcomeVoice != null) welcomeVoice.shutdown(); } catch (Throwable ignored) { }
         // fuera del hilo de la pantalla: en Android 17 (S23) quitar el observador llegó a esperar 12 s al sistema
@@ -735,6 +738,7 @@ public class Main extends Activity {
             else toast("Sin permiso de almacenamiento no se pueden buscar mapas");
             return;
         }
+        if (req == REQ_TRK_PERM) { h.post(new Runnable() { public void run() { trkPick(); } }); return; }   // con o sin permiso se sigue
         if (req == REQ_OWN_PERM) { h.post(new Runnable() { public void run() { ownPick(); } }); return; }   // con o sin permiso se sigue
         if (req == REQ_BACKUP_A) { h.removeCallbacks(autoBackup); h.postDelayed(autoBackup, 500); return; }   // con o sin permiso se guarda
         if (req == REQ_BACKUP_W) { h.post(new Runnable() { public void run() { backupSave0(); } }); return; }   // con o sin permiso se sigue
@@ -1109,6 +1113,15 @@ public class Main extends Activity {
                     FactoryBt.testOff = "0".equals(v.substring(11));
                     try { nowPlaying.stop(); nowPlaying.start(); } catch (Throwable ignored) { }
                 }
+                else if (v.startsWith("recorrido:")) {   // 2.62 (#102): «recorrido:/sdcard/x.gpx», «recorrido:ver», «recorrido:quitar»
+                    final String f = v.substring(10);
+                    if ("ver".equals(f)) { if (Tracks.all.length > 0) trkLook(Tracks.all[Tracks.all.length - 1]); }
+                    else if ("quitar".equals(f)) { while (Tracks.all.length > 0) Tracks.remove(Main.this, Tracks.all[0]); LiveMapView.redrawAll(); }
+                    else if ("estado".equals(f)) android.util.Log.i("StradaCaso", "recorridos " + Tracks.all.length + " tramos " + LiveMapView.trkSegs + " puntos " + LiveMapView.trkPts);
+                    else trkImport(new CarPhoto.Opener() { public InputStream open() throws Exception { return new java.io.FileInputStream(f); } }, new File(f).getName());
+                }
+                else if (v.startsWith("volumen-quieto:")) testVolStuck = v.endsWith("1");
+                else if (v.startsWith("gps-lento:")) testGpsDelay = Integer.parseInt(v.substring(10));   // 2.62
                 else if (v.startsWith("tw-viejo:")) {
                     // 2.62 (#187): «tw-viejo:0» = las TW de antes como en la 2.61; 1 = el arreglo
                     Tw.oldTestOff = "0".equals(v.substring(9));
@@ -1737,6 +1750,15 @@ public class Main extends Activity {
                     FactoryBt.testOff = "0".equals(v.substring(11));
                     try { nowPlaying.stop(); nowPlaying.start(); } catch (Throwable ignored) { }
                 }
+                else if (v.startsWith("recorrido:")) {   // 2.62 (#102): «recorrido:/sdcard/x.gpx», «recorrido:ver», «recorrido:quitar»
+                    final String f = v.substring(10);
+                    if ("ver".equals(f)) { if (Tracks.all.length > 0) trkLook(Tracks.all[Tracks.all.length - 1]); }
+                    else if ("quitar".equals(f)) { while (Tracks.all.length > 0) Tracks.remove(Main.this, Tracks.all[0]); LiveMapView.redrawAll(); }
+                    else if ("estado".equals(f)) android.util.Log.i("StradaCaso", "recorridos " + Tracks.all.length + " tramos " + LiveMapView.trkSegs + " puntos " + LiveMapView.trkPts);
+                    else trkImport(new CarPhoto.Opener() { public InputStream open() throws Exception { return new java.io.FileInputStream(f); } }, new File(f).getName());
+                }
+                else if (v.startsWith("volumen-quieto:")) testVolStuck = v.endsWith("1");
+                else if (v.startsWith("gps-lento:")) testGpsDelay = Integer.parseInt(v.substring(10));   // 2.62
                 else if (v.startsWith("tw-viejo:")) {
                     // 2.62 (#187): «tw-viejo:0» = las TW de antes como en la 2.61; 1 = el arreglo
                     Tw.oldTestOff = "0".equals(v.substring(9));
@@ -6923,6 +6945,7 @@ public class Main extends Activity {
         renderTrack();
     }
 
+    static boolean testVolStuck;            // solo la regresión (gancho «volumen-quieto:1»): el volumen de Android no se mueve, como en el #172
     private String volLast = "ninguno";     // para el diagnóstico (#172): qué hizo Android con el último toque
 
     /** El volumen de música que Android entrega, si es fijo y qué pasó con el último toque de − o +. */
@@ -6940,7 +6963,7 @@ public class Main extends Activity {
             final int was = am.getStreamVolume(AudioManager.STREAM_MUSIC);
             // 2.62 (#172, #187): SOPORTE SOLO PARA PANTALLAS TW cuyo volumen no es el de Android (ver twVolume)
             if (Tw.present && Tw.volOwn && Tw.volume(dir)) { volLast = (dir > 0 ? "+" : "−") + " por el servicio de la pantalla"; return; }
-            am.adjustStreamVolume(AudioManager.STREAM_MUSIC, dir > 0 ? AudioManager.ADJUST_RAISE : AudioManager.ADJUST_LOWER, 0);
+            if (!testVolStuck) am.adjustStreamVolume(AudioManager.STREAM_MUSIC, dir > 0 ? AudioManager.ADJUST_RAISE : AudioManager.ADJUST_LOWER, 0);
             volLast = (dir > 0 ? "+ " : "− ") + was + " → " + am.getStreamVolume(AudioManager.STREAM_MUSIC);
             if (Tw.present && am.getStreamVolume(AudioManager.STREAM_MUSIC) == was
                     && (dir > 0 ? was < am.getStreamMaxVolume(AudioManager.STREAM_MUSIC) : was > 0)) twVolume(dir, was);
@@ -15775,17 +15798,52 @@ public class Main extends Activity {
     private boolean gpsOn;
     private final Runnable gpsStopRun = new Runnable() { public void run() { stopGps(); } };
 
+    private android.os.HandlerThread gpsThread;
+    private Handler gpsH;
+    /** Cambia con cada encendido y apagado: lo que pidió el hilo del GPS para un encendido que ya no vale se suelta. */
+    private volatile int gpsGen;
+    static int testGpsDelay;        // solo la regresión: cuánto tarda el sistema en contestar
+
+    /**
+     * 2.62 (Play Console, «StradaOS no responde» en startGps): pedir la ubicación espera al sistema, y al encender algunas
+     * pantallas tardan segundos en contestar. Se pide en el hilo «StradaGps»; los avisos siguen llegando al de la pantalla.
+     * Si mientras tanto se apagó (stopGps), lo recién pedido se suelta aquí mismo.
+     */
+    private void gpsAsk(int gen, boolean passive) {
+        if (testGpsDelay > 0) SystemClock.sleep(testGpsDelay);
+        if (gen != gpsGen) return;
+        android.os.Looper ui = android.os.Looper.getMainLooper();
+        try {
+            lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, gpsListener, ui);
+            try { lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 10000, 0, netListener, ui); } catch (Throwable ignored) { }
+            if (passive) try { lm.requestLocationUpdates("passive", 1000, 0, passiveListener, ui); } catch (Throwable ignored) { }
+        } catch (Exception e) {
+            h.post(new Runnable() { public void run() { setGps(false, 0); } });
+        }
+        if (gen != gpsGen) gpsDrop();
+    }
+
+    private void gpsDrop() {
+        try { lm.removeUpdates(gpsListener); } catch (Exception ignored) { }
+        try { lm.removeUpdates(netListener); } catch (Exception ignored) { }
+        try { lm.removeUpdates(passiveListener); } catch (Throwable ignored) { }
+    }
+
     private void startGps() {
         h.removeCallbacks(gpsStopRun);
         if (gpsOn) return;
         gpsOn = true;
         if (gpsStartAt == 0) gpsStartAt = SystemClock.elapsedRealtime();
+        if (gpsThread == null) {
+            gpsThread = new android.os.HandlerThread("StradaGps");
+            gpsThread.start();
+            gpsH = new Handler(gpsThread.getLooper());
+        }
+        final int gen = ++gpsGen;
+        // interruptores internos sin ajuste visible (diagnóstico): «gps_passive» y «gps_sats»
+        final boolean passive = prefs.getBoolean("gps_passive", true);
+        gpsH.post(new Runnable() { public void run() { gpsAsk(gen, passive); } });
         try {
-            lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, gpsListener);
-            try { lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 10000, 0, netListener); } catch (Throwable ignored) { }
-            // interruptores internos sin ajuste visible (diagnóstico): «gps_passive» y «gps_sats»
-            if (prefs.getBoolean("gps_passive", true))
-                try { lm.requestLocationUpdates("passive", 1000, 0, passiveListener); } catch (Throwable ignored) { }
             // 2.60: los satélites (solo diagnóstico) se piden cuando el GPS ya arrancó, no a la vez (ver stopGps)
             if (prefs.getBoolean("gps_sats", true)) { if (gpsOldOrder) Sats.start(lm); else h.postDelayed(satsRun, SATS_WAIT); }
         } catch (Exception e) {
@@ -15814,10 +15872,9 @@ public class Main extends Activity {
         h.removeCallbacks(gpsStopRun);
         h.removeCallbacks(satsRun);
         gpsOn = false;
+        gpsGen++;
         if (!gpsOldOrder) Sats.stop();
-        try { lm.removeUpdates(gpsListener); } catch (Exception ignored) { }
-        try { lm.removeUpdates(netListener); } catch (Exception ignored) { }
-        try { lm.removeUpdates(passiveListener); } catch (Throwable ignored) { }
+        gpsDrop();
         Sats.stop();
     }
 
@@ -17299,6 +17356,7 @@ public class Main extends Activity {
             } else videoTreeFromPicker = false;
             return;
         }
+        if (req == REQ_TRK_DOC) { if (res == RESULT_OK && data != null && data.getData() != null) trkDocument(data.getData()); return; }
         if (req == REQ_OWN_DOC) {
             if (res == RESULT_OK && data != null && data.getData() != null) {
                 try { obdDialogs().ownImport(Own.readText(getContentResolver().openInputStream(data.getData()))); }
@@ -19748,6 +19806,7 @@ public class Main extends Activity {
             }});
         }
         secRoadInfo(body);   // 2.48 (#93, #96, #101)
+        secTracks(body);     // 2.62 (#102)
         LinearLayout off = section(body, "Mapa sin conexión");
         LiveMapView.loadFile(this);
         String mf = prefs.getString("map_file", "");
@@ -19800,6 +19859,161 @@ public class Main extends Activity {
     }
 
     /** 2.48: Mapa y clima → Límites y alertas de vía. */
+    // ───────────────────────── 2.62 (#102): recorridos y puntos propios ─────────────────────────
+
+    private static final int REQ_TRK_PERM = 94, REQ_TRK_DOC = 95;
+    private boolean askedTrkRead, trkBusy;
+
+    private void secTracks(LinearLayout body) {
+        LinearLayout v = section(body, "Recorridos y puntos");
+        for (final Tracks.Item it : Tracks.all)
+            rawTitle(v, it.name.length() > 0 ? it.name : it.id, it.describe(), I18n.t(it.on ? "Visible" : "Oculto"), new Runnable() { public void run() { trkOptions(it); } });
+        row(v, "Agregar un archivo", "GPX, KML, KMZ o GeoJSON, de la memoria o de una USB: se ve sobre el mapa del inicio", null,
+            new Runnable() { public void run() { trkPick(); } });
+    }
+
+    /** Fila con el título tal cual (un nombre de archivo no se traduce). */
+    private void rawTitle(LinearLayout card, String title, String sub, String value, Runnable r) {
+        row(card, " ", sub, value, r);
+        View last = card.getChildAt(card.getChildCount() - 1);
+        TextView t = firstText(last);
+        if (t != null) t.setText(title);
+    }
+
+    private static TextView firstText(View v) {
+        if (v instanceof TextView) return (TextView) v;
+        if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) {
+            TextView t = firstText(((ViewGroup) v).getChildAt(i));
+            if (t != null) return t;
+        }
+        return null;
+    }
+
+    private void trkOptions(final Tracks.Item it) {
+        final boolean nav = prefs.getBoolean("map_live", true) && "internal".equals(prefs.getString("nav_app", null));
+        final List<String> items = new ArrayList<String>();
+        final List<Runnable> act = new ArrayList<Runnable>();
+        items.add(I18n.t(it.on ? "Ocultar" : "Mostrar en el mapa"));
+        act.add(new Runnable() { public void run() { Tracks.set(Main.this, it, !it.on); LiveMapView.redrawAll(); showSettings(C_MAP); } });
+        if (prefs.getBoolean("map_live", true)) {
+            items.add(I18n.t("Ver en el mapa"));
+            act.add(new Runnable() { public void run() { trkLook(it); } });
+        }
+        if (nav && !it.lines.isEmpty()) {
+            items.add(I18n.t("Ir al inicio del recorrido"));
+            act.add(new Runnable() { public void run() { double[] p = Tracks.start(it); trkGo(p[0], p[1], it.name); } });
+        }
+        if (nav && !it.points.isEmpty()) {
+            items.add(I18n.t("Ir a un punto…"));
+            act.add(new Runnable() { public void run() { trkPoints(it); } });
+        }
+        items.add(I18n.t("Quitar"));
+        act.add(new Runnable() { public void run() {
+            new TB(Main.this, dlg()).raw().setTitle(I18n.t("¿Quitar este recorrido?")).setMessage(it.name)
+                .setPositiveButton(I18n.t("Quitar"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                    Tracks.remove(Main.this, it); LiveMapView.redrawAll(); showSettings(C_MAP); }})
+                .setNegativeButton(I18n.t("Cancelar"), null).show();
+        } });
+        new TB(this, dlg()).raw().setTitle(it.name).setItems(items.toArray(new String[0]), new DialogInterface.OnClickListener() {
+            public void onClick(DialogInterface d, int w) { act.get(w).run(); } }).setNegativeButton(I18n.t("Cancelar"), null).show();
+    }
+
+    private void trkPoints(final Tracks.Item it) {
+        String[] n = new String[it.points.size()];
+        for (int i = 0; i < n.length; i++) n[i] = it.points.get(i).name.length() > 0 ? it.points.get(i).name : I18n.t("Punto {}").replace("{}", String.valueOf(i + 1));
+        final String[] names = n;
+        new TB(this, dlg()).raw().setTitle(I18n.t("Ir a un punto…")).setItems(n, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+            trkGo(it.points.get(w).lat, it.points.get(w).lon, names[w]); } }).setNegativeButton(I18n.t("Cancelar"), null).show();
+    }
+
+    private void trkGo(double lat, double lon, String name) {
+        Nav.Place p = Nav.pointPlace(lat, lon);
+        if (name != null && name.length() > 0) p.name = name;
+        closeSettings();
+        startInternalNav(p);
+    }
+
+    private void trkLook(final Tracks.Item it) {
+        if (!it.on) Tracks.set(this, it, true);
+        closeSettings();
+        h.postDelayed(new Runnable() { public void run() {
+            if (liveMap == null || !liveMap.look(it)) toast("Espera a que el mapa encuentre tu ubicación");
+        }}, 500);
+    }
+
+    /** Busca los archivos en la memoria y las USB, y deja elegir uno (o buscarlo con el selector de Android). */
+    private void trkPick() {
+        if (trkBusy) return;
+        if (Tracks.all.length >= Tracks.MAX_FILES) { toast(I18n.t("Ya hay {} archivos: quita uno primero").replace("{}", String.valueOf(Tracks.MAX_FILES))); return; }
+        if (!(Canal.PLAY && Store.saf()) && SDK >= 23 && !askedTrkRead && checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            askedTrkRead = true;
+            requestPermissions(new String[]{android.Manifest.permission.READ_EXTERNAL_STORAGE}, REQ_TRK_PERM);
+            return;
+        }
+        trkBusy = true;
+        toast("Buscando recorridos…");
+        new Thread(new Runnable() { public void run() {
+            final List<File> found = Tracks.find(Main.this);
+            h.post(new Runnable() { public void run() { trkBusy = false; trkFiles(found); } });
+        }}, "StradaBuscaGpx").start();
+    }
+
+    private void trkFiles(final List<File> found) {
+        if (isFinishing()) return;
+        final Intent doc = backupDocIntent(false);
+        if (found.isEmpty() && doc == null) {
+            new TB(this, dlg()).setTitle("No se encontró ningún recorrido")
+                .setMessage("Copia el archivo .gpx, .kml, .kmz o .geojson en la memoria de la pantalla o en una USB y vuelve a intentarlo.")
+                .setPositiveButton("OK", null).show();
+            return;
+        }
+        List<String> items = new ArrayList<String>();
+        for (File f : found) items.add(f.getName() + "\n" + f.getParent());
+        if (doc != null) items.add(I18n.t("Buscar el archivo…"));
+        new TB(this, dlg()).raw().wide().setTitle(I18n.t(found.isEmpty() ? "No se encontró ningún recorrido" : "Elige el recorrido"))
+            .setItems(items.toArray(new String[0]), new DialogInterface.OnClickListener() { public void onClick(DialogInterface dd, int w) {
+                if (w >= found.size()) {
+                    try { startActivityForResult(doc, REQ_TRK_DOC); } catch (Throwable e) { toast("No se pudo abrir el selector de archivos"); }
+                    return;
+                }
+                final File f = found.get(w);
+                trkImport(new CarPhoto.Opener() { public InputStream open() throws Exception { return new java.io.FileInputStream(f); } }, f.getName());
+            }})
+            .setNegativeButton(I18n.t("Cancelar"), null).show();
+    }
+
+    private void trkDocument(final Uri u) {
+        String n = null;
+        try { n = Store.name(u); } catch (Throwable ignored) { }
+        trkImport(new CarPhoto.Opener() { public InputStream open() throws Exception { return getContentResolver().openInputStream(u); } }, n);
+    }
+
+    /** Lee el archivo aparte y, si sirve, lo guarda y lo muestra. */
+    private void trkImport(final CarPhoto.Opener src, final String name) {
+        if (trkBusy) return;
+        trkBusy = true;
+        toast("Leyendo el archivo…");
+        new Thread(null, new Runnable() { public void run() {
+            String bad = null;
+            Tracks.Item got = null;
+            try { got = Tracks.parse(src.open(), name); Tracks.add(Main.this, got); }
+            catch (Tracks.Bad e) { bad = e.getMessage(); }
+            catch (OutOfMemoryError e) { bad = Tracks.BIG; }
+            catch (Throwable e) { Guard.log("recorrido: " + e); bad = Tracks.NOT_READ; }
+            final String why = bad;
+            final Tracks.Item it = got;
+            h.post(new Runnable() { public void run() {
+                trkBusy = false;
+                android.util.Log.i("StradaCaso", "recorrido " + (why != null ? "error: " + why : "ok: " + it.name + " | " + it.describe() + " | vertices " + it.verts));
+                if (isFinishing()) return;
+                if (why != null) { new TB(Main.this, dlg()).setTitle("No se pudo usar este archivo").setMessage(why).setPositiveButton("OK", null).show(); return; }
+                toast(I18n.t("Recorrido agregado: {}").replace("{}", it.name));
+                LiveMapView.redrawAll();
+                if (settingsView != null && settingsCat == C_MAP) showSettings(C_MAP);
+            }});
+        }}, "StradaGpx", 1024 * 1024).start();
+    }
+
     private void secRoadInfo(LinearLayout body) {
         LinearLayout v = section(body, "Límites y alertas de vía");
         final boolean limOn = prefs.getBoolean("road_limit", true);
@@ -21085,11 +21299,27 @@ public class Main extends Activity {
         SharedPreferences.Editor e = prefs.edit().putInt("opens", opens);
         if (first == 0) e.putLong("first_use", first = now);
         e.apply();
+        if (Canal.PLAY && !promptShown && rateAsk(opens, first, now)) return;
         long next = prefs.getLong("enjoy_next", first + 5L * 24 * 3600 * 1000);
         if (!promptShown && opens >= 15 && now >= next && !prefs.getBoolean("enjoy_done", false)) {
             promptShown = true;
             enjoyDialog();
         }
+    }
+
+    /**
+     * 2.62, solo la versión de Google Play: la ventana de calificación de Google, una sola vez, tras 5 días y 15 aperturas, con el
+     * carro detenido y sin navegar. No se pregunta nada antes ni se ofrece nada a cambio (reglas de Google); si Google decide no
+     * mostrarla, no se insiste. La de «¿Disfrutando StradaOS?» queda para 45 días después, para no juntar dos avisos.
+     */
+    private boolean rateAsk(int opens, long first, long now) {
+        if (prefs.getBoolean("rate_done", false) || opens < 15 || now < first + 5L * 24 * 3600 * 1000 || Nav.active != null) return false;
+        float v = currentKmh();
+        if (Float.isNaN(v) ? lastFixAny > 0 : v > 3) return false;   // sin señal ahora, pero la hubo: no se sabe si va andando
+        promptShown = true;
+        prefs.edit().putBoolean("rate_done", true).putLong("enjoy_next", Math.max(prefs.getLong("enjoy_next", 0), now + 45L * 24 * 3600 * 1000)).apply();
+        Stars.ask(this);
+        return true;
     }
 
     private void checkUpdates(final boolean manual) {
