@@ -1,0 +1,44 @@
+<es-419>
+Prueba gratis los temas de pago: 20 minutos cada uno, sin tarjeta. Una vez por tema.
+
+Escáner OBD-II: agrega datos propios de tu marca, como la temperatura de la caja, o importa una lista de Torque Pro. StradaOS solo lee: nunca cambia nada en el carro.
+
+Sin aviso falso de batería al poner el contacto. El consumo ya no suma con el motor en 0 rpm.
+
+Menos bloqueos al encender.
+
+Pantallas Topway: «Desconocido» ya no sale como canción.
+</es-419>
+<en-US>
+Try the paid themes for free: 20 minutes each, no card needed. Once per theme.
+
+OBD-II scanner: add values specific to your make, such as gearbox temperature, or import a Torque Pro list. StradaOS only reads: it never changes anything in the car.
+
+No more false battery alert when turning the ignition on. Consumption no longer adds up at 0 rpm.
+
+Fewer freezes at startup.
+
+Topway units: "Desconocido" no longer shows up as a song.
+</en-US>
+<pt-BR>
+Teste grátis os temas pagos: 20 minutos cada um, sem cartão. Uma vez por tema.
+
+Scanner OBD-II: adicione dados específicos da sua marca, como a temperatura do câmbio, ou importe uma lista do Torque Pro. O StradaOS só lê: nunca altera nada no carro.
+
+Sem alerta falso de bateria ao ligar a ignição. O consumo não soma mais com o motor em 0 rpm.
+
+Menos travamentos ao ligar.
+
+Centrais Topway: «Desconocido» não aparece mais como música.
+</pt-BR>
+<it-IT>
+Prova gratis i temi a pagamento: 20 minuti ciascuno, senza carta. Una volta per tema.
+
+Scanner OBD-II: aggiungi dati specifici della tua marca, come la temperatura del cambio, o importa un elenco di Torque Pro. StradaOS legge soltanto: non modifica mai nulla nell'auto.
+
+Niente più falso avviso batteria all'accensione del quadro. Il consumo non aumenta più a 0 giri.
+
+Meno blocchi all'avvio.
+
+Autoradio Topway: «Desconocido» non appare più come brano.
+</it-IT>
