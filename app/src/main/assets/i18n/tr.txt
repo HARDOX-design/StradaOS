@@ -2410,7 +2410,7 @@ Esperando datos del escáner	Tarayıcı verileri bekleniyor
 En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	Her temanın üst çubuğunda. Araç panelini açmak için dokunun
 Botón en la barra	Çubukta düğme
 Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	Wi-Fi'nin yanında: verileri göstermek veya gizlemek için dokunun; buraya gelmek için basılı tutun
-Datos (hasta 4)	Veriler (en fazla 4)
+Datos (hasta 8)	Veriler (en fazla 8)
 Lugar {}	Sıra {}
 Ya hay {}: quita uno para elegir este	Zaten {} tane var: bunu seçmek için birini kaldırın
 Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	Seçtiğiniz sırayla görünürler. Ekranınıza hepsi birden sığmazsa birkaç saniyede bir sırayla gösterilirler

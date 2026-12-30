@@ -341,6 +341,39 @@ public class MediaWatcher {
     /** La sesión del Bluetooth de las pantallas Topway. */
     private static boolean tw(MediaController m) { return Tw.present && Tw.PKG.equals(m.getPackageName()); }
 
+    static final String ANDROID_BT = "com.android.bluetooth";
+
+    private static boolean btBlank(MediaController m) {
+        try { return (NowPlaying.twOldShown || FactoryBt.kind == FactoryBt.CARS && FactoryBt.shown) && ANDROID_BT.equals(m.getPackageName()); }
+        catch (Throwable e) { return false; }
+    }
+
+    /**
+     * 2.62 (#187): SOPORTE SOLO PARA LAS TW DE ANTES (ver Tw.old). Su sesión de Bluetooth siempre dice «estado 0», aunque suene:
+     * StradaOS mandaba «reproducir» cada vez y nunca pausaba. Siguiente y anterior ya funcionaban por aquí y siguen igual; para
+     * play/pausa se usa lo que avisa la pantalla y, si todavía no lo ha dicho, el botón de su propio servicio, que sí lo sabe.
+     * false = no aplica (sigue lo de siempre).
+     */
+    boolean twOldCommand(Context c, int which) {
+        if (!Tw.old()) return false;
+        MediaController m = current;
+        try {
+            if (m == null || !ANDROID_BT.equals(m.getPackageName())) return false;
+            PlaybackState st = m.getPlaybackState();
+            if (st != null && st.getState() != PlaybackState.STATE_NONE) return false;
+            MediaController.TransportControls tc = m.getTransportControls();
+            if (which > 0) tc.skipToNext();
+            else if (which < 0) tc.skipToPrevious();
+            else {
+                Boolean on = NowPlaying.twOldPlaying;
+                if (on == null) return Tw.command(c, 0);
+                if (on) tc.pause(); else tc.play();
+                BtBridge.log("TW de antes: " + (on ? "pausa" : "reproducir") + " por la sesión de Bluetooth");
+            }
+            return true;
+        } catch (Throwable e) { return false; }
+    }
+
     private static boolean blank(String v, boolean tw) {
         if (v == null) return false;
         v = v.trim();
@@ -395,6 +428,12 @@ public class MediaWatcher {
                 // 2.58 (#110): el Bluetooth de Android pone «Not Provided» cuando el celular no dice qué suena; no es una canción
                 boolean tw = tw(current);
                 if (blank(t.title, tw) && (t.artist == null || t.artist.trim().length() == 0 || blank(t.artist, tw))) {
+                    t.title = t.artist = t.album = null;
+                    noSong = true;
+                }
+                // 2.62 (#187, #179): SOPORTE SOLO PARA ESAS PANTALLAS: el Bluetooth de Android abre una sesión con la canción en
+                // blanco («») y la canción de verdad la pone el Bluetooth de fábrica. Solo cuando ya la puso, lo vacío no la tapa.
+                if (btBlank(current) && (t.title == null || t.title.trim().length() == 0) && (t.artist == null || t.artist.trim().length() == 0)) {
                     t.title = t.artist = t.album = null;
                     noSong = true;
                 }

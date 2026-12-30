@@ -2412,7 +2412,7 @@ Esperando datos del escáner	スキャナーのデータを待っています
 En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	どのテーマでも上部のバーに表示されます。タップすると車両パネルが開きます
 Botón en la barra	バーのボタン
 Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	Wi-Fiの横にあります。タップでデータの表示／非表示、長押しでこの画面を開きます
-Datos (hasta 4)	データ（最大4つ）
+Datos (hasta 8)	データ（最大8つ）
 Lugar {}	表示位置{}
 Ya hay {}: quita uno para elegir este	すでに{}個あります。これを選ぶには1つ外してください
 Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	選んだ順に表示されます。画面にすべて収まらない場合は、数秒ごとに切り替わります

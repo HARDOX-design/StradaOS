@@ -2387,7 +2387,7 @@ Esperando datos del escáner	Oczekiwanie na dane ze skanera
 En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	Na górnym pasku każdego motywu. Dotknij, aby otworzyć panel pojazdu
 Botón en la barra	Przycisk na pasku
 Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	Obok Wi-Fi: dotknij, aby pokazać lub ukryć dane; przytrzymaj, aby przejść tutaj
-Datos (hasta 4)	Dane (do 4)
+Datos (hasta 8)	Dane (do 8)
 Lugar {}	Pozycja {}
 Ya hay {}: quita uno para elegir este	Wybrano już {}: usuń jeden, aby wybrać ten
 Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	Wyświetlają się w kolejności wyboru. Jeśli nie mieszczą się wszystkie naraz na ekranie, zmieniają się co kilka sekund

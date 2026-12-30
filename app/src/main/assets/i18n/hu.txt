@@ -2393,7 +2393,7 @@ Esperando datos del escáner	Várakozás a szkenner adataira
 En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	Bármelyik téma felső sávjában. Koppints rájuk a járműpanel megnyitásához
 Botón en la barra	Gomb a sávban
 Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	A Wi-Fi mellett: koppints az adatok megjelenítéséhez vagy elrejtéséhez; tartsd lenyomva, hogy ide juss
-Datos (hasta 4)	Adatok (legfeljebb 4)
+Datos (hasta 8)	Adatok (legfeljebb 8)
 Lugar {}	Hely: {}
 Ya hay {}: quita uno para elegir este	Már {} van kiválasztva: vegyél ki egyet, hogy ezt választhasd
 Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	A kiválasztás sorrendjében jelennek meg. Ha nem férnek el egyszerre a képernyőn, néhány másodpercenként váltakoznak

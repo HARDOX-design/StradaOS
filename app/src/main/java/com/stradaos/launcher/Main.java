@@ -1109,6 +1109,13 @@ public class Main extends Activity {
                     FactoryBt.testOff = "0".equals(v.substring(11));
                     try { nowPlaying.stop(); nowPlaying.start(); } catch (Throwable ignored) { }
                 }
+                else if (v.startsWith("tw-viejo:")) {
+                    // 2.62 (#187): «tw-viejo:0» = las TW de antes como en la 2.61; 1 = el arreglo
+                    Tw.oldTestOff = "0".equals(v.substring(9));
+                    Tw.volOwn = false;
+                    try { nowPlaying.stop(); nowPlaying.start(); } catch (Throwable ignored) { }
+                }
+                else if (v.startsWith("obd-nombres:")) { ObdBar.oldTags = "0".equals(v.substring(12)); showObdBar(); }   // 2.62 (#152)
                 else if (v.startsWith("fyt-botones:")) FytBt.testOff = "0".equals(v.substring(12));   // 2.58 (#127)
                 else if (v.startsWith("nwd-musica:")) {
                     // 2.56.1 (Jeffer): «nwd-musica:0» = la música USB de la NWD como antes de la 2.56.1; 1 = el arreglo
@@ -1730,6 +1737,13 @@ public class Main extends Activity {
                     FactoryBt.testOff = "0".equals(v.substring(11));
                     try { nowPlaying.stop(); nowPlaying.start(); } catch (Throwable ignored) { }
                 }
+                else if (v.startsWith("tw-viejo:")) {
+                    // 2.62 (#187): «tw-viejo:0» = las TW de antes como en la 2.61; 1 = el arreglo
+                    Tw.oldTestOff = "0".equals(v.substring(9));
+                    Tw.volOwn = false;
+                    try { nowPlaying.stop(); nowPlaying.start(); } catch (Throwable ignored) { }
+                }
+                else if (v.startsWith("obd-nombres:")) { ObdBar.oldTags = "0".equals(v.substring(12)); showObdBar(); }   // 2.62 (#152)
                 else if (v.startsWith("fyt-botones:")) FytBt.testOff = "0".equals(v.substring(12));   // 2.58 (#127)
                 else if (v.startsWith("nwd-musica:")) {
                     // 2.56.1 (Jeffer): «nwd-musica:0» = la música USB de la NWD como antes de la 2.56.1; 1 = el arreglo
@@ -6923,15 +6937,41 @@ public class Main extends Activity {
     private void cardsVolume(int dir) {
         try {
             AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
-            int was = am.getStreamVolume(AudioManager.STREAM_MUSIC);
+            final int was = am.getStreamVolume(AudioManager.STREAM_MUSIC);
+            // 2.62 (#172, #187): SOPORTE SOLO PARA PANTALLAS TW cuyo volumen no es el de Android (ver twVolume)
+            if (Tw.present && Tw.volOwn && Tw.volume(dir)) { volLast = (dir > 0 ? "+" : "−") + " por el servicio de la pantalla"; return; }
             am.adjustStreamVolume(AudioManager.STREAM_MUSIC, dir > 0 ? AudioManager.ADJUST_RAISE : AudioManager.ADJUST_LOWER, 0);
             volLast = (dir > 0 ? "+ " : "− ") + was + " → " + am.getStreamVolume(AudioManager.STREAM_MUSIC);
+            if (Tw.present && am.getStreamVolume(AudioManager.STREAM_MUSIC) == was
+                    && (dir > 0 ? was < am.getStreamMaxVolume(AudioManager.STREAM_MUSIC) : was > 0)) twVolume(dir, was);
         } catch (Throwable e) { volLast = String.valueOf(e); }
         updateCardsVol();
     }
 
+    /**
+     * 2.62 (#172, Ibrahimlucky777; misma familia que el #187): en esas Topway el volumen lo maneja el equipo y el de Android se
+     * queda quieto (14 de 15), así que − y + no hacían nada. Si Android no se movió, el toque va al servicio del equipo, como el
+     * mando del volante. Se espera un momento porque algunas pantallas tardan en mover el de Android: así no sube dos pasos.
+     */
+    private void twVolume(final int dir, final int was) {
+        h.postDelayed(new Runnable() { public void run() {
+            try {
+                if (((AudioManager) getSystemService(AUDIO_SERVICE)).getStreamVolume(AudioManager.STREAM_MUSIC) != was) { updateCardsVol(); return; }
+                Tw.onVolume = new Runnable() { public void run() { updateCardsVol(); } };
+                if (!Tw.volume(dir)) return;
+                Tw.volOwn = true;
+                volLast += " · por el servicio de la pantalla";
+            } catch (Throwable ignored) { }
+        }}, 300);
+    }
+
     private void updateCardsVol() {
         if (cdVolTv == null && arVolTv == null) return;
+        if (Tw.present && Tw.volOwn && Tw.volNow >= 0) {   // el número de la pantalla, no el de Android
+            if (cdVolTv != null) cdVolTv.setText(I18n.integer(Tw.volNow));
+            if (arVolTv != null) { arVolTv.setText(I18n.integer(Tw.volNow)); arVolBar.set(Tw.volNow / (float) Tw.volTop); }
+            return;
+        }
         try {
             AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
             int mx = Math.max(1, am.getStreamMaxVolume(AudioManager.STREAM_MUSIC));
@@ -14823,6 +14863,8 @@ public class Main extends Activity {
         if ("Android Auto".equals(curSource) && launchPkg(PKG_HUR)) return;
         if (SDK >= 21 && MediaWatcher.ZLINK_SRC.equals(curSource)) { String z = MediaWatcher.zlPkg(); if (z != null && launchPkg(z)) return; }
         if ("Bluetooth".equals(curSource)) { ComponentName cn = btMusicApp(); if (cn != null && launchComponent(cn)) return; }
+        // 2.62 (#179): solo pantallas CarService: su «Música» también es la del Bluetooth
+        if ("Bluetooth".equals(curSource) && FactoryBt.kind == FactoryBt.CARS && launchComponent(new ComponentName(CAR_APPS[0][0], CAR_APPS[0][1]))) return;
         String p = firstInstalled(MUSIC_PKGS);
         if (p != null && launchPkg(p)) return;
         toast("Elige tu app de música");
@@ -16062,6 +16104,9 @@ public class Main extends Activity {
                 }
                 // 2.56.1 (Jeffer): SOPORTE SOLO PARA NWD: música USB de com.nwd.android.music.ui, por su receptor de botones
                 if (!done && NwdMusic.present && NwdMusic.ORIGIN.equals(curOrigin)) done = NwdMusic.command(Main.this, which);
+                // 2.62 (#187): SOPORTE SOLO PARA LAS TW DE ANTES: su sesión de Bluetooth nunca dice si suena (ver twOldCommand)
+                if (!done && !fixed && Tw.present && SDK >= 21 && mediaWatcher != null
+                        && (curOrigin == null || "ms".equals(curOrigin) || "bt".equals(curOrigin))) done = mediaWatcher.twOldCommand(Main.this, which);
                 if (!done && mediaWatcher != null && "ms".equals(curOrigin)) {
                     try { done = mediaWatcher.command(which); } catch (Throwable ignored) { }
                 }
@@ -16244,7 +16289,9 @@ public class Main extends Activity {
         boolean fixed = SDK >= 21 && mediaWatcher != null && MediaWatcher.holds();
         if (fixed && !"ms".equals(t.origin)) { if (!"ms".equals(curOrigin)) mediaWatcher.showNow(); return; }
         // 2.58: el celular en pausa no le quita la tarjeta a lo que está sonando en la pantalla (solo Bluetooth de fábrica)
-        if (t.factory && !t.clear && !Boolean.TRUE.equals(t.playing) && curOrigin != null && !"bt".equals(curOrigin)) return;
+        // 2.62 (#179, solo CarService): una tarjeta con la canción en blanco no cuenta como «sonando»
+        if (t.factory && !t.clear && !Boolean.TRUE.equals(t.playing) && curOrigin != null && !"bt".equals(curOrigin)
+                && !(FactoryBt.kind == FactoryBt.CARS && (curTitle == null || curTitle.trim().length() == 0))) return;
         if ("bt".equals(t.origin) && t.positionMs >= 0) { btPosMs = t.positionMs; btPosAt = now; }
         if (NwdMusic.present && !fixed && nwdMusicHold(t, now)) return;   // 2.56.1: solo pantallas con la «Música» de fábrica NWD
         // Pantalla HCN con una canción local sonando (issue #5): el celular conectado por Bluetooth manda su canción
@@ -21298,6 +21345,7 @@ public class Main extends Activity {
             try {
                 for (ResolveInfo r : pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0))
                     if (!getPackageName().equals(r.activityInfo.packageName)) l.add(r);
+                carApps(pm, l);
                 if (l.isEmpty() || appsSig(l).equals(appsSig)) return;
                 for (ResolveInfo r : l) nameOf(r);
             } catch (Throwable e) { return; }
@@ -21319,6 +21367,26 @@ public class Main extends Activity {
         appCache().verify(getPackageManager(), apps);
     }
 
+    /**
+     * 2.62 (#179, lincentRoll: ROTISS): en las pantallas con com.car.service la música, el Bluetooth y la radio de fábrica no se
+     * anuncian como apps (solo las abre su propio inicio), así que no salían en la caja ni al elegir la app de música.
+     */
+    private static final String[][] CAR_APPS = {{"com.car.music", "com.car.music.activity.MusicActivity"},
+        {"com.car.bt", "com.car.bt.activity.MainActivity"}, {"com.car.radio", "com.car.radio.RadioActivity"}};
+
+    private static void carApps(PackageManager pm, List<ResolveInfo> l) {
+        try { pm.getPackageInfo(FactoryBt.CAR_PKG, 0); } catch (Throwable e) { return; }
+        for (String[] a : CAR_APPS) {
+            boolean there = false;
+            for (ResolveInfo r : l) if (a[0].equals(r.activityInfo.packageName)) there = true;
+            if (there) continue;
+            try {
+                ResolveInfo r = pm.resolveActivity(new Intent(Intent.ACTION_MAIN).setClassName(a[0], a[1]), 0);
+                if (r != null && r.activityInfo != null && r.activityInfo.exported) l.add(r);
+            } catch (Throwable ignored) { }
+        }
+    }
+
     private void loadApps() {
         apps.clear();
         Intent i = new Intent(Intent.ACTION_MAIN);
@@ -21327,6 +21395,7 @@ public class Main extends Activity {
         for (ResolveInfo r : pm.queryIntentActivities(i, 0)) {
             if (!getPackageName().equals(r.activityInfo.packageName)) apps.add(r);
         }
+        carApps(pm, apps);
         final HashMap<ResolveInfo, String> labels = new HashMap<ResolveInfo, String>();
         for (ResolveInfo r : apps) labels.put(r, nameOf(r));
         if (!appCache().waiting()) appCache().save();
@@ -23742,7 +23811,7 @@ public class Main extends Activity {
             prefs.getBoolean("obd_bar_btn", true), new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("obd_bar_btn", i == 1).apply(); rebuild(); }});
         final List<String> ch = ObdBar.chosen(prefs);
-        LinearLayout ds = section(body, "Datos (hasta 4)");
+        LinearLayout ds = section(body, "Datos (hasta 8)");
         List<String> barKeys = new ArrayList<String>(java.util.Arrays.asList(ObdBar.KEYS));
         for (Obd.Sensor x : Own.on(prefs)) barKeys.add(x.key);          // 2.61: los datos propios encendidos
         for (final String key : barKeys) {

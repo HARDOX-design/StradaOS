@@ -2408,7 +2408,7 @@ Esperando datos del escáner	في انتظار بيانات الماسح
 En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	في الشريط العلوي لأي سمة. المسها لفتح لوحة المركبة
 Botón en la barra	زر في الشريط
 Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	بجانب الواي فاي: المسه لإظهار البيانات أو إخفائها؛ اضغط مطولًا للوصول إلى هنا
-Datos (hasta 4)	البيانات (حتى 4)
+Datos (hasta 8)	البيانات (حتى 8)
 Lugar {}	الموضع {}
 Ya hay {}: quita uno para elegir este	يوجد {} بالفعل: أزل واحدًا لاختيار هذا
 Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	تظهر بالترتيب الذي تختارها به. إذا لم تتسع كلها معًا على شاشتك، فإنها تتناوب كل بضع ثوانٍ

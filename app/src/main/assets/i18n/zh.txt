@@ -2408,7 +2408,7 @@ Esperando datos del escáner	正在等待扫描仪数据
 En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	显示在任意主题的顶栏。点按可打开车辆面板
 Botón en la barra	顶栏按钮
 Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	位于 Wi-Fi 旁边：点按可显示或隐藏数据；长按可进入此页
-Datos (hasta 4)	数据（最多 4 项）
+Datos (hasta 8)	数据（最多 8 项）
 Lugar {}	第 {} 位
 Ya hay {}: quita uno para elegir este	已选 {} 项：请先移除一项再选择此项
 Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	按你选择的顺序显示。如果屏幕放不下全部，会每隔几秒轮流显示

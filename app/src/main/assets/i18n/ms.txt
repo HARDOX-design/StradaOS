@@ -2408,7 +2408,7 @@ Esperando datos del escáner	Menunggu data pengimbas
 En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	Di bar atas mana-mana tema. Ketik untuk membuka panel kenderaan
 Botón en la barra	Butang di bar
 Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	Di sebelah Wi-Fi: ketik untuk tunjuk atau sembunyi data; tekan lama untuk datang ke sini
-Datos (hasta 4)	Data (sehingga 4)
+Datos (hasta 8)	Data (sehingga 8)
 Lugar {}	Kedudukan {}
 Ya hay {}: quita uno para elegir este	Sudah ada {}: buang satu untuk memilih ini
 Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	Ia dipaparkan mengikut susunan yang anda pilih. Jika tidak muat semua sekali gus pada skrin anda, ia bergilir setiap beberapa saat

@@ -2412,7 +2412,7 @@ Esperando datos del escáner	Waiting for scanner data
 En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	In the top bar of any theme. Tap them to open the vehicle panel
 Botón en la barra	Button in the bar
 Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	Next to Wi-Fi: tap it to show or hide the data; hold it to come here
-Datos (hasta 4)	Readings (up to 4)
+Datos (hasta 8)	Readings (up to 8)
 Lugar {}	Position {}
 Ya hay {}: quita uno para elegir este	There are already {}: remove one to pick this
 Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	They appear in the order you pick them. If they don't all fit on your screen at once, they take turns every few seconds

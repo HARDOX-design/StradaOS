@@ -31,6 +31,9 @@ import android.os.SystemClock;
  *     abierto y con varios oyentes a la vez.</li>
  * <li><b>Goodocom / Soling</b> (#132, Osamagamal1911: Symphony SY-52BTWIX, Allwinner T3, Android 4.4.2): servicio
  *     {@code com.goodocom.gocsdkfinal.btMusic.BtMusicService}, abierto y con varios oyentes a la vez.</li>
+ * <li><b>CarService</b> (2.62, #179, lincentRoll: ROTISS, sp9853i, Android 8.1): {@code com.car.service} reparte la canción a quien
+ *     se anote ({@code com.car.ipc.IRemote}: 1 = orden, 3 = anotarse, 4 = salirse), como hace su propia app «Música»
+ *     ({@code com.car.music}). Android sí ve el Bluetooth, pero con la canción en blanco.</li>
  * </ul>
  *
  * Los números de cada orden cambian de una versión de fábrica a otra, y una orden equivocada podría contestar una llamada.
@@ -42,10 +45,11 @@ final class FactoryBt {
 
     interface Listener { void onFactoryBt(); }   // en el hilo principal
 
-    static final int NONE = 0, MTC = 1, NFORE = 2, GOC = 3;
-    private static final String[] NAMES = {"", "Microntek", "nFore", "Goodocom"};
+    static final int NONE = 0, MTC = 1, NFORE = 2, GOC = 3, CARS = 4;
+    private static final String[] NAMES = {"", "Microntek", "nFore", "Goodocom", "CarService"};
     private static final String MTC_SVC = "android.microntek.mtcser", MTC_APP = "com.microntek.btmusic";
     private static final String NF_PKG = "com.nforetek.bt", GOC_PKG = "com.goodocom.gocsdkfinal";
+    static final String CAR_PKG = "com.car.service", CAR_BT = "com.car.bt";
 
     /** Qué familia es (NONE en cualquier otra pantalla). */
     static volatile int kind = NONE;
@@ -89,6 +93,7 @@ final class FactoryBt {
             // Android 4.4: no existe la versión de Google Play para esas pantallas
             else if (!Canal.PLAY && has(c, NF_PKG)) k = NFORE;
             else if (!Canal.PLAY && has(c, GOC_PKG)) k = GOC;
+            else if (has(c, CAR_PKG) && has(c, CAR_BT)) k = CARS;
         }
         kind = k;
         return k != NONE;
@@ -118,7 +123,7 @@ final class FactoryBt {
             } catch (Throwable e) { state = "error " + e.getClass().getSimpleName(); }
             ui.postDelayed(mtcAsk, 1500);
         }
-        if (!Canal.PLAY) work.post(new Runnable() { public void run() {
+        if (!Canal.PLAY || kind == CARS) work.post(new Runnable() { public void run() {
             if (matches()) bind();
             else if (kind != MTC) state = "otra versión de la app de fábrica";
         }});
@@ -139,9 +144,12 @@ final class FactoryBt {
         work.post(new Runnable() { public void run() {
             if (b != null && k == NFORE) call(b, NF_CMD, 3, nforeCb, false);
             if (b != null && k == GOC) call(b, GOC_CMD, 28, gocCb, false);
+            if (b != null && k == CARS) carCall(b, 4, null);
             t.quit();
         }});
         work = null;
+        ui.removeCallbacks(carSong);
+        carT = carA = carAl = null;
         title = artist = album = null;
         durMs = posMs = -1;
         playing = connected = null;
@@ -169,7 +177,8 @@ final class FactoryBt {
             if (b == null || w == null || !b.isBinderAlive()) return false;
             final boolean on = Boolean.TRUE.equals(playing);
             w.post(new Runnable() { public void run() {
-                if (kind == NFORE) call(b, NF_CMD, which > 0 ? 14 : which < 0 ? 15 : on ? 13 : 11, null, false);
+                if (kind == CARS) carCall(b, 1, which > 0 ? "bt.btavNext" : which < 0 ? "bt.btavPrev" : "bt.btavPlayPause");
+                else if (kind == NFORE) call(b, NF_CMD, which > 0 ? 14 : which < 0 ? 15 : on ? 13 : 11, null, false);
                 else call(b, GOC_CMD, which > 0 ? 12 : which < 0 ? 11 : on ? 9 : 10, null, true);
             }});
             w.postDelayed(ask, 900);
@@ -267,9 +276,10 @@ final class FactoryBt {
     /** ¿Los números de las órdenes de la app instalada son los que se estudiaron? Solo lee constantes, no ejecuta la app. */
     private static boolean matches() {
         try {
-            String pkg = kind == MTC ? MTC_SVC : kind == NFORE ? NF_PKG : GOC_PKG;
+            String pkg = kind == MTC ? MTC_SVC : kind == NFORE ? NF_PKG : kind == CARS ? CAR_PKG : GOC_PKG;
             ClassLoader cl = app.createPackageContext(pkg, Context.CONTEXT_INCLUDE_CODE | Context.CONTEXT_IGNORE_SECURITY).getClassLoader();
             if (kind == MTC) return same(cl, MTC_IF, "getAVState", 3, "getMusicInfo", 47);
+            if (kind == CARS) return same(cl, CAR_CMD, "cmd", 1, "get", 2, "register", 3, "unregister", 4) && same(cl, CAR_CB, "update", 1);
             if (kind == NFORE) return same(cl, NF_CMD, "registerAvrcpCallback", 2, "unregisterAvrcpCallback", 3, "getAvrcpConnectionState", 4,
                     "reqAvrcpPlay", 11, "reqAvrcpPause", 13, "reqAvrcpForward", 14, "reqAvrcpBackward", 15,
                     "reqAvrcp13GetElementAttributesPlaying", 27, "reqAvrcp13GetPlayStatus", 28)
@@ -298,6 +308,7 @@ final class FactoryBt {
         try {
             Intent i = new Intent();
             if (kind == MTC) i.setClassName(MTC_SVC, "android.microntek.mtcser.BlueToothService");
+            else if (kind == CARS) { i.setAction(CAR_PKG); i.setClassName(CAR_PKG, "app.RemoteService"); }
             else if (kind == NFORE) { i.setAction("com.nforetek.bt.service.NfServiceAvrcp"); i.setClassName(NF_PKG, "com.nforetek.bt.service.NfServiceAvrcp"); }
             else { i.setAction("com.soling.auto.BT_MUSIC_SERVICE"); i.setClassName(GOC_PKG, "com.goodocom.gocsdkfinal.btMusic.BtMusicService"); }
             final Intent it = i;
@@ -334,6 +345,7 @@ final class FactoryBt {
         IBinder b = svc;
         if (b == null) return;
         if (kind == MTC) { mtcRead(b); return; }
+        if (kind == CARS) { state = carCall(b, 3, null) ? "conectado" : "la app de fábrica no respondió"; return; }   // contesta con todo lo que sabe
         boolean ok;
         if (kind == NFORE) ok = call(b, NF_CMD, 2, nforeCb, false) == 1;
         else ok = call(b, GOC_CMD, 27, gocCb, false) != ERR;
@@ -388,6 +400,75 @@ final class FactoryBt {
             if (kind == MTC && bound) { bound = false; try { app.unbindService(conn); } catch (Throwable ignored) { } }
         }});
     }
+
+    // ───────────────────────── CarService (#179) ─────────────────────────
+
+    private static final String CAR_CMD = "com.car.ipc.IRemote", CAR_CB = "com.car.ipc.ICallback";
+    private static final String[] CAR_KEYS = {"bt.a2dpState", "bt.playState", "bt.id3Title", "bt.id3Artist", "bt.id3Album"};
+    private static String carT, carA, carAl;       // solo en el hilo principal
+
+    /** 1 = orden (nombre), 3 = anotarse, 4 = salirse. Ninguna trae respuesta. */
+    private static boolean carCall(IBinder b, int code, String cmd) {
+        Parcel d = Parcel.obtain();
+        try {
+            d.writeInterfaceToken(CAR_CMD);
+            if (code == 1) {
+                d.writeString(cmd);
+                Bundle x = new Bundle();
+                x.putString("_ipc_caller", app.getPackageName());
+                d.writeInt(1);
+                x.writeToParcel(d, 0);
+            } else {
+                d.writeStringArray(code == 3 ? CAR_KEYS : null);
+                d.writeStrongBinder(carCb);
+                if (code == 3) d.writeInt(1);              // que mande de una vez lo que ya sabe
+            }
+            return b.transact(code, d, null, IBinder.FLAG_ONEWAY);
+        } catch (Throwable e) {
+            return false;
+        } finally { d.recycle(); }
+    }
+
+    private static final Binder carCb = new Binder() {
+        @Override protected boolean onTransact(int code, Parcel in, Parcel out, int flags) throws RemoteException {
+            if (code != 1) {
+                if (code == INTERFACE_TRANSACTION && out != null) { out.writeString(CAR_CB); return true; }
+                return super.onTransact(code, in, out, flags);
+            }
+            try {
+                in.enforceInterface(CAR_CB);
+                if (in.readInt() != 0) {
+                    final Bundle x = Bundle.CREATOR.createFromParcel(in);
+                    ui.post(new Runnable() { public void run() { carUpdate(x); } });
+                }
+            } catch (Throwable e) { Guard.log("CarService: " + e); }
+            return true;
+        }
+    };
+
+    private static void carUpdate(Bundle x) {
+        if (kind != CARS || listener == null) return;
+        try {
+            String id = x.getString("id");
+            if ("bt.a2dpState".equals(id)) {
+                boolean on = x.getInt("value", 0) == 2;
+                if (!on) { carT = carA = carAl = null; ui.removeCallbacks(carSong); }
+                link(on, false);                           // Android ya avisa la conexión en esa pantalla
+                changed();
+            } else if ("bt.playState".equals(id)) {
+                playing = x.getInt("value", 0) == 1;
+                changed();
+            } else if (id != null && id.startsWith("bt.id3")) {
+                String v = x.getString("value");
+                if (id.endsWith("Title")) carT = v; else if (id.endsWith("Artist")) carA = v; else carAl = v;
+                // el título, el artista y el álbum llegan en avisos aparte: se juntan
+                ui.removeCallbacks(carSong);
+                ui.postDelayed(carSong, 200);
+            }
+        } catch (Throwable e) { Guard.log("CarService: " + e); }
+    }
+
+    private static final Runnable carSong = new Runnable() { public void run() { song(carT, carA, carAl); changed(); } };
 
     private static final int ERR = Integer.MIN_VALUE;
 

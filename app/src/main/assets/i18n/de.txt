@@ -2408,7 +2408,7 @@ Esperando datos del escáner	Warte auf Scannerdaten
 En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	In der oberen Leiste jedes Designs. Antippen öffnet das Fahrzeugfenster
 Botón en la barra	Schaltfläche in der Leiste
 Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	Neben dem WLAN: antippen zeigt oder verbirgt die Daten; gedrückt halten öffnet diese Seite
-Datos (hasta 4)	Daten (bis zu 4)
+Datos (hasta 8)	Daten (bis zu 8)
 Lugar {}	Position {}
 Ya hay {}: quita uno para elegir este	Es sind schon {}: entferne einen, um diesen zu wählen
 Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	Sie erscheinen in der Reihenfolge, in der du sie wählst. Passen nicht alle zusammen auf deinen Bildschirm, wechseln sie sich alle paar Sekunden ab

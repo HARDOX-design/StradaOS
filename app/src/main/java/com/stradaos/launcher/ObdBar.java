@@ -32,7 +32,8 @@ import java.util.List;
  */
 public class ObdBar extends View implements Obd.Listener {
 
-    static final int MAX = 4;
+    /** 2.62 (#152, ELYES): hasta 8 (antes 4). Los que no quepan juntos se turnan, como siempre. */
+    static final int MAX = 8;
     /** Los de fábrica: los cuatro que pidió el #105. */
     static final String DEFAULT = "volt,coolant,cons,avg";
     /** Datos que se pueden elegir, en el orden en que salen en Ajustes. */
@@ -71,6 +72,25 @@ public class ObdBar extends View implements Obd.Listener {
             : "L".equals(o.unit) || "gal".equals(o.unit) ? "local_gas_station" : "tune";
         return "speed";
     }
+
+    /**
+     * 2.62 (#152, ELYES: «las tres temperaturas tienen el mismo termómetro»): los datos propios muestran su nombre corto en
+     * vez del ícono, para distinguirlos de un vistazo. Los de fábrica siguen con su ícono. null = va el ícono.
+     */
+    static String tag(String key) {
+        if (oldTags) return null;
+        Obd.Sensor o = Own.cached(key);
+        if (o == null || o.label == null) return null;
+        String n = o.label.trim();
+        if (n.length() == 0) return null;
+        if (n.length() <= 8) return n;
+        int sp = n.indexOf(' ');
+        if (sp >= 3 && sp <= 8) return n.substring(0, sp);
+        // sin partir una pareja de caracteres (emoji)
+        int end = Character.isHighSurrogate(n.charAt(7)) ? 7 : 8;
+        return n.substring(0, end).trim();
+    }
+    static boolean oldTags;   // solo StradaOS Prueba (gancho «obd-nombres:0»): con ícono, como la 2.61
 
     static Obd.Sensor sensor(String key) {
         if ("volt".equals(key)) return Obd.VOLT;
@@ -290,7 +310,15 @@ public class ObdBar extends View implements Obd.Listener {
             uw = Math.max(uw, unit.measureText(Obd.FUEL_H.dunit()));
             uw = Math.max(uw, unit.measureText(Obd.CONSUMPTION.dunit().replace("L/100 km", "L/100km")));
         }
-        return vs * 1.05f + vs * 0.3f + vw + (uw > 0 ? vs * 0.22f + uw : 0);
+        return headWidth(key, vs) + vs * 0.3f + vw + (uw > 0 ? vs * 0.22f + uw : 0);
+    }
+
+    /** Lo que va antes del valor: el ícono o, en un dato propio, su nombre corto (con la letra de la unidad). */
+    private float headWidth(String key, float vs) {
+        String t = tag(key);
+        if (t == null) return vs * 1.05f;
+        unit.setTextSize(vs * 0.72f);
+        return unit.measureText(t);
     }
 
     private float gap(float sc) { return 22 * k * sc; }
@@ -321,14 +349,17 @@ public class ObdBar extends View implements Obd.Listener {
     /** Decide la fila (o filas), la escala y cuántas fichas van a la vez. */
     private void layoutChips() {
         int W = getWidth(), H = getHeight();
-        String kk = keys.toString() + Units.summary();
+        StringBuilder names = new StringBuilder();
+        for (String key : keys) names.append(tag(key)).append('|');
+        String kk = keys.toString() + names + Units.summary();
         if (W == laidW && H == laidH && kk.equals(laidKeys)) return;
         laidW = W; laidH = H; laidKeys = kk;
         perPage = keys.size();
         page = 0;
         // #152 (2.55): más grande y legible donde hay espacio (hasta 1,4 veces); si no cabe, como antes
         float[] scales = {1.4f, 1.3f, 1.2f, 1.1f, 1f, 0.92f, 0.85f, 0.78f};
-        boolean canTwo = twoRows && H >= 44 * k && keys.size() > 1;
+        // 2.62: con más de 4 datos, dos filas en cualquier tema si el alto alcanza; con 4 o menos queda como estaba
+        boolean canTwo = twoRows && H >= 44 * k && keys.size() > 1 || keys.size() > 4 && H >= 34 * k;
         for (int nr = 1; nr <= (canTwo ? 2 : 1); nr++) {
             rows = nr;
             // en una fila, la letra no puede pasar del alto de la barra
@@ -403,8 +434,16 @@ public class ObdBar extends View implements Obd.Listener {
     }
 
     private void drawChip(Canvas c, String key, float x, float cy, float vs, float w) {
-        float is = vs * 1.05f;
-        Bitmap b = bmp(icon(key));
+        float is = headWidth(key, vs);
+        String tg = tag(key);
+        Bitmap b = tg == null ? bmp(icon(key)) : null;
+        if (tg != null) {
+            unit.setTextSize(vs * 0.72f);
+            unit.setColor(muted);
+            val.setTextSize(vs);
+            Paint.FontMetrics um = val.getFontMetrics();
+            c.drawText(tg, x, cy - (um.ascent + um.descent) / 2f, unit);
+        }
         if (b != null) {
             src.set(0, 0, b.getWidth(), b.getHeight());
             rf.set(x, cy - is / 2f, x + is, cy + is / 2f);

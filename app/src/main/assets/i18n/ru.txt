@@ -2409,7 +2409,7 @@ Esperando datos del escáner	Ожидание данных сканера
 En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	На верхней панели любой темы. Нажмите, чтобы открыть панель автомобиля
 Botón en la barra	Кнопка на панели
 Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	Рядом с Wi-Fi: нажмите, чтобы показать или скрыть данные; удерживайте, чтобы открыть эту страницу
-Datos (hasta 4)	Данные (до 4)
+Datos (hasta 8)	Данные (до 8)
 Lugar {}	Место {}
 Ya hay {}: quita uno para elegir este	Уже выбрано {}: уберите один, чтобы выбрать этот
 Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	Показываются в порядке выбора. Если на вашем экране не помещаются все сразу, они сменяют друг друга каждые несколько секунд

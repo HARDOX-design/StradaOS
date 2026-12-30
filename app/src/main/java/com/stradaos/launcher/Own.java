@@ -46,7 +46,7 @@ final class Own {
                 OwnPid x = new OwnPid();
                 x.id = o.optString("id").replaceAll("[^0-9a-z]", "");
                 x.name = o.optString("name"); x.header = o.optString("head"); x.cmd = o.optString("cmd");
-                x.formula = o.optString("eq"); x.unit = o.optString("unit");
+                x.formula = o.optString("eq"); x.unit = OwnPid.cleanUnit(o.optString("unit"));   // 2.62 (#152): «C°» guardado por la 2.61
                 x.min = (float) o.optDouble("min", 0); x.max = (float) o.optDouble("max", 100);
                 x.on = o.optBoolean("on", true);
                 // la copia de seguridad es un archivo que cualquiera puede tocar: lo que no sea de lectura no entra

@@ -103,6 +103,7 @@ public class NowPlaying {
         f.addAction(Tw.SEND_ID3);
         boolean tw = Tw.check(ctx);
         if (tw) f.addAction(Tw.BT_CONNECTED);
+        if (tw) for (String a : new String[]{Tw.INFO, Tw.ATTR, Tw.STATE, Tw.BT_GONE}) f.addAction(a);   // 2.62 (#187): TW de antes
         // 2.56.1 (Jeffer, NWD K2401): música USB de la app de fábrica com.nwd.android.music.ui (solo si está; ver NwdMusic)
         boolean nwdMusic = NwdMusic.check(ctx);
         if (nwdMusic) { f.addAction(NwdMusic.TIME); f.addAction(NwdMusic.DIED); }
@@ -116,6 +117,7 @@ public class NowPlaying {
         registerDisplay();
         if (tw) {
             Tw.bind(ctx);
+            Tw.song = new Tw.Song() { public void onTwSong(String t, String a) { twOldSong(t, a, false); } };
             ui.removeCallbacks(twAsk);
             ui.postDelayed(twAsk, 1500);
         }
@@ -224,6 +226,8 @@ public class NowPlaying {
     /** Pide la canción a com.tw.bt al arrancar y cada 90 s (si su proceso se reinicia, deja de avisar). */
     private final Runnable twAsk = new Runnable() { public void run() {
         Tw.ask(ctx);
+        ui.removeCallbacks(twOldAsk);
+        ui.postDelayed(twOldAsk, 4000);                    // 2.62: si no contestó, se le pregunta como a las TW de antes
         ui.removeCallbacks(this);
         if (registered) ui.postDelayed(this, 90000);
     }};
@@ -235,6 +239,11 @@ public class NowPlaying {
         FactoryBt.stop();
         ui.removeCallbacks(twAsk);
         ui.removeCallbacks(twPause);
+        ui.removeCallbacks(twOldAsk);
+        ui.removeCallbacks(twOldLate);
+        Tw.song = null;
+        twOldShown = false;
+        twOldPlaying = null;
         ui.removeCallbacks(nwdMusicAsk);
         ui.removeCallbacks(nwdMusicQuiet);
         if (registered) { try { ctx.unregisterReceiver(receiver); } catch (Throwable ignored) { } registered = false; }
@@ -246,6 +255,7 @@ public class NowPlaying {
         public void onReceive(Context c, Intent i) {
             try {
                 if (Tw.BT_CONNECTED.equals(i.getAction())) { handleVendor(Tw.BT_CONNECTED, null); return; }   // sin extras
+                if (Tw.BT_GONE.equals(i.getAction())) { if (Tw.old()) twOldSong(null, null, true); return; }
                 Bundle x = i.getExtras();
                 String a = i.getAction();
                 for (String k : CASTS) if (k.equals(a)) { Projection.cast(a, x); return; }
@@ -374,7 +384,84 @@ public class NowPlaying {
         if ((t.title != null || t.artist != null) && !twStale()) emit(t);
     }};
 
+    // ── 2.62 (#187, #170): Bluetooth TW de antes (com.tw.bt de 2021), que no contesta GET_ID3_INFO. SOPORTE A ESA PANTALLA ──
+    /** La canción de la tarjeta la puso este Bluetooth. */
+    static volatile boolean twOldShown;
+    /** Si suena, según la pantalla (null = todavía no lo ha dicho). */
+    static volatile Boolean twOldPlaying;
+    private String twPendT, twPendA;
+
+    private final Runnable twOldAsk = new Runnable() { public void run() { if (!twOldShown) Tw.askOld(); } };
+
+    private void handleTwOld(String a, Bundle x) {
+        Tw.oldGot++;
+        if (Tw.STATE.equals(a)) {
+            boolean on = x.getInt("mPlayState", 11) == 10;
+            Tw.oldLast = on ? "sonando" : "en pausa";
+            twOldPlaying = on;
+            twPlaying = on;                                // para los botones y para no tapar otra app (twStale)
+            if (on) twMovedAt = android.os.SystemClock.elapsedRealtime();
+            if (!twOldShown) { if (on) Tw.askOld(); return; }
+            Track t = new Track();
+            t.origin = "bt";
+            t.source = "Bluetooth";
+            t.title = btTitle;
+            t.artist = btArtist;
+            t.playing = on;
+            if (!twStale()) emit(t);
+            return;
+        }
+        boolean raw = Tw.ATTR.equals(a);
+        String title = clean(str(x, raw ? "trackTitle" : "musicTitle")), artist = clean(str(x, raw ? "artist" : "musicaArtist"));
+        Tw.oldLast = "«" + title + "» — " + artist;
+        if (title == null && artist == null) return;       // entre una canción y otra llega vacío
+        // el celular a veces manda el título y el artista en dos avisos seguidos: se juntan
+        twPendT = title; twPendA = artist;
+        ui.removeCallbacks(twOldLate);
+        ui.postDelayed(twOldLate, 200);
+    }
+
+    private final Runnable twOldLate = new Runnable() { public void run() { twOldSong(twPendT, twPendA, false); } };
+
+    private static String clean(String s) {
+        if (s == null) return null;
+        s = s.trim();
+        return s.length() == 0 || "Not Provided".equalsIgnoreCase(s) || "Unavailable".equalsIgnoreCase(s) || "null".equalsIgnoreCase(s) ? null : s;
+    }
+
+    private void twOldSong(String title, String artist, boolean gone) {
+        if (!registered || !Tw.old()) return;
+        title = clean(title); artist = clean(artist);
+        Track t = new Track();
+        t.origin = "bt";
+        t.source = "Bluetooth";
+        if (gone) {
+            twPlaying = false; twOldPlaying = null;
+            ui.removeCallbacks(twOldLate);
+            if (!twOldShown) return;
+            twOldShown = false;
+            btTitle = null; btArtist = null;
+            t.clear = true;
+            t.playing = false;
+            emit(t);
+            return;
+        }
+        if (title == null && artist == null) return;
+        btTitle = title; btArtist = artist;
+        t.title = title;
+        t.artist = artist;
+        t.playing = twOldPlaying;
+        if (t.playing == null) {
+            // la pantalla solo avisa al cambiar: si ya sonaba cuando abrió StradaOS, se mira si sale música
+            try { t.playing = ((android.media.AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE)).isMusicActive(); } catch (Throwable ignored) { }
+        }
+        if (!Boolean.TRUE.equals(t.playing) && twStale()) return;
+        twOldShown = true;
+        emit(t);
+    }
+
     private boolean handleTw(Bundle x) {
+        twOldShown = false; twOldPlaying = null;           // sí contesta: no es de las de antes
         Track t = new Track();
         t.origin = "bt";
         t.source = "Bluetooth";
@@ -425,6 +512,10 @@ public class NowPlaying {
         if (Tw.SEND_ID3.equals(a)) return handleTw(x);
         if (Tw.BT_CONNECTED.equals(a)) {
             ui.postDelayed(new Runnable() { public void run() { Tw.ask(ctx); } }, 1500);
+            return true;
+        }
+        if (Tw.INFO.equals(a) || Tw.ATTR.equals(a) || Tw.STATE.equals(a)) {
+            if (Tw.old()) handleTwOld(a, x);
             return true;
         }
         if (AVRCP_MEDIA.equals(a)) {
