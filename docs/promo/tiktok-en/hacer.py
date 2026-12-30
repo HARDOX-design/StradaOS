@@ -1,9 +1,9 @@
 import sys,json,subprocess,os,re,numpy as np,soundfile as sf
 from scipy.signal import resample_poly,lfilter
+from color import tono
 AQUI=os.path.dirname(os.path.abspath(__file__));RAIZ=os.path.abspath(AQUI+'/../../..')
 TRAB=os.environ.get('TRABAJO','/home/claude/tk/v');TTS=os.environ.get('TTS','/home/claude/prom/tts')
 V=os.environ.get('CLIPS',"/mnt/user-data/uploads/StradaOS - Promo Video/Biblioteca de vídeos para TikTok (inglés)/Vídeos reales - Picanto").rstrip('/')+'/'
-TM="scale=1080:1920:flags=lanczos,zscale=t=linear:npl=203,format=gbrpf32le,tonemap=mobius:desat=0,zscale=p=bt2020:t=bt709:m=bt709:r=tv,format=yuv420p,setparams=color_primaries=bt709,format=gbrp,colorchannelmixer=rr=.95:bb=1.05,eq=saturation=1.04,format=yuv420p"
 sr=48000;name=sys.argv[1];P=json.load(open(f'{AQUI}/{name}.json'));vista='vista' in sys.argv
 W=TRAB+'/'+name;os.makedirs(W,exist_ok=True)
 def run(a): subprocess.run(['ffmpeg','-y','-loglevel','error']+a,check=True)
@@ -23,7 +23,7 @@ FIN=t+P.get('cola',1.1)
 tom=P['tomas'];ini=[ (0 if i==0 else ST[c['frase']]+c.get('mas',0)*D[c['frase']]-.06) for i,c in enumerate(tom)]+[FIN]
 n=[round(x*30) for x in ini];files=[]
 for i,c in enumerate(tom):
-    N=n[i+1]-n[i];o=f'{W}/s{i}.mp4';files.append(o);sig=json.dumps([c,N,TM if c['clip']!='fin' else P['fin']]);
+    N=n[i+1]-n[i];o=f'{W}/s{i}.mp4';files.append(o);TM=tono(V+c['clip']+'.mp4') if c['clip']!='fin' else '';sig=json.dumps([c,N,TM or P['fin']]);
     if os.path.exists(o) and os.path.exists(o+'.k') and open(o+'.k').read()==sig: continue
     if c['clip']=='fin':
         from playwright.sync_api import sync_playwright
