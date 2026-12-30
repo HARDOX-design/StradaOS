@@ -2602,3 +2602,90 @@ Faltan temas por activar	有主题需要激活
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	您的设置已恢复。尚需激活：{}。\n\n它们是用 ID {1} 激活的，而此屏幕现在的 ID 是 {2}。恢复出厂设置或把备份转到另一块屏幕时，ID 会改变。\n\n请通过 stradaos.org（联系）把两个 ID 发给我们，我们会免费重新激活。
 ID de esta pantalla	此屏幕的 ID
 Te lo pedimos si escribes por un tema que ya tenías	如果您就已拥有的主题联系我们，我们会需要它
+# 2.61: datos propios del OBD (#152)
+Datos propios	自定义数据
+Avanzado: agrega los de tu marca (caja, tanque…) o importa una lista de Torque Pro	高级：添加你的品牌专有数据（变速箱、油箱…）或导入 Torque Pro 列表
+En pausa	已暂停
+Volver a intentar	重试
+El escáner se desconectó dos veces al leer tus datos, así que StradaOS los dejó en pausa. Lo demás sigue funcionando	读取你的数据时诊断仪断开了两次，因此 StradaOS 已将其暂停。其他功能照常工作
+Tus datos	你的数据
+También salen en el panel del vehículo, en «Datos en vivo» y, si los eliges, en la barra de arriba. Para que uno avise, tócalo y elige «Avisos»	它们也会显示在车辆面板和“实时数据”中；如果选中，还会显示在顶栏。要让某项数据发出提醒，请点按它并选择“提醒”
+Agregar un dato	添加数据
+Con su cabecera, su PID y su fórmula	包括报头、PID 和公式
+Importar una lista de Torque Pro	导入 Torque Pro 列表
+Un archivo .csv de la memoria o de una USB	来自存储或 U 盘的 .csv 文件
+Agregar ejemplos	添加示例
+Cuatro datos que contesta el auto simulado, para conocer la función	模拟车辆会应答的四项数据，用来了解此功能
+Eliminar todos	全部删除
+Qué son y de dónde salen	它们是什么，从哪里来
+StradaOS solo lee: nunca cambia nada en el auto	StradaOS 只读取：绝不更改车辆中的任何内容
+Buscando listas…	正在查找列表…
+No se encontró ninguna lista	未找到列表
+Copia el archivo .csv de Torque Pro en la memoria de la pantalla o en una USB y vuelve a intentarlo.	请将 Torque Pro 的 .csv 文件复制到屏幕存储或 U 盘，然后重试。
+Elige la lista	选择列表
+Sin aviso	无提醒
+Quitar los avisos	移除提醒
+Revisa el dato	检查数据
+Cabecera (computador)	报头（控制单元）
+General	通用
+Fórmula	公式
+Mínimo	最小值
+Máximo	最大值
+Leerlo	读取
+Eliminar	删除
+Ya hay {} encendidos: apaga uno primero	已开启 {} 项：请先关闭一项
+PID (en hexadecimal)	PID（十六进制）
+Aceite de la caja	变速箱油
+7E0 = motor · 7E1 = caja · vacío = general	7E0 = 发动机 · 7E1 = 变速箱 · 留空 = 通用
+21D9 o 221E1C	21D9 或 221E1C
+El máximo tiene que ser mayor que el mínimo	最大值必须大于最小值
+Ya hay {} datos guardados: elimina alguno	已保存 {} 项数据：请删除一些
+Quedó guardado, pero apagado: ya hay {} encendidos	已保存但处于关闭状态：已开启 {} 项
+¿Eliminar este dato?	删除此数据？
+¿Eliminar todos tus datos?	删除你的所有数据？
+Se borran de esta pantalla. En el auto no cambia nada.	它们会从此屏幕中删除。车辆不会有任何变化。
+Preguntándole al auto…	正在询问车辆…
+Está fuera del mínimo y el máximo que pusiste: revisa la fórmula	超出你设置的最小值和最大值：请检查公式
+El auto contestó. Falta la fórmula	车辆已应答。缺少公式
+Respuesta	应答
+El auto contestó	车辆已应答
+No salió el dato	未获得数据
+El escáner no contestó a tiempo. Vuelve a intentarlo	诊断仪未及时应答。请重试
+Este archivo no es una lista de Torque Pro. Tiene que ser un .csv con las columnas Name, ModeAndPID y Equation.	此文件不是 Torque Pro 列表。它必须是包含 Name、ModeAndPID 和 Equation 列的 .csv 文件。
+Datos agregados: {}	已添加数据：{}
+Quedaron apagados: enciende los que quieras ver, hasta {} a la vez.	它们处于关闭状态：请开启你想查看的数据，最多同时 {} 项。
+No se agregaron porque pueden cambiar algo en el auto: {}	因可能更改车辆内容而未添加：{}
+No se agregaron porque StradaOS no entiende su código o su fórmula: {}	因 StradaOS 无法识别其代码或公式而未添加：{}
+Ya los tenías: {}	已存在：{}
+Lista de Torque Pro	Torque Pro 列表
+Además de los datos estándar, muchos autos entregan otros que cambian con la marca y el modelo: la temperatura de la caja automática, los litros del tanque, la presión de un turbo…\n\nPara leer uno hacen falta su cabecera (el computador), su PID y su fórmula. Los publican otros dueños en foros de tu modelo, casi siempre como listas para Torque Pro (.csv): puedes importarlas aquí.\n\n1. Agrega el dato o importa la lista.\n2. Tócalo y elige «Probar» con el motor en marcha.\n3. Compáralo con otro escáner o con lo esperable: una fórmula de otro modelo puede dar un número equivocado.\n\nStradaOS solo lee. Los códigos que pueden cambiar algo en el auto no se envían.	除标准数据外，许多车辆还提供因品牌和车型而异的其他数据：自动变速箱温度、油箱升数、涡轮压力…\n\n读取这些数据需要报头（控制单元）、PID 和公式。其他车主会在你的车型论坛上发布它们，通常是 Torque Pro 列表（.csv）：你可以在这里导入。\n\n1. 添加数据或导入列表。\n2. 在发动机运转时点按该数据并选择“测试”。\n3. 与其他诊断仪或预期值比较：其他车型的公式可能给出错误的数字。\n\nStradaOS 只读取。可能更改车辆内容的代码不会被发送。
+Este escáner no deja usar esa cabecera (les pasa a algunos ELM327 muy básicos)	此诊断仪不允许使用该报头（一些非常基础的 ELM327 会这样）
+Este auto no usa CAN: aquí solo se pueden leer datos propios sin cabecera	此车不使用 CAN：这里只能读取不带报头的自定义数据
+Este auto usa cabeceras de 29 bits, como 18DA10F1	此车使用 29 位报头，例如 18DA10F1
+Este auto usa cabeceras de 3 cifras, como 7E0	此车使用 3 位数的报头，例如 7E0
+Este escáner no vuelve bien a la lectura normal después de usar esa cabecera, así que StradaOS no la usa	使用该报头后，此诊断仪无法正常恢复常规读取，因此 StradaOS 不使用它
+El escáner no volvió a la lectura normal	诊断仪未恢复常规读取
+Se cortó la conexión con el escáner al pedir este dato	请求此数据时与诊断仪的连接中断
+El PID va en hexadecimal: 4 cifras (21D9) o 6 (221E1C)	PID 使用十六进制：4 位（21D9）或 6 位（221E1C）
+Ese código puede cambiar algo en el auto. StradaOS solo lee, así que no lo envía	该代码可能更改车辆内容。StradaOS 只读取，因此不会发送它
+La cabecera debe ser de diagnóstico: 3 cifras (7E1) o, en autos de 29 bits, 18DAxxF1	报头必须是诊断报头：3 位（7E1），29 位车辆则为 18DAxxF1
+El auto no tiene ese dato (lo rechazó)	车辆没有此数据（已拒绝）
+El auto no contestó. Revisa la cabecera y el PID, y que el motor esté encendido	车辆未应答。请检查报头和 PID，并确认发动机正在运转
+No entiendo la fórmula. Ejemplo: A*256+B o (A-40)/2	无法识别公式。示例：A*256+B 或 (A-40)/2
+StradaOS todavía no entiende esta función de Torque: {}	StradaOS 尚不支持此 Torque 函数：{}
+La fórmula usa {}, pero la respuesta del auto no trae tantos bytes	公式使用了 {}，但车辆的应答没有那么多字节
+La fórmula no da un número con esta respuesta	公式无法用此应答得出数字
+# 2.61: prueba gratis de temas y aviso en celulares
+Usa {} gratis durante {1} minutos. No se cobra nada ni tienes que poner una tarjeta.	免费使用 {} {1} 分钟。不收取任何费用，也不需要绑定银行卡。
+La prueba es una sola vez por tema y los minutos solo cuentan con la pantalla encendida. Al terminar vuelve el tema que tienes ahora; si vas andando, cambia cuando el carro se detenga.	每个主题只能试用一次，只有屏幕亮着时才计时。结束后会恢复你现在的主题；如果正在行驶，会等停车后再切换。
+Si empiezas, se termina la prueba de {}.	如果现在开始，{} 的试用将结束。
+Empezar la prueba	开始试用
+¿Quieres probarlo antes?	想先试用一下吗？
+Ya probaste {} en este equipo. La prueba gratis es una sola vez por tema.	你已经在这台设备上试用过 {}。每个主题只能免费试用一次。
+¿Vas a usar StradaOS en tu carro?	你要在车上使用 StradaOS 吗？
+StradaOS está hecha para la pantalla Android del carro. También sirve una tablet o un celular que ya no uses, fijo en el tablero y acostado.\n\nSi tu carro tiene pantalla Android, instálala allá para aprovecharla mejor.	StradaOS 是为车载安卓屏幕设计的。也可以用闲置的平板或手机，横着固定在仪表台上。\n\n如果你的车有安卓屏幕，安装在那里效果更好。
+Usarla en este equipo	在这台设备上使用
+Cómo instalarla en mi pantalla	如何安装到我的车机
+Instalar StradaOS en la pantalla del carro	在车载屏幕上安装 StradaOS
+1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. 在车载屏幕上打开 Google Play，搜索“StradaOS”。\n2. 安装后将它设为主屏幕。\n3. 如果你购买过主题，请在那里登录同一个 Google 账号，然后点按“恢复购买”。\n\n完整指南见 stradaos.org。
+1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. 在车载屏幕上打开 stradaos.org 下载 StradaOS。也可以在这里下载，再用 U 盘拷过去。\n2. 打开文件进行安装。支持 Android 4.1 及以上版本。\n3. 将 StradaOS 设为主屏幕。

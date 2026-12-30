@@ -2605,3 +2605,90 @@ Faltan temas por activar	Faltam temas para ativar
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	Seus ajustes já voltaram. Falta ativar: {}.\n\nForam ativados com o ID {1} e esta tela agora tem o ID {2}. O ID muda ao restaurar a tela de fábrica ou ao passar o backup para outra tela.\n\nEscreva para nós em stradaos.org (Contato) com os dois IDs e ativamos de novo sem custo.
 ID de esta pantalla	ID desta tela
 Te lo pedimos si escribes por un tema que ya tenías	Pedimos se você escrever sobre um tema que já tinha
+# 2.61: datos propios del OBD (#152)
+Datos propios	Dados personalizados
+Avanzado: agrega los de tu marca (caja, tanque…) o importa una lista de Torque Pro	Avançado: adicione os da sua marca (câmbio, tanque…) ou importe uma lista do Torque Pro
+En pausa	Em pausa
+Volver a intentar	Tentar de novo
+El escáner se desconectó dos veces al leer tus datos, así que StradaOS los dejó en pausa. Lo demás sigue funcionando	O scanner se desconectou duas vezes ao ler seus dados, então o StradaOS os deixou em pausa. O resto continua funcionando
+Tus datos	Seus dados
+También salen en el panel del vehículo, en «Datos en vivo» y, si los eliges, en la barra de arriba. Para que uno avise, tócalo y elige «Avisos»	Também aparecem no painel do veículo, em «Dados ao vivo» e, se você escolher, na barra de cima. Para receber um aviso de um deles, toque nele e escolha «Avisos»
+Agregar un dato	Adicionar um dado
+Con su cabecera, su PID y su fórmula	Com o cabeçalho, o PID e a fórmula
+Importar una lista de Torque Pro	Importar uma lista do Torque Pro
+Un archivo .csv de la memoria o de una USB	Um arquivo .csv da memória ou de um USB
+Agregar ejemplos	Adicionar exemplos
+Cuatro datos que contesta el auto simulado, para conocer la función	Quatro dados que o carro simulado responde, para conhecer a função
+Eliminar todos	Excluir todos
+Qué son y de dónde salen	O que são e de onde vêm
+StradaOS solo lee: nunca cambia nada en el auto	O StradaOS só lê: nunca muda nada no carro
+Buscando listas…	Procurando listas…
+No se encontró ninguna lista	Nenhuma lista encontrada
+Copia el archivo .csv de Torque Pro en la memoria de la pantalla o en una USB y vuelve a intentarlo.	Copie o arquivo .csv do Torque Pro para a memória da tela ou para um USB e tente de novo.
+Elige la lista	Escolha a lista
+Sin aviso	Sem aviso
+Quitar los avisos	Remover os avisos
+Revisa el dato	Confira o dado
+Cabecera (computador)	Cabeçalho (computador)
+General	Geral
+Fórmula	Fórmula
+Mínimo	Mínimo
+Máximo	Máximo
+Leerlo	Ler
+Eliminar	Excluir
+Ya hay {} encendidos: apaga uno primero	Já há {} ligados: desligue um primeiro
+PID (en hexadecimal)	PID (em hexadecimal)
+Aceite de la caja	Óleo do câmbio
+7E0 = motor · 7E1 = caja · vacío = general	7E0 = motor · 7E1 = câmbio · vazio = geral
+21D9 o 221E1C	21D9 ou 221E1C
+El máximo tiene que ser mayor que el mínimo	O máximo precisa ser maior que o mínimo
+Ya hay {} datos guardados: elimina alguno	Já há {} dados salvos: exclua algum
+Quedó guardado, pero apagado: ya hay {} encendidos	Foi salvo, mas desligado: já há {} ligados
+¿Eliminar este dato?	Excluir este dado?
+¿Eliminar todos tus datos?	Excluir todos os seus dados?
+Se borran de esta pantalla. En el auto no cambia nada.	Eles são apagados desta tela. No carro nada muda.
+Preguntándole al auto…	Perguntando ao carro…
+Está fuera del mínimo y el máximo que pusiste: revisa la fórmula	Está fora do mínimo e do máximo que você definiu: confira a fórmula
+El auto contestó. Falta la fórmula	O carro respondeu. Falta a fórmula
+Respuesta	Resposta
+El auto contestó	O carro respondeu
+No salió el dato	O dado não saiu
+El escáner no contestó a tiempo. Vuelve a intentarlo	O scanner não respondeu a tempo. Tente de novo
+Este archivo no es una lista de Torque Pro. Tiene que ser un .csv con las columnas Name, ModeAndPID y Equation.	Este arquivo não é uma lista do Torque Pro. Precisa ser um .csv com as colunas Name, ModeAndPID e Equation.
+Datos agregados: {}	Dados adicionados: {}
+Quedaron apagados: enciende los que quieras ver, hasta {} a la vez.	Ficaram desligados: ligue os que quiser ver, até {} de cada vez.
+No se agregaron porque pueden cambiar algo en el auto: {}	Não foram adicionados porque podem mudar algo no carro: {}
+No se agregaron porque StradaOS no entiende su código o su fórmula: {}	Não foram adicionados porque o StradaOS não entende o código ou a fórmula: {}
+Ya los tenías: {}	Você já os tinha: {}
+Lista de Torque Pro	Lista do Torque Pro
+Además de los datos estándar, muchos autos entregan otros que cambian con la marca y el modelo: la temperatura de la caja automática, los litros del tanque, la presión de un turbo…\n\nPara leer uno hacen falta su cabecera (el computador), su PID y su fórmula. Los publican otros dueños en foros de tu modelo, casi siempre como listas para Torque Pro (.csv): puedes importarlas aquí.\n\n1. Agrega el dato o importa la lista.\n2. Tócalo y elige «Probar» con el motor en marcha.\n3. Compáralo con otro escáner o con lo esperable: una fórmula de otro modelo puede dar un número equivocado.\n\nStradaOS solo lee. Los códigos que pueden cambiar algo en el auto no se envían.	Além dos dados padrão, muitos carros fornecem outros que mudam conforme a marca e o modelo: a temperatura do câmbio automático, os litros do tanque, a pressão de um turbo…\n\nPara ler um deles são necessários o cabeçalho (o computador), o PID e a fórmula. Outros donos os publicam em fóruns do seu modelo, quase sempre como listas para o Torque Pro (.csv): você pode importá-las aqui.\n\n1. Adicione o dado ou importe a lista.\n2. Toque nele e escolha «Testar» com o motor ligado.\n3. Compare com outro scanner ou com o esperado: uma fórmula de outro modelo pode dar um número errado.\n\nO StradaOS só lê. Os códigos que podem mudar algo no carro não são enviados.
+Este escáner no deja usar esa cabecera (les pasa a algunos ELM327 muy básicos)	Este scanner não permite usar esse cabeçalho (acontece com alguns ELM327 muito básicos)
+Este auto no usa CAN: aquí solo se pueden leer datos propios sin cabecera	Este carro não usa CAN: aqui só é possível ler dados personalizados sem cabeçalho
+Este auto usa cabeceras de 29 bits, como 18DA10F1	Este carro usa cabeçalhos de 29 bits, como 18DA10F1
+Este auto usa cabeceras de 3 cifras, como 7E0	Este carro usa cabeçalhos de 3 dígitos, como 7E0
+Este escáner no vuelve bien a la lectura normal después de usar esa cabecera, así que StradaOS no la usa	Este scanner não volta bem à leitura normal depois de usar esse cabeçalho, então o StradaOS não o usa
+El escáner no volvió a la lectura normal	O scanner não voltou à leitura normal
+Se cortó la conexión con el escáner al pedir este dato	A conexão com o scanner caiu ao pedir este dado
+El PID va en hexadecimal: 4 cifras (21D9) o 6 (221E1C)	O PID é em hexadecimal: 4 dígitos (21D9) ou 6 (221E1C)
+Ese código puede cambiar algo en el auto. StradaOS solo lee, así que no lo envía	Esse código pode mudar algo no carro. O StradaOS só lê, então não o envia
+La cabecera debe ser de diagnóstico: 3 cifras (7E1) o, en autos de 29 bits, 18DAxxF1	O cabeçalho deve ser de diagnóstico: 3 dígitos (7E1) ou, em carros de 29 bits, 18DAxxF1
+El auto no tiene ese dato (lo rechazó)	O carro não tem esse dado (recusou)
+El auto no contestó. Revisa la cabecera y el PID, y que el motor esté encendido	O carro não respondeu. Confira o cabeçalho e o PID, e se o motor está ligado
+No entiendo la fórmula. Ejemplo: A*256+B o (A-40)/2	Não entendo a fórmula. Exemplo: A*256+B ou (A-40)/2
+StradaOS todavía no entiende esta función de Torque: {}	O StradaOS ainda não entende esta função do Torque: {}
+La fórmula usa {}, pero la respuesta del auto no trae tantos bytes	A fórmula usa {}, mas a resposta do carro não traz tantos bytes
+La fórmula no da un número con esta respuesta	A fórmula não dá um número com esta resposta
+# 2.61: prueba gratis de temas y aviso en celulares
+Usa {} gratis durante {1} minutos. No se cobra nada ni tienes que poner una tarjeta.	Use {} grátis por {1} minutos. Nada é cobrado e você não precisa cadastrar um cartão.
+La prueba es una sola vez por tema y los minutos solo cuentan con la pantalla encendida. Al terminar vuelve el tema que tienes ahora; si vas andando, cambia cuando el carro se detenga.	O teste é só uma vez por tema, e os minutos só contam com a tela ligada. Ao terminar, volta o tema que você tem agora; se estiver dirigindo, ele muda quando o carro parar.
+Si empiezas, se termina la prueba de {}.	Se você começar, o teste de {} termina.
+Empezar la prueba	Começar o teste
+¿Quieres probarlo antes?	Quer testar antes?
+Ya probaste {} en este equipo. La prueba gratis es una sola vez por tema.	Você já testou {} neste aparelho. O teste grátis é só uma vez por tema.
+¿Vas a usar StradaOS en tu carro?	Você vai usar o StradaOS no carro?
+StradaOS está hecha para la pantalla Android del carro. También sirve una tablet o un celular que ya no uses, fijo en el tablero y acostado.\n\nSi tu carro tiene pantalla Android, instálala allá para aprovecharla mejor.	O StradaOS foi feito para a tela Android do carro. Também serve um tablet ou um celular que você não usa mais, fixo no painel e deitado.\n\nSe o seu carro tem tela Android, instale lá para aproveitar melhor.
+Usarla en este equipo	Usar neste aparelho
+Cómo instalarla en mi pantalla	Como instalar na minha tela
+Instalar StradaOS en la pantalla del carro	Instalar o StradaOS na tela do carro
+1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. Na tela do carro, abra o Google Play e procure por “StradaOS”.\n2. Instale e escolha como tela inicial.\n3. Se você comprou um tema, entre lá com a mesma conta do Google e toque em “Restaurar compras”.\n\nO guia completo está em stradaos.org.
+1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. Na tela do carro, abra stradaos.org e baixe o StradaOS. Você também pode baixar aqui e passar o arquivo com um pendrive.\n2. Abra o arquivo para instalar. Funciona a partir do Android 4.1.\n3. Escolha o StradaOS como tela inicial.

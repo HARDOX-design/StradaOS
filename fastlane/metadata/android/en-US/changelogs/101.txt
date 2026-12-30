@@ -1,0 +1,9 @@
+Try the paid themes for free: 20 minutes each, no card needed. Once per theme.
+
+OBD-II scanner: add values specific to your make, such as gearbox temperature, or import a Torque Pro list. StradaOS only reads: it never changes anything in the car.
+
+No more false battery alert when turning the ignition on. Consumption no longer adds up at 0 rpm.
+
+Fewer freezes at startup.
+
+Topway units: "Desconocido" no longer shows up as a song.

@@ -1,5 +1,7 @@
 {
   "on": false,
-  "min": 30,
+  "min": 20,
+  "free": true,
+  "free_min": 20,
   "api": "https://stradaos-pruebas.stradaoslauncher.workers.dev"
 }

@@ -2587,3 +2587,90 @@ Faltan temas por activar	Vannak még aktiválandó témák
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	A beállításaid visszatértek. Még aktiválni kell: {}.\n\nA(z) {1} azonosítóval lettek aktiválva, ennek a képernyőnek pedig most {2} az azonosítója. Az azonosító megváltozik gyári visszaállításkor, vagy ha a mentést másik képernyőre viszed.\n\nÍrj nekünk a stradaos.org oldalon (Kapcsolat) a két azonosítóval, és ingyen újra aktiváljuk őket.
 ID de esta pantalla	A képernyő azonosítója
 Te lo pedimos si escribes por un tema que ya tenías	Ezt kérjük, ha egy már meglévő témád miatt írsz
+# 2.61: datos propios del OBD (#152)
+Datos propios	Egyéni adatok
+Avanzado: agrega los de tu marca (caja, tanque…) o importa una lista de Torque Pro	Haladó: add hozzá a márkád saját adatait (váltó, tank…), vagy importálj egy Torque Pro listát
+En pausa	Szüneteltetve
+Volver a intentar	Újra
+El escáner se desconectó dos veces al leer tus datos, así que StradaOS los dejó en pausa. Lo demás sigue funcionando	A szkenner kétszer megszakadt az adataid olvasása közben, ezért a StradaOS szüneteltette őket. Minden más tovább működik
+Tus datos	Saját adataid
+También salen en el panel del vehículo, en «Datos en vivo» y, si los eliges, en la barra de arriba. Para que uno avise, tócalo y elige «Avisos»	A járműpanelen, az „Élő adatok” között és – ha kiválasztod – a felső sávon is megjelennek. Ha figyelmeztetést szeretnél, koppints az adatra, és válaszd a „Figyelmeztetések” lehetőséget
+Agregar un dato	Adat hozzáadása
+Con su cabecera, su PID y su fórmula	Fejléccel, PID-del és képlettel
+Importar una lista de Torque Pro	Torque Pro lista importálása
+Un archivo .csv de la memoria o de una USB	.csv fájl a tárhelyről vagy USB-ről
+Agregar ejemplos	Példák hozzáadása
+Cuatro datos que contesta el auto simulado, para conocer la función	Négy adat, amelyre a szimulált autó válaszol, a funkció megismeréséhez
+Eliminar todos	Összes törlése
+Qué son y de dónde salen	Mik ezek, és honnan származnak
+StradaOS solo lee: nunca cambia nada en el auto	A StradaOS csak olvas: soha nem változtat meg semmit az autóban
+Buscando listas…	Listák keresése…
+No se encontró ninguna lista	Nem található lista
+Copia el archivo .csv de Torque Pro en la memoria de la pantalla o en una USB y vuelve a intentarlo.	Másold a Torque Pro .csv fájlját a kijelző tárhelyére vagy USB-re, és próbáld újra.
+Elige la lista	Válaszd ki a listát
+Sin aviso	Nincs figyelmeztetés
+Quitar los avisos	Figyelmeztetések eltávolítása
+Revisa el dato	Ellenőrizd az adatot
+Cabecera (computador)	Fejléc (vezérlő)
+General	Általános
+Fórmula	Képlet
+Mínimo	Minimum
+Máximo	Maximum
+Leerlo	Olvasás
+Eliminar	Törlés
+Ya hay {} encendidos: apaga uno primero	Már {} be van kapcsolva: előbb kapcsolj ki egyet
+PID (en hexadecimal)	PID (hexadecimális)
+Aceite de la caja	Váltóolaj
+7E0 = motor · 7E1 = caja · vacío = general	7E0 = motor · 7E1 = váltó · üres = általános
+21D9 o 221E1C	21D9 vagy 221E1C
+El máximo tiene que ser mayor que el mínimo	A maximumnak nagyobbnak kell lennie a minimumnál
+Ya hay {} datos guardados: elimina alguno	Már {} mentett adat van: törölj néhányat
+Quedó guardado, pero apagado: ya hay {} encendidos	Elmentve, de kikapcsolva: már {} be van kapcsolva
+¿Eliminar este dato?	Törlöd ezt az adatot?
+¿Eliminar todos tus datos?	Törlöd az összes saját adatodat?
+Se borran de esta pantalla. En el auto no cambia nada.	Erről a kijelzőről törlődnek. Az autóban semmi sem változik.
+Preguntándole al auto…	Az autó lekérdezése…
+Está fuera del mínimo y el máximo que pusiste: revisa la fórmula	A megadott minimumon és maximumon kívül esik: ellenőrizd a képletet
+El auto contestó. Falta la fórmula	Az autó válaszolt. Hiányzik a képlet
+Respuesta	Válasz
+El auto contestó	Az autó válaszolt
+No salió el dato	Nem érkezett adat
+El escáner no contestó a tiempo. Vuelve a intentarlo	A szkenner nem válaszolt időben. Próbáld újra
+Este archivo no es una lista de Torque Pro. Tiene que ser un .csv con las columnas Name, ModeAndPID y Equation.	Ez a fájl nem Torque Pro lista. .csv fájlnak kell lennie Name, ModeAndPID és Equation oszlopokkal.
+Datos agregados: {}	Hozzáadott adatok: {}
+Quedaron apagados: enciende los que quieras ver, hasta {} a la vez.	Kikapcsolva maradtak: kapcsold be, amelyeket látni szeretnél, egyszerre legfeljebb {} adatot.
+No se agregaron porque pueden cambiar algo en el auto: {}	Nem lettek hozzáadva, mert megváltoztathatnak valamit az autóban: {}
+No se agregaron porque StradaOS no entiende su código o su fórmula: {}	Nem lettek hozzáadva, mert a StradaOS nem érti a kódjukat vagy a képletüket: {}
+Ya los tenías: {}	Már megvoltak: {}
+Lista de Torque Pro	Torque Pro lista
+Además de los datos estándar, muchos autos entregan otros que cambian con la marca y el modelo: la temperatura de la caja automática, los litros del tanque, la presión de un turbo…\n\nPara leer uno hacen falta su cabecera (el computador), su PID y su fórmula. Los publican otros dueños en foros de tu modelo, casi siempre como listas para Torque Pro (.csv): puedes importarlas aquí.\n\n1. Agrega el dato o importa la lista.\n2. Tócalo y elige «Probar» con el motor en marcha.\n3. Compáralo con otro escáner o con lo esperable: una fórmula de otro modelo puede dar un número equivocado.\n\nStradaOS solo lee. Los códigos que pueden cambiar algo en el auto no se envían.	A szabványos adatokon kívül sok autó mást is megad, márkától és modelltől függően: az automata váltó hőmérsékletét, a tankban lévő litereket, a turbónyomást…\n\nEgy ilyen olvasásához kell a fejléce (a vezérlő), a PID-je és a képlete. Más tulajdonosok a modelled fórumain teszik közzé őket, szinte mindig Torque Pro listaként (.csv): ezeket itt importálhatod.\n\n1. Add hozzá az adatot, vagy importáld a listát.\n2. Koppints rá, és járó motornál válaszd a „Kipróbálás” lehetőséget.\n3. Hasonlítsd össze egy másik szkennerrel vagy a várható értékkel: egy másik modell képlete hibás számot adhat.\n\nA StradaOS csak olvas. Azokat a kódokat, amelyek megváltoztathatnak valamit az autóban, nem küldi el.
+Este escáner no deja usar esa cabecera (les pasa a algunos ELM327 muy básicos)	Ez a szkenner nem engedi ezt a fejlécet (néhány nagyon egyszerű ELM327-nél előfordul)
+Este auto no usa CAN: aquí solo se pueden leer datos propios sin cabecera	Ez az autó nem használ CAN-t: itt csak fejléc nélküli egyéni adatok olvashatók
+Este auto usa cabeceras de 29 bits, como 18DA10F1	Ez az autó 29 bites fejléceket használ, például 18DA10F1
+Este auto usa cabeceras de 3 cifras, como 7E0	Ez az autó 3 jegyű fejléceket használ, például 7E0
+Este escáner no vuelve bien a la lectura normal después de usar esa cabecera, así que StradaOS no la usa	Ez a szkenner nem tér vissza rendesen a normál olvasáshoz e fejléc használata után, ezért a StradaOS nem használja
+El escáner no volvió a la lectura normal	A szkenner nem tért vissza a normál olvasáshoz
+Se cortó la conexión con el escáner al pedir este dato	Megszakadt a kapcsolat a szkennerrel az adat kérése közben
+El PID va en hexadecimal: 4 cifras (21D9) o 6 (221E1C)	A PID hexadecimális: 4 jegy (21D9) vagy 6 (221E1C)
+Ese código puede cambiar algo en el auto. StradaOS solo lee, así que no lo envía	Ez a kód megváltoztathat valamit az autóban. A StradaOS csak olvas, ezért nem küldi el
+La cabecera debe ser de diagnóstico: 3 cifras (7E1) o, en autos de 29 bits, 18DAxxF1	A fejlécnek diagnosztikainak kell lennie: 3 jegy (7E1), 29 bites autóknál 18DAxxF1
+El auto no tiene ese dato (lo rechazó)	Az autóban nincs ilyen adat (elutasította)
+El auto no contestó. Revisa la cabecera y el PID, y que el motor esté encendido	Az autó nem válaszolt. Ellenőrizd a fejlécet és a PID-et, és hogy jár-e a motor
+No entiendo la fórmula. Ejemplo: A*256+B o (A-40)/2	Nem értem a képletet. Példa: A*256+B vagy (A-40)/2
+StradaOS todavía no entiende esta función de Torque: {}	A StradaOS még nem érti ezt a Torque függvényt: {}
+La fórmula usa {}, pero la respuesta del auto no trae tantos bytes	A képlet a(z) {} bájtot használja, de az autó válasza nem tartalmaz ennyi bájtot
+La fórmula no da un número con esta respuesta	A képlet ezzel a válasszal nem ad számot
+# 2.61: prueba gratis de temas y aviso en celulares
+Usa {} gratis durante {1} minutos. No se cobra nada ni tienes que poner una tarjeta.	Használd ingyen a(z) {} témát {1} percig. Nem kerül semmibe, és kártyát sem kell megadnod.
+La prueba es una sola vez por tema y los minutos solo cuentan con la pantalla encendida. Al terminar vuelve el tema que tienes ahora; si vas andando, cambia cuando el carro se detenga.	Minden téma csak egyszer próbálható ki, és a percek csak bekapcsolt kijelzőnél számítanak. A végén visszatér a mostani témád; menet közben csak akkor vált, amikor az autó megáll.
+Si empiezas, se termina la prueba de {}.	Ha elindítod, a(z) {} próbája véget ér.
+Empezar la prueba	Próba indítása
+¿Quieres probarlo antes?	Kipróbálnád előbb?
+Ya probaste {} en este equipo. La prueba gratis es una sola vez por tema.	A(z) {} témát ezen az eszközön már kipróbáltad. Az ingyenes próba témánként egyszer vehető igénybe.
+¿Vas a usar StradaOS en tu carro?	Az autódban fogod használni a StradaOS-t?
+StradaOS está hecha para la pantalla Android del carro. También sirve una tablet o un celular que ya no uses, fijo en el tablero y acostado.\n\nSi tu carro tiene pantalla Android, instálala allá para aprovecharla mejor.	A StradaOS az autó androidos kijelzőjére készült. Egy már nem használt tablet vagy telefon is megfelel, fekvő helyzetben a műszerfalra rögzítve.\n\nHa az autódban androidos kijelző van, telepítsd arra, hogy a legtöbbet hozd ki belőle.
+Usarla en este equipo	Használat ezen az eszközön
+Cómo instalarla en mi pantalla	Hogyan telepítsem a kijelzőmre
+Instalar StradaOS en la pantalla del carro	A StradaOS telepítése az autó kijelzőjére
+1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. Az autó kijelzőjén nyisd meg a Google Playt, és keresd meg a „StradaOS” alkalmazást.\n2. Telepítsd, és válaszd kezdőképernyőnek.\n3. Ha vettél témát, jelentkezz be ott ugyanazzal a Google-fiókkal, és koppints a „Vásárlások visszaállítása” gombra.\n\nA teljes útmutató a stradaos.org oldalon található.
+1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. Az autó kijelzőjén nyisd meg a stradaos.org oldalt, és töltsd le a StradaOS-t. Itt is letöltheted, és pendrive-on átviheted a fájlt.\n2. A telepítéshez nyisd meg a fájlt. Android 4.1-től működik.\n3. Válaszd a StradaOS-t kezdőképernyőnek.

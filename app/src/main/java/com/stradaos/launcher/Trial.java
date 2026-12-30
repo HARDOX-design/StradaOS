@@ -28,6 +28,11 @@ import javax.crypto.spec.SecretKeySpec;
  * depende de la hora del sistema), así cambiar la hora o quitar internet no alarga la prueba.
  *
  * Interruptor remoto: prueba.json en main (on, min, api). Se enciende cuando AdSense apruebe el sitio.
+ *
+ * 2.61 (Andrés, 29 dic.): mientras tanto, prueba GRATIS SIN ANUNCIO, 20 minutos y una sola vez por tema. No necesita
+ * internet, llave ni servicio y no envía nada: lo ya probado queda en este equipo (try_used_<tema>), no vuelve al
+ * restaurar una copia y solo se pierde al borrar todos los datos de StradaOS. Se apaga con "free": false en prueba.json;
+ * si "on" también está encendido, quien ya usó la suya puede probar otra vez viendo el anuncio (1 vez al día).
  */
 final class Trial {
     private Trial() { }
@@ -60,13 +65,43 @@ final class Trial {
     static boolean enabled(Context c) {
         if (key(c).length() == 0) return false;
         SharedPreferences sp = p(c);
-        // en StradaOS Prueba también aparece con «Prueba: desbloquear como en la versión normal» (lic_test), para probarla a mano
-        return sp.getBoolean("try_on", false) || (debug(c) && (sp.getBoolean("try_force", false) || sp.getBoolean("lic_test", false)));
+        // 2.61: en StradaOS Prueba solo con try_force (antes también con lic_test): si no, tras la gratis ofrecía la del anuncio
+        return sp.getBoolean("try_on", false) || (debug(c) && sp.getBoolean("try_force", false));
     }
 
     static int minutes(Context c) {
-        int m = p(c).getInt("try_min", 30);
-        return m < 5 || m > 120 ? 30 : m;
+        int m = p(c).getInt("try_min", 20);
+        return m < 5 || m > 120 ? 20 : m;
+    }
+
+    /** Minutos de la prueba gratis sin anuncio («free_min» en prueba.json). */
+    static int freeMinutes(Context c) {
+        int m = p(c).getInt("try_free_min", 20);
+        return m < 5 || m > 120 ? 20 : m;
+    }
+
+    static final int NONE = 0, FREE = 1, AD = 2;
+
+    /** Qué prueba se ofrece de este tema: la gratis (una sola vez), la del anuncio o ninguna. */
+    static int offer(Context c, String theme) {
+        if (active(c, theme)) return NONE;
+        SharedPreferences sp = p(c);
+        if (sp.getBoolean("try_free", true) && !used(c, theme)) return FREE;
+        return enabled(c) ? AD : NONE;
+    }
+
+    /** ¿Ya usó aquí la prueba gratis de este tema? */
+    static boolean used(Context c, String theme) { return p(c).getBoolean("try_used_" + theme, false); }
+
+    /** La prueba gratis: queda anotada apenas empieza. */
+    static void startFree(Context c, String theme, String current) {
+        p(c).edit().putBoolean("try_used_" + theme, true).commit();
+        start(c, theme, current, freeMinutes(c) * 60000L);
+    }
+
+    /** El tema en prueba ya es suyo (lo compró): se olvida la prueba y el tema se queda puesto. */
+    static void drop(Context c) {
+        p(c).edit().remove("try_theme").remove("try_left").remove("try_prev").remove("try_warned").remove("try_over").remove("try_tick").commit();
     }
 
     static String api(Context c) {
@@ -90,9 +125,12 @@ final class Trial {
             for (String u : CONF) {
                 try {
                     JSONObject o = new JSONObject(new String(Net.get(u + "?t=" + (System.currentTimeMillis() / 600000), 10000), "UTF-8"));
-                    SharedPreferences.Editor e = sp.edit().putBoolean("try_on", o.optBoolean("on", false));
-                    int m = o.optInt("min", 30);
+                    SharedPreferences.Editor e = sp.edit().putBoolean("try_on", o.optBoolean("on", false))
+                        .putBoolean("try_free", o.optBoolean("free", true));
+                    int m = o.optInt("min", 20);
                     if (m >= 5 && m <= 120) e.putInt("try_min", m);
+                    int f = o.optInt("free_min", 20);
+                    if (f >= 5 && f <= 120) e.putInt("try_free_min", f);
                     String a = o.optString("api", "");
                     if (okApi(a)) e.putString("try_api", a);
                     e.apply();
@@ -270,7 +308,7 @@ final class Trial {
     static String end(Context c, String current) {
         SharedPreferences sp = p(c);
         String t = theme(c), prev = sp.getString("try_prev", "");
-        sp.edit().remove("try_theme").remove("try_left").remove("try_prev").remove("try_warned").remove("try_over").remove("try_tick").commit();
+        drop(c);
         if (t == null || current == null || !current.equals(t)) return null;
         return prev == null ? "" : prev;
     }

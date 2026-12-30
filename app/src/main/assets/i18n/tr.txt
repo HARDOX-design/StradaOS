@@ -2604,3 +2604,90 @@ Faltan temas por activar	Etkinleştirilecek temalar var
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	Ayarlarınız geri geldi. Etkinleştirilmesi gereken: {}.\n\n{1} kimliğiyle etkinleştirilmişlerdi ve bu ekranın kimliği artık {2}. Kimlik, ekran fabrika ayarlarına döndürülünce veya yedek başka bir ekrana taşınınca değişir.\n\nstradaos.org (İletişim) üzerinden iki kimlikle bize yazın, ücretsiz olarak yeniden etkinleştirelim.
 ID de esta pantalla	Bu ekranın kimliği
 Te lo pedimos si escribes por un tema que ya tenías	Daha önce sahip olduğunuz bir tema için yazarsanız bunu isteriz
+# 2.61: datos propios del OBD (#152)
+Datos propios	Özel veriler
+Avanzado: agrega los de tu marca (caja, tanque…) o importa una lista de Torque Pro	Gelişmiş: markanıza ait verileri ekleyin (şanzıman, depo…) veya bir Torque Pro listesi içe aktarın
+En pausa	Duraklatıldı
+Volver a intentar	Yeniden dene
+El escáner se desconectó dos veces al leer tus datos, así que StradaOS los dejó en pausa. Lo demás sigue funcionando	Tarayıcı verilerinizi okurken iki kez bağlantıyı kesti, bu yüzden StradaOS onları duraklattı. Diğer her şey çalışmaya devam ediyor
+Tus datos	Verileriniz
+También salen en el panel del vehículo, en «Datos en vivo» y, si los eliges, en la barra de arriba. Para que uno avise, tócalo y elige «Avisos»	Araç panelinde, «Canlı veriler» içinde ve seçerseniz üst çubukta da görünür. Birinden uyarı almak için ona dokunup «Uyarılar»ı seçin
+Agregar un dato	Veri ekle
+Con su cabecera, su PID y su fórmula	Başlığı, PID'si ve formülüyle
+Importar una lista de Torque Pro	Torque Pro listesi içe aktar
+Un archivo .csv de la memoria o de una USB	Bellekten veya USB'den bir .csv dosyası
+Agregar ejemplos	Örnek ekle
+Cuatro datos que contesta el auto simulado, para conocer la función	Özelliği tanımak için sanal aracın yanıtladığı dört veri
+Eliminar todos	Tümünü sil
+Qué son y de dónde salen	Nedir ve nereden gelir
+StradaOS solo lee: nunca cambia nada en el auto	StradaOS yalnızca okur: araçta hiçbir şeyi değiştirmez
+Buscando listas…	Listeler aranıyor…
+No se encontró ninguna lista	Liste bulunamadı
+Copia el archivo .csv de Torque Pro en la memoria de la pantalla o en una USB y vuelve a intentarlo.	Torque Pro .csv dosyasını ekranın belleğine veya bir USB'ye kopyalayıp yeniden deneyin.
+Elige la lista	Listeyi seçin
+Sin aviso	Uyarı yok
+Quitar los avisos	Uyarıları kaldır
+Revisa el dato	Veriyi kontrol edin
+Cabecera (computador)	Başlık (kontrol ünitesi)
+General	Genel
+Fórmula	Formül
+Mínimo	En düşük
+Máximo	En yüksek
+Leerlo	Oku
+Eliminar	Sil
+Ya hay {} encendidos: apaga uno primero	Zaten {} veri açık: önce birini kapatın
+PID (en hexadecimal)	PID (onaltılık)
+Aceite de la caja	Şanzıman yağı
+7E0 = motor · 7E1 = caja · vacío = general	7E0 = motor · 7E1 = şanzıman · boş = genel
+21D9 o 221E1C	21D9 veya 221E1C
+El máximo tiene que ser mayor que el mínimo	En yüksek değer en düşükten büyük olmalı
+Ya hay {} datos guardados: elimina alguno	Zaten {} kayıtlı veri var: bazılarını silin
+Quedó guardado, pero apagado: ya hay {} encendidos	Kaydedildi ama kapalı: zaten {} veri açık
+¿Eliminar este dato?	Bu veri silinsin mi?
+¿Eliminar todos tus datos?	Tüm verileriniz silinsin mi?
+Se borran de esta pantalla. En el auto no cambia nada.	Bu ekrandan silinir. Araçta hiçbir şey değişmez.
+Preguntándole al auto…	Araca soruluyor…
+Está fuera del mínimo y el máximo que pusiste: revisa la fórmula	Belirlediğiniz en düşük ve en yüksek değerin dışında: formülü kontrol edin
+El auto contestó. Falta la fórmula	Araç yanıt verdi. Formül eksik
+Respuesta	Yanıt
+El auto contestó	Araç yanıt verdi
+No salió el dato	Veri alınamadı
+El escáner no contestó a tiempo. Vuelve a intentarlo	Tarayıcı zamanında yanıt vermedi. Yeniden deneyin
+Este archivo no es una lista de Torque Pro. Tiene que ser un .csv con las columnas Name, ModeAndPID y Equation.	Bu dosya bir Torque Pro listesi değil. Name, ModeAndPID ve Equation sütunları olan bir .csv olmalı.
+Datos agregados: {}	Eklenen veriler: {}
+Quedaron apagados: enciende los que quieras ver, hasta {} a la vez.	Kapalı bırakıldılar: görmek istediklerinizi açın, aynı anda en fazla {}.
+No se agregaron porque pueden cambiar algo en el auto: {}	Araçta bir şeyi değiştirebilecekleri için eklenmedi: {}
+No se agregaron porque StradaOS no entiende su código o su fórmula: {}	StradaOS kodunu veya formülünü anlamadığı için eklenmedi: {}
+Ya los tenías: {}	Zaten vardı: {}
+Lista de Torque Pro	Torque Pro listesi
+Además de los datos estándar, muchos autos entregan otros que cambian con la marca y el modelo: la temperatura de la caja automática, los litros del tanque, la presión de un turbo…\n\nPara leer uno hacen falta su cabecera (el computador), su PID y su fórmula. Los publican otros dueños en foros de tu modelo, casi siempre como listas para Torque Pro (.csv): puedes importarlas aquí.\n\n1. Agrega el dato o importa la lista.\n2. Tócalo y elige «Probar» con el motor en marcha.\n3. Compáralo con otro escáner o con lo esperable: una fórmula de otro modelo puede dar un número equivocado.\n\nStradaOS solo lee. Los códigos que pueden cambiar algo en el auto no se envían.	Standart verilerin yanı sıra birçok araç, marka ve modele göre değişen başka veriler de verir: otomatik şanzıman sıcaklığı, depodaki litre, turbo basıncı…\n\nBirini okumak için başlığı (kontrol ünitesi), PID'si ve formülü gerekir. Diğer araç sahipleri bunları modelinizin forumlarında, çoğunlukla Torque Pro listesi (.csv) olarak yayımlar: buraya içe aktarabilirsiniz.\n\n1. Veriyi ekleyin veya listeyi içe aktarın.\n2. Motor çalışırken ona dokunup «Dene»yi seçin.\n3. Başka bir tarayıcıyla veya beklenen değerle karşılaştırın: başka bir modelin formülü yanlış sayı verebilir.\n\nStradaOS yalnızca okur. Araçta bir şeyi değiştirebilecek kodlar gönderilmez.
+Este escáner no deja usar esa cabecera (les pasa a algunos ELM327 muy básicos)	Bu tarayıcı o başlığın kullanılmasına izin vermiyor (çok basit bazı ELM327'lerde olur)
+Este auto no usa CAN: aquí solo se pueden leer datos propios sin cabecera	Bu araç CAN kullanmıyor: burada yalnızca başlıksız özel veriler okunabilir
+Este auto usa cabeceras de 29 bits, como 18DA10F1	Bu araç 18DA10F1 gibi 29 bit başlıklar kullanıyor
+Este auto usa cabeceras de 3 cifras, como 7E0	Bu araç 7E0 gibi 3 haneli başlıklar kullanıyor
+Este escáner no vuelve bien a la lectura normal después de usar esa cabecera, así que StradaOS no la usa	Bu tarayıcı o başlığı kullandıktan sonra normal okumaya düzgün dönmüyor, bu yüzden StradaOS onu kullanmıyor
+El escáner no volvió a la lectura normal	Tarayıcı normal okumaya dönmedi
+Se cortó la conexión con el escáner al pedir este dato	Bu veri istenirken tarayıcı bağlantısı kesildi
+El PID va en hexadecimal: 4 cifras (21D9) o 6 (221E1C)	PID onaltılık yazılır: 4 hane (21D9) veya 6 hane (221E1C)
+Ese código puede cambiar algo en el auto. StradaOS solo lee, así que no lo envía	Bu kod araçta bir şeyi değiştirebilir. StradaOS yalnızca okuduğu için onu göndermez
+La cabecera debe ser de diagnóstico: 3 cifras (7E1) o, en autos de 29 bits, 18DAxxF1	Başlık bir teşhis başlığı olmalı: 3 hane (7E1) veya 29 bit araçlarda 18DAxxF1
+El auto no tiene ese dato (lo rechazó)	Araçta bu veri yok (reddetti)
+El auto no contestó. Revisa la cabecera y el PID, y que el motor esté encendido	Araç yanıt vermedi. Başlığı ve PID'yi, motorun çalıştığını kontrol edin
+No entiendo la fórmula. Ejemplo: A*256+B o (A-40)/2	Formülü anlamıyorum. Örnek: A*256+B veya (A-40)/2
+StradaOS todavía no entiende esta función de Torque: {}	StradaOS bu Torque işlevini henüz anlamıyor: {}
+La fórmula usa {}, pero la respuesta del auto no trae tantos bytes	Formül {} kullanıyor, ancak aracın yanıtında o kadar bayt yok
+La fórmula no da un número con esta respuesta	Formül bu yanıtla bir sayı vermiyor
+# 2.61: prueba gratis de temas y aviso en celulares
+Usa {} gratis durante {1} minutos. No se cobra nada ni tienes que poner una tarjeta.	{} temasını {1} dakika ücretsiz kullanın. Hiçbir ücret alınmaz ve kart eklemeniz gerekmez.
+La prueba es una sola vez por tema y los minutos solo cuentan con la pantalla encendida. Al terminar vuelve el tema que tienes ahora; si vas andando, cambia cuando el carro se detenga.	Her tema yalnızca bir kez denenebilir ve dakikalar yalnızca ekran açıkken sayılır. Süre bitince şimdiki temanız geri gelir; araç hareket hâlindeyse durduğunda değişir.
+Si empiezas, se termina la prueba de {}.	Başlatırsanız {} denemesi sona erer.
+Empezar la prueba	Denemeyi başlat
+¿Quieres probarlo antes?	Önce denemek ister misiniz?
+Ya probaste {} en este equipo. La prueba gratis es una sola vez por tema.	{} temasını bu cihazda zaten denediniz. Ücretsiz deneme her tema için bir kezdir.
+¿Vas a usar StradaOS en tu carro?	StradaOS'u aracınızda mı kullanacaksınız?
+StradaOS está hecha para la pantalla Android del carro. También sirve una tablet o un celular que ya no uses, fijo en el tablero y acostado.\n\nSi tu carro tiene pantalla Android, instálala allá para aprovecharla mejor.	StradaOS, aracın Android ekranı için yapıldı. Artık kullanmadığınız bir tablet veya telefon da olur; yatay olarak ön panele sabitleyin.\n\nAracınızda Android ekran varsa en iyi sonuç için oraya yükleyin.
+Usarla en este equipo	Bu cihazda kullan
+Cómo instalarla en mi pantalla	Ekranıma nasıl yüklerim
+Instalar StradaOS en la pantalla del carro	StradaOS'u araç ekranına yükleme
+1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. Araç ekranında Google Play'i açın ve “StradaOS” aratın.\n2. Yükleyin ve ana ekran olarak seçin.\n3. Tema satın aldıysanız orada aynı Google hesabıyla oturum açın ve “Satın alımları geri yükle” seçeneğine dokunun.\n\nKılavuzun tamamı stradaos.org'da.
+1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. Araç ekranında stradaos.org'u açıp StradaOS'u indirin. Buradan indirip dosyayı USB bellekle de aktarabilirsiniz.\n2. Yüklemek için dosyayı açın. Android 4.1 ve üzerinde çalışır.\n3. Ana ekran olarak StradaOS'u seçin.

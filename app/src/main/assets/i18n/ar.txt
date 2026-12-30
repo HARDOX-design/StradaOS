@@ -2602,3 +2602,90 @@ Faltan temas por activar	توجد سمات تحتاج إلى تفعيل
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	عادت إعداداتك. بقي تفعيل: {}.\n\nفُعّلت بالمعرّف {1} ومعرّف هذه الشاشة الآن {2}. يتغيّر المعرّف عند إعادة ضبط المصنع أو عند نقل النسخة إلى شاشة أخرى.\n\nراسلنا من stradaos.org (اتصل بنا) بالمعرّفين وسنفعّلها من جديد مجانًا.
 ID de esta pantalla	معرّف هذه الشاشة
 Te lo pedimos si escribes por un tema que ya tenías	نطلبه إذا راسلتنا بشأن سمة كانت لديك
+# 2.61: datos propios del OBD (#152)
+Datos propios	بيانات مخصصة
+Avanzado: agrega los de tu marca (caja, tanque…) o importa una lista de Torque Pro	متقدم: أضف بيانات ماركتك (ناقل الحركة، الخزان…) أو استورد قائمة من Torque Pro
+En pausa	متوقفة مؤقتًا
+Volver a intentar	إعادة المحاولة
+El escáner se desconectó dos veces al leer tus datos, así que StradaOS los dejó en pausa. Lo demás sigue funcionando	انقطع الماسح مرتين أثناء قراءة بياناتك، لذلك أوقفها StradaOS مؤقتًا. كل شيء آخر يواصل العمل
+Tus datos	بياناتك
+También salen en el panel del vehículo, en «Datos en vivo» y, si los eliges, en la barra de arriba. Para que uno avise, tócalo y elige «Avisos»	تظهر أيضًا في لوحة المركبة وفي «بيانات مباشرة» وفي الشريط العلوي إذا اخترتها. لتلقي تنبيه من أحدها، المسه واختر «تحذيرات»
+Agregar un dato	إضافة بيان
+Con su cabecera, su PID y su fórmula	مع الترويسة وPID والمعادلة
+Importar una lista de Torque Pro	استيراد قائمة من Torque Pro
+Un archivo .csv de la memoria o de una USB	ملف ‎.csv من الذاكرة أو من USB
+Agregar ejemplos	إضافة أمثلة
+Cuatro datos que contesta el auto simulado, para conocer la función	أربعة بيانات تجيب عنها السيارة المحاكاة، للتعرف على الميزة
+Eliminar todos	حذف الكل
+Qué son y de dónde salen	ما هي ومن أين تأتي
+StradaOS solo lee: nunca cambia nada en el auto	StradaOS يقرأ فقط: لا يغيّر أي شيء في السيارة أبدًا
+Buscando listas…	جارٍ البحث عن القوائم…
+No se encontró ninguna lista	لم يتم العثور على أي قائمة
+Copia el archivo .csv de Torque Pro en la memoria de la pantalla o en una USB y vuelve a intentarlo.	انسخ ملف ‎.csv الخاص بـ Torque Pro إلى ذاكرة الشاشة أو إلى USB ثم حاول مجددًا.
+Elige la lista	اختر القائمة
+Sin aviso	بلا تحذير
+Quitar los avisos	إزالة التحذيرات
+Revisa el dato	راجع البيان
+Cabecera (computador)	الترويسة (وحدة التحكم)
+General	عام
+Fórmula	المعادلة
+Mínimo	الحد الأدنى
+Máximo	الحد الأقصى
+Leerlo	قراءته
+Eliminar	حذف
+Ya hay {} encendidos: apaga uno primero	يوجد {} قيد التشغيل بالفعل: أوقف واحدًا أولًا
+PID (en hexadecimal)	PID (بالنظام السداسي عشر)
+Aceite de la caja	زيت ناقل الحركة
+7E0 = motor · 7E1 = caja · vacío = general	7E0 = المحرك · 7E1 = ناقل الحركة · فارغ = عام
+21D9 o 221E1C	21D9 أو 221E1C
+El máximo tiene que ser mayor que el mínimo	يجب أن يكون الحد الأقصى أكبر من الحد الأدنى
+Ya hay {} datos guardados: elimina alguno	يوجد {} من البيانات المحفوظة بالفعل: احذف بعضها
+Quedó guardado, pero apagado: ya hay {} encendidos	تم الحفظ لكنه متوقف: يوجد {} قيد التشغيل بالفعل
+¿Eliminar este dato?	حذف هذا البيان؟
+¿Eliminar todos tus datos?	حذف كل بياناتك؟
+Se borran de esta pantalla. En el auto no cambia nada.	تُحذف من هذه الشاشة. لا يتغير شيء في السيارة.
+Preguntándole al auto…	جارٍ سؤال السيارة…
+Está fuera del mínimo y el máximo que pusiste: revisa la fórmula	القيمة خارج الحد الأدنى والأقصى اللذين حددتهما: راجع المعادلة
+El auto contestó. Falta la fórmula	أجابت السيارة. المعادلة ناقصة
+Respuesta	الإجابة
+El auto contestó	أجابت السيارة
+No salió el dato	لم يظهر البيان
+El escáner no contestó a tiempo. Vuelve a intentarlo	لم يجب الماسح في الوقت المناسب. حاول مجددًا
+Este archivo no es una lista de Torque Pro. Tiene que ser un .csv con las columnas Name, ModeAndPID y Equation.	هذا الملف ليس قائمة من Torque Pro. يجب أن يكون ملف ‎.csv يحتوي على الأعمدة Name وModeAndPID وEquation.
+Datos agregados: {}	البيانات المضافة: {}
+Quedaron apagados: enciende los que quieras ver, hasta {} a la vez.	بقيت متوقفة: شغّل ما تريد رؤيته، حتى {} في الوقت نفسه.
+No se agregaron porque pueden cambiar algo en el auto: {}	لم تُضف لأنها قد تغيّر شيئًا في السيارة: {}
+No se agregaron porque StradaOS no entiende su código o su fórmula: {}	لم تُضف لأن StradaOS لا يفهم رمزها أو معادلتها: {}
+Ya los tenías: {}	كانت لديك بالفعل: {}
+Lista de Torque Pro	قائمة Torque Pro
+Además de los datos estándar, muchos autos entregan otros que cambian con la marca y el modelo: la temperatura de la caja automática, los litros del tanque, la presión de un turbo…\n\nPara leer uno hacen falta su cabecera (el computador), su PID y su fórmula. Los publican otros dueños en foros de tu modelo, casi siempre como listas para Torque Pro (.csv): puedes importarlas aquí.\n\n1. Agrega el dato o importa la lista.\n2. Tócalo y elige «Probar» con el motor en marcha.\n3. Compáralo con otro escáner o con lo esperable: una fórmula de otro modelo puede dar un número equivocado.\n\nStradaOS solo lee. Los códigos que pueden cambiar algo en el auto no se envían.	إضافة إلى البيانات القياسية، تقدم سيارات كثيرة بيانات أخرى تختلف حسب الماركة والطراز: حرارة ناقل الحركة الأوتوماتيكي، لترات الخزان، ضغط التيربو…\n\nلقراءة أحدها تحتاج إلى الترويسة (وحدة التحكم) وPID والمعادلة. ينشرها مالكون آخرون في منتديات طرازك، وغالبًا على شكل قوائم لتطبيق Torque Pro (‎.csv): يمكنك استيرادها هنا.\n\n1. أضف البيان أو استورد القائمة.\n2. المسه واختر «تجربة» والمحرك يعمل.\n3. قارنه بماسح آخر أو بالقيمة المتوقعة: قد تعطي معادلة طراز آخر رقمًا خاطئًا.\n\nStradaOS يقرأ فقط. الرموز التي قد تغيّر شيئًا في السيارة لا تُرسل.
+Este escáner no deja usar esa cabecera (les pasa a algunos ELM327 muy básicos)	هذا الماسح لا يسمح باستخدام هذه الترويسة (يحدث ذلك مع بعض أجهزة ELM327 البسيطة جدًا)
+Este auto no usa CAN: aquí solo se pueden leer datos propios sin cabecera	هذه السيارة لا تستخدم CAN: يمكن هنا قراءة البيانات المخصصة بلا ترويسة فقط
+Este auto usa cabeceras de 29 bits, como 18DA10F1	تستخدم هذه السيارة ترويسات 29 بت، مثل 18DA10F1
+Este auto usa cabeceras de 3 cifras, como 7E0	تستخدم هذه السيارة ترويسات من 3 خانات، مثل 7E0
+Este escáner no vuelve bien a la lectura normal después de usar esa cabecera, así que StradaOS no la usa	لا يعود هذا الماسح إلى القراءة العادية بشكل صحيح بعد استخدام هذه الترويسة، لذلك لا يستخدمها StradaOS
+El escáner no volvió a la lectura normal	لم يعد الماسح إلى القراءة العادية
+Se cortó la conexión con el escáner al pedir este dato	انقطع الاتصال بالماسح أثناء طلب هذا البيان
+El PID va en hexadecimal: 4 cifras (21D9) o 6 (221E1C)	يُكتب PID بالنظام السداسي عشر: 4 خانات (21D9) أو 6 (221E1C)
+Ese código puede cambiar algo en el auto. StradaOS solo lee, así que no lo envía	قد يغيّر هذا الرمز شيئًا في السيارة. StradaOS يقرأ فقط، لذلك لا يرسله
+La cabecera debe ser de diagnóstico: 3 cifras (7E1) o, en autos de 29 bits, 18DAxxF1	يجب أن تكون الترويسة تشخيصية: 3 خانات (7E1) أو 18DAxxF1 في سيارات 29 بت
+El auto no tiene ese dato (lo rechazó)	لا تملك السيارة هذا البيان (رفضته)
+El auto no contestó. Revisa la cabecera y el PID, y que el motor esté encendido	لم تجب السيارة. راجع الترويسة وPID وتأكد من أن المحرك يعمل
+No entiendo la fórmula. Ejemplo: A*256+B o (A-40)/2	لا أفهم المعادلة. مثال: A*256+B أو (A-40)/2
+StradaOS todavía no entiende esta función de Torque: {}	لا يفهم StradaOS وظيفة Torque هذه بعد: {}
+La fórmula usa {}, pero la respuesta del auto no trae tantos bytes	تستخدم المعادلة {}، لكن إجابة السيارة لا تحتوي على هذا العدد من البايتات
+La fórmula no da un número con esta respuesta	لا تعطي المعادلة رقمًا مع هذه الإجابة
+# 2.61: prueba gratis de temas y aviso en celulares
+Usa {} gratis durante {1} minutos. No se cobra nada ni tienes que poner una tarjeta.	استخدم {} مجانًا لمدة {1} دقيقة. لا يُخصم أي مبلغ ولا تحتاج إلى إضافة بطاقة.
+La prueba es una sola vez por tema y los minutos solo cuentan con la pantalla encendida. Al terminar vuelve el tema que tienes ahora; si vas andando, cambia cuando el carro se detenga.	التجربة مرة واحدة فقط لكل سمة، وتُحسب الدقائق فقط والشاشة مشغّلة. عند انتهائها تعود السمة التي لديك الآن؛ وإذا كنت تقود، تتغيّر عندما تتوقف السيارة.
+Si empiezas, se termina la prueba de {}.	إذا بدأت، ستنتهي تجربة {}.
+Empezar la prueba	بدء التجربة
+¿Quieres probarlo antes?	هل تريد تجربتها أولًا؟
+Ya probaste {} en este equipo. La prueba gratis es una sola vez por tema.	سبق أن جرّبت {} على هذا الجهاز. التجربة المجانية مرة واحدة لكل سمة.
+¿Vas a usar StradaOS en tu carro?	هل ستستخدم StradaOS في سيارتك؟
+StradaOS está hecha para la pantalla Android del carro. También sirve una tablet o un celular que ya no uses, fijo en el tablero y acostado.\n\nSi tu carro tiene pantalla Android, instálala allá para aprovecharla mejor.	صُمّم StradaOS لشاشة السيارة التي تعمل بنظام Android. ويعمل أيضًا على جهاز لوحي أو هاتف لم تعد تستخدمه، مثبّتًا بالعرض على لوحة القيادة.\n\nإذا كانت في سيارتك شاشة Android، فثبّته عليها لتستفيد منه أكثر.
+Usarla en este equipo	استخدامه على هذا الجهاز
+Cómo instalarla en mi pantalla	كيف أثبّته على شاشة سيارتي
+Instalar StradaOS en la pantalla del carro	تثبيت StradaOS على شاشة السيارة
+1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. على شاشة السيارة، افتح Google Play وابحث عن «StradaOS».\n2. ثبّته واختره شاشةً رئيسية.\n3. إذا اشتريت سمة، فسجّل الدخول هناك بحساب Google نفسه واضغط «استعادة المشتريات».\n\nالدليل الكامل على stradaos.org.
+1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. على شاشة السيارة، افتح stradaos.org ونزّل StradaOS. يمكنك أيضًا تنزيله هنا ونقل الملف بذاكرة USB.\n2. افتح الملف لتثبيته. يعمل من Android 4.1 فما فوق.\n3. اختر StradaOS شاشةً رئيسية.

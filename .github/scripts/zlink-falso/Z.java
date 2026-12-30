@@ -85,8 +85,8 @@ public class Z extends Activity {
                         .setActions(android.media.session.PlaybackState.ACTION_PLAY_PAUSE | android.media.session.PlaybackState.ACTION_SKIP_TO_NEXT
                             | android.media.session.PlaybackState.ACTION_SKIP_TO_PREVIOUS).build());
                     session.setMetadata(new android.media.MediaMetadata.Builder()
-                        .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, "Cancion vieja")
-                        .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, "App vieja").build());
+                        .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, i.hasExtra("titulo") ? i.getStringExtra("titulo") : "Cancion vieja")
+                        .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, i.hasExtra("artista") ? i.getStringExtra("artista") : "App vieja").build());
                 }
                 // 2.55.2 (Phil): «estado=sonando» = una app de música instalada en la pantalla (como Apple Music) que suena,
                 // con canción; play/pausa le cambian el estado de verdad

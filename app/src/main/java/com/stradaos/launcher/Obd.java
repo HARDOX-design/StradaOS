@@ -41,6 +41,10 @@ public class Obd {
         boolean enabled = true;
         /** Muestra un decimal aunque la unidad no sea «V» (avance, lambda, correcciones de mezcla). */
         boolean oneDecimal;
+        /** 2.61 (#152): lo agregó el usuario ({@link Own}): su nombre no se traduce y su alerta la pone él. */
+        boolean own;
+        /** El nombre como se ve. */
+        String name() { return own ? label : I18n.t(label); }
         float[] def;
         float value = Float.NaN;
         int level = OK;
@@ -76,7 +80,7 @@ public class Obd {
         boolean has() { return !Float.isNaN(value); }
 
         /** true si este dato puede dar alertas. */
-        boolean alerts() { return !Float.isNaN(hi1) || !Float.isNaN(lo1) || !Float.isNaN(abs1); }
+        boolean alerts() { return !Float.isNaN(hi1) || !Float.isNaN(lo1) || !Float.isNaN(abs1) || own && (!Float.isNaN(hi2) || !Float.isNaN(lo2)); }
 
         /** Umbrales guardados por el usuario (o los de fábrica). */
         void load(SharedPreferences p) {
@@ -249,10 +253,24 @@ public class Obd {
     static volatile boolean freezeDone;
     private static volatile boolean freezeRequested;
 
+    /** «PID» de los datos propios (2.61): no se piden como los demás, los lee {@link Own}. */
+    static final int OWN = -10;
+
+    /** Todos los datos: los de StradaOS y después los propios. Sin datos propios es la misma lista {@link #ALL}. */
+    static Sensor[] all() {
+        Sensor[] o = app == null ? null : Own.on(prefs(app));
+        if (o == null || o.length == 0) return ALL;
+        Sensor[] r = new Sensor[ALL.length + o.length];
+        System.arraycopy(ALL, 0, r, 0, ALL.length);
+        System.arraycopy(o, 0, r, ALL.length, o.length);
+        return r;
+    }
+
     /** Lee los umbrales y alertas que eligió el usuario. */
     static void reloadPrefs(Context c) {
         SharedPreferences p = prefs(c);
         for (Sensor s : ALL) s.load(p);
+        for (Sensor s : Own.on(p)) s.load(p);
         Units.load(p);
     }
 
@@ -264,6 +282,7 @@ public class Obd {
     static class Alert {
         String key, titleEs, adviceEs;
         String label;                 // nombre del sensor cuando el título es «nombre: valor» (límites a medida)
+        boolean own;                  // de un dato propio: el nombre no se traduce
         String code;                  // códigos de falla: el texto sale de la tabla, en el idioma de ahora
         boolean pending;
         int level;
@@ -271,6 +290,7 @@ public class Obd {
 
         String title() {
             if (code != null) return I18n.t((pending ? "Código pendiente " : "Código de falla ") + code);
+            if (own) return titleEs;
             if (label != null && titleEs.startsWith(label + ": ")) return I18n.t(label) + titleEs.substring(label.length());
             return I18n.t(titleEs);
         }
@@ -483,6 +503,7 @@ public class Obd {
         synchronized (extra) { extra.clear(); }
         status01 = null; freeze = null; freezeCode = null; freezeDone = false;
         reloadPrefs(app);
+        Own.reset(prefs(app));
         tripLoad();
         initVoice();
         wasLive = false;
@@ -645,7 +666,8 @@ public class Obd {
                 // 3) se cortó dos veces seguidas en el reinicio ATZ → se conecta sin reiniciarlo (ATD)
                 // (un corte después de un buen rato, como al desenchufar el escáner, no cuenta)
                 boolean quick = liveAt > 0 && android.os.SystemClock.elapsedRealtime() - liveAt < 90000;
-                if (elm.multi && quick && !"demo".equals(addr) && (elm.groupDied || ++quickDrops >= 2)) {
+                if (elm.ownDied) { if (!elm.ownStuck) Own.died(quick); }     // 2.61: fue leyendo un dato propio, no por la lectura agrupada
+                else if (elm.multi && quick && !"demo".equals(addr) && (elm.groupDied || ++quickDrops >= 2)) {
                     prefs(app).edit().putString("obd_multi_bad", addr).apply();
                     log("el escáner se corta con varios datos por consulta: se leerán de a uno (queda recordado)");
                     quickDrops = 0;
@@ -679,6 +701,7 @@ public class Obd {
             long t0 = System.currentTimeMillis();
             if (scanRequested) { scanRequested = false; doScan(); }
             if (freezeRequested) { freezeRequested = false; readFreeze(); }
+            Own.runTest(elm, prefs(app), addrNow);
             int got = 0;
             boolean grouped = elm.multi;
             if (grouped) got = readGrouped(round);
@@ -689,7 +712,14 @@ public class Obd {
                 if (v != null) { s.push(v); got++; }
             }
             // consumo: el dato del auto (PID 5E), el MAF o, en los Kia/Hyundai sin MAF, la presión del múltiple
-            float lph = fuelRateLph();
+            // con el motor apagado los sensores conservan su última lectura: si se sigue sumando, el viaje gasta gasolina que no existe
+            // y nunca llega a estar 30 minutos sin datos para empezar de cero
+            boolean engine = got > 1 && (!RPM.has() || RPM.value > 200);
+            float lph = engine ? fuelRateLph() : Float.NaN;
+            if (RPM.has() && RPM.value <= 200) {
+                tripPause();   // una vuelta sin respuestas no es el motor apagado
+                if (got > 1 && FUEL_H.has()) FUEL_H.push(0);   // motor parado con el contacto puesto: no gasta (quedaba el último valor)
+            }
             if (!Float.isNaN(lph)) {
                 FUEL_H.push(lph);
                 if (SPEED.has() && SPEED.value > 3)
@@ -710,6 +740,7 @@ public class Obd {
             }
             if (empty >= 3) { status = LIVE; statusMsg = "Conectado"; }
             empty = 0;
+            Own.step(elm, prefs(app), addrNow);      // 2.61: los datos propios, de a uno (sin ninguno, no hace nada)
             evaluate();
             if (clearRequested) {
                 clearRequested = false;
@@ -792,7 +823,10 @@ public class Obd {
         tripLast = now;
     }
 
-    /** Suma lo que gastó el motor desde la vuelta anterior (litros por hora × tiempo; huecos de más de 5 s no cuentan). */
+    /** Motor apagado: lo que pase hasta la próxima lectura no es gasolina gastada. */
+    private static void tripPause() { synchronized (TRIP) { tripFuelAt = 0; } }
+
+    /** Suma lo que gastó el motor desde la vuelta anterior (litros por hora × tiempo; huecos de más de {@link #DIST_GAP_MS} no cuentan). */
     private static void tripFuel(float lph) {
         if (lph < 0 || lph > 100) return;
         long now = android.os.SystemClock.elapsedRealtime();
@@ -800,7 +834,7 @@ public class Obd {
             tripTouch();
             if (tripFuelAt > 0) {
                 float dt = (now - tripFuelAt) / 1000f;
-                if (dt > 0 && dt <= 5) tripL += lph * dt / 3600f;
+                if (dt > 0 && dt <= DIST_GAP_MS / 1000f) tripL += lph * dt / 3600f;
             }
             tripFuelAt = now;
         }
@@ -818,6 +852,9 @@ public class Obd {
             }
         }
     }
+
+    /** Litros del viaje (para la regresión, #180). */
+    static double tripLitres() { synchronized (TRIP) { return tripL; } }
 
     /** Kilómetros del viaje (para Ajustes). */
     static double tripKm() { synchronized (TRIP) { return tripKm; } }
@@ -1039,9 +1076,11 @@ public class Obd {
         long now = System.currentTimeMillis();
         boolean engineOn = RPM.has() && RPM.value > 400;
         boolean warm = COOLANT.has() && COOLANT.value > 70;
-        for (Sensor s : ALL) {
+        for (Sensor s : all()) {
             int raw = s == INTAKE ? intakeLevel() : s.rawLevel();
             // el voltaje bajo con el motor apagado es normal; la mezcla solo cuenta con el motor caliente
+            // con menos de 6 V el escáner ni prendería: es una lectura falsa (al poner el contacto decía «0,0 V» y avisaba cada 20 s)
+            if (s == VOLT && s.value < 6f) raw = OK;
             if (s == VOLT && !engineOn && s.value > 11.8f) raw = OK;
             if ((s == STFT || s == LTFT) && !(engineOn && warm)) raw = OK;
             if (s == LOAD && !engineOn) raw = OK;
@@ -1052,7 +1091,7 @@ public class Obd {
             int hold = s == INTAKE && SPEED.has() && SPEED.value < 10 ? Math.max(s.holdS, 45) : s.holdS;
             if (now - s.badSince < hold * 1000L) continue;
             s.level = raw;
-            Alert a = raise(s.key, raw, title(s, raw), advice(s, raw));
+            Alert a = raise(s.key, raw, title(s, raw), advice(s, raw), s.own);
             if (a != null) synchronized (alerts) { a.label = s.label; }
         }
         // subida rápida del refrigerante: avisa antes de llegar al límite (cuestas largas, ventilador que no prende)
@@ -1101,7 +1140,9 @@ public class Obd {
     }
 
     /** Anota o actualiza una alerta (textos en español) y la dice en voz alta en el idioma de ahora. */
-    private static Alert raise(String key, int level, String titleEs, String adviceEs) {
+    private static Alert raise(String key, int level, String titleEs, String adviceEs) { return raise(key, level, titleEs, adviceEs, false); }
+
+    private static Alert raise(String key, int level, String titleEs, String adviceEs, boolean own) {
         Alert a = null;
         synchronized (alerts) {
             for (Alert x : alerts) if (x.key.equals(key)) a = x;
@@ -1109,6 +1150,7 @@ public class Obd {
             a.level = level;                       // la gravedad de ahora (el título también es el de ahora)
             a.titleEs = titleEs;
             a.adviceEs = adviceEs;
+            a.own = own;
             a.at = System.currentTimeMillis();
         }
         say(key, level, a.title() + ". " + firstSentence(a.advice()));

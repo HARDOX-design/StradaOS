@@ -1,5 +1,8 @@
 package com.stradaos.launcher;
 
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.res.Resources;
@@ -10,6 +13,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Process;
+import android.os.SystemClock;
 import android.util.LruCache;
 import android.widget.ImageView;
 
@@ -25,6 +29,10 @@ import java.util.List;
  * milisegundos por app, y antes se repetía con todas cada vez que se abría la caja y otra vez al deslizar. Ahora los
  * nombres se guardan y los íconos se preparan en un hilo aparte, al tamaño justo de la celda, y quedan en una memoria
  * con tope (las pantallas con Android 4.x tienen poca).
+ *
+ * 2.61: los nombres quedan también guardados en el equipo, porque al encender el carro se leían todos otra vez con la
+ * pantalla esperando y en equipos lentos Android llegó a decir «StradaOS no responde» (Play Console). Si es la primera
+ * vez y leerlos tarda más de BUDGET, los que faltan se leen aparte y la pantalla se pone al día al terminar.
  */
 final class AppCache {
 
@@ -47,7 +55,21 @@ final class AppCache {
     private final Handler ui = new Handler(Looper.getMainLooper());
     private Thread worker;
 
-    AppCache(Resources res, Maker maker) {
+    /** Lo más que la pantalla espera por nombres que no se conocen (ms, sumados). */
+    private static final long BUDGET = 1500;
+    static int testDelay;                       // solo la regresión: cuánto tarda en leerse cada nombre
+    private final SharedPreferences disk;       // aparte de la configuración: no entra en la copia de seguridad
+    private final HashMap<String, String> fresh = new HashMap<String, String>();        // leídos y aún sin guardar
+    private final java.util.HashSet<String> old = new java.util.HashSet<String>();      // salieron de lo guardado: se revisan luego
+    private final LinkedList<ResolveInfo> late = new LinkedList<ResolveInfo>();         // se leen aparte
+    private final Runnable lateDone;
+    private boolean slow;
+    private long spent, spentAt;
+
+    /** lateDone corre en la pantalla cuando ya se leyeron aparte los nombres que faltaban. */
+    AppCache(Context c, Resources res, Maker maker, Runnable lateDone) {
+        this.disk = c.getSharedPreferences("app_names", 0);
+        this.lateDone = lateDone;
         this.res = res;
         this.maker = maker;
         int max = (int) Math.max(1 << 20, Math.min(12 << 20, Runtime.getRuntime().maxMemory() / 16));
@@ -63,13 +85,115 @@ final class AppCache {
     String label(PackageManager pm, ResolveInfo r) {
         String k = comp(r);
         synchronized (labels) { String l = labels.get(k); if (l != null) return l; }
-        String l = String.valueOf(r.loadLabel(pm));
-        synchronized (labels) { labels.put(k, l); }
+        String sig = sig(r);
+        if (sig != null) {
+            String d = disk.getString(k, null);
+            if (d != null && d.startsWith(sig + "\n")) {
+                String l = d.substring(sig.length() + 1);
+                synchronized (labels) { labels.put(k, l); old.add(k); }
+                return l;
+            }
+        }
+        boolean main = sig != null && Looper.myLooper() == Looper.getMainLooper();
+        long t = SystemClock.elapsedRealtime();
+        if (main) synchronized (late) {
+            if (!slow && t - spentAt > 10000) spent = 0;
+            if (!slow && spent > BUDGET) { slow = true; readLate(pm); }
+            if (slow) {
+                for (ResolveInfo x : late) if (comp(x).equals(k)) return r.activityInfo.packageName;
+                late.add(r);
+                late.notifyAll();
+                return r.activityInfo.packageName;      // por unos segundos, mientras se lee el nombre
+            }
+        }
+        String l = read(pm, r, k, sig);
+        if (main) synchronized (late) { spentAt = SystemClock.elapsedRealtime(); spent += spentAt - t; }
         return l;
     }
 
+    private String read(PackageManager pm, ResolveInfo r, String k, String sig) {
+        if (testDelay > 0) SystemClock.sleep(testDelay);
+        String l = String.valueOf(r.loadLabel(pm));
+        synchronized (labels) { labels.put(k, l); old.remove(k); if (sig != null) fresh.put(k, sig + "\n" + l); }
+        return l;
+    }
+
+    /** Cambia si la app se actualizó o si el sistema está en otro idioma; null en los accesos propios, que no se guardan. */
+    private static String sig(ResolveInfo r) {
+        ApplicationInfo a = r.activityInfo.applicationInfo;
+        if (a == null || a.sourceDir == null) return null;
+        return a.sourceDir + "|" + a.targetSdkVersion + "|" + Resources.getSystem().getConfiguration().locale;
+    }
+
+    private void readLate(final PackageManager pm) {
+        Guard.note("nombres de las apps: lentos, se leen aparte");
+        new Thread(null, new Runnable() { public void run() {
+            while (true) {
+                ResolveInfo r;
+                synchronized (late) {
+                    if (late.isEmpty()) try { late.wait(400); } catch (InterruptedException ignored) { }
+                    if (late.isEmpty()) break;
+                    r = late.getFirst();
+                }
+                try { read(pm, r, comp(r), sig(r)); }
+                catch (Throwable e) { synchronized (labels) { labels.put(comp(r), r.activityInfo.packageName); } }
+                synchronized (late) { late.remove(r); }
+            }
+            save();
+            ui.post(new Runnable() { public void run() {
+                synchronized (late) { slow = false; spent = 0; }
+                lateDone.run();
+            } });
+        } }, "StradaNombres", 512 * 1024).start();
+    }
+
+    /** Guarda los nombres nuevos para la próxima vez que se encienda. */
+    void save() {
+        HashMap<String, String> f;
+        synchronized (labels) { if (fresh.isEmpty()) return; f = new HashMap<String, String>(fresh); fresh.clear(); }
+        SharedPreferences.Editor e = disk.edit();
+        for (java.util.Map.Entry<String, String> x : f.entrySet()) e.putString(x.getKey(), x.getValue());
+        e.apply();
+    }
+
+    /** Con calma y aparte: revisa que los nombres guardados sigan siendo los de cada app y olvida los de apps que ya no están. */
+    void verify(final PackageManager pm, List<ResolveInfo> list) {
+        final List<ResolveInfo> l = new java.util.ArrayList<ResolveInfo>(list);
+        new Thread(null, new Runnable() { public void run() {
+            try {
+                Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND);
+                java.util.HashSet<String> all = new java.util.HashSet<String>();
+                for (ResolveInfo r : l) {
+                    String k = comp(r);
+                    all.add(k);
+                    boolean check;
+                    synchronized (labels) { check = old.contains(k); }
+                    if (check) { read(pm, r, k, sig(r)); Thread.sleep(30); }
+                }
+                SharedPreferences.Editor e = null;
+                for (String k : disk.getAll().keySet()) if (!all.contains(k)) (e == null ? e = disk.edit() : e).remove(k);
+                if (e != null) e.apply();
+                save();
+            } catch (Throwable e) { Guard.note("nombres de las apps: " + e); }
+        } }, "StradaNombres", 512 * 1024).start();
+    }
+
+    /** Solo la regresión: como recién encendido (disco = también se olvida lo guardado, como la primera vez). */
+    void testForget(boolean all) {
+        synchronized (labels) { labels.clear(); old.clear(); fresh.clear(); }
+        if (all) disk.edit().clear().commit();
+        synchronized (late) { slow = false; spent = 0; }
+    }
+
+    boolean waiting() { synchronized (late) { return slow; } }
+
     /** Una app se instaló, se actualizó o se quitó (null = todas, por ejemplo al cambiar el idioma del sistema). */
     void forget(String pkg) {
+        if (pkg != null) {
+            SharedPreferences.Editor e = null;
+            for (String k : disk.getAll().keySet()) if (k.startsWith(pkg + "/")) (e == null ? e = disk.edit() : e).remove(k);
+            if (e != null) e.apply();
+        }
         synchronized (labels) {
             if (pkg == null) labels.clear();
             else for (String k : new java.util.ArrayList<String>(labels.keySet())) if (k.startsWith(pkg + "/")) labels.remove(k);
