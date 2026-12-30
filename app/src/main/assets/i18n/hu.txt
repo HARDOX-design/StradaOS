@@ -2660,3 +2660,17 @@ No entiendo la fórmula. Ejemplo: A*256+B o (A-40)/2	Nem értem a képletet. Pé
 StradaOS todavía no entiende esta función de Torque: {}	A StradaOS még nem érti ezt a Torque függvényt: {}
 La fórmula usa {}, pero la respuesta del auto no trae tantos bytes	A képlet a(z) {} bájtot használja, de az autó válasza nem tartalmaz ennyi bájtot
 La fórmula no da un número con esta respuesta	A képlet ezzel a válasszal nem ad számot
+# 2.61: prueba gratis de temas y aviso en celulares
+Usa {} gratis durante {1} minutos. No se cobra nada ni tienes que poner una tarjeta.	Használd ingyen a(z) {} témát {1} percig. Nem kerül semmibe, és kártyát sem kell megadnod.
+La prueba es una sola vez por tema y los minutos solo cuentan con la pantalla encendida. Al terminar vuelve el tema que tienes ahora; si vas andando, cambia cuando el carro se detenga.	Minden téma csak egyszer próbálható ki, és a percek csak bekapcsolt kijelzőnél számítanak. A végén visszatér a mostani témád; menet közben csak akkor vált, amikor az autó megáll.
+Si empiezas, se termina la prueba de {}.	Ha elindítod, a(z) {} próbája véget ér.
+Empezar la prueba	Próba indítása
+¿Quieres probarlo antes?	Kipróbálnád előbb?
+Ya probaste {} en este equipo. La prueba gratis es una sola vez por tema.	A(z) {} témát ezen az eszközön már kipróbáltad. Az ingyenes próba témánként egyszer vehető igénybe.
+¿Vas a usar StradaOS en tu carro?	Az autódban fogod használni a StradaOS-t?
+StradaOS está hecha para la pantalla Android del carro. También sirve una tablet o un celular que ya no uses, fijo en el tablero y acostado.\n\nSi tu carro tiene pantalla Android, instálala allá para aprovecharla mejor.	A StradaOS az autó androidos kijelzőjére készült. Egy már nem használt tablet vagy telefon is megfelel, fekvő helyzetben a műszerfalra rögzítve.\n\nHa az autódban androidos kijelző van, telepítsd arra, hogy a legtöbbet hozd ki belőle.
+Usarla en este equipo	Használat ezen az eszközön
+Cómo instalarla en mi pantalla	Hogyan telepítsem a kijelzőmre
+Instalar StradaOS en la pantalla del carro	A StradaOS telepítése az autó kijelzőjére
+1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. Az autó kijelzőjén nyisd meg a Google Playt, és keresd meg a „StradaOS” alkalmazást.\n2. Telepítsd, és válaszd kezdőképernyőnek.\n3. Ha vettél témát, jelentkezz be ott ugyanazzal a Google-fiókkal, és koppints a „Vásárlások visszaállítása” gombra.\n\nA teljes útmutató a stradaos.org oldalon található.
+1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. Az autó kijelzőjén nyisd meg a stradaos.org oldalt, és töltsd le a StradaOS-t. Itt is letöltheted, és pendrive-on átviheted a fájlt.\n2. A telepítéshez nyisd meg a fájlt. Android 4.1-től működik.\n3. Válaszd a StradaOS-t kezdőképernyőnek.

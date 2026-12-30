@@ -1189,6 +1189,23 @@ if part 3; then
   step probar-fin probar-fin 6 1
   step probar-hoy probar-hoy:faro 4 1
   step probar-off probar-off 3
+  # ── 2.61: prueba gratis sin anuncio (una vez por tema), oferta al cancelar una compra y aviso en celulares ──
+  step gratis-lista gratis-lista:1 2
+  step gratis-galeria pestana-temas:1 4
+  scroll; scroll; shot "$(printf %03d $N)-gratis-galeria-abajo"
+  adb shell input keyevent 4; sleep 2
+  for t in faro cristal halo; do step "gratis-pregunta-$t" "probar:$t" 4 1; done
+  step gratis-cancela gratis-cancela:mirage 4 1
+  step gratis-empezar gratis-empezar:carbono 7
+  step gratis-pregunta-otra probar:faro 4 1
+  step gratis-galeria-activa pestana-temas:1 4
+  adb shell input keyevent 4; sleep 2
+  step gratis-fin probar-fin 6 1
+  step gratis-ya-usada probar:carbono 4 1
+  step celular celular 4 1
+  step celular-como celular-como 4 1
+  for l in ar de ja; do step "gratis-$l" "idioma:$l" 6; step "gratis-$l-pregunta" probar:halo 4 1; step "celular-$l" celular 4 1; step "celular-$l-como" celular-como 4 1; done
+  step gratis-es idioma:es 6
   step lic-prueba-off lic-prueba:0 3
   # ── P4 (solo la versión de Google Play): cobro de Google para los temas de pago. El emulador no tiene Play Store:
   #    la compra debe avisar «Google Play no está disponible», sin cerrarse; lo comprado se simula con play_owned ──
@@ -1207,6 +1224,16 @@ if part 3; then
     step play-pendiente desbloquear:faro 4 1
     for e in 3 4 5 6; do step "play-error-$e" "play-error:$e" 3 1; done
     step play-limpio "pref:play_pending=" 2
+    # 2.61: lo compra durante la prueba gratis → la prueba se olvida y el tema se queda puesto
+    step play-gratis gratis-lista:1 2
+    step play-gratis-empezar gratis-empezar:faro 7
+    step play-gratis-compra pref:play_owned=faro 2
+    step play-gratis-aviso probar-aviso 4
+    step play-gratis-info gratis-info:faro 3
+    adb logcat -d -s StradaCaso:I | tr -d '\r' | grep "gratis faro" | tail -1 | tee $OUT/play-gratis.txt
+    grep -q "enprueba=null .*tema=faro activo=true" $OUT/play-gratis.txt || echo "FALLA | comprar durante la prueba gratis: $(cat $OUT/play-gratis.txt)" | tee -a $OUT/CIERRES.txt
+    step play-gratis-inicio inicio 4
+    step play-gratis-limpio "pref:play_owned=" 2
     step play-quitar tema-premium: 5
     step play-lic-off lic-prueba:0 3
   fi
@@ -1713,6 +1740,33 @@ PY
     prueba181 com.tw.bt "«null» — «null»" "#181 en com.tw.bt no es una canción" /tmp/twses.apk
     step c261-musica-fin musica-reiniciar 5
   fi
+  # ── 2.61: prueba gratis de los temas de pago, sin anuncio: 20 minutos, una vez por tema ──
+  gi() { caso "$1" "gratis $2 $3" "gratis-info-$2" "gratis-info:$2" 2 25; }
+  step c261-gratis gratis-lista:1 3; step c261-gratis-sin tema-premium: 6
+  gi "prueba gratis: se ofrece" carbono "oferta=1 usada=false enprueba=null"
+  step c261-gratis-empieza gratis-empezar:carbono 8
+  gi "prueba gratis: 20 minutos y el tema puesto" carbono "oferta=0 usada=true enprueba=carbono min=20 tema=carbono activo=true"
+  adb shell am force-stop $PKG; sleep 1; step c261-gratis-reabre inicio 14
+  gi "prueba gratis: sigue al cerrar y abrir" carbono "oferta=0 usada=true enprueba=carbono min=(19|20) tema=carbono activo=true"
+  gi "prueba gratis: otro tema se sigue ofreciendo" faro "oferta=1 usada=false"
+  step c261-gratis-fin probar-fin 7 1
+  gi "prueba gratis: al terminar vuelve el tema de antes" carbono "oferta=0 usada=true enprueba=null min=0 tema= activo=false"
+  step c261-gratis-otra-vez gratis-empezar:carbono 5
+  gi "prueba gratis: no se repite" carbono "oferta=0 usada=true enprueba=null"
+  step c261-gratis-apagada gratis-remoto:0 2
+  gi "prueba gratis: apagada a distancia no se ofrece" faro "oferta=0 usada=false"
+  step c261-gratis-prendida gratis-remoto:1 2
+  for t in cristal halo; do step "c261-gratis-$t" "gratis-empezar:$t" 9; gi "prueba gratis de $t" $t "oferta=0 usada=true enprueba=$t min=20 tema=$t activo=true"; step "c261-gratis-$t-inicio" inicio 4; step "c261-gratis-$t-fin" probar-fin 7 1; gi "al terminar la de $t" $t "oferta=0 usada=true enprueba=null min=0 tema= activo=false"; done
+  step c261-gratis-lista-fin gratis-lista:0 3
+  # ── 2.61: bloqueos de Play Console. Cada nombre tarda 300 ms y el Wi-Fi contesta a los 4 s: la pantalla no espera ──
+  caso "nombres de las apps: normal, como siempre" "nombres apps=[0-9]+ ms=[0-9]+ aparte=false" nombres-normal nombres:0:1 3 20
+  caso "nombres lentos la primera vez: la pantalla espera menos de 3 s" "nombres apps=[0-9]+ ms=[12][0-9][0-9][0-9] aparte=true" nombres-lentos nombres:300:1 10 40
+  sleep 15; step c261-nombres-inicio inicio 5
+  caso "nombres lentos: al final salen todos" "nombres listos=([0-9]+)/\1 aparte=false" nombres-todos nombres-info 3 30
+  caso "nombres guardados: al encender otra vez no espera" "nombres apps=[0-9]+ ms=[0-9]{1,3} aparte=false" nombres-guardados nombres:300:0 4 20
+  step c261-caja cajon 6; step c261-caja-fin inicio 3; step c261-nombres-fin nombres:0:0 3
+  caso "Wi-Fi lento: la pantalla no espera" "wifi estado=-?[0-9]+ ms=[0-9]{1,3}$" wifi-lento wifi-lento:4000 6 20
+  step c261-wifi-fin wifi-lento:0 6
   # ── (4) Cristal y Halo: «Probar de todas formas» en una pantalla sin ventanas libres (Android 9+) ──
   if [ "$API" -ge 28 ]; then
     AJ=com.android.settings

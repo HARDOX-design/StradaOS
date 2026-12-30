@@ -2679,3 +2679,17 @@ No entiendo la fórmula. Ejemplo: A*256+B o (A-40)/2	計算式を認識できま
 StradaOS todavía no entiende esta función de Torque: {}	StradaOSはこのTorque関数にまだ対応していません: {}
 La fórmula usa {}, pero la respuesta del auto no trae tantos bytes	計算式は{}を使用していますが、車両の応答にはそれだけのバイトがありません
 La fórmula no da un número con esta respuesta	この応答では計算式から数値が得られません
+# 2.61: prueba gratis de temas y aviso en celulares
+Usa {} gratis durante {1} minutos. No se cobra nada ni tienes que poner una tarjeta.	{}を{1}分間無料で使えます。料金はかからず、カードの登録も不要です。
+La prueba es una sola vez por tema y los minutos solo cuentan con la pantalla encendida. Al terminar vuelve el tema que tienes ahora; si vas andando, cambia cuando el carro se detenga.	お試しは各テーマ1回のみで、時間は画面がオンの間だけカウントされます。終了すると今のテーマに戻ります。走行中の場合は、停車してから切り替わります。
+Si empiezas, se termina la prueba de {}.	開始すると、{}のお試しは終了します。
+Empezar la prueba	お試しを始める
+¿Quieres probarlo antes?	先に試してみますか？
+Ya probaste {} en este equipo. La prueba gratis es una sola vez por tema.	{}はこの端末ですでにお試し済みです。無料のお試しは各テーマ1回のみです。
+¿Vas a usar StradaOS en tu carro?	StradaOSを車で使いますか？
+StradaOS está hecha para la pantalla Android del carro. También sirve una tablet o un celular que ya no uses, fijo en el tablero y acostado.\n\nSi tu carro tiene pantalla Android, instálala allá para aprovecharla mejor.	StradaOSは車のAndroid画面向けに作られています。使わなくなったタブレットやスマホを横向きでダッシュボードに固定して使うこともできます。\n\n車にAndroid画面があるなら、そちらにインストールするのがおすすめです。
+Usarla en este equipo	この端末で使う
+Cómo instalarla en mi pantalla	車の画面へのインストール方法
+Instalar StradaOS en la pantalla del carro	車の画面にStradaOSをインストールする
+1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. 車の画面でGoogle Playを開き、「StradaOS」を検索します。\n2. インストールして、ホーム画面に設定します。\n3. テーマを購入済みの場合は、同じGoogleアカウントでログインし、「購入を復元」をタップします。\n\n詳しいガイドはstradaos.orgにあります。
+1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. 車の画面でstradaos.orgを開き、StradaOSをダウンロードします。ここでダウンロードして、USBメモリでファイルを移すこともできます。\n2. ファイルを開いてインストールします。Android 4.1以降で動作します。\n3. ホーム画面にStradaOSを設定します。

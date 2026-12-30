@@ -2675,3 +2675,17 @@ No entiendo la fórmula. Ejemplo: A*256+B o (A-40)/2	Je ne comprends pas la form
 StradaOS todavía no entiende esta función de Torque: {}	StradaOS ne comprend pas encore cette fonction de Torque : {}
 La fórmula usa {}, pero la respuesta del auto no trae tantos bytes	La formule utilise {}, mais la réponse de la voiture ne contient pas autant d'octets
 La fórmula no da un número con esta respuesta	La formule ne donne pas de nombre avec cette réponse
+# 2.61: prueba gratis de temas y aviso en celulares
+Usa {} gratis durante {1} minutos. No se cobra nada ni tienes que poner una tarjeta.	Utilisez {} gratuitement pendant {1} minutes. Rien n'est facturé et aucune carte n'est demandée.
+La prueba es una sola vez por tema y los minutos solo cuentan con la pantalla encendida. Al terminar vuelve el tema que tienes ahora; si vas andando, cambia cuando el carro se detenga.	L'essai n'est possible qu'une fois par thème et les minutes ne comptent que lorsque l'écran est allumé. À la fin, votre thème actuel revient ; si vous roulez, il change quand la voiture s'arrête.
+Si empiezas, se termina la prueba de {}.	Si vous commencez, l'essai de {} se termine.
+Empezar la prueba	Commencer l'essai
+¿Quieres probarlo antes?	Voulez-vous l'essayer avant ?
+Ya probaste {} en este equipo. La prueba gratis es una sola vez por tema.	Vous avez déjà essayé {} sur cet appareil. L'essai gratuit est possible une seule fois par thème.
+¿Vas a usar StradaOS en tu carro?	Allez-vous utiliser StradaOS dans votre voiture ?
+StradaOS está hecha para la pantalla Android del carro. También sirve una tablet o un celular que ya no uses, fijo en el tablero y acostado.\n\nSi tu carro tiene pantalla Android, instálala allá para aprovecharla mejor.	StradaOS est conçu pour l'écran Android de la voiture. Une tablette ou un téléphone que vous n'utilisez plus convient aussi, fixé au tableau de bord à l'horizontale.\n\nSi votre voiture a un écran Android, installez-le dessus pour en profiter au mieux.
+Usarla en este equipo	L'utiliser sur cet appareil
+Cómo instalarla en mi pantalla	Comment l'installer sur mon écran
+Instalar StradaOS en la pantalla del carro	Installer StradaOS sur l'écran de la voiture
+1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. Sur l'écran de la voiture, ouvrez Google Play et cherchez « StradaOS ».\n2. Installez-le et choisissez-le comme écran d'accueil.\n3. Si vous avez acheté un thème, connectez-vous là-bas avec le même compte Google et touchez « Restaurer les achats ».\n\nLe guide complet est sur stradaos.org.
+1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. Sur l'écran de la voiture, ouvrez stradaos.org et téléchargez StradaOS. Vous pouvez aussi le télécharger ici et copier le fichier avec une clé USB.\n2. Ouvrez le fichier pour l'installer. Il fonctionne à partir d'Android 4.1.\n3. Choisissez StradaOS comme écran d'accueil.

@@ -2679,3 +2679,17 @@ No entiendo la fórmula. Ejemplo: A*256+B o (A-40)/2	I don't understand the form
 StradaOS todavía no entiende esta función de Torque: {}	StradaOS doesn't understand this Torque function yet: {}
 La fórmula usa {}, pero la respuesta del auto no trae tantos bytes	The formula uses {}, but the car's answer doesn't have that many bytes
 La fórmula no da un número con esta respuesta	The formula doesn't give a number with this answer
+# 2.61: prueba gratis de temas y aviso en celulares
+Usa {} gratis durante {1} minutos. No se cobra nada ni tienes que poner una tarjeta.	Use {} for free for {1} minutes. Nothing is charged and you don't need to add a card.
+La prueba es una sola vez por tema y los minutos solo cuentan con la pantalla encendida. Al terminar vuelve el tema que tienes ahora; si vas andando, cambia cuando el carro se detenga.	Each theme can be tried once, and minutes only count while the screen is on. When the trial ends, the theme you have now comes back; if you're driving, it changes when the car stops.
+Si empiezas, se termina la prueba de {}.	If you start, the {} trial ends.
+Empezar la prueba	Start the trial
+¿Quieres probarlo antes?	Want to try it first?
+Ya probaste {} en este equipo. La prueba gratis es una sola vez por tema.	You already tried {} on this device. The free trial is once per theme.
+¿Vas a usar StradaOS en tu carro?	Will you use StradaOS in your car?
+StradaOS está hecha para la pantalla Android del carro. También sirve una tablet o un celular que ya no uses, fijo en el tablero y acostado.\n\nSi tu carro tiene pantalla Android, instálala allá para aprovecharla mejor.	StradaOS is made for the car's Android screen. A tablet or a phone you no longer use also works, mounted on the dashboard in landscape.\n\nIf your car has an Android screen, install it there to get the most out of it.
+Usarla en este equipo	Use it on this device
+Cómo instalarla en mi pantalla	How to install it on my car screen
+Instalar StradaOS en la pantalla del carro	Install StradaOS on the car screen
+1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. On the car screen, open Google Play and search for “StradaOS”.\n2. Install it and choose it as the home screen.\n3. If you bought a theme, sign in there with the same Google account and tap “Restore purchases”.\n\nThe full guide is at stradaos.org.
+1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. On the car screen, open stradaos.org and download StradaOS. You can also download it here and copy the file with a USB drive.\n2. Open it to install. It works on Android 4.1 and newer.\n3. Choose StradaOS as the home screen.
