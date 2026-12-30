@@ -2366,7 +2366,7 @@ public class Main extends Activity {
         View sep = new View(this);
         sep.setBackgroundColor(BTN);
         weatherBox.addView(sep, new LinearLayout.LayoutParams(Math.max(1, (int) s), (int) (18 * s)));
-        if (!showCar || vertical) sep.setVisibility(View.GONE);   // sin saludo, sin separador
+        if (!showCar || vertical || !greetingOn()) sep.setVisibility(View.GONE);   // sin saludo, sin separador
         if (vertical) {
             // en vertical no caben la ciudad ni el saludo: quedan la hora, la fecha corta, el clima y los íconos
             weatherCityTv.setVisibility(View.GONE);
@@ -2397,7 +2397,7 @@ public class Main extends Activity {
         greetTv.setPadding((int) (14 * s), 0, 0, 0);
         right.addView(greetTv);
         // sin la tarjeta del vehículo, la velocidad y el aceite ocupan la barra de arriba: el saludo se oculta
-        if (!showCar || vertical) greetTv.setVisibility(View.GONE);
+        if (!showCar || vertical || !greetingOn()) greetTv.setVisibility(View.GONE);
         // 2.52: con los datos del motor arriba, el saludo (y su separador) les deja el espacio
         if (greetTv.getVisibility() == View.VISIBLE) obdHide.add(greetTv);
         if (sep.getVisibility() == View.VISIBLE) obdHide.add(sep);
@@ -11937,7 +11937,7 @@ public class Main extends Activity {
         LinearLayout right = new LinearLayout(this);
         right.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         greetTv = tv("", 15, MUTED, false);
-        if (vertical) greetTv.setVisibility(View.GONE);
+        if (vertical || !greetingOn()) greetTv.setVisibility(View.GONE);
         LinearLayout.LayoutParams gl = new LinearLayout.LayoutParams(-2, -2);
         gl.rightMargin = (int) (6 * s);
         right.addView(greetTv, gl);
@@ -11968,7 +11968,7 @@ public class Main extends Activity {
         gear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
         premTopRow = right;
         place(board, right, x + lw, y, w - lw, arTopH);
-        obdHide.add(greetTv);   // con los datos del OBD arriba, el saludo les deja el espacio
+        if (greetTv.getVisibility() == View.VISIBLE) obdHide.add(greetTv);   // con los datos del OBD arriba, el saludo les deja el espacio
         obdBarAttach(board, new View[]{left}, right, Float.NaN, y, arTopH, false);
         arClock = true;
     }
@@ -13340,7 +13340,7 @@ public class Main extends Activity {
             row.addView(timeTv);
             row.addView(dateTv);
             if (vertical) dateTv.setVisibility(View.GONE);
-        } else row.addView(greetTv);
+        } else if (greetingOn()) row.addView(greetTv);
         topSpeedTv = null;   // con «Solo mapa» la velocidad va en el velocímetro del mapa
         topOilTv = null;
         topIconName = null;
@@ -13368,7 +13368,7 @@ public class Main extends Activity {
         topNavDistTv.setPadding((int) (7 * s), 0, 0, 0);
         pill.addView(topNavDistTv);
         LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(-2, -2);
-        plp.leftMargin = (int) (12 * s);
+        plp.leftMargin = row.getChildCount() > 0 ? (int) (12 * s) : 0;
         plp.gravity = Gravity.CENTER_VERTICAL;
         pill.setVisibility(View.GONE);
         pill.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openNavMenu(); } });
@@ -15670,6 +15670,8 @@ public class Main extends Activity {
         float want = need > room && need > 0 ? base * room / need : base;
         if (Math.abs(want - timeTv.getTextSize()) > 0.5f) timeTv.setTextSize(TypedValue.COMPLEX_UNIT_PX, want);
     }
+
+    private boolean greetingOn() { return prefs.getBoolean("greeting_on", true); }
 
     /** «Buenos días/Buenas tardes/Buenas noches, <nombre>» en el idioma del launcher (inicio y bienvenida). */
     private String greetingText() {
@@ -18709,6 +18711,7 @@ public class Main extends Activity {
         boolean au = Aurora.ID.equals(id), cob = Cobalto.ID.equals(id), fa = Faro.ID.equals(id), cb = Carbono.ID.equals(id),
             cd = Cards.ID.equals(id), ck = Cockpit.ID.equals(id), mg = Mirage.ID.equals(id), cr = Cristal.ID.equals(id);
         String r = null;
+        if ("greeting_on".equals(opt)) return au || Arco.ID.equals(id) ? null : "{} no muestra el saludo".replace("{}", Prem.name(id));
         if (Arco.ID.equals(id)) {
             // Arco (2.55): el reproductor va debajo del velocímetro y el vehículo siempre a la derecha
             if ("player_side".equals(opt)) r = "Con {} el reproductor va debajo del velocímetro";
@@ -19213,6 +19216,11 @@ public class Main extends Activity {
             prefs.getBoolean("status_icons", true), new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("status_icons", i == 1).apply(); rebuild();
             }});
+        toggle(top, "Mostrar el saludo", "«Buenos días» y tu nombre, arriba en la pantalla de inicio",
+            greetingOn(), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("greeting_on", i == 1).apply(); rebuild();
+            }});
+        dimLast(top, themeOff("greeting_on"));
         String ck = prefs.getString("clock", "auto");
         segmented(top, "Formato de hora", null, new String[]{"Auto", "12 h", "24 h"}, "12".equals(ck) ? 1 : "24".equals(ck) ? 2 : 0,
             new IntCb() { public void on(int i) {

@@ -2693,3 +2693,6 @@ Cómo instalarla en mi pantalla	How to install it on my car screen
 Instalar StradaOS en la pantalla del carro	Install StradaOS on the car screen
 1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. On the car screen, open Google Play and search for “StradaOS”.\n2. Install it and choose it as the home screen.\n3. If you bought a theme, sign in there with the same Google account and tap “Restore purchases”.\n\nThe full guide is at stradaos.org.
 1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. On the car screen, open stradaos.org and download StradaOS. You can also download it here and copy the file with a USB drive.\n2. Open it to install. It works on Android 4.1 and newer.\n3. Choose StradaOS as the home screen.
+Mostrar el saludo	Show the greeting
+«Buenos días» y tu nombre, arriba en la pantalla de inicio	“Good morning” and your name, at the top of the home screen
+{} no muestra el saludo	{} doesn't show the greeting
