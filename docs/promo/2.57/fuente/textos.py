@@ -14,6 +14,8 @@ Lo que aprendí haciéndolo, por si a alguien le sirve:
 
 Y otra buena: StradaOS Link, la app que pasa la pantalla del celular a la del carro por Wi-Fi, ya está en Google Play. También es gratis.
 
+🎁 Nuevo: prueba cada tema de pago gratis durante 20 minutos, sin poner tarjeta. Desde la versión 2.61.
+
 Claro desde ya: Halo es de pago y opcional (5 USD). Hay 4 temas gratis y todas las demás funciones también lo son. Para ver dos apps a la vez necesitas Android 9 o más nuevo y que tu pantalla permita ventanas libres. El mapa con tus videos funciona en cualquiera.
 
 📲 StradaOS: {PLAY}
@@ -43,6 +45,8 @@ Meet Halo, the new theme:
 📱 StradaOS Link is on Google Play too. It casts your Android phone's screen to the car screen over Wi-Fi, no cables. It's free.
 
 New to StradaOS? You get a live and offline map with voice, music, a speedometer, maintenance reminders and one-tap access to the Android Auto or CarPlay app your screen already has. Free, no ads, open source, no root.
+
+🎁 New: try each paid theme free for 20 minutes, no card needed. From version 2.61.
 
 To be upfront: Halo is an optional paid theme (5 USD). Four themes are free, and so is every feature outside the paid themes. Two apps at once need Android 9 or newer and a screen that allows free-form windows. The map with your own videos works on any screen, and the picture is covered while the car is moving, until you confirm.
 
@@ -78,6 +82,8 @@ It casts your Android phone's screen to the head unit over Wi-Fi, no cables. It'
 - [APK](https://stradaos.org) (Android 4.1+)
 - [Source code]({G})
 
+**New in 2.61:** try each paid theme free for 20 minutes, no card needed.
+
 To be upfront about money: Halo is an optional paid theme (5 USD). Four themes are free, and so is every feature outside the paid themes.
 
 Thank you for the bug reports and ideas this year. Two of the fixes in this version came from users. Happy 2027!
@@ -108,6 +114,8 @@ Pasa la pantalla de tu celular Android a la del carro por Wi-Fi, sin cables. Es 
 - [APK](https://stradaos.org) (desde Android 4.1)
 - [Código]({G})
 
+**Nuevo en la 2.61:** prueba cada tema de pago gratis durante 20 minutos, sin poner tarjeta.
+
 Lo del dinero, claro desde ya: Halo es un tema de pago opcional (5 USD). Hay 4 temas gratis, y todas las funciones fuera de los temas de pago también lo son.
 
 Gracias por los reportes y las ideas de este año. Dos de los arreglos de esta versión salieron de usuarios. ¡Feliz 2027!
@@ -127,7 +135,7 @@ The background changes with the time of day.
 
 Two apps need Android 9+ and a screen that allows free-form windows. Map + videos work on any screen.
 
-Optional paid theme, 5 USD."""),
+Optional paid theme, 5 USD. Try it free for 20 minutes, no card."""),
 ("3 · imagen 3",f"""StradaOS Link is on Google Play too 📱
 
 Your phone screen on your car screen, over Wi-Fi. No cables. Free.
@@ -147,7 +155,7 @@ Thank you to everyone who installed it, reported a bug or shared an idea.
 Happy 2027! 🎉
 
 Which two apps would you put side by side?""")]),
-("tiktok","TikTok","tiktok-es","Carrusel con tiktok-es-1 a tiktok-es-5 y una canción de la biblioteca de TikTok.",[("Descripción","""Dos apps a la vez en la pantalla de tu carro 🚗 Halo es el tema nuevo de StradaOS: mapa y música, mapa y videos, o una sola en grande. Dos apps: Android 9 o más nuevo, si tu pantalla permite ventanas libres. Tema de pago opcional; StradaOS es gratis y sin anuncios.
+("tiktok","TikTok","tiktok-es","Carrusel con tiktok-es-1 a tiktok-es-5 y una canción de la biblioteca de TikTok.",[("Descripción","""Dos apps a la vez en la pantalla de tu carro 🚗 Halo es el tema nuevo de StradaOS: mapa y música, mapa y videos, o una sola en grande. Dos apps: Android 9 o más nuevo, si tu pantalla permite ventanas libres. Tema de pago opcional: pruébalo gratis 20 minutos, sin tarjeta. StradaOS es gratis y sin anuncios.
 
 📱 Y StradaOS Link ya está en Google Play: pasa la pantalla de tu celular a la del carro por Wi-Fi.
 
