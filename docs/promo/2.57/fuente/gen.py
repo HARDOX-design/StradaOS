@@ -73,7 +73,7 @@ if __name__=="__main__":
         for x in ("_p.html","_mano.jpg","_tel-es.png","_tel-en.png"): os.path.exists(f"{lk.H}/{x}") and os.remove(f"{lk.H}/{x}")
         for k,L,f in J:
             for i,fn in enumerate((p1,p2,p3,p4,p5),1):
-                nm=f"{k}-{i}"
+                nm=f"{k}-{(1,2,4,5,6)[i-1]}"   # la 3 (prueba gratis, 2.61) la hace prueba.py
                 if fl not in nm: continue
                 W,Hh,q=SZ[f]; pg=b.new_page(viewport={"width":W,"height":Hh},device_scale_factor=q)
                 open(H+"/_p.html","w",encoding="utf8").write(f"<meta charset=utf8><style>{CSS}</style>"+fn(L,f,T[L])); pg.goto(f"file://{H}/_p.html"); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)

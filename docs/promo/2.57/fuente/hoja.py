@@ -6,7 +6,7 @@ def th(k,i):
 def pres(t): return f"<pre>{html.escape(t)}</pre>"
 nav="".join(f'<a href="#{i}">{n}</a>' for i,n,_,_,_ in X); o=[]
 for i,n,k,nt,ts in X:
-    im="" if not k else '<div class="im">'+"".join(f'<figure><img src="{th(k,j)}" alt="{k}-{j}"><figcaption>{j}</figcaption></figure>' for j in (1,2,"prueba",3,4,5))+"</div>"
+    im="" if not k else '<div class="im">'+"".join(f'<figure><img src="{th(k,j)}" alt="{k}-{j}"><figcaption>{j}</figcaption></figure>' for j in range(1,7))+"</div>"
     b="".join(f'<article><header><h3>{html.escape(a)}</h3><button type="button">Copiar</button></header>{pres(t)}</article>' for a,t in ts)
     o.append(f'<section id="{i}"><h2>{n}</h2><p class="n">{nt}</p>{im}{b}</section>')
 open("/home/claude/hoja/index.html","w",encoding="utf8").write('''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Anuncio de Halo y fin de año</title>

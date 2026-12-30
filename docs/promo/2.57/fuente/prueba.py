@@ -1,5 +1,5 @@
-"""Imagen «prueba los temas de pago gratis» (2.61), para sumar al anuncio de fin de año entre la 2 y la 3.
-Uso: python3 docs/promo/2.57/fuente/prueba.py   → ../<red>-prueba.jpg   (capturas reales de site/img y cap/)"""
+"""Imagen «prueba los temas de pago gratis» (2.61), para sumar al anuncio de fin de año como la 3.
+Uso: python3 docs/promo/2.57/fuente/prueba.py   → ../<red>-3.jpg   (capturas reales de site/img y cap/)"""
 import os, sys, cv2
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import gen as G
@@ -30,6 +30,6 @@ if __name__=="__main__":
             W,Hh,q=SZ[f]; pg=b.new_page(viewport={"width":W,"height":Hh},device_scale_factor=q)
             open(H+"/_p.html","w",encoding="utf8").write(f"<meta charset=utf8><style>{CSS}</style>"+pieza(L,f,T[L])); pg.goto(f"file://{H}/_p.html"); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
             bad=pg.evaluate("""()=>{const r=x=>x.getBoundingClientRect(),o=[],t=[...document.querySelectorAll('.t>*,.n,.cp,.b,.d')];t.forEach((x,i)=>{const a=r(x);if(a.left<20||a.right>innerWidth-20||a.top<20||a.bottom>innerHeight-14)o.push('fuera '+x.innerText+a.bottom);if(x.scrollWidth>x.clientWidth+1&&x.className!='d')o.push('desborda '+x.innerText);t.slice(i+1).forEach(y=>{const c=r(y);if(a.left<c.right-1&&c.left<a.right-1&&a.top<c.bottom-1&&c.top<a.bottom-1)o.push('choca '+x.innerText+'|'+y.innerText)})});document.querySelectorAll('img').forEach(i=>i.naturalWidth||o.push('falta '+i.src));return o}""")
-            pg.screenshot(path=H+"/_o.png"); pg.close(); cv2.imwrite(f"{O}/{k}-prueba.jpg",cv2.imread(H+"/_o.png"),[1,93]); print(k,bad)
+            pg.screenshot(path=H+"/_o.png"); pg.close(); cv2.imwrite(f"{O}/{k}-3.jpg",cv2.imread(H+"/_o.png"),[1,93]); print(k,bad)
         b.close()
     for x in ("_p.html","_o.png"): os.path.exists(f"{H}/{x}") and os.remove(f"{H}/{x}")
