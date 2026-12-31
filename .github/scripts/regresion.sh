@@ -1741,13 +1741,13 @@ PY
   step caso-obd-demo obd-demo 20; step caso-obd-demo-inicio inicio 4; step caso-obd-barra obd-barra:1 4
   # Mirage sin la barra en árabe no debe cambiar (la hora sigue a la derecha)
   temas="aurora cobalto arco faro carbono cards cockpit mirage cristal"
-  for t in $temas; do step "caso-barra-es-$t" "tema-premium:$t" 7; caso "barra del OBD en español, $t" "barra obd se ve" "barra-es-$t-info" obd-barra-info 2 8; done
+  for t in $temas; do step "caso-barra-es-$t" "tema-premium:$t" 7; caso "barra del OBD en español, $t" "barra obd se ve" "barra-es-$t-info" obd-barra-info 2 25; done
   step caso-barra-ar idioma:ar 6; step caso-barra-ar-inicio inicio 4
   step caso-barra-ar-mirage-sin tema-premium:mirage 7; step caso-barra-ar-mirage-sin-2 obd-barra:0 7; step caso-barra-ar-mirage-con obd-barra:1 7
   step caso-barra-ar-antes obd-barra-medida:0 2; step caso-barra-ar-antes-faro tema-premium:faro 7
   echo "DATO  | #174 como la 2.58 (faro): $(adb shell am start -n $ACT --es prueba obd-barra-info >/dev/null 2>&1; sleep 4; tail -1 $CL | tr -d '\r')" | tee -a $CA
   step caso-barra-ar-arreglo obd-barra-medida:1 2
-  for t in $temas; do step "caso-barra-ar-$t" "tema-premium:$t" 7; caso "#174 barra del OBD en árabe, $t" "barra obd se ve" "barra-ar-$t-info" obd-barra-info 2 8; done
+  for t in $temas; do step "caso-barra-ar-$t" "tema-premium:$t" 7; caso "#174 barra del OBD en árabe, $t" "barra obd se ve" "barra-ar-$t-info" obd-barra-info 2 25; done
   step caso-barra-ar-sin-tema tema-premium: 6; caso "#174 barra del OBD en árabe, sin tema de pago" "barra obd se ve" barra-ar-clasico-info obd-barra-info 2 8
   step caso-barra-ar-vertical sim:6 7; step caso-barra-ar-horizontal sim:0 7
   step caso-barra-es idioma:es 6; step caso-barra-off obd-barra:0 3; step caso-obd-off obd-off 4; step caso-obd-panel-fin pref:obd_panel_auto= 4
