@@ -1494,6 +1494,8 @@ if part 2 || [ "$PART" = bt ]; then   # «bt» = solo este bloque (regresion.yml
   step bf-fyt-siguiente boton-musica:1 3
   step bf-fyt-anterior boton-musica:-1 3
   step bf-fyt-play boton-musica:0 3
+  # nFore y Goodocom son pantallas con Android 4.4: la versión de Google Play (Android 6+) no los trae a propósito
+  adb shell dumpsys package $PKG | grep -q 'targetSdk=36' && sed -i -E 's/^FALLA \| (nfore|goc)/NO VA EN PLAY | \1/' $BF
   bf_debe "#127 ARREGLO, botones" "$(bf_desde fyt 'boton|orden 2')" "boton Next boton Prev boton PlayPause"
   step bf-fyt-diag diag-reproductor 5 1
   adb logcat -d -s BTFALSO:I StradaBt:I StradaFyt:I >> $BF 2>&1
