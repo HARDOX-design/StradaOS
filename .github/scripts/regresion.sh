@@ -844,6 +844,20 @@ if part 2; then
     step tw-viejo-inicio inicio 2; step tw-viejo-pausa boton-musica:0 3; tw_suena 11; step tw-viejo-en-pausa inicio 2; step tw-viejo-siguiente boton-musica:1 3; step tw-viejo-anterior boton-musica:-1 3
     tw_debe "#187 botones" "$(tw_llego "== tw de antes ==")" "tw:23 tw:25 tw:24"
     step tw-viejo-diag diag-reproductor 5 1
+    # r2 (SirLentas, 31 dic.): la sesión del Bluetooth de Android se queda con un «en pausa» viejo mientras suena. La pausa debe ir a
+    # esa sesión (no al servicio, que en su pantalla no hace nada) y solo si la pantalla no avisa el cambio se prueba el servicio
+    tw_toca() { adb shell am start -n $ACT --es prueba boton-musica:$1 >/dev/null 2>&1; sleep 1; }
+    adb install -r /tmp/pantalla.apk >/dev/null 2>&1; step tw-sesion tw-sesion:com.falso.pantalla 2
+    adb shell am start -n com.falso.pantalla/com.falso.zlink.Z --es estado pausa >/dev/null 2>&1; sleep 4
+    step tw-sesion-inicio inicio 2; tw_suena 10; tw_viejo Cancion_vieja_1
+    adb shell log -p i -t TWFALSO "== tw r2 =="
+    tw_toca 0; tw_suena 11; sleep 2; tw_toca 0; tw_suena 10; sleep 2; tw_toca 1; tw_toca -1; sleep 3
+    tw_debe "#187 r2, sesión con un «en pausa» viejo" "$(tw_llego "== tw r2 ==")" "app:pausa app:play app:siguiente app:anterior"
+    adb shell log -p i -t TWFALSO "== tw r2 callada =="; tw_toca 0; sleep 4
+    tw_debe "#187 r2, la pantalla no avisa el cambio" "$(tw_llego "== tw r2 callada ==")" "app:pausa tw:23"
+    step tw-sesion-diag diag-reproductor 5 1
+    adb shell am start -n com.falso.pantalla/com.falso.zlink.Z --es fin 1 >/dev/null 2>&1; sleep 2
+    step tw-sesion-fin tw-sesion: 2; adb uninstall com.falso.pantalla >/dev/null 2>&1; sleep 2; tw_viejo Cancion_vieja_1
     adb shell am broadcast -a com.android.bt.disconnected >/dev/null 2>&1; sleep 2; nm_ve Cancion_vieja_1 no "2.62 #187 el celular se desconecta"
     # volumen: normal, el de Android se mueve y al servicio no le llega nada; quieto (como en el #172), le llega
     step tw-vol-tema tema-premium:arco 7; adb shell log -p i -t TWFALSO "== tw volumen normal =="

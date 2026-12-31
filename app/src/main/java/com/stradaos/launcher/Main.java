@@ -1128,6 +1128,7 @@ public class Main extends Activity {
                     Tw.volOwn = false;
                     try { nowPlaying.stop(); nowPlaying.start(); } catch (Throwable ignored) { }
                 }
+                else if (v.startsWith("tw-sesion:")) MediaWatcher.btApp = v.length() > 10 ? v.substring(10) : MediaWatcher.ANDROID_BT;   // 2.62 r2 (#187)
                 else if (v.startsWith("obd-nombres:")) { ObdBar.oldTags = "0".equals(v.substring(12)); showObdBar(); }   // 2.62 (#152)
                 else if (v.startsWith("fyt-botones:")) FytBt.testOff = "0".equals(v.substring(12));   // 2.58 (#127)
                 else if (v.startsWith("nwd-musica:")) {
@@ -1765,6 +1766,7 @@ public class Main extends Activity {
                     Tw.volOwn = false;
                     try { nowPlaying.stop(); nowPlaying.start(); } catch (Throwable ignored) { }
                 }
+                else if (v.startsWith("tw-sesion:")) MediaWatcher.btApp = v.length() > 10 ? v.substring(10) : MediaWatcher.ANDROID_BT;   // 2.62 r2 (#187)
                 else if (v.startsWith("obd-nombres:")) { ObdBar.oldTags = "0".equals(v.substring(12)); showObdBar(); }   // 2.62 (#152)
                 else if (v.startsWith("fyt-botones:")) FytBt.testOff = "0".equals(v.substring(12));   // 2.58 (#127)
                 else if (v.startsWith("nwd-musica:")) {
@@ -16157,9 +16159,9 @@ public class Main extends Activity {
                 }
                 // 2.56.1 (Jeffer): SOPORTE SOLO PARA NWD: música USB de com.nwd.android.music.ui, por su receptor de botones
                 if (!done && NwdMusic.present && NwdMusic.ORIGIN.equals(curOrigin)) done = NwdMusic.command(Main.this, which);
-                // 2.62 (#187): SOPORTE SOLO PARA LAS TW DE ANTES: su sesión de Bluetooth nunca dice si suena (ver twOldCommand)
+                // 2.62 (#187): SOPORTE SOLO PARA LAS TW DE ANTES: su sesión de Bluetooth no dice la verdad de si suena (ver twOldCommand)
                 if (!done && !fixed && Tw.present && SDK >= 21 && mediaWatcher != null
-                        && (curOrigin == null || "ms".equals(curOrigin) || "bt".equals(curOrigin))) done = mediaWatcher.twOldCommand(Main.this, which);
+                        && (curOrigin == null || "ms".equals(curOrigin) || "bt".equals(curOrigin))) done = mediaWatcher.twOldCommand(Main.this, which, curOrigin);
                 if (!done && mediaWatcher != null && "ms".equals(curOrigin)) {
                     try { done = mediaWatcher.command(which); } catch (Throwable ignored) { }
                 }
