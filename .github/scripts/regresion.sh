@@ -846,7 +846,9 @@ if part 2; then
     step tw-viejo-diag diag-reproductor 5 1
     # r2 (SirLentas, 31 dic.): la sesión del Bluetooth de Android se queda con un «en pausa» viejo mientras suena. La pausa debe ir a
     # esa sesión (no al servicio, que en su pantalla no hace nada) y solo si la pantalla no avisa el cambio se prueba el servicio
-    tw_toca() { adb shell am start -n $ACT --es prueba boton-musica:$1 >/dev/null 2>&1; sleep 1; }
+    # el toque tarda 1-2 s en llegar: se espera a verlo en la app falsa antes de seguir (si no, el aviso de la pantalla se le adelanta)
+    tw_van() { adb logcat -d -s ZLINKFALSO:I | grep -c 'com.falso.pantalla: control'; }
+    tw_toca() { local n=$(tw_van) k; adb shell am start -n $ACT --es prueba boton-musica:$1 >/dev/null 2>&1; for k in $(seq 1 20); do [ "$(tw_van)" -gt "$n" ] && break; sleep 0.4; done; }
     adb install -r /tmp/pantalla.apk >/dev/null 2>&1; step tw-sesion tw-sesion:com.falso.pantalla 2
     adb shell am start -n com.falso.pantalla/com.falso.zlink.Z --es estado pausa >/dev/null 2>&1; sleep 4
     step tw-sesion-inicio inicio 2; tw_suena 10; tw_viejo Cancion_vieja_1
