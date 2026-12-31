@@ -1674,8 +1674,6 @@ Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	Ne al�
 Desbloquear	Kilidi aç
 Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Bağışla açılır. StradaOS'un tüm özellikleri ücretsiz kalır.
 Desbloqueado en esta pantalla. ¡Gracias por tu donación!	Bu ekranda açıldı. Bağışınız için teşekkürler!
-Prueba: volver a aplicar sin código	Test: yeniden kodsuz uygula
-Prueba: desbloquear como en la versión normal	Test: normal sürümdeki gibi kilidi aç
 1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. Ko-fi'de 5 USD bağışlayın: kodu telefonunuzla tarayın veya {} adresine gidin.
 2. En el mensaje de la donación escribe el ID de esta pantalla:	2. Bağış mesajına bu ekranın kimliğini yazın:
 3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. Size genellikle aynı gün bir STRD-XXXX-XXXX kodu göndeririz. Bunu «Kodum var» bölümüne yazın.

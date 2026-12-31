@@ -1674,8 +1674,6 @@ Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	买什
 Desbloquear	解锁
 Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	通过捐赠解锁。StradaOS 的所有功能仍然免费。
 Desbloqueado en esta pantalla. ¡Gracias por tu donación!	已在此屏幕解锁。感谢你的捐赠！
-Prueba: volver a aplicar sin código	测试：再次无需代码直接应用
-Prueba: desbloquear como en la versión normal	测试：像正式版一样解锁
 1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. 在 Ko-fi 捐赠 5 美元：用手机扫描二维码，或访问 {}。
 2. En el mensaje de la donación escribe el ID de esta pantalla:	2. 在捐赠留言中写下这块屏幕的 ID：
 3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. 我们会发给你一个 STRD-XXXX-XXXX 代码，通常当天就到。在“我有代码”中输入。

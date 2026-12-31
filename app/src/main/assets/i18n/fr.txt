@@ -1674,8 +1674,6 @@ Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	Quoi a
 Desbloquear	Débloquer
 Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Se débloque avec un don. Toutes les fonctions de StradaOS restent gratuites.
 Desbloqueado en esta pantalla. ¡Gracias por tu donación!	Débloqué sur cet écran. Merci pour votre don !
-Prueba: volver a aplicar sin código	Test : appliquer à nouveau sans code
-Prueba: desbloquear como en la versión normal	Test : débloquer comme dans la version normale
 1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. Faites un don de 5 USD sur Ko-fi : scannez le code avec votre téléphone ou allez sur {}.
 2. En el mensaje de la donación escribe el ID de esta pantalla:	2. Dans le message du don, écrivez l'ID de cet écran :
 3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. Nous vous envoyons un code STRD-XXXX-XXXX, presque toujours le jour même. Saisissez-le dans « J'ai un code ».

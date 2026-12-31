@@ -1674,8 +1674,6 @@ Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	ماذ
 Desbloquear	فتح
 Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	يُفتح بتبرع. كل ميزات StradaOS تبقى مجانية.
 Desbloqueado en esta pantalla. ¡Gracias por tu donación!	مفتوح على هذه الشاشة. شكرًا على تبرعك!
-Prueba: volver a aplicar sin código	تجربة: التطبيق دون رمز مرة أخرى
-Prueba: desbloquear como en la versión normal	تجربة: الفتح كما في النسخة العادية
 1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. تبرّع بـ 5 دولارات على Ko-fi: امسح الرمز بهاتفك أو ادخل إلى {}.
 2. En el mensaje de la donación escribe el ID de esta pantalla:	2. في رسالة التبرع اكتب معرّف هذه الشاشة:
 3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. نرسل لك رمزًا STRD-XXXX-XXXX، غالبًا في اليوم نفسه. اكتبه في «لدي رمز».

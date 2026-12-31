@@ -1766,8 +1766,6 @@ Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	購入
 Desbloquear	ロック解除
 Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	寄付でロック解除できます。StradaOSの全機能は引き続き無料です。
 Desbloqueado en esta pantalla. ¡Gracias por tu donación!	この車載機でロック解除済みです。寄付ありがとうございます！
-Prueba: volver a aplicar sin código	テスト：コードなしで再適用
-Prueba: desbloquear como en la versión normal	テスト：通常版と同様にロック解除
 1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. Ko-fiで5 USDを寄付してください：スマホでコードをスキャンするか、{}にアクセスしてください。
 2. En el mensaje de la donación escribe el ID de esta pantalla:	2. 寄付メッセージにこの画面のIDを書いてください：
 3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. STRD-XXXX-XXXX形式のコードを、通常は当日中にお送りします。「コードを持っています」に入力してください。

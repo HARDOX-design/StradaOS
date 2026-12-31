@@ -216,7 +216,7 @@ public class Main extends Activity {
         LiveMapView.headingUp = prefs.getBoolean("map_heading", false);
         LiveMapView.carLow = prefs.getInt("map_car_pos", 0) == 1;
         lm = (LocationManager) getSystemService(LOCATION_SERVICE);
-        if (getPackageName().endsWith(".debug") && getIntent() != null && "saltar".equals(getIntent().getStringExtra("prueba")))
+        if (testBench() && getIntent() != null && "saltar".equals(getIntent().getStringExtra("prueba")))
             prefs.edit().putBoolean("setup_done", true).apply();
         migrateOrSetup();
         if (Canal.PLAY) Pay.init(this, new Runnable() { public void run() { playOwnedChanged(); } });
@@ -883,7 +883,7 @@ public class Main extends Activity {
      * diseno:izq|der|sinauto|conauto|normal|compacta|lateral|plegar|base (diseño del inicio), sim:5 (1280x480).
      */
     private void testHook(Intent i) {
-        if (i == null || !getPackageName().endsWith(".debug")) return;
+        if (i == null || !testBench()) return;             // 2.62: en una pantalla de verdad no hacen nada (abrían los temas de pago)
         final String v = i.getStringExtra("prueba");
         if (v == null) return;
         if ("pista-visible".equals(v)) {
@@ -5388,16 +5388,25 @@ public class Main extends Activity {
         return id != null && premiumUnlocked(id);
     }
 
-    /** Aurora y Cobalto son gratis para todos desde la 2.24. Los temas siguientes: en StradaOS Prueba sin código
-     *  y, en la versión normal, con el código atado al ID de la pantalla (Fase 3). */
+    /** Aurora y Cobalto son gratis para todos desde la 2.24. Los temas siguientes: con el código atado al ID de la
+     *  pantalla (Fase 3), también en StradaOS Prueba desde la 2.62. */
     private boolean premiumUnlocked(String id) {
         return Prem.known(id) && (Prem.free(id) || debugUnlock() || Lic.has(this, id) || (Canal.PLAY && Pay.owns(this, id))
             || Trial.active(this, id));   // 2.51: prueba de 30 min con anuncio
     }
 
-    /** StradaOS Prueba aplica los temas sin código, salvo que se quiera probar el desbloqueo como en la versión normal. */
+    /**
+     * 2.62 (decisión de Andrés, 30 dic. 2026): StradaOS Prueba se reparte a usuarios con un enlace público, así que en una
+     * pantalla o un celular los temas de pago piden lo mismo que en la versión normal (código, compra o la prueba gratis).
+     * Solo quedan abiertos en los emuladores de la regresión.
+     */
     private boolean debugUnlock() {
-        return getPackageName().endsWith(".debug") && !prefs.getBoolean("lic_test", false);
+        return testBench() && !prefs.getBoolean("lic_test", false);
+    }
+
+    /** StradaOS Prueba en un emulador de Android (GitHub Actions): lo único que abre temas y atiende los ganchos de prueba. */
+    private boolean testBench() {
+        return getPackageName().endsWith(".debug") && ("ranchu".equals(android.os.Build.HARDWARE) || "goldfish".equals(android.os.Build.HARDWARE));
     }
 
     /** Tarjeta translúcida con un borde fino de luz. */
@@ -13970,19 +13979,6 @@ public class Main extends Activity {
                 .setPositiveButton(I18n.t("Cerrar"), null)
                 .show();
         }});
-        if (getPackageName().endsWith(".debug") && !free) {
-            // solo en StradaOS Prueba: probar el desbloqueo de verdad (con el ID y el código de esta pantalla)
-            final boolean t = prefs.getBoolean("lic_test", false);
-            TextView tt = tv(t ? "Prueba: volver a aplicar sin código" : "Prueba: desbloquear como en la versión normal", 11, RED, true);
-            multiLine(tt);
-            tt.setPadding((int) (2 * s), (int) (6 * s), 0, 0);
-            cell.addView(tt);
-            tt.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-                SharedPreferences.Editor e = prefs.edit().putBoolean("lic_test", !t);
-                for (String x : Prem.IDS) e.remove("try_used_" + x);     // para poder repetir la prueba gratis en StradaOS Prueba
-                e.apply();
-                showSettings(C_STYLE); }});
-        }
         return cell;
     }
 

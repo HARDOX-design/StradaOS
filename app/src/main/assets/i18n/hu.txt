@@ -1660,8 +1660,6 @@ Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	Mit ve
 Desbloquear	Feloldás
 Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Adománnyal oldható fel. A StradaOS minden funkciója ingyenes marad.
 Desbloqueado en esta pantalla. ¡Gracias por tu donación!	Ezen a kijelzőn feloldva. Köszönjük az adományodat!
-Prueba: volver a aplicar sin código	Teszt: újra kód nélkül alkalmaz
-Prueba: desbloquear como en la versión normal	Teszt: feloldás úgy, mint a normál verzióban
 1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. Adományozz 5 USD-t a Ko-fin: olvasd be a kódot a telefonoddal, vagy nyisd meg: {}.
 2. En el mensaje de la donación escribe el ID de esta pantalla:	2. Az adomány üzenetébe írd be ennek a kijelzőnek az azonosítóját:
 3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. Küldünk egy STRD-XXXX-XXXX kódot, többnyire még aznap. Írd be a „Van kódom” résznél.

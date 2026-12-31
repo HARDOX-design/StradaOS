@@ -1627,6 +1627,13 @@ PY
   step c262-gps-lento gps-lento:6000 2; adb shell am start -n $ACT --es prueba gps-ciclo:2 >/dev/null 2>&1; sleep 1
   caso "2.62 GPS lento: la pantalla responde mientras tanto" "recorridos [0-9]+ tramos" gps-lento-vivo recorrido:estado 1 4
   sleep 22; step c262-gps-normal gps-lento:0 2; gpsv "con el sistema lento, encendido y apagado seguido" lento
+  # ── 2.62: StradaOS Prueba ya no abre los temas de pago. Quien tenía uno puesto y actualiza vuelve a su inicio normal, sin cierres ──
+  step c262-pago-puesto tema-premium:halo 7
+  caso "Prueba: tema de pago puesto (emulador, abierto)" "tema=halo activo=true" pago-puesto gratis-info:halo
+  step c262-pago-bloquea lic-prueba:1 2; adb shell am force-stop $PKG; sleep 1; step c262-pago-bloqueado inicio 12
+  caso "Prueba: bloqueado como en la versión normal" "tema=halo activo=false" pago-bloqueado gratis-info:halo
+  step c262-pago-aurora tema-premium:aurora 6; caso "Prueba: Aurora sigue gratis" "tema=aurora activo=true" pago-aurora gratis-info:aurora
+  step c262-pago-fin lic-prueba:0 2; step c262-pago-fin-tema tema-premium: 6
   # ── 2.62 (#102): recorridos y puntos de un archivo ──
   python3 - <<'PY'
 import math, zipfile
