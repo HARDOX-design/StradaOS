@@ -1,5 +1,5 @@
 <div align="center">
-<a href="https://stradaos.org/en/"><img src="docs/readme/en/banner.jpg" alt="StradaOS: a new life for your car's Android screen" width="100%"></a>
+<a href="https://stradaos.org/?lang=en"><img src="docs/readme/en/banner.jpg" alt="StradaOS: a new life for your car's Android screen" width="100%"></a>
 <br><br>
 <a href="https://play.google.com/store/apps/details?id=com.stradaos.launcher"><img src="docs/readme/google-play-en.svg" height="60" alt="Get it on Google Play"></a>&nbsp;&nbsp;
 <a href="https://github.com/lordnordic-debug/StradaOS/releases/latest"><img src="docs/readme/en/apk.png" height="60" alt="Download the GitHub APK"></a>
@@ -10,7 +10,7 @@
 <img src="https://img.shields.io/badge/Android-4.1%2B-FE3211?labelColor=16181d&logo=android&logoColor=white" alt="Android 4.1+">
 <a href="LICENSE"><img src="https://img.shields.io/github/license/lordnordic-debug/StradaOS?color=FE3211&labelColor=16181d&label=license" alt=""></a>
 <br><br>
-<a href="README.md">Español</a> · <b>English</b> · <a href="README.md#português">Português</a> · <a href="README.md#türkçe">Türkçe</a> &nbsp;|&nbsp; <b><a href="https://stradaos.org/en/">stradaos.org</a></b>
+<a href="README.md">Español</a> · <b>English</b> · <a href="README.md#português">Português</a> · <a href="README.md#türkçe">Türkçe</a> &nbsp;|&nbsp; <b><a href="https://stradaos.org/?lang=en">stradaos.org</a></b>
 </div>
 
 **StradaOS** is a **free, ad-free, open-source** home screen (launcher) for Android car head units. It installs like any other app, **without flashing or touching the system**: if you don't like it, remove it and everything goes back to how it was. It was born to revive head units that claim *“Android 6”* but actually run Android 4, and it works on modern screens too.
@@ -20,7 +20,7 @@
 </table>
 
 > [!WARNING]
-> **StradaOS is free and not for sale.** The only official sources are [Google Play](https://play.google.com/store/apps/details?id=com.stradaos.launcher), this repository and [stradaos.org](https://stradaos.org/en/). **stradaos.com is not ours**, even though it claims to be official and sells a “StradaOS Pro”. If someone charged you for StradaOS, it wasn't us: [let us know](https://github.com/lordnordic-debug/StradaOS/issues).
+> **StradaOS is free and not for sale.** The only official sources are [Google Play](https://play.google.com/store/apps/details?id=com.stradaos.launcher), this repository and [stradaos.org](https://stradaos.org/?lang=en). **stradaos.com is not ours**, even though it claims to be official and sells a “StradaOS Pro”. If someone charged you for StradaOS, it wasn't us: [let us know](https://github.com/lordnordic-debug/StradaOS/issues).
 
 **Contents:** [Features](#-features) · [Themes](#-themes) · [StradaOS Link](#-stradaos-link-your-phone-on-the-car-screen) · [Install](#-install) · [Compatibility](#-compatibility) · [FAQ](#-faq) · [Support](#-support-the-project)
 
@@ -156,4 +156,4 @@ Thanks as well to everyone who reports bugs and tests each version in their car.
 StradaOS is an independent project, not affiliated with Google, Apple or any car maker. *Android Auto* and *Google Play* are trademarks of Google LLC and *CarPlay* of Apple Inc. Don't operate it while driving.
 
 <br>
-<a href="https://stradaos.org/en/"><img src="docs/readme/en/cierre.jpg" alt="StradaOS: a free launcher for the road" width="100%"></a>
+<a href="https://stradaos.org/?lang=en"><img src="docs/readme/en/cierre.jpg" alt="StradaOS: a free launcher for the road" width="100%"></a>
