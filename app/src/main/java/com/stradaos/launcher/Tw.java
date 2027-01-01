@@ -31,7 +31,7 @@ import android.os.SystemClock;
 final class Tw {
     static final String PKG = "com.tw.bt";
     /** Revisión del soporte TW (se ve en el diagnóstico): para saber qué Prueba tiene instalada el usuario. */
-    static final String REV = "TW 2.62 r2";
+    static final String REV = "TW 2.63 r1";
     static final String GET_ID3 = "com.unisound.intent.action.GET_ID3_INFO";
     static final String SEND_ID3 = "com.unisound.intent.action.SEND_ID3_INFO";
     static final String BT_CONNECTED = "com.android.bt.connected";
@@ -203,6 +203,47 @@ final class Tw {
     /** Solo en las TW de antes: qué canción está sonando (la respuesta llega a {@link #song}). */
     static void askOld() { if (old() && listen()) xtCall(67, 2); }
 
+    /** 2.63 (#145): un botón a la música USB de fábrica (com.tw.media), que los recibe por el servicio del equipo. */
+    static boolean music(int code) {
+        IBinder b = xtBinder;
+        return b != null && b.isBinderAlive() && !oldTestOff && xtCall(code, 0);
+    }
+
+    // ── 2.63 (Anselmo, TikTok; también las T3 del #170): TW con com.tw.bt «1.0» (2023, chip T3, Android 8.1). SOPORTE A ESA
+    // PANTALLA. No contesta GET_ID3_INFO, no manda los avisos de la 2.62 ni tiene el servicio del equipo. Sí atiende las órdenes
+    // del asistente de voz TXZ (leído de su exportación): btmusic.action.send con action 8 = «¿qué suena?» (contesta
+    // btmusic.action.recv con title y artist), 6 = siguiente, 7 = anterior, 4 = play/pausa; bt.action.send 3 = «¿hay celular?»
+    // (contesta bt.action.recv, action 1 = conectado, 2 = no). Solo se pregunta a las TW que no contestaron lo de siempre.
+    static final String TXZ_SONG = "com.txznet.launcher.btmusic.action.recv", TXZ_BT = "com.txznet.launcher.bt.action.recv";
+    private static final String TXZ_ASK = "com.txznet.launcher.btmusic.action.send", TXZ_ASK_BT = "com.txznet.launcher.bt.action.send";
+    static int txzGot, txzAsked;
+    static String txzLast = "ninguno";
+    /** null = no lo ha dicho. */
+    static Boolean txzPhone;
+
+    private static boolean txz(Context c, String action, int n) {
+        if (!old()) return false;
+        try {
+            Intent i = new Intent(action);
+            i.setPackage(PKG);
+            i.putExtra("action", n);
+            c.sendBroadcast(i);
+            return true;
+        } catch (Throwable e) { return false; }
+    }
+
+    /** ¿Qué canción del celular suena y sigue conectado? (las respuestas llegan a NowPlaying). */
+    static void askTxz(Context c) {
+        if (txz(c, TXZ_ASK_BT, 3) && txz(c, TXZ_ASK, 8)) txzAsked++;
+    }
+
+    /** Un botón al celular. false = esa pantalla no usa este camino. */
+    static boolean txzCommand(Context c, int which) {
+        if (txzGot == 0 || !txz(c, TXZ_ASK, which > 0 ? 6 : which < 0 ? 7 : 4)) return false;
+        BtBridge.log("TW T3: botón " + (which > 0 ? "siguiente" : which < 0 ? "anterior" : "play/pausa") + " al Bluetooth");
+        return true;
+    }
+
     /** Sube o baja el volumen por el servicio del equipo. false = esa pantalla no lo tiene o no está conectado. */
     static boolean volume(int dir) {
         if (!present || oldTestOff) return false;
@@ -218,6 +259,8 @@ final class Tw {
             + (lastAt > 0 ? ", el último hace " + ((SystemClock.elapsedRealtime() - lastAt) / 1000) + " s: " + last : "")
             + "\n  botones por el servicio del equipo: " + xt
             + (old() ? "\n  Bluetooth TW de antes: " + oldGot + " avisos: " + oldLast : "")
+            + (txzAsked > 0 ? "\n  Bluetooth TW T3: pedidos " + txzAsked + " · respuestas " + txzGot + " · celular " + (txzPhone == null ? "no lo dice" : txzPhone ? "conectado" : "no conectado") + " · " + txzLast : "")
+            + TwSound.report()
             + (volOwn || volNow >= 0 ? "\n  volumen de la pantalla: " + (volNow < 0 ? "no lo dice" : String.valueOf(volNow)) + (volOwn ? " (botones por el servicio del equipo)" : "") : "")
             + (appSent > 0 ? "\n  botones a una app de la pantalla: " + appSent + " · " + appLast : "");
     }

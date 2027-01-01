@@ -1,0 +1,49 @@
+name: Servicio de reportes (Cloudflare)
+
+# Instala o actualiza el servicio de reportes (reportes/) en la cuenta de Cloudflare de StradaOS.
+# Secretos: CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID (ya existen) y REPORTES_TOKEN, una llave de GitHub que SOLO puede escribir
+# issues y contenido en el repositorio privado StradaOS-reportes. LLAVE sale de KEY_PASSWORD con HMAC, como en worker.yml.
+
+on:
+  push:
+    branches: [main]
+    paths: ['reportes/**', '.github/workflows/reportes.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      REPORTES_TOKEN: ${{ secrets.REPORTES_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Probar el servicio con un GitHub falso
+        run: node reportes/prueba.mjs
+      - name: Revisar secretos
+        run: |
+          if [ -z "$REPORTES_TOKEN" ]; then echo "::error::Falta el secreto REPORTES_TOKEN (pasos en reportes/LEEME.md)"; exit 1; fi
+          curl -s -o r.json -w '%{http_code}' -H "Authorization: Bearer $REPORTES_TOKEN" https://api.github.com/repos/lordnordic-debug/StradaOS-reportes > c.txt
+          [ "$(cat c.txt)" = 200 ] || { echo "::error::La llave no ve el repositorio StradaOS-reportes (HTTP $(cat c.txt))"; exit 1; }
+          grep -q '"private": *true' r.json || { echo "::error::StradaOS-reportes tiene que ser PRIVADO"; exit 1; }
+      - name: Instalar
+        working-directory: reportes
+        env:
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          npm i -g wrangler@4 >/dev/null 2>&1
+          kv() { wrangler kv namespace list 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const n=JSON.parse(s.slice(s.indexOf("["))).find(x=>x.title==="stradaos-reportes");process.stdout.write(n?n.id:"")})'; }
+          ID=$(kv); [ -n "$ID" ] || { wrangler kv namespace create stradaos-reportes >/dev/null; ID=$(kv); }
+          sed -i "s/KV_ID/$ID/" wrangler.toml
+          wrangler deploy
+          printf '%s' "$(printf 'stradaos-reportes-1' | openssl dgst -sha256 -hmac "$KEY_PASSWORD" -r | cut -d' ' -f1)" | wrangler secret put LLAVE
+          printf '%s' "$REPORTES_TOKEN" | wrangler secret put GITHUB_TOKEN
+      - name: Comprobar
+        run: sleep 8; curl -s https://stradaos-reportes.stradaoslauncher.workers.dev/estado

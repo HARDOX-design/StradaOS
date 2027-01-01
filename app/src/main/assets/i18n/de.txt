@@ -2710,3 +2710,54 @@ Espera a que el mapa encuentre tu ubicación	Warte, bis die Karte deinen Standor
 Mostrar el saludo	Begrüßung anzeigen
 «Buenos días» y tu nombre, arriba en la pantalla de inicio	„Guten Morgen“ und dein Name, oben auf dem Startbildschirm
 {} no muestra el saludo	{} zeigt keine Begrüßung an
+# 2.63
+Gigante	Riesig
+Ubicación por internet · aproximada	Standort per Internet · ungefähr
+Sin GPS	Kein GPS
+¿Dónde quieres ver la ruta?	Wo möchtest du die Route sehen?
+En el mapa de StradaOS la ruta sale aquí mismo. En otra app se abre Google Maps, Waze u otra.\n\nLo puedes cambiar después en Ajustes → Mapa y clima.	Auf der StradaOS-Karte erscheint die Route direkt hier. Eine andere App öffnet Google Maps, Waze oder Ähnliches.\n\nDu kannst es später unter Einstellungen → Karte und Wetter ändern.
+En otra app	In einer anderen App
+¿Qué no funciona?	Was funktioniert nicht?
+La música no aparece o los botones no responden	Die Musik erscheint nicht oder die Tasten reagieren nicht
+El mapa o la velocidad no funcionan	Karte oder Geschwindigkeit funktionieren nicht
+Otra cosa	Etwas anderes
+StradaOS puede leer la canción de tus apps	StradaOS kann den Titel deiner Apps lesen
+StradaOS no tiene permiso para leer la canción. Toca para activarlo	StradaOS darf den Titel nicht lesen. Tippe, um es zu erlauben
+Hay música sonando	Es läuft Musik
+No se detecta música. Pon una canción, cámbiala una vez y vuelve aquí	Keine Musik erkannt. Spiele einen Titel, wechsle ihn einmal und komm zurück
+La fuente del reproductor está en automática	Die Quelle des Players ist automatisch
+El reproductor está fijo en una sola app. Toca para ponerlo en automático	Der Player ist auf eine App festgelegt. Tippe für automatisch
+StradaOS tiene permiso de ubicación	StradaOS hat die Standortberechtigung
+Falta el permiso de ubicación. Toca para darlo	Die Standortberechtigung fehlt. Tippe, um sie zu erteilen
+La ubicación de la pantalla está encendida	Der Standort des Radios ist eingeschaltet
+La ubicación de la pantalla está apagada. Toca para encenderla	Der Standort des Radios ist ausgeschaltet. Tippe zum Einschalten
+La ubicación por internet está encendida	Der Standort per Internet ist eingeschaltet
+La ubicación por internet está apagada. Toca y elige «Alta precisión», si tu pantalla la tiene	Der Standort per Internet ist ausgeschaltet. Tippe und wähle „Hohe Genauigkeit“, falls dein Radio es hat
+El GPS de la pantalla funciona	Das GPS des Radios funktioniert
+El GPS todavía no da señal. Saca el carro a cielo abierto 5 minutos; si sigue igual, revisa la antena GPS	Das GPS hat noch kein Signal. Stell das Auto 5 Minuten unter freien Himmel; bleibt es so, prüfe die GPS-Antenne
+El mapa en vivo está encendido	Die Live-Karte ist eingeschaltet
+El mapa en vivo está apagado. Toca para abrir sus ajustes	Die Live-Karte ist ausgeschaltet. Tippe, um ihre Einstellungen zu öffnen
+Revisa esto primero	Prüfe zuerst das
+Sigue sin funcionar	Funktioniert weiterhin nicht
+Ya funciona	Funktioniert jetzt
+Enviar el reporte desde tu celular	Bericht vom Handy senden
+Guarda el archivo con «Exportar la app de Bluetooth de fábrica», toma fotos del Diagnóstico del reproductor y súbelos en esta página:	Speichere die Datei mit „Werkseitige Bluetooth-App exportieren“, fotografiere die Player-Diagnose und lade alles auf dieser Seite hoch:
+Toma fotos del diagnóstico y súbelas en esta página:	Fotografiere die Diagnose und lade die Fotos auf dieser Seite hoch:
+Se envía al equipo de StradaOS: el diagnóstico, el modelo de tu pantalla y lo que escribas aquí. No se envía tu ubicación, tus contactos ni nada de tu celular.	An das StradaOS-Team gesendet werden: die Diagnose, das Modell deines Radios und was du hier schreibst. Dein Standort, deine Kontakte und Daten deines Handys werden nicht gesendet.
+También las apps de fábrica de Bluetooth, música y radio, para aprender a leerlas	Auch die werkseitigen Apps für Bluetooth, Musik und Radio, um sie lesen zu lernen
+¿Qué pasa? Marca y modelo del carro o la pantalla	Was passiert? Marke und Modell von Auto oder Radio
+Tu correo o usuario, para responderte (opcional)	Deine E-Mail oder dein Nutzername für die Antwort (optional)
+Enviar reporte	Bericht senden
+Enviar	Senden
+Enviando… no apagues la pantalla	Wird gesendet… Radio nicht ausschalten
+Enviando…	Wird gesendet…
+Ya enviaste varios reportes hoy. Inténtalo mañana	Du hast heute schon mehrere Berichte gesendet. Versuche es morgen
+No se pudo enviar. Revisa el internet de la pantalla	Senden fehlgeschlagen. Prüfe das Internet des Radios
+¡Gracias! Reporte enviado	Danke! Bericht gesendet
+Tu número de reporte es	Deine Berichtsnummer ist
+Consulta la respuesta en stradaos.org/reporte con ese número.	Die Antwort findest du mit dieser Nummer auf stradaos.org/reporte.
+El archivo no alcanzó a subir, pero el diagnóstico sí llegó.	Die Datei konnte nicht hochgeladen werden, aber die Diagnose ist angekommen.
+¿No aparece la música?	Musik erscheint nicht?
+Revisa qué falta y, si sigue igual, envía el reporte	Prüfe, was fehlt, und sende den Bericht, wenn es so bleibt
+¿El mapa o la velocidad no funcionan?	Karte oder Geschwindigkeit funktionieren nicht?
+Ayuda y reportes	Hilfe und Berichte

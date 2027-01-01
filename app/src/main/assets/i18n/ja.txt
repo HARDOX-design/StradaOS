@@ -2714,3 +2714,54 @@ Espera a que el mapa encuentre tu ubicación	地図が現在地を見つける�
 Mostrar el saludo	あいさつを表示
 «Buenos días» y tu nombre, arriba en la pantalla de inicio	ホーム画面の上部に「おはようございます」と名前を表示します
 {} no muestra el saludo	{} ではあいさつは表示されません
+# 2.63
+Gigante	特大
+Ubicación por internet · aproximada	インターネットの位置情報 · おおよそ
+Sin GPS	GPSなし
+¿Dónde quieres ver la ruta?	ルートをどこに表示しますか？
+En el mapa de StradaOS la ruta sale aquí mismo. En otra app se abre Google Maps, Waze u otra.\n\nLo puedes cambiar después en Ajustes → Mapa y clima.	StradaOSの地図では、ルートがここに表示されます。別のアプリではGoogleマップやWazeなどが開きます。\n\n後から「設定 → 地図と天気」で変更できます。
+En otra app	別のアプリ
+¿Qué no funciona?	何が動きませんか？
+La música no aparece o los botones no responden	音楽が表示されない、またはボタンが反応しない
+El mapa o la velocidad no funcionan	地図または速度が動かない
+Otra cosa	その他
+StradaOS puede leer la canción de tus apps	StradaOSはアプリの曲情報を読み取れます
+StradaOS no tiene permiso para leer la canción. Toca para activarlo	StradaOSに曲情報を読み取る権限がありません。タップして許可
+Hay música sonando	音楽が再生中です
+No se detecta música. Pon una canción, cámbiala una vez y vuelve aquí	音楽が検出されません。曲を再生し、一度切り替えてからここに戻ってください
+La fuente del reproductor está en automática	プレーヤーのソースは自動です
+El reproductor está fijo en una sola app. Toca para ponerlo en automático	プレーヤーが1つのアプリに固定されています。タップして自動に戻す
+StradaOS tiene permiso de ubicación	StradaOSに位置情報の権限があります
+Falta el permiso de ubicación. Toca para darlo	位置情報の権限がありません。タップして許可
+La ubicación de la pantalla está encendida	車載機の位置情報はオンです
+La ubicación de la pantalla está apagada. Toca para encenderla	車載機の位置情報はオフです。タップしてオンにする
+La ubicación por internet está encendida	インターネットの位置情報はオンです
+La ubicación por internet está apagada. Toca y elige «Alta precisión», si tu pantalla la tiene	インターネットの位置情報はオフです。タップして「高精度」を選んでください（ある場合）
+El GPS de la pantalla funciona	車載機のGPSは動作しています
+El GPS todavía no da señal. Saca el carro a cielo abierto 5 minutos; si sigue igual, revisa la antena GPS	GPSの信号がまだありません。空の開けた場所に5分間停めてください。変わらない場合はGPSアンテナを確認してください
+El mapa en vivo está encendido	ライブ地図はオンです
+El mapa en vivo está apagado. Toca para abrir sus ajustes	ライブ地図はオフです。タップして設定を開く
+Revisa esto primero	まずここを確認してください
+Sigue sin funcionar	まだ動かない
+Ya funciona	動きました
+Enviar el reporte desde tu celular	スマートフォンからレポートを送信
+Guarda el archivo con «Exportar la app de Bluetooth de fábrica», toma fotos del Diagnóstico del reproductor y súbelos en esta página:	「純正Bluetoothアプリをエクスポート」でファイルを保存し、プレーヤー診断の写真を撮って、このページにアップロードしてください：
+Toma fotos del diagnóstico y súbelas en esta página:	診断の写真を撮って、このページにアップロードしてください：
+Se envía al equipo de StradaOS: el diagnóstico, el modelo de tu pantalla y lo que escribas aquí. No se envía tu ubicación, tus contactos ni nada de tu celular.	StradaOSチームに送信されるもの：診断情報、車載機の機種、ここに書いた内容。位置情報、連絡先、スマートフォンの中身は送信されません。
+También las apps de fábrica de Bluetooth, música y radio, para aprender a leerlas	読み取り方を学ぶため、純正のBluetooth・音楽・ラジオアプリも送信されます
+¿Qué pasa? Marca y modelo del carro o la pantalla	どんな症状ですか？車または車載機のメーカーと機種
+Tu correo o usuario, para responderte (opcional)	返信用のメールまたはユーザー名（任意）
+Enviar reporte	レポートを送信
+Enviar	送信
+Enviando… no apagues la pantalla	送信中… 車載機の電源を切らないでください
+Enviando…	送信中…
+Ya enviaste varios reportes hoy. Inténtalo mañana	本日はすでに複数のレポートを送信しました。明日もう一度お試しください
+No se pudo enviar. Revisa el internet de la pantalla	送信できませんでした。車載機のインターネットを確認してください
+¡Gracias! Reporte enviado	ありがとうございます！レポートを送信しました
+Tu número de reporte es	レポート番号：
+Consulta la respuesta en stradaos.org/reporte con ese número.	stradaos.org/reporte でこの番号を使って回答を確認できます。
+El archivo no alcanzó a subir, pero el diagnóstico sí llegó.	ファイルはアップロードできませんでしたが、診断情報は届きました。
+¿No aparece la música?	音楽が表示されませんか？
+Revisa qué falta y, si sigue igual, envía el reporte	足りないものを確認し、変わらなければレポートを送信
+¿El mapa o la velocidad no funcionan?	地図または速度が動きませんか？
+Ayuda y reportes	ヘルプとレポート

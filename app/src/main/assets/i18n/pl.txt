@@ -2689,3 +2689,54 @@ Espera a que el mapa encuentre tu ubicación	Poczekaj, aż mapa ustali twoją lo
 Mostrar el saludo	Pokaż powitanie
 «Buenos días» y tu nombre, arriba en la pantalla de inicio	„Dzień dobry” i twoje imię u góry ekranu głównego
 {} no muestra el saludo	{} nie pokazuje powitania
+# 2.63
+Gigante	Gigantyczny
+Ubicación por internet · aproximada	Lokalizacja z internetu · przybliżona
+Sin GPS	Brak GPS
+¿Dónde quieres ver la ruta?	Gdzie chcesz widzieć trasę?
+En el mapa de StradaOS la ruta sale aquí mismo. En otra app se abre Google Maps, Waze u otra.\n\nLo puedes cambiar después en Ajustes → Mapa y clima.	Na mapie StradaOS trasa pojawia się tutaj. Inna aplikacja otwiera Google Maps, Waze lub inną.\n\nMożesz to później zmienić w Ustawienia → Mapa i pogoda.
+En otra app	W innej aplikacji
+¿Qué no funciona?	Co nie działa?
+La música no aparece o los botones no responden	Muzyka się nie pojawia albo przyciski nie reagują
+El mapa o la velocidad no funcionan	Mapa lub prędkość nie działa
+Otra cosa	Coś innego
+StradaOS puede leer la canción de tus apps	StradaOS może odczytać utwór z twoich aplikacji
+StradaOS no tiene permiso para leer la canción. Toca para activarlo	StradaOS nie ma uprawnienia do odczytu utworu. Dotknij, aby włączyć
+Hay música sonando	Gra muzyka
+No se detecta música. Pon una canción, cámbiala una vez y vuelve aquí	Nie wykryto muzyki. Włącz utwór, zmień go raz i wróć tutaj
+La fuente del reproductor está en automática	Źródło odtwarzacza jest automatyczne
+El reproductor está fijo en una sola app. Toca para ponerlo en automático	Odtwarzacz jest przypisany do jednej aplikacji. Dotknij, aby ustawić automatycznie
+StradaOS tiene permiso de ubicación	StradaOS ma uprawnienie lokalizacji
+Falta el permiso de ubicación. Toca para darlo	Brakuje uprawnienia lokalizacji. Dotknij, aby je nadać
+La ubicación de la pantalla está encendida	Lokalizacja radia jest włączona
+La ubicación de la pantalla está apagada. Toca para encenderla	Lokalizacja radia jest wyłączona. Dotknij, aby włączyć
+La ubicación por internet está encendida	Lokalizacja z internetu jest włączona
+La ubicación por internet está apagada. Toca y elige «Alta precisión», si tu pantalla la tiene	Lokalizacja z internetu jest wyłączona. Dotknij i wybierz „Wysoka dokładność”, jeśli radio ją ma
+El GPS de la pantalla funciona	GPS radia działa
+El GPS todavía no da señal. Saca el carro a cielo abierto 5 minutos; si sigue igual, revisa la antena GPS	GPS nie ma jeszcze sygnału. Ustaw auto pod gołym niebem na 5 minut; jeśli nic się nie zmieni, sprawdź antenę GPS
+El mapa en vivo está encendido	Mapa na żywo jest włączona
+El mapa en vivo está apagado. Toca para abrir sus ajustes	Mapa na żywo jest wyłączona. Dotknij, aby otworzyć jej ustawienia
+Revisa esto primero	Najpierw sprawdź to
+Sigue sin funcionar	Nadal nie działa
+Ya funciona	Już działa
+Enviar el reporte desde tu celular	Wyślij zgłoszenie z telefonu
+Guarda el archivo con «Exportar la app de Bluetooth de fábrica», toma fotos del Diagnóstico del reproductor y súbelos en esta página:	Zapisz plik przez „Eksportuj fabryczną aplikację Bluetooth”, zrób zdjęcia diagnostyki odtwarzacza i prześlij je na tej stronie:
+Toma fotos del diagnóstico y súbelas en esta página:	Zrób zdjęcia diagnostyki i prześlij je na tej stronie:
+Se envía al equipo de StradaOS: el diagnóstico, el modelo de tu pantalla y lo que escribas aquí. No se envía tu ubicación, tus contactos ni nada de tu celular.	Do zespołu StradaOS wysyłane są: diagnostyka, model radia i to, co tu napiszesz. Twoja lokalizacja, kontakty i dane z telefonu nie są wysyłane.
+También las apps de fábrica de Bluetooth, música y radio, para aprender a leerlas	Także fabryczne aplikacje Bluetooth, muzyki i radia, aby nauczyć się je odczytywać
+¿Qué pasa? Marca y modelo del carro o la pantalla	Co się dzieje? Marka i model auta lub radia
+Tu correo o usuario, para responderte (opcional)	Twój e-mail lub nazwa użytkownika do odpowiedzi (opcjonalnie)
+Enviar reporte	Wyślij zgłoszenie
+Enviar	Wyślij
+Enviando… no apagues la pantalla	Wysyłanie… nie wyłączaj radia
+Enviando…	Wysyłanie…
+Ya enviaste varios reportes hoy. Inténtalo mañana	Wysłano dziś już kilka zgłoszeń. Spróbuj jutro
+No se pudo enviar. Revisa el internet de la pantalla	Nie udało się wysłać. Sprawdź internet w radiu
+¡Gracias! Reporte enviado	Dziękujemy! Zgłoszenie wysłane
+Tu número de reporte es	Numer twojego zgłoszenia to
+Consulta la respuesta en stradaos.org/reporte con ese número.	Odpowiedź sprawdzisz na stradaos.org/reporte, podając ten numer.
+El archivo no alcanzó a subir, pero el diagnóstico sí llegó.	Plik się nie przesłał, ale diagnostyka dotarła.
+¿No aparece la música?	Muzyka się nie pojawia?
+Revisa qué falta y, si sigue igual, envía el reporte	Sprawdź, czego brakuje, a jeśli nic się nie zmieni, wyślij zgłoszenie
+¿El mapa o la velocidad no funcionan?	Mapa lub prędkość nie działa?
+Ayuda y reportes	Pomoc i zgłoszenia

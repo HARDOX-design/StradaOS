@@ -2714,3 +2714,54 @@ Recorrido agregado: {}	Track added: {}
 Leyendo el archivo…	Reading the file…
 ¿Quitar este recorrido?	Remove this track?
 Espera a que el mapa encuentre tu ubicación	Wait for the map to find your location
+# 2.63
+Gigante	Giant
+Ubicación por internet · aproximada	Internet location · approximate
+Sin GPS	No GPS
+¿Dónde quieres ver la ruta?	Where do you want to see the route?
+En el mapa de StradaOS la ruta sale aquí mismo. En otra app se abre Google Maps, Waze u otra.\n\nLo puedes cambiar después en Ajustes → Mapa y clima.	On the StradaOS map the route shows right here. Another app opens Google Maps, Waze or similar.\n\nYou can change it later in Settings → Map & weather.
+En otra app	In another app
+¿Qué no funciona?	What isn't working?
+La música no aparece o los botones no responden	Music doesn't show or the buttons don't respond
+El mapa o la velocidad no funcionan	The map or the speed doesn't work
+Otra cosa	Something else
+StradaOS puede leer la canción de tus apps	StradaOS can read the song from your apps
+StradaOS no tiene permiso para leer la canción. Toca para activarlo	StradaOS has no permission to read the song. Tap to allow it
+Hay música sonando	Music is playing
+No se detecta música. Pon una canción, cámbiala una vez y vuelve aquí	No music detected. Play a song, change it once and come back here
+La fuente del reproductor está en automática	The player source is automatic
+El reproductor está fijo en una sola app. Toca para ponerlo en automático	The player is locked to one app. Tap to make it automatic
+StradaOS tiene permiso de ubicación	StradaOS has location permission
+Falta el permiso de ubicación. Toca para darlo	Location permission is missing. Tap to allow it
+La ubicación de la pantalla está encendida	The unit's location is on
+La ubicación de la pantalla está apagada. Toca para encenderla	The unit's location is off. Tap to turn it on
+La ubicación por internet está encendida	Internet location is on
+La ubicación por internet está apagada. Toca y elige «Alta precisión», si tu pantalla la tiene	Internet location is off. Tap and choose “High accuracy” if your unit has it
+El GPS de la pantalla funciona	The unit's GPS works
+El GPS todavía no da señal. Saca el carro a cielo abierto 5 minutos; si sigue igual, revisa la antena GPS	The GPS has no signal yet. Take the car under open sky for 5 minutes; if it stays the same, check the GPS antenna
+El mapa en vivo está encendido	The live map is on
+El mapa en vivo está apagado. Toca para abrir sus ajustes	The live map is off. Tap to open its settings
+Revisa esto primero	Check this first
+Sigue sin funcionar	Still not working
+Ya funciona	It works now
+Enviar el reporte desde tu celular	Send the report from your phone
+Guarda el archivo con «Exportar la app de Bluetooth de fábrica», toma fotos del Diagnóstico del reproductor y súbelos en esta página:	Save the file with “Export the factory Bluetooth app”, take photos of Player diagnostics and upload them on this page:
+Toma fotos del diagnóstico y súbelas en esta página:	Take photos of the diagnostics and upload them on this page:
+Se envía al equipo de StradaOS: el diagnóstico, el modelo de tu pantalla y lo que escribas aquí. No se envía tu ubicación, tus contactos ni nada de tu celular.	This is sent to the StradaOS team: the diagnostics, your unit's model and what you write here. Your location, your contacts and anything on your phone are not sent.
+También las apps de fábrica de Bluetooth, música y radio, para aprender a leerlas	Also the factory Bluetooth, music and radio apps, to learn how to read them
+¿Qué pasa? Marca y modelo del carro o la pantalla	What happens? Make and model of the car or the unit
+Tu correo o usuario, para responderte (opcional)	Your email or username, so we can reply (optional)
+Enviar reporte	Send report
+Enviar	Send
+Enviando… no apagues la pantalla	Sending… don't turn the unit off
+Enviando…	Sending…
+Ya enviaste varios reportes hoy. Inténtalo mañana	You've already sent several reports today. Try again tomorrow
+No se pudo enviar. Revisa el internet de la pantalla	It couldn't be sent. Check the unit's internet
+¡Gracias! Reporte enviado	Thank you! Report sent
+Tu número de reporte es	Your report number is
+Consulta la respuesta en stradaos.org/reporte con ese número.	Check the answer at stradaos.org/reporte with that number.
+El archivo no alcanzó a subir, pero el diagnóstico sí llegó.	The file couldn't be uploaded, but the diagnostics did arrive.
+¿No aparece la música?	Music not showing?
+Revisa qué falta y, si sigue igual, envía el reporte	Check what's missing and, if it stays the same, send the report
+¿El mapa o la velocidad no funcionan?	Map or speed not working?
+Ayuda y reportes	Help and reports

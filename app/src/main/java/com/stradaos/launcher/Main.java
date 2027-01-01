@@ -116,6 +116,9 @@ public class Main extends Activity {
     private int dockCount = 7;
     /** Tamaño de la letra (2.19, Tinoyevski #18): multiplica todos los textos. 1 = el de siempre. */
     static float FONT = 1f;
+    /** «XL»: hasta 2.62, la letra más grande. Ajustes, ventanas y paneles no pasan de aquí (2.63). */
+    static final float FONT_XL = 1.25f;
+    static float fontUi() { return Math.min(FONT, FONT_XL); }
     /** x donde empieza el área de tarjetas (con la barra lateral a la izquierda), alto de las tarjetas y arriba del dock. */
     private float ox, cardH = 380, dockTop = 456, boardH = 600;
     /**
@@ -1131,6 +1134,12 @@ public class Main extends Activity {
                 else if (v.startsWith("tw-sesion:")) MediaWatcher.btApp = v.length() > 10 ? v.substring(10) : MediaWatcher.ANDROID_BT;   // 2.62 r2 (#187)
                 else if (v.startsWith("obd-nombres:")) { ObdBar.oldTags = "0".equals(v.substring(12)); showObdBar(); }   // 2.62 (#152)
                 else if (v.startsWith("fyt-botones:")) FytBt.testOff = "0".equals(v.substring(12));   // 2.58 (#127)
+                else if (v.startsWith("equipo-musica:")) {
+                    // 2.63: «equipo-musica:0» = la música USB y la radio de fábrica como en la 2.62; 1 = el arreglo
+                    UnitMusic.testOff = "0".equals(v.substring(14));
+                    try { nowPlaying.stop(); nowPlaying.start(); } catch (Throwable ignored) { }
+                }
+                else if (v.startsWith("tw-sonido:")) TwSound.testSource = Integer.parseInt(v.substring(10));   // 2.63 (#183): fuente que «dice» la pantalla
                 else if (v.startsWith("nwd-musica:")) {
                     // 2.56.1 (Jeffer): «nwd-musica:0» = la música USB de la NWD como antes de la 2.56.1; 1 = el arreglo
                     NwdMusic.testOff = "0".equals(v.substring(11));
@@ -1157,6 +1166,16 @@ public class Main extends Activity {
                 }
                 // 2.60: «gps-orden:0» = como antes de la 2.60; 1 = el arreglo. «gps-ciclo:N» lo para y lo arranca N veces
                 else if (v.startsWith("gps-orden:")) { stopGps(); gpsOldOrder = "0".equals(v.substring(10)); startGps(); }
+                // 2.63: «gps-262:1» = como la 2.62; «gps-sin-antena:1» = pantalla sin receptor GPS; «gps-punto:lat,lon[,vel]» = una lectura
+                else if ("ruta-pregunta".equals(v)) { prefs.edit().remove("nav_app").remove("nav_asked").apply(); openNavApp(); }   // 2.63
+                // 2.63: «ayuda:menu|musica|gps», «reporte:tema» (la ventana) y «reporte-api:URL» (servicio falso de la regresión)
+                else if (v.startsWith("ayuda:")) { if ("menu".equals(v.substring(6))) helpMenu(); else helpChecks(v.substring(6)); }
+                else if ("reporte-texto".equals(v)) { for (String l : mapDiagReport().split("\n")) android.util.Log.i("StradaCaso", "reporte| " + l); }
+                else if (v.startsWith("reporte:")) reportForm(v.substring(8));
+                else if (v.startsWith("gps-262:")) { stopGps(); gpsTest262 = v.endsWith("1"); startGps(); }
+                else if (v.startsWith("gps-sin-antena:")) { stopGps(); gpsTestNone = v.endsWith("1"); lastFix = 0; netFixAt = 0; netAsked = false; startGps(); }
+                else if (v.startsWith("gps-ruta:")) gpsRoute(Integer.parseInt(v.substring(9)));
+                else if ("gps-internet".equals(v)) android.util.Log.i("StradaCaso", "internet: pedida=" + netAsked + " hace " + (netFixAt == 0 ? -1 : (SystemClock.elapsedRealtime() - netFixAt) / 1000) + " s de " + netFrom + " · no aceptó: " + gpsAskNote + " · mapa=" + (liveMap != null && liveMap.hasFix()));
                 else if (v.startsWith("gps-ciclo:")) gpsCycle(Integer.parseInt(v.substring(10)));
                 else if ("gps-estado".equals(v)) android.util.Log.i("StradaCaso", "gps encendido=" + gpsOn + " " + Sats.line() + " señal hace " + (lastFixAny == 0 ? -1 : (SystemClock.elapsedRealtime() - lastFixAny) / 1000) + " s");
                 else if (v.startsWith("fuente:")) {   // «fuente:paquete» o «fuente:» = automática
@@ -1769,6 +1788,12 @@ public class Main extends Activity {
                 else if (v.startsWith("tw-sesion:")) MediaWatcher.btApp = v.length() > 10 ? v.substring(10) : MediaWatcher.ANDROID_BT;   // 2.62 r2 (#187)
                 else if (v.startsWith("obd-nombres:")) { ObdBar.oldTags = "0".equals(v.substring(12)); showObdBar(); }   // 2.62 (#152)
                 else if (v.startsWith("fyt-botones:")) FytBt.testOff = "0".equals(v.substring(12));   // 2.58 (#127)
+                else if (v.startsWith("equipo-musica:")) {
+                    // 2.63: «equipo-musica:0» = la música USB y la radio de fábrica como en la 2.62; 1 = el arreglo
+                    UnitMusic.testOff = "0".equals(v.substring(14));
+                    try { nowPlaying.stop(); nowPlaying.start(); } catch (Throwable ignored) { }
+                }
+                else if (v.startsWith("tw-sonido:")) TwSound.testSource = Integer.parseInt(v.substring(10));   // 2.63 (#183): fuente que «dice» la pantalla
                 else if (v.startsWith("nwd-musica:")) {
                     // 2.56.1 (Jeffer): «nwd-musica:0» = la música USB de la NWD como antes de la 2.56.1; 1 = el arreglo
                     NwdMusic.testOff = "0".equals(v.substring(11));
@@ -2072,7 +2097,7 @@ public class Main extends Activity {
         noDock = "none".equals(dm);   // 2.19 (MIGSGx #12): sin barra; el botón Apps va arriba junto al engranaje
         dockCount = Math.max(4, Math.min(10, prefs.getInt("dock_count", 7)));
         int fs = prefs.getInt("font_size", 1);
-        FONT = fs == 0 ? 0.9f : fs == 2 ? 1.12f : fs == 3 ? 1.25f : 1f;
+        FONT = fs == 0 ? 0.9f : fs == 2 ? 1.12f : fs == 3 ? FONT_XL : fs == 4 ? 1.4f : fs >= 5 ? 1.55f : 1f;   // 2.63 (#84, #194): XXL y 3XL
         playerLeft = "left".equals(prefs.getString("player_side", "right"));
         showCar = prefs.getBoolean("show_car", true);
         showMap = true;   // «ocultar el mapa» del PR #35 queda para más adelante
@@ -3638,7 +3663,7 @@ public class Main extends Activity {
         // 2.21: recuadro redondeado del color del tema (antes, la raya del sistema, distinta en cada Android)
         et.setBackground(round(INNER, 14));
         et.setPadding((int) (16 * s), (int) (12 * s), (int) (16 * s), (int) (12 * s));
-        et.setTextSize(TypedValue.COMPLEX_UNIT_PX, 18 * s * FONT);
+        et.setTextSize(TypedValue.COMPLEX_UNIT_PX, 18 * s * fontUi());
         return et;
     }
 
@@ -3661,7 +3686,7 @@ public class Main extends Activity {
             rb.setId(1000 + i);
             rb.setText(I18n.t(names[i]));
             rb.setTextColor(LIGHT ? 0xFF1A1A1A : Color.WHITE);
-            rb.setTextSize(TypedValue.COMPLEX_UNIT_PX, 15 * s * FONT);
+            rb.setTextSize(TypedValue.COMPLEX_UNIT_PX, 15 * s * fontUi());
             rb.setPadding(rb.getPaddingLeft(), 0, (int) (14 * s), 0);
             rg.addView(rb, new android.widget.RadioGroup.LayoutParams(-2, -2));
             if (units[i] == unit) rb.setChecked(true);
@@ -4596,7 +4621,20 @@ public class Main extends Activity {
     }
 
     /** Diagnóstico del mapa con la causa del GPS arriba. */
-    private String mapDiag() {
+    private String mapDiag() { return I18n.lines(mapDiagRaw()); }
+
+    /** El diagnóstico del mapa para el reporte: en español y SIN la posición ni los nombres de las calles. */
+    private String mapDiagReport() {
+        StringBuilder b = new StringBuilder();
+        for (String l : mapDiagRaw().split("\n")) {
+            if (l.startsWith("Posición:")) l = "Posición: " + (l.contains("sin GPS") ? "sin GPS" : "sí");
+            else if (l.startsWith("Nombre de la calle:") || l.startsWith("Calles que cruzan:")) continue;
+            b.append(l.replaceAll("-?\\d{1,3}\\.\\d{4,},\\s*-?\\d{1,3}\\.\\d{4,}", "(quitada)")).append('\n');
+        }
+        return b.toString();
+    }
+
+    private String mapDiagRaw() {
         int st = gpsState();
         boolean gpsOn = false, netOn = false;
         try { gpsOn = lm.isProviderEnabled(LocationManager.GPS_PROVIDER); } catch (Throwable ignored) { }
@@ -4609,8 +4647,24 @@ public class Main extends Activity {
             + " · ubicación por red: " + (netOn ? "encendida" : "apagada")
             + "\nÚltima señal: " + (ago < 0 ? "ninguna desde que abrió StradaOS" : ago < 120 ? "hace " + ago + " s" : "hace " + (ago / 60) + " min")
             + (gpsStartAt > 0 ? "\nBuscando desde hace " + ((SystemClock.elapsedRealtime() - gpsStartAt) / 60000) + " min" : "")
-            + (hasGps ? "\n" + Sats.line() : "");
-        return I18n.lines(head + "\n\n" + (liveMap != null ? liveMap.diag() : "Mapa en vivo apagado"));
+            + (hasGps ? "\n" + Sats.line() : "")
+            + "\nVelocidad: " + GpsHelp.source
+            + "\nUbicación por internet: " + (netFixAt == 0 ? "ninguna" : "hace " + (SystemClock.elapsedRealtime() - netFixAt) / 1000 + " s (" + netFrom + (netAcc >= 0 ? ", ±" + netAcc + " m" : "") + ")")
+            + "\nFuentes de la pantalla: " + locProviders() + (gpsAskNote.length() > 0 ? " · no aceptó: " + gpsAskNote : "")
+            + "\nServicios de Google: " + (installed("com.google.android.gms") ? "sí" : "no");
+        return head + "\n\n" + (liveMap != null ? liveMap.diag() : "Mapa en vivo apagado");
+    }
+
+    private String locProviders() {
+        StringBuilder b = new StringBuilder();
+        try {
+            for (String p : lm.getAllProviders()) {
+                boolean on = false;
+                try { on = lm.isProviderEnabled(p); } catch (Throwable ignored) { }
+                b.append(b.length() > 0 ? ", " : "").append(p).append(on ? "" : " (apagada)");
+            }
+        } catch (Throwable e) { return "no se pudo leer"; }
+        return b.length() == 0 ? "ninguna" : b.toString();
     }
 
     private void showMapDiag() {
@@ -4682,6 +4736,7 @@ public class Main extends Activity {
         if (!prefs.getBoolean("map_live", true)) mapTagTv.setText(I18n.t("Mapa en vivo apagado"));
         else if (!live && st == 1) mapTagTv.setText(I18n.t("Sin permiso de ubicación · toca aquí"));
         else if (!live && st == 2) mapTagTv.setText(I18n.t("Ubicación apagada · toca aquí"));
+        else if (netLive() && liveMap != null && liveMap.hasFix() && !liveMap.offline()) mapTagTv.setText(I18n.t("Ubicación por internet · aproximada"));
         else if (liveMap == null || !liveMap.hasFix())
             mapTagTv.setText(I18n.t(gpsStartAt > 0 && SystemClock.elapsedRealtime() - gpsStartAt > 180000 ? "Sin señal GPS · toca aquí" : "Buscando GPS…"));
         else if (liveMap.usingFile()) mapTagTv.setText(I18n.t(live ? "Mapa sin conexión" : "Sin señal GPS · mapa sin conexión"));
@@ -5101,8 +5156,8 @@ public class Main extends Activity {
         // 2.36 (#74, shaharyarz): «Muy grande» (3) y «Enorme» (4). Con ellos los nombres también crecen y, en la barra
         // lateral, los botones se juntan en el centro en vez de repartirse a lo alto. Pequeño/Normal/Grande, como siempre.
         boolean big = isz >= 3;
-        float ik = isz == 0 ? 0.82f : isz == 2 ? 1.2f : isz == 3 ? 1.5f : isz >= 4 ? 1.8f : 1f;
-        float lk = isz == 3 ? 1.2f : isz >= 4 ? 1.35f : 1f;
+        float ik = isz == 0 ? 0.82f : isz == 2 ? 1.2f : isz == 3 ? 1.5f : isz == 4 ? 1.8f : isz >= 5 ? 2.1f : 1f;
+        float lk = isz == 3 ? 1.2f : isz == 4 ? 1.35f : isz >= 5 ? 1.5f : 1f;
         final float lblSize = (sideDock ? 10 : compactDock ? 12 : 13) * lk, lblPad = sideDock ? 2 : compactDock ? 2 : 8;
         final float lblH = dockLabels ? lblSize * FONT * 1.3f + lblPad : 0;
         final float railX = railLeft ? 16 : 1016 + ex, step0 = (boardH - 24) / (float) n;
@@ -5428,7 +5483,7 @@ public class Main extends Activity {
 
     /** Medidas: cabecera arriba, el mapa a lo ancho (desde arriba con «Solo mapa») y la píldora abajo. */
     private void premiumMetrics() {
-        premPillH = noDock ? 0 : vertical ? 68 : 64;
+        premPillH = noDock ? 0 : (vertical ? 68 : 64) * dockK();
         dockTop = noDock ? boardH : boardH - 16 - premPillH;
         premHeadY = 60;
         if (Prem.cristal()) { cristalMetrics(); return; }
@@ -5773,7 +5828,7 @@ public class Main extends Activity {
         float W0 = premW();
         premHeadH = 0;
         premWide = false;
-        premPillH = noDock ? 0 : vertical ? 60 : 56;
+        premPillH = noDock ? 0 : (vertical ? 60 : 56) * dockK();
         dockTop = noDock ? boardH : boardH - 10 - premPillH;
         float bottom = dockTop - (noDock ? 12 : 10), top = 8, topH = 34;
         faroPlH = showPlayer ? (vertical ? 80 : 74) : 0;
@@ -6248,7 +6303,7 @@ public class Main extends Activity {
         float pillH = premPillH;
         // centrada en el reproductor y sin pasarse de sus bordes: crece desde el centro hacia los lados
         float areaX = faroPlX, areaW = faroPlW;
-        float itemW = Math.min(vertical ? 66 : 62, (areaW - 16) / n), pillW = itemW * n + 16;
+        float itemW = Math.min((vertical ? 66 : 62) * dockK(), (areaW - 16) / n), pillW = itemW * n + 16;
         float px = areaX + (areaW - pillW) / 2, py = dockTop;
         View bg = new View(this);
         bg.setBackground(new Faro.Card(LIGHT, Math.min(20, pillH * 0.36f) * s, 8 * s, s));
@@ -6410,7 +6465,7 @@ public class Main extends Activity {
         cbTopH = cdTopH;   // las píldoras de Android Auto y CarPlay (carbProj) toman de aquí su radio
         float top = 8 + cdTopH + 8;
         boolean bottomDock = "bottom".equals(d);
-        premPillH = bottomDock ? (vertical ? 76 : 66) : 0;
+        premPillH = bottomDock ? (vertical ? 76 : 66) * dockK() : 0;
         cdDockH = premPillH; cdDockX = x0; cdDockW = x1 - x0; cdDockY = H - 6 - cdDockH;
         dockTop = bottomDock ? cdDockY : H;
         float bottom = bottomDock ? cdDockY - 8 : H - m;
@@ -6623,7 +6678,7 @@ public class Main extends Activity {
         }
         b.addView(ic, new LinearLayout.LayoutParams((int) (sz * s), (int) (sz * s)));
         if (label) {
-            TextView tl = tv(dockName(i), 10.5f, MUTED, false);
+            TextView tl = tv(dockName(i), giant() ? 13.5f : 10.5f, MUTED, false);
             tl.setGravity(Gravity.CENTER);
             tl.setPadding((int) (2 * s), (int) (5 * s), (int) (2 * s), 0);
             b.addView(tl, new LinearLayout.LayoutParams(-1, -2));
@@ -6633,9 +6688,13 @@ public class Main extends Activity {
         return b;
     }
 
+    /** 2.63 (#194): «Gigante»: también crece la barra de apps, en todos los temas. Con los demás tamaños, 1 (nada cambia). */
+    private boolean giant() { return prefs.getInt("dock_icon_size", 1) >= 5; }
+    private float dockK() { return giant() ? 1.3f : 1f; }
+
     private float cardsIconK() {
         int isz = prefs.getInt("dock_icon_size", 1);
-        return isz <= 0 ? 0.86f : isz == 2 ? 1.15f : isz == 3 ? 1.3f : isz >= 4 ? 1.42f : 1f;
+        return isz >= 5 ? 1.75f : isz <= 0 ? 0.86f : isz == 2 ? 1.15f : isz == 3 ? 1.3f : isz >= 4 ? 1.42f : 1f;
     }
 
     /** Barra de apps abajo, sin tarjeta: los íconos repartidos a lo ancho con su nombre debajo. */
@@ -6658,7 +6717,7 @@ public class Main extends Activity {
         View edge = new View(this);
         edge.setBackgroundColor(Cards.railEdge(LIGHT));
         place(board, edge, "left".equals(cdDock) ? cdRailX + cdRailW - 1 : cdRailX, 0, 1, boardH);
-        float avail = boardH - 24, item = Math.max(54, Math.min(84, avail / Math.max(1, n)));
+        float avail = boardH - 24, item = Math.max(54 * dockK(), Math.min(84 * dockK(), avail / Math.max(1, n)));
         boolean label = dockLabels && item >= 62;
         float isz = Math.min((label ? 28 : 32) * cardsIconK(), item - (label ? 30 : 16));
         LinearLayout list = new LinearLayout(this);
@@ -8163,7 +8222,7 @@ public class Main extends Activity {
         float tabL = !vertical && ((vh && vehicleLeft()) || (ph && phoneLeft())) ? 18 : 0;
         float tabR = !vertical && ((vh && !vehicleLeft()) || (ph && !phoneLeft())) ? 16 : 0;
         if (vertical) {
-            crDockH = 84;
+            crDockH = 84 * dockK();
             crDockY = H - 16 - crDockH;
             crRailX = 16; crRailW = W0 - 32;
             crPW = W0 - 32;
@@ -8177,7 +8236,7 @@ public class Main extends Activity {
             crCtlY = Math.max(190, (crPY - crStripH - CR_M) - 3 * 54 - 20);
         } else {
             crDockY = CR_M; crDockH = H - 2 * CR_M;
-            crRailX = 10 + tabL; crRailW = 66;
+            crRailX = 10 + tabL; crRailW = 66 * dockK();
             crPW = 330 + Math.min(18, ex * 0.1f);   // más ancho, la carátula ya no llenaría la tarjeta
             crPH = H - 2 * CR_M;
             crPY = CR_M;
@@ -8601,7 +8660,7 @@ public class Main extends Activity {
         Cristal.Glass g = crGlass(33);
         place(board, g, crRailX, crDockY, crRailW, crDockH);
         g.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { } });   // lo que cae en la barra no llega al mapa
-        float isz = Math.min(vertical ? 58 : 52, (vertical ? 52 : 46) * cardsIconK());
+        float isz = giant() ? 72 : Math.min(vertical ? 58 : 52, (vertical ? 52 : 46) * cardsIconK()), fs = (vertical ? 50 : 46) * dockK();
         // hora
         timeTv = crTv("", 18, false, true);
         timeTv.setTextSize(TypedValue.COMPLEX_UNIT_PX, (vertical ? 21 : 18) * s);
@@ -8626,18 +8685,18 @@ public class Main extends Activity {
         if (vertical) {
             place(g, timeTv, 14, crDockH / 2 - 22, 66, 25);
             place(g, crAmTv, 14, crDockH / 2 + 5, 66, 17);
-            a0 = 88; avail = crRailW - a0 - 2 * 60 - 14;
+            a0 = 88; avail = crRailW - a0 - 2 * (fs + 10) - 14;
         } else {
             place(g, timeTv, 0, 16, crRailW, 22);
             place(g, crAmTv, 0, 38, crRailW, 15);
             View line = new View(this);
             line.setBackgroundColor(Cristal.off(LIGHT));
             place(g, line, crRailW / 2 - 13, 62, 26, 1);
-            a0 = 72; avail = crDockH - a0 - 2 * 56 - 16;
+            a0 = 72; avail = crDockH - a0 - 2 * (fs + 10) - 16;
         }
         float step = Math.min(isz + 12, avail / Math.max(1, n));
-        boolean roll = step < 44;
-        if (roll) step = 48;
+        boolean roll = step < (giant() ? 76 : 44);
+        if (roll) step = giant() ? 82 : 48;
         float is = Math.min(isz, step - 6);
         for (int k = 0; k < n; k++) {
             final int i = k < nav ? -1 : idx.get(k - nav);
@@ -8668,7 +8727,6 @@ public class Main extends Activity {
             place(g, list, 0, a0, crRailW, avail);
         }
         // fijos: todas las apps y ajustes
-        float fs = vertical ? 50 : 46;
         for (int k = 0; k < 2; k++) {
             final boolean apps = k == 0;
             View v = crDockItem(apps ? "fn:apps" : "fn:settings", fs);
@@ -10252,7 +10310,7 @@ public class Main extends Activity {
         dockTop = H;
         LinkServer srv = LinkServer.get();
         float a = srv != null && srv.videoW > 0 && srv.videoH > 0 ? srv.videoW / (float) srv.videoH : 9 / 19.5f;
-        mgDockH = noDock ? 0 : vertical ? 84 : 78;
+        mgDockH = noDock ? 0 : (vertical ? 84 : 78) * dockK();
         if (vertical) {
             // pantalla vertical: la ventana a lo ancho arriba; debajo hora y clima, velocímetro y reproductor, y la barra
             mgWinX = MG_M; mgWinY = MG_M; mgWinW = W0 - 2 * MG_M;
@@ -10830,7 +10888,7 @@ public class Main extends Activity {
         }
         b.addView(ic, new LinearLayout.LayoutParams((int) (sz * s), (int) (sz * s)));
         if (label) {
-            TextView tl = mgTv(dockName(i), 11.5f, false, false);
+            TextView tl = mgTv(dockName(i), giant() ? 14.5f : 11.5f, false, false);
             tl.setGravity(Gravity.CENTER);
             tl.setPadding((int) (2 * s), (int) (5 * s), (int) (2 * s), 0);
             b.addView(tl, new LinearLayout.LayoutParams(-1, -2));
@@ -11189,7 +11247,7 @@ public class Main extends Activity {
         ckRailX = "right".equals(d) ? W0 - m - ckRailW : m;
         float x0 = "left".equals(d) ? m + ckRailW + m : m, x1 = "right".equals(d) ? W0 - m - ckRailW - m : W0 - m;
         boolean bottomDock = "bottom".equals(d);
-        premPillH = bottomDock ? (vertical ? 76 : 64) : 0;
+        premPillH = bottomDock ? (vertical ? 76 : 64) * dockK() : 0;
         ckDockH = premPillH; ckDockX = x0; ckDockW = x1 - x0; ckDockY = H - 8 - ckDockH;
         dockTop = bottomDock ? ckDockY : H;
         float bottom = bottomDock ? ckDockY - 12 : H - m;
@@ -11353,7 +11411,7 @@ public class Main extends Activity {
     private void buildCockpitRail() {
         final int n = dockCount;
         FrameLayout card = faroCard(ckRailX, ckRailY, ckRailW, ckRailH);
-        float avail = ckRailH - 16, item = Math.max(54, Math.min(84, avail / Math.max(1, n)));
+        float avail = ckRailH - 16, item = Math.max(54 * dockK(), Math.min(84 * dockK(), avail / Math.max(1, n)));
         boolean label = dockLabels && item >= 62;
         float isz = Math.min((label ? 28 : 32) * cardsIconK(), item - (label ? 30 : 16));
         LinearLayout list = new LinearLayout(this);
@@ -11883,7 +11941,7 @@ public class Main extends Activity {
         arRailX = "right".equals(d) ? W0 - m - arRailW : m;
         float x0 = "left".equals(d) ? m + arRailW + gap : m, x1 = "right".equals(d) ? W0 - m - arRailW - gap : W0 - m;
         boolean bottomDock = "bottom".equals(d);
-        premPillH = bottomDock ? 76 : 0;
+        premPillH = bottomDock ? 76 * dockK() : 0;
         arDockH = premPillH; arDockX = x0; arDockW = x1 - x0; arDockY = H - 8 - arDockH;
         dockTop = bottomDock ? arDockY : H;
         float bottom = bottomDock ? arDockY - 12 : H - m;
@@ -12082,7 +12140,7 @@ public class Main extends Activity {
         bg.setStroke(Math.max(1, (int) s), Arco.glassEdge(LIGHT));
         card.setBackground(bg);
         place(board, card, arRailX, arRailY, arRailW, arRailH);
-        float avail = arRailH - 20, item = Math.max(54, Math.min(84, avail / Math.max(1, n)));
+        float avail = arRailH - 20, item = Math.max(54 * dockK(), Math.min(84 * dockK(), avail / Math.max(1, n)));
         boolean label = dockLabels && item >= 62;
         float isz = Math.min((label ? 28 : 30) * cardsIconK(), item - (label ? 30 : 18));
         LinearLayout list = new LinearLayout(this);
@@ -12844,7 +12902,7 @@ public class Main extends Activity {
         float top = 8 + cbTopH + 6;
         boolean wx = prefs.getBoolean("weather_on", true);
         if (vertical) {
-            premPillH = noDock ? 0 : 66;
+            premPillH = noDock ? 0 : 66 * dockK();
             cbDockX = m; cbDockW = W0 - 2 * m; cbDockH = premPillH; cbDockY = H - m - cbDockH;
             dockTop = noDock ? H : cbDockY;
             cbVX = m; cbVY = top; cbVW = W0 - 2 * m; cbVH = shortVertical ? 268 : 332;
@@ -12857,13 +12915,13 @@ public class Main extends Activity {
             cbPlX = mapX + 12; cbPlW = !wx ? rowW : !showPlayer ? 0 : (rowW - gap) * 0.58f;
             cbWxX = cbPlX + (cbPlW > 0 ? cbPlW + gap : 0); cbWxW = wx ? mapX + 12 + rowW - cbWxX : 0;
         } else {
-            premPillH = noDock ? 0 : 62;
+            premPillH = noDock ? 0 : 62 * dockK();
             // 2.42 (#91, carros con el volante a la derecha): la píldora de apps puede ir al borde derecho
             boolean dockR = !noDock && "right".equals(prefs.getString("carb_dock", "left"));
             cbDockW = premPillH; cbDockX = dockR ? W0 - m - cbDockW : m;
             cbVX = noDock || dockR ? m : m + cbDockW + m; cbVY = top; cbVW = 392 + Math.min(110, Math.max(0, ex) / 4f); cbVH = H - m - top;
             int n = Math.max(1, dockCount);
-            cbDockH = Math.min(H - top - m, n * 58 + 16);
+            cbDockH = Math.min(H - top - m, n * 58 * dockK() + 16);
             cbDockY = top + (H - top - m - cbDockH) / 2;
             dockTop = H;
             mapX = cbVX + cbVW + m; mapY = top; mapW = (dockR ? cbDockX - m : W0 - m) - mapX; mapH = H - m - top;
@@ -13328,7 +13386,7 @@ public class Main extends Activity {
         int isz = prefs.getInt("dock_icon_size", 1);
         float ik = isz == 0 ? 0.86f : isz >= 2 ? 1.12f : 1f;   // 2.36: Muy grande y Enorme = Grande aquí
         boolean vert = !vertical;
-        float thick = premPillH, item = vert ? 58 : Math.max(60, Math.min(84, (cbDockW - 16) / Math.max(1, n)));
+        float thick = premPillH, item = vert ? 58 * dockK() : Math.max(60 * dockK(), Math.min(84 * dockK(), (cbDockW - 16) / Math.max(1, n)));
         View bg = new View(this);
         bg.setBackground(new Faro.Card(LIGHT, thick / 2 * s, 8 * s, s));
         place(board, bg, cbDockX - 8, cbDockY - 8, cbDockW + 16, cbDockH + 16);
@@ -13774,14 +13832,14 @@ public class Main extends Activity {
         int isz = prefs.getInt("dock_icon_size", 1);
         float ik = isz == 0 ? 0.82f : isz >= 2 ? 1.2f : 1f;   // 2.36: Muy grande y Enorme = Grande aquí
         float W0 = premW(), avail = W0 - 32, pillH = premPillH;
-        float itemW = Math.min(vertical ? 80 : 84, (avail - 24) / n), pillW = itemW * n + 24;
+        float itemW = Math.min((vertical ? 80 : 84) * dockK(), (avail - 24) / n), pillW = itemW * n + 24;
         float px = (W0 - pillW) / 2, py = dockTop;
         View bg = new View(this);
         GradientDrawable d = round(Prem.pill(LIGHT), pillH / 2);
         d.setStroke(Math.max(1, (int) s), Prem.pillEdge(LIGHT));
         bg.setBackground(d);
         place(board, bg, px, py, pillW, pillH);
-        float ic = Math.min(itemW - 18, 30 * ik);
+        float ic = Math.min(itemW - 18, 30 * ik * (giant() ? 1.45f : 1f));
         final boolean appStyle = "apps".equals(prefs.getString("dock_style", "circle"));
         for (int i = 0; i < n; i++) {
             final int idx = i;
@@ -14377,7 +14435,7 @@ public class Main extends Activity {
         final android.widget.CheckBox cb = new android.widget.CheckBox(this);
         cb.setText(I18n.t("No volver a mostrar"));
         cb.setTextColor(SOFT);
-        cb.setTextSize(TypedValue.COMPLEX_UNIT_PX, 13 * s * FONT);
+        cb.setTextSize(TypedValue.COMPLEX_UNIT_PX, 13 * s * fontUi());
         LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-2, -2);
         cl.topMargin = (int) (12 * s);
         box.addView(cb, cl);
@@ -14881,6 +14939,7 @@ public class Main extends Activity {
         if (launchSaved("music_app")) return;
         if (SDK >= 21 && mediaWatcher != null && MediaWatcher.holds() && launchPkg(MediaWatcher.fixed)) return;   // 2.60
         if (NwdMusic.present && NwdMusic.ORIGIN.equals(curOrigin) && launchPkg(NwdMusic.PKG)) return;   // 2.56.1: solo NWD
+        if (UnitMusic.present && (UnitMusic.MUSIC.equals(curOrigin) || UnitMusic.RADIO.equals(curOrigin)) && launchPkg(UnitMusic.openPkg(curOrigin))) return;   // 2.63
         if ("Android Auto".equals(curSource) && launchPkg(PKG_HUR)) return;
         if (SDK >= 21 && MediaWatcher.ZLINK_SRC.equals(curSource)) { String z = MediaWatcher.zlPkg(); if (z != null && launchPkg(z)) return; }
         if ("Bluetooth".equals(curSource)) { ComponentName cn = btMusicApp(); if (cn != null && launchComponent(cn)) return; }
@@ -14900,7 +14959,29 @@ public class Main extends Activity {
             else openNavSearch();
             return;
         }
+        if (navPref == null && prefs.getBoolean("map_live", true) && !prefs.getBoolean("nav_asked", false)) { askWhereRoute(); return; }
         openExternalNavApp();
+    }
+
+    /**
+     * 2.63 (Top-Engineering-5295 en Reddit, bk-vishal en el #178): mucha gente pone la ruta en Google Maps y espera verla en el mapa
+     * del inicio; la navegación de StradaOS lo hace, pero viene apagada y no la encuentran. Se pregunta una sola vez, la primera que
+     * se toca el botón del mapa, y solo a quien nunca eligió una app de navegación.
+     */
+    private void askWhereRoute() {
+        new TB(this, dlg())
+            .setTitle("¿Dónde quieres ver la ruta?")
+            .setMessage("En el mapa de StradaOS la ruta sale aquí mismo. En otra app se abre Google Maps, Waze u otra.\n\nLo puedes cambiar después en Ajustes → Mapa y clima.")
+            .setPositiveButton("En el mapa de StradaOS", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                prefs.edit().putBoolean("nav_asked", true).putString("nav_app", "internal").apply();
+                rebuild();
+                openNavSearch();
+            }})
+            .setNegativeButton("En otra app", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                prefs.edit().putBoolean("nav_asked", true).apply();
+                openExternalNavApp();
+            }})
+            .show();
     }
 
     private void openExternalNavApp() {
@@ -15590,10 +15671,12 @@ public class Main extends Activity {
     // ───────────────────────── helpers de UI ─────────────────────────
 
     private TextView tv(String t, float size, int color, boolean medium) {
-        TextView v = new TextView(this);
+        // 2.63: con los tamaños nuevos, lo que no quepa se achica solo (ver FitText); Ajustes y el cajón se quedan en «XL»
+        boolean xxl = FONT > FONT_XL && settingsView == null && drawer == null && !inSettings;
+        TextView v = xxl ? new FitText(this, FONT_XL / FONT) : new TextView(this);
         v.setText(I18n.t(t));
         v.setTextColor(color);
-        v.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * s * FONT);
+        v.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * s * (xxl ? FONT : fontUi()));
         v.setIncludeFontPadding(false);
         v.setSingleLine(true);
         v.setEllipsize(TextUtils.TruncateAt.END);
@@ -15747,6 +15830,7 @@ public class Main extends Activity {
     private final LocationListener gpsListener = new LocationListener() {
         public void onLocationChanged(Location l) {
             if (!validLoc(l)) return;   // 0,0 sin señal (#37): cuenta como «sin GPS»
+            if (!gpsTest262) try { l = GpsHelp.fill(new Location(l)); } catch (Throwable ignored) { }   // 2.63: la velocidad, si este GPS no la da
             lastFix = SystemClock.elapsedRealtime();
             lastFixAny = lastFix;
             setGps(true, l.hasSpeed() ? l.getSpeed() * 3.6f : 0);
@@ -15762,7 +15846,21 @@ public class Main extends Activity {
 
     /** Ubicación por red (WiFi/datos): solo para ubicar el mapa mientras llega el GPS. */
     private final LocationListener netListener = new LocationListener() {
-        public void onLocationChanged(Location l) { if (lastFix == 0 && validLoc(l)) feedMap(l); }
+        public void onLocationChanged(Location l) {
+            if (!validLoc(l)) return;
+            netFixAt = SystemClock.elapsedRealtime();   // 2.63: para decirlo en el letrero del mapa y en el diagnóstico
+            netFrom = l.getProvider();
+            netAcc = l.hasAccuracy() ? Math.round(l.getAccuracy()) : -1;
+            if (lastFix == 0) feedMap(l);
+        }
+        public void onStatusChanged(String p, int st, Bundle e) { }
+        public void onProviderEnabled(String p) { }
+        public void onProviderDisabled(String p) { }
+    };
+
+    /** 2.63: la ubicación combinada del sistema: igual que netListener (aparte, para no pedir dos veces con el mismo). */
+    private final LocationListener fusedListener = new LocationListener() {
+        public void onLocationChanged(Location l) { netListener.onLocationChanged(l); }
         public void onStatusChanged(String p, int st, Bundle e) { }
         public void onProviderEnabled(String p) { }
         public void onProviderDisabled(String p) { }
@@ -15807,11 +15905,65 @@ public class Main extends Activity {
      * pantallas tardan segundos en contestar. Se pide en el hilo «StradaGps»; los avisos siguen llegando al de la pantalla.
      * Si mientras tanto se apagó (stopGps), lo recién pedido se suelta aquí mismo.
      */
+    private long netFixAt;
+    private String netFrom;
+    private int netAcc = -1;
+    /** Solo para la regresión (gancho «gps-262:1»): como la 2.62, para ver el «antes». «gps-sin-antena:1»: la pantalla no tiene GPS. */
+    static boolean gpsTest262, gpsTestNone;
+    private String gpsAskNote = "";
+
+    private volatile boolean netAsked;
+
+    /**
+     * Solo la regresión: 10 lecturas, una por segundo, avanzando 14 m (50 km/h). modo 0 = el GPS no da la velocidad, 1 = la da
+     * siempre en 0, 2 = la da bien (36 km/h, distinta a propósito: se debe respetar), 3 = sin velocidad y quieto con ruido de 1 m.
+     */
+    private void gpsRoute(final int mode) {
+        stopGps();
+        GpsHelp.reset();
+        final int[] n = {0};
+        h.post(new Runnable() { public void run() {
+            Location l = new Location(LocationManager.GPS_PROVIDER);
+            l.setLatitude(4.6 + (mode == 3 ? (n[0] % 2) * 1 : n[0] * 14) / 111320.0);
+            l.setLongitude(-74.08);
+            l.setAccuracy(5);
+            l.setTime(System.currentTimeMillis());
+            if (mode == 1) l.setSpeed(0);
+            if (mode == 2) l.setSpeed(10);
+            gpsListener.onLocationChanged(l);
+            if (++n[0] < 10) { h.postDelayed(this, 1000); return; }
+            android.util.Log.i("StradaCaso", "gps-ruta " + mode + " velocidad=" + Math.round(lastKmh / 10) * 10 + " (" + Math.round(lastKmh) + ") " + GpsHelp.source);
+            startGps();
+        }});
+    }
+
+    /** ¿Hace poco llegó una ubicación por internet? (sin GPS, es la que mueve el mapa) */
+    private boolean netLive() { return lastFix == 0 && netFixAt > 0 && SystemClock.elapsedRealtime() - netFixAt < 180000; }
+
     private void gpsAsk(int gen, boolean passive) {
         if (testGpsDelay > 0) SystemClock.sleep(testGpsDelay);
         if (gen != gpsGen) return;
         android.os.Looper ui = android.os.Looper.getMainLooper();
-        try {
+        if (!gpsTest262) {
+            // 2.63 (#195): cada una por su lado. En las pantallas sin receptor GPS, pedir «gps» da error, y hasta la 2.62 ese
+            // error se llevaba por delante la ubicación por internet, que iba después: el mapa se quedaba sin nada.
+            StringBuilder bad = new StringBuilder();
+            try {
+                if (gpsTestNone) throw new IllegalArgumentException("sin GPS");
+                lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, gpsListener, ui);
+            } catch (Throwable e) {
+                bad.append(" gps");
+                h.post(new Runnable() { public void run() { setGps(false, 0); } });
+            }
+            netAsked = true;
+            try { lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 10000, 0, netListener, ui); } catch (Throwable e) { bad.append(" red"); }
+            // la combinada del sistema (Android 12+, y la de Google donde la radio la trae): solo si a los 25 s no llegó ninguna
+            h.removeCallbacks(fusedRun);
+            if (SDK >= 17) h.postDelayed(fusedRun, 25000);
+            if (passive) try { lm.requestLocationUpdates("passive", 1000, 0, passiveListener, ui); } catch (Throwable ignored) { }
+            gpsAskNote = bad.toString().trim();
+        } else try {
+            if (gpsTestNone) throw new IllegalArgumentException("sin GPS");
             lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, gpsListener, ui);
             try { lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 10000, 0, netListener, ui); } catch (Throwable ignored) { }
             if (passive) try { lm.requestLocationUpdates("passive", 1000, 0, passiveListener, ui); } catch (Throwable ignored) { }
@@ -15821,10 +15973,22 @@ public class Main extends Activity {
         if (gen != gpsGen) gpsDrop();
     }
 
+    private final Runnable fusedRun = new Runnable() { public void run() {
+        if (!gpsOn || lastFix != 0 || netFixAt != 0) return;
+        final int gen = gpsGen;
+        gpsH.post(new Runnable() { public void run() {
+            if (gen != gpsGen) return;
+            try { lm.requestLocationUpdates("fused", 5000, 0, fusedListener, android.os.Looper.getMainLooper()); }
+            catch (Throwable e) { gpsAskNote = (gpsAskNote + " fused").trim(); }
+            if (gen != gpsGen) gpsDrop();
+        }});
+    }};
+
     private void gpsDrop() {
         try { lm.removeUpdates(gpsListener); } catch (Exception ignored) { }
         try { lm.removeUpdates(netListener); } catch (Exception ignored) { }
         try { lm.removeUpdates(passiveListener); } catch (Throwable ignored) { }
+        try { lm.removeUpdates(fusedListener); } catch (Throwable ignored) { }
     }
 
     private void startGps() {
@@ -15869,6 +16033,7 @@ public class Main extends Activity {
     private void stopGps() {
         h.removeCallbacks(gpsStopRun);
         h.removeCallbacks(satsRun);
+        h.removeCallbacks(fusedRun);
         gpsOn = false;
         gpsGen++;
         if (!gpsOldOrder) Sats.stop();
@@ -16130,7 +16295,7 @@ public class Main extends Activity {
         }
         if (topSpeedTv != null) topSpeedTv.setText((ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--") + " " + (useMph() ? "mph" : "km/h"));
         int gs = ok ? 0 : gpsState();
-        gpsTv.setText(fromObd ? "OBD" : ok ? "GPS" : I18n.t(gs == 1 ? "Sin permiso" : gs == 2 ? "GPS apagado" : "Buscando GPS"));
+        gpsTv.setText(fromObd ? "OBD" : ok ? "GPS" : I18n.t(gs == 1 ? "Sin permiso" : gs == 2 ? "GPS apagado" : netLive() ? "Sin GPS" : "Buscando GPS"));
         gpsDot.setBackground(round(ok ? 0xFF3DDC84 : MUTED, 4));
         updateMapTag();
     }
@@ -16141,6 +16306,13 @@ public class Main extends Activity {
                 int which = code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0;
                 boolean done = false;
                 boolean fixed = SDK >= 21 && mediaWatcher != null && MediaWatcher.holds();   // 2.60: los botones van a la app elegida
+                // 2.63: SOPORTE SOLO PARA ESAS PANTALLAS: la tarjeta es de su música USB o su radio de fábrica (ver UnitMusic)
+                if (!fixed && UnitMusic.present && (UnitMusic.MUSIC.equals(curOrigin) || UnitMusic.RADIO.equals(curOrigin))) {
+                    if (UnitMusic.command(Main.this, curOrigin, which) || which == 0 && launchPkg(UnitMusic.openPkg(curOrigin))) {
+                        h.postDelayed(new Runnable() { public void run() { updatePlayIcon(); } }, 600);
+                        return;
+                    }
+                }
 
                 // 2.55.2 (Phil Gable): SOPORTE SOLO PARA PANTALLAS TW (com.tw.bt). Con una app de música de la pantalla
                 // (Apple Music…) los botones se iban al Bluetooth de la TW. Si el Bluetooth de la TW no suena y una app de
@@ -16257,6 +16429,11 @@ public class Main extends Activity {
         // 2.55.2: en el registro, qué mostraba la tarjeta al tocar (para el diagnóstico de esa pantalla)
         if (Tw.present) BtBridge.log("TW: la tarjeta mostraba " + curOrigin + " / " + curSource);
         if (Tw.present && Tw.command(this, code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) return true;
+        // 2.63 (Anselmo): TW con chip T3, sin ese servicio: por las órdenes que atiende su app Bluetooth
+        if (Tw.present && "bt".equals(curOrigin) && Tw.txzCommand(this, code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) {
+            if (code == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE && nowPlaying != null) nowPlaying.txzToggled();
+            return true;
+        }
         // 2.49 (#128, #127): pantallas FYT (com.syu.bt): por el módulo Bluetooth de com.syu.ms
         if (FytBt.present && FytBt.command(code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) return true;
         // 2.55.1 (#157): pantallas con el Bluetooth NWD com.bt.bc03 + «Musica BT» com.nwd.bt.music y la canción de ese
@@ -16338,6 +16515,38 @@ public class Main extends Activity {
         return "ms".equals(t.origin) && (!Boolean.TRUE.equals(t.playing) || MediaWatcher.ZLINK_SRC.equals(t.source));
     }
 
+    private NowPlaying.Track unitBtWait;
+    private long unitBtWaitAt;
+
+    /**
+     * 2.63, SOPORTE A UNAS PANTALLAS (ver UnitMusic): lo mismo que nwdMusicHold para la música USB y la radio de esas apps.
+     * Mientras suenan, la tarjeta es de ellas; en pausa no se la quitan a nadie. La radio de la T3, que no dice si se oye, solo
+     * sale si no hay otra cosa. true = este aviso no se muestra.
+     */
+    private boolean unitHold(NowPlaying.Track t, long now) {
+        boolean music = UnitMusic.MUSIC.equals(t.origin), radio = UnitMusic.RADIO.equals(t.origin);
+        boolean owner = UnitMusic.MUSIC.equals(curOrigin) || UnitMusic.RADIO.equals(curOrigin);
+        if (music || radio) {
+            if (radio && UnitMusic.TWR.equals(UnitMusic.openPkg(UnitMusic.RADIO))) return curOrigin != null && !UnitMusic.RADIO.equals(curOrigin);
+            if (Boolean.TRUE.equals(t.playing)) return radio && UnitMusic.sounding();
+            if (!t.origin.equals(curOrigin)) return curOrigin != null;
+            final NowPlaying.Track b = now - unitBtWaitAt < 10000 ? unitBtWait : null;
+            unitBtWait = null;
+            h.post(new Runnable() { public void run() {
+                if (b != null) showTrack(b);
+                else if (SDK >= 21 && mediaWatcher != null) mediaWatcher.showIfPlaying();
+            }});
+            return false;
+        }
+        if (!owner || !UnitMusic.sounding() && !UnitMusic.radioSounding()) return false;
+        if ("bt".equals(t.origin)) {
+            if (t.clear) unitBtWait = null;
+            else if (t.title != null || t.artist != null) { unitBtWait = t; unitBtWaitAt = now; }
+            return UnitMusic.sounding() || !Boolean.TRUE.equals(t.playing);
+        }
+        return "ms".equals(t.origin) && (!Boolean.TRUE.equals(t.playing) || MediaWatcher.ZLINK_SRC.equals(t.source));
+    }
+
     private void showTrack(NowPlaying.Track t) {
         long now = SystemClock.elapsedRealtime();
         // 2.60: con una app elegida en «Fuente del reproductor» y con canción, las demás fuentes no cambian la tarjeta
@@ -16349,6 +16558,7 @@ public class Main extends Activity {
                 && !(FactoryBt.kind == FactoryBt.CARS && (curTitle == null || curTitle.trim().length() == 0))) return;
         if ("bt".equals(t.origin) && t.positionMs >= 0) { btPosMs = t.positionMs; btPosAt = now; }
         if (NwdMusic.present && !fixed && nwdMusicHold(t, now)) return;   // 2.56.1: solo pantallas con la «Música» de fábrica NWD
+        if (UnitMusic.present && !fixed && unitHold(t, now)) return;      // 2.63: solo pantallas con esas apps (ver UnitMusic)
         // Pantalla HCN con una canción local sonando (issue #5): el celular conectado por Bluetooth manda su canción
         // aunque esté en pausa; no reemplaza la del equipo. Al cambiar de fuente, el equipo borra el archivo y entra.
         if ("bt".equals(t.origin) && "hcn".equals(curOrigin) && Hcn.blocksBt()) return;
@@ -16432,6 +16642,7 @@ public class Main extends Activity {
             }
         }
         if (newTrack && NwdMusic.ORIGIN.equals(t.origin)) curArtist = null;   // 2.56.1 (NWD): archivo sin artista: no dejar el anterior
+        if (newTrack && (UnitMusic.MUSIC.equals(t.origin) || UnitMusic.RADIO.equals(t.origin))) curArtist = null;   // 2.63: igual
         if (t.title != null) curTitle = t.title;
         if (t.artist != null) curArtist = t.artist;
         if (t.source != null) curSource = t.source;
@@ -16640,8 +16851,8 @@ public class Main extends Activity {
         return NotifArt.lastPosMs + (Boolean.FALSE.equals(NotifArt.lastPlaying) ? 0 : age);
     }
 
-    private void showPlayerDiag() {
-        String msg = "Fuente: " + (curOrigin != null ? curOrigin : "—") + " / " + (curSource != null ? curSource : "—")
+    private String playerDiag() {
+        return "Fuente: " + (curOrigin != null ? curOrigin : "—") + " / " + (curSource != null ? curSource : "—")
                 + (SDK >= 21 && MediaWatcher.fixed != null ? "\nFuente elegida: " + MediaWatcher.fixed + (MediaWatcher.holds() ? " · con canción" : " · sin canción (automática)") : "")
                 + "\nPista: " + curTitle + " — " + curArtist
                 + "\nCarátula: " + (curArt != null ? curArt.getWidth() + "x" + curArt.getHeight() : "no")
@@ -16679,6 +16890,7 @@ public class Main extends Activity {
                     + " s: " + NowPlaying.avrcpLast)
                 + "\n" + NowPlaying.nwdReport(this)
                 + NwdMusic.report()
+                + UnitMusic.report()
                 + (btSameSkips > 0 ? "\nBluetooth con la misma canción de otra fuente: " + btSameSkips : "")
                 + "\nApp Bluetooth conectada: " + (bt != null && bt.isConnected() ? "sí" : "no")
                 + "\nAudio Bluetooth automático: " + (clwBt ? (btAutoOn() ? "activado" : "desactivado") : "no aplica (otra marca)")
@@ -16687,9 +16899,12 @@ public class Main extends Activity {
                 + "\nSonido en Bluetooth (estimado): " + (btRouted ? "sí" : "no") + " · app al frente: " + topPackage()
                 + "\nActivaciones: " + BtBridge.activations
                 + "\n\nEventos Bluetooth:\n" + BtBridge.logText();
+    }
+
+    private void showPlayerDiag() {
         new TB(this, dlg()).diag()
             .setTitle("Diagnóstico del reproductor")
-            .setMessage(msg)
+            .setMessage(playerDiag())
             .setPositiveButton("OK", null)
             .setNeutralButton("Accesibilidad", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) { openAccessibility(); }
@@ -16698,6 +16913,140 @@ public class Main extends Activity {
                 public void onClick(DialogInterface d, int w) { btExport(); }
             })
             .show();
+    }
+
+    // ───────────────────────── ayuda y reportes (2.63) ─────────────────────────
+
+    private static final String[] HELP = {"musica", "gps", "otra"};
+
+    /** Primero qué revisar (con cada punto ya comprobado) y, si sigue igual, enviar el reporte. */
+    private void helpMenu() {
+        new TB(this, dlg())
+            .setTitle("¿Qué no funciona?")
+            .setItems(new String[]{"La música no aparece o los botones no responden", "El mapa o la velocidad no funcionan", "Otra cosa"},
+                new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { if (w == 2) reportForm(HELP[2]); else helpChecks(HELP[w]); } })
+            .setNegativeButton("Cerrar", null)
+            .show();
+    }
+
+    private void helpItem(List<String> t, List<Runnable> a, boolean ok, String good, String bad, Runnable fix) {
+        t.add((ok ? "✓  " : "✗  ") + I18n.t(ok ? good : bad));
+        a.add(ok ? null : fix);
+    }
+
+    private void helpChecks(final String topic) {
+        final List<String> t = new ArrayList<String>();
+        final List<Runnable> a = new ArrayList<Runnable>();
+        if (HELP[0].equals(topic)) {
+            if (SDK >= 21) helpItem(t, a, Modern.notificationAccess(this), "StradaOS puede leer la canción de tus apps",
+                "StradaOS no tiene permiso para leer la canción. Toca para activarlo", new Runnable() { public void run() { askNotifAccess(); } });
+            boolean sound = false;
+            try { sound = ((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive(); } catch (Throwable ignored) { }
+            helpItem(t, a, sound || playingState, "Hay música sonando", "No se detecta música. Pon una canción, cámbiala una vez y vuelve aquí", null);
+            if (SDK >= 21) helpItem(t, a, MediaWatcher.fixed == null, "La fuente del reproductor está en automática",
+                "El reproductor está fijo en una sola app. Toca para ponerlo en automático", new Runnable() { public void run() { pickPlayerApp(); } });
+        } else {
+            int st = gpsState();
+            helpItem(t, a, st != 1, "StradaOS tiene permiso de ubicación", "Falta el permiso de ubicación. Toca para darlo", new Runnable() { public void run() { fixGps(); } });
+            final Runnable loc = new Runnable() { public void run() {
+                try { startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
+                catch (Throwable e) { toast("Activa la ubicación (GPS) en los ajustes de la pantalla"); }
+            }};
+            helpItem(t, a, st != 2, "La ubicación de la pantalla está encendida", "La ubicación de la pantalla está apagada. Toca para encenderla", loc);
+            boolean net = false;
+            try { net = lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER); } catch (Throwable ignored) { }
+            helpItem(t, a, net, "La ubicación por internet está encendida",
+                "La ubicación por internet está apagada. Toca y elige «Alta precisión», si tu pantalla la tiene", loc);
+            helpItem(t, a, lastFixAny > 0 && lastFix > 0, "El GPS de la pantalla funciona",
+                "El GPS todavía no da señal. Saca el carro a cielo abierto 5 minutos; si sigue igual, revisa la antena GPS", null);
+            helpItem(t, a, prefs.getBoolean("map_live", true), "El mapa en vivo está encendido", "El mapa en vivo está apagado. Toca para abrir sus ajustes",
+                new Runnable() { public void run() { showSettings(C_MAP); } });
+        }
+        new TB(this, dlg()).raw().wide()
+            .setTitle(I18n.t("Revisa esto primero"))
+            .setItems(t.toArray(new String[0]), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                Runnable f = a.get(w);
+                if (f != null) f.run(); else helpChecks(topic);
+            }})
+            .setPositiveButton(I18n.t("Sigue sin funcionar"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { reportForm(topic); } })
+            .setNegativeButton(I18n.t("Ya funciona"), null)
+            .show();
+    }
+
+    /** Sin envío directo (versión de Play, servicio apagado o sin internet): la página, desde el celular. */
+    private void reportByWeb(boolean music) {
+        linkDialog("Enviar el reporte desde tu celular", music
+            ? "Guarda el archivo con «Exportar la app de Bluetooth de fábrica», toma fotos del Diagnóstico del reproductor y súbelos en esta página:"
+            : "Toma fotos del diagnóstico y súbelas en esta página:", Report.PAGE);
+    }
+
+    private void reportForm(final String topic) {
+        final boolean music = HELP[0].equals(topic);
+        if (!Report.direct(this)) { reportByWeb(music); return; }
+        ComponentName g = music ? btMusicApp() : null;
+        final List<BtExport.App> apps = music ? Report.fit(BtExport.candidates(this, clwBt ? BtBridge.PKG : g != null ? g.getPackageName() : null)) : null;
+        long size = 0;
+        if (apps != null) for (BtExport.App x : apps) size += x.size;
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (20 * s);
+        box.setPadding(pad, pad / 2, pad, 0);
+        TextView m = tv("", 14, SOFT, false);
+        m.setSingleLine(false);
+        m.setText(I18n.t("Se envía al equipo de StradaOS: el diagnóstico, el modelo de tu pantalla y lo que escribas aquí. No se envía tu ubicación, tus contactos ni nada de tu celular.")
+            + (music ? "\n" + I18n.t("También las apps de fábrica de Bluetooth, música y radio, para aprender a leerlas") + " (" + mb(size) + ")." : ""));
+        box.addView(m);
+        final android.widget.EditText note = field(), who = field();
+        note.setHint(I18n.t("¿Qué pasa? Marca y modelo del carro o la pantalla"));
+        note.setMaxLines(3);
+        who.setSingleLine(true);
+        who.setHint(I18n.t("Tu correo o usuario, para responderte (opcional)"));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.topMargin = (int) (12 * s);
+        box.addView(note, lp);
+        box.addView(who, lp);
+        final String diag = (music || !HELP[1].equals(topic) ? playerDiag() : "") + (music ? "" : "\n\n" + mapDiagReport());
+        new TB(this, dlg())
+            .setTitle("Enviar reporte")
+            .setView(box)
+            .setPositiveButton("Enviar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                reportSend(topic, note.getText().toString().trim(), who.getText().toString().trim(), diag, apps);
+            }})
+            .setNegativeButton("Cancelar", null)
+            .show();
+    }
+
+    private boolean reportBusy;
+
+    private void reportSend(final String topic, final String note, final String who, final String diag, final List<BtExport.App> apps) {
+        if (reportBusy) return;
+        reportBusy = true;
+        toast("Enviando… no apagues la pantalla");
+        new Thread(new Runnable() { public void run() {
+            final Report.Result r = Report.send(getApplicationContext(), topic, note, who, diag, apps, new Report.Progress() {
+                int shown;
+                public void on(final int pc) {
+                    if (pc < shown + 25) return;
+                    shown = pc / 25 * 25;
+                    h.post(new Runnable() { public void run() { if (!isFinishing()) Toast.makeText(Main.this, I18n.t("Enviando…") + " " + shown + " %", Toast.LENGTH_SHORT).show(); } });
+                }
+            });
+            h.post(new Runnable() { public void run() {
+                reportBusy = false;
+                if (isFinishing()) return;
+                if (r.error != null && r.id == null) {
+                    if ("limite".equals(r.error)) { toast("Ya enviaste varios reportes hoy. Inténtalo mañana"); return; }
+                    toast("No se pudo enviar. Revisa el internet de la pantalla");
+                    reportByWeb(HELP[0].equals(topic));
+                    return;
+                }
+                prefs.edit().putString("report_last", r.id).apply();
+                new TB(Main.this, dlg()).raw().setTitle(I18n.t("¡Gracias! Reporte enviado"))
+                    .setMessage(I18n.t("Tu número de reporte es") + " " + r.id + "\n\n" + I18n.t("Consulta la respuesta en stradaos.org/reporte con ese número.")
+                        + (r.error != null ? "\n\n" + I18n.t("El archivo no alcanzó a subir, pero el diagnóstico sí llegó.") : ""))
+                    .setPositiveButton("OK", null).show();
+            }});
+        }}, "StradaReporte").start();
     }
 
     // ───────────────────────── exportar la app Bluetooth de fábrica (2.38, #79) ─────────────────────────
@@ -17260,7 +17609,7 @@ public class Main extends Activity {
 
     /** Asistente (2.19): tamaño de la letra. */
     private void chooseFontSize(final Runnable next) {
-        String[] o = {I18n.t("Pequeña"), I18n.t("Normal"), I18n.t("Grande"), I18n.t("Muy grande")};
+        String[] o = {I18n.t("Pequeña"), I18n.t("Normal"), I18n.t("Grande"), I18n.t("Muy grande"), "XXL", "3XL"};
         new TB(this, dlg()).raw()
             .setTitle(I18n.t("Tamaño de la letra"))
             .setSingleChoiceItems(o, prefs.getInt("font_size", 1), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
@@ -18313,10 +18662,13 @@ public class Main extends Activity {
         if (board != null) board.setVisibility(View.VISIBLE);
     }
 
+    private boolean inSettings;
+
     private void showSettings(int cat) {
         float keep = s;
         s = uiS;
-        try { showSettings0(cat); } finally { s = keep; }
+        inSettings = true;
+        try { showSettings0(cat); } finally { s = keep; inSettings = false; }
     }
 
     private void showSettings0(int cat) {
@@ -19208,7 +19560,7 @@ public class Main extends Activity {
                     prefs.edit().putBoolean("cobalto_accent", i == 1).apply(); applyAccent(); rebuild(); showSettings(settingsCat);
                 }});
         LinearLayout tx = section(body, "Texto");
-        segmented(tx, "Tamaño de la letra", "Para leer mejor de lejos o que quepa más", new String[]{"S", "M", "L", "XL"}, prefs.getInt("font_size", 1), new IntCb() { public void on(int i) {
+        segmented(tx, "Tamaño de la letra", "Para leer mejor de lejos o que quepa más", new String[]{"S", "M", "L", "XL", "XXL", "3XL"}, prefs.getInt("font_size", 1), new IntCb() { public void on(int i) {
             prefs.edit().putInt("font_size", i).apply(); rebuild(); showSettings(settingsCat);
         }});
     }
@@ -19611,7 +19963,7 @@ public class Main extends Activity {
             // Aurora, Cobalto, Faro y Carbono: la píldora no deja crecer los íconos más allá de «Grande»
             boolean xlCap = Aurora.ID.equals(tid) || Cobalto.ID.equals(tid) || Faro.ID.equals(tid) || Carbono.ID.equals(tid);
             choice(lay, "Tamaño de los íconos", xlCap ? "Con " + Prem.name(tid) + ", Muy grande y Enorme se ven como Grande" : "«Muy grande» y «Enorme» también agrandan los nombres",
-                new String[]{"Pequeño", "Normal", "Grande", "Muy grande", "Enorme"}, Math.max(0, Math.min(4, prefs.getInt("dock_icon_size", 1))), new IntCb() { public void on(int i) {
+                new String[]{"Pequeño", "Normal", "Grande", "Muy grande", "Enorme", "Gigante"}, Math.max(0, Math.min(5, prefs.getInt("dock_icon_size", 1))), new IntCb() { public void on(int i) {
                 prefs.edit().putInt("dock_icon_size", i).apply(); rebuild(); showSettings(settingsCat);
             }});
         }
@@ -19837,6 +20189,7 @@ public class Main extends Activity {
         refreshDownloadStatus();
         row(off, "¿Dónde consigo el mapa?", "Mapas gratis de OpenStreetMap por país", null, new Runnable() { public void run() { mapHowTo(); } });
         m = section(body, "Avanzado");
+        row(m, "¿El mapa o la velocidad no funcionan?", "Revisa qué falta y, si sigue igual, envía el reporte", null, new Runnable() { public void run() { helpChecks(HELP[1]); } });
         row(m, "Diagnóstico del mapa", "Fuentes probadas y errores", null, new Runnable() { public void run() {
             new TB(Main.this, dlg()).setTitle("Diagnóstico del mapa")
                 .setMessage(mapDiag()).setPositiveButton("OK", null).show();
@@ -20577,6 +20930,7 @@ public class Main extends Activity {
                 coverArt = null;
                 toast("Carátulas borradas");
             }});
+        row(c, "¿No aparece la música?", "Revisa qué falta y, si sigue igual, envía el reporte", null, new Runnable() { public void run() { helpChecks(HELP[0]); } });
         row(c, "Diagnóstico del reproductor", "Fuente activa, lector de notificaciones y Bluetooth", null, new Runnable() { public void run() { showPlayerDiag(); } });
         row(c, "Exportar la app de Bluetooth de fábrica", "Si la música Bluetooth no aparece en el inicio: guarda esa app en un archivo .zip (en la pantalla o en una USB) para enviarlo y que StradaOS aprenda a leerla. Sin ADB",
             null, new Runnable() { public void run() { btExport(); } });
@@ -21223,6 +21577,7 @@ public class Main extends Activity {
         row(c, "Versión", null, Updates.currentVersion(this), null);
         row(c, "Android de la pantalla", "Real: " + androidName(SDK) + " · ver qué funciona aquí", android.os.Build.VERSION.RELEASE + " (API " + SDK + ")", new Runnable() { public void run() { showCompat(); } });
         row(c, "ID de esta pantalla", "Te lo pedimos si escribes por un tema que ya tenías", Lic.shown(this), null);   // 2.60: también en Google Play
+        row(c, "Ayuda y reportes", "Revisa qué falta y, si sigue igual, envía el reporte", null, new Runnable() { public void run() { helpMenu(); } });   // 2.63
         row(c, "Registro de fallos", "Cierres inesperados o bloqueos de StradaOS en esta pantalla", Guard.read(this) == null ? "Sin fallos" : "Ver",
             new Runnable() { public void run() { showGuardLog(); } });
 

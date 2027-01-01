@@ -3,3 +3,6 @@ contact_links:
   - name: 📖 Guía de instalación y preguntas frecuentes
     url: https://github.com/lordnordic-debug/StradaOS#-preguntas-frecuentes
     about: Revisa aquí antes de abrir un reporte (Play Store, EasyConnection, mapa, CarPlay…)
+  - name: 🩺 ¿La música, el mapa o la velocidad no funcionan? / Music, map or speed not working?
+    url: https://stradaos.org/reporte/
+    about: Revisa qué falta y envía tu .zip desde ahí, sin Google Drive. Check what's missing and send your .zip there, no Google Drive needed.

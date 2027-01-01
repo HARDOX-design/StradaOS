@@ -2710,3 +2710,54 @@ Espera a que el mapa encuentre tu ubicación	Tunggu sehingga peta menemui lokasi
 Mostrar el saludo	Tunjuk ucapan
 «Buenos días» y tu nombre, arriba en la pantalla de inicio	“Selamat pagi” dan nama anda, di bahagian atas skrin utama
 {} no muestra el saludo	{} tidak menunjukkan ucapan
+# 2.63
+Gigante	Gergasi
+Ubicación por internet · aproximada	Lokasi internet · anggaran
+Sin GPS	Tiada GPS
+¿Dónde quieres ver la ruta?	Di mana anda mahu melihat laluan?
+En el mapa de StradaOS la ruta sale aquí mismo. En otra app se abre Google Maps, Waze u otra.\n\nLo puedes cambiar después en Ajustes → Mapa y clima.	Pada peta StradaOS, laluan dipaparkan di sini. Aplikasi lain membuka Google Maps, Waze atau yang lain.\n\nAnda boleh menukarnya nanti di Tetapan → Peta & cuaca.
+En otra app	Dalam aplikasi lain
+¿Qué no funciona?	Apa yang tidak berfungsi?
+La música no aparece o los botones no responden	Muzik tidak dipaparkan atau butang tidak bertindak balas
+El mapa o la velocidad no funcionan	Peta atau kelajuan tidak berfungsi
+Otra cosa	Perkara lain
+StradaOS puede leer la canción de tus apps	StradaOS boleh membaca lagu daripada aplikasi anda
+StradaOS no tiene permiso para leer la canción. Toca para activarlo	StradaOS tiada kebenaran membaca lagu. Ketik untuk membenarkannya
+Hay música sonando	Muzik sedang dimainkan
+No se detecta música. Pon una canción, cámbiala una vez y vuelve aquí	Tiada muzik dikesan. Mainkan lagu, tukar sekali dan kembali ke sini
+La fuente del reproductor está en automática	Sumber pemain ialah automatik
+El reproductor está fijo en una sola app. Toca para ponerlo en automático	Pemain ditetapkan pada satu aplikasi. Ketik untuk menjadikannya automatik
+StradaOS tiene permiso de ubicación	StradaOS mempunyai kebenaran lokasi
+Falta el permiso de ubicación. Toca para darlo	Kebenaran lokasi tiada. Ketik untuk memberikannya
+La ubicación de la pantalla está encendida	Lokasi skrin dihidupkan
+La ubicación de la pantalla está apagada. Toca para encenderla	Lokasi skrin dimatikan. Ketik untuk menghidupkannya
+La ubicación por internet está encendida	Lokasi internet dihidupkan
+La ubicación por internet está apagada. Toca y elige «Alta precisión», si tu pantalla la tiene	Lokasi internet dimatikan. Ketik dan pilih “Ketepatan tinggi” jika skrin anda mempunyainya
+El GPS de la pantalla funciona	GPS skrin berfungsi
+El GPS todavía no da señal. Saca el carro a cielo abierto 5 minutos; si sigue igual, revisa la antena GPS	GPS belum mendapat isyarat. Letakkan kereta di tempat terbuka selama 5 minit; jika masih sama, periksa antena GPS
+El mapa en vivo está encendido	Peta langsung dihidupkan
+El mapa en vivo está apagado. Toca para abrir sus ajustes	Peta langsung dimatikan. Ketik untuk membuka tetapannya
+Revisa esto primero	Periksa ini dahulu
+Sigue sin funcionar	Masih tidak berfungsi
+Ya funciona	Sudah berfungsi
+Enviar el reporte desde tu celular	Hantar laporan dari telefon anda
+Guarda el archivo con «Exportar la app de Bluetooth de fábrica», toma fotos del Diagnóstico del reproductor y súbelos en esta página:	Simpan fail dengan “Eksport aplikasi Bluetooth kilang”, ambil foto Diagnostik pemain dan muat naik di halaman ini:
+Toma fotos del diagnóstico y súbelas en esta página:	Ambil foto diagnostik dan muat naik di halaman ini:
+Se envía al equipo de StradaOS: el diagnóstico, el modelo de tu pantalla y lo que escribas aquí. No se envía tu ubicación, tus contactos ni nada de tu celular.	Dihantar kepada pasukan StradaOS: diagnostik, model skrin anda dan apa yang anda tulis di sini. Lokasi, kenalan dan apa-apa di telefon anda tidak dihantar.
+También las apps de fábrica de Bluetooth, música y radio, para aprender a leerlas	Juga aplikasi Bluetooth, muzik dan radio kilang, untuk belajar membacanya
+¿Qué pasa? Marca y modelo del carro o la pantalla	Apa yang berlaku? Jenama dan model kereta atau skrin
+Tu correo o usuario, para responderte (opcional)	E-mel atau nama pengguna anda untuk balasan (pilihan)
+Enviar reporte	Hantar laporan
+Enviar	Hantar
+Enviando… no apagues la pantalla	Menghantar… jangan matikan skrin
+Enviando…	Menghantar…
+Ya enviaste varios reportes hoy. Inténtalo mañana	Anda sudah menghantar beberapa laporan hari ini. Cuba lagi esok
+No se pudo enviar. Revisa el internet de la pantalla	Tidak dapat dihantar. Periksa internet skrin
+¡Gracias! Reporte enviado	Terima kasih! Laporan dihantar
+Tu número de reporte es	Nombor laporan anda ialah
+Consulta la respuesta en stradaos.org/reporte con ese número.	Semak jawapan di stradaos.org/reporte dengan nombor itu.
+El archivo no alcanzó a subir, pero el diagnóstico sí llegó.	Fail tidak dapat dimuat naik, tetapi diagnostik telah sampai.
+¿No aparece la música?	Muzik tidak dipaparkan?
+Revisa qué falta y, si sigue igual, envía el reporte	Periksa apa yang kurang dan, jika masih sama, hantar laporan
+¿El mapa o la velocidad no funcionan?	Peta atau kelajuan tidak berfungsi?
+Ayuda y reportes	Bantuan dan laporan

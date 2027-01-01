@@ -982,7 +982,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
     private TextView tv(String s, float size, int color, boolean bold) {
         TextView t = new TextView(getContext());
         t.setText(s);
-        t.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * k * Main.FONT);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * k * Main.fontUi());
         t.setTextColor(color);
         t.setIncludeFontPadding(false);
         if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);

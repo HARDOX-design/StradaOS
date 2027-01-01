@@ -77,6 +77,12 @@
         <package android:name="com.car.radio"/>
         <package android:name="com.syu.bt"/>
         <package android:name="com.syu.music"/>
+        <!-- 2.63 (ver UnitMusic): música USB y radio de fábrica de las Topway T3 y sp7731e y de la AC8227L del #110 -->
+        <package android:name="com.tw.music"/>
+        <package android:name="com.tw.media"/>
+        <package android:name="com.tw.radio"/>
+        <package android:name="com.acloud.stub.localmusic"/>
+        <package android:name="com.android.fmradio"/>
     </queries>
 
     <!-- requestLegacyExternalStorage: Android 10 sigue leyendo la memoria como antes (los .map, la copia de seguridad).

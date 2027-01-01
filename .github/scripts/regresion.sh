@@ -1961,6 +1961,110 @@ PY
   kill $LC 2>/dev/null
   grep -c '^FALLA' $CA | sed 's/^/fallas de casos: /'
 fi
+# ════ 2.63 ════ parte propia «c263» (con solo=c263 corre sola): GPS, música y radio de fábrica, sonido TW, tamaños y ayuda.
+# Cada arreglo va con su ANTES (como la 2.62) y con el «normal» que no debe cambiar.
+if part c263; then
+  CA=$OUT/casos263.txt; : > $CA; CL=$OUT/casos263-registro.txt; : > $CL
+  adb logcat -v brief -s StradaCaso:I StradaPista:I EQFALSO:I TWFALSO:I >> $CL 2>/dev/null & LC=$!; sleep 1
+  van() { tr -d '\r' < $CL | grep -cE "$1"; }
+  bien() { echo "BIEN  | $1 | $2" | tee -a $CA; }
+  mal() { echo "FALLA | $1 | $2" | tee -a $CA $OUT/CIERRES.txt; }
+  caso() {
+    local q=$1 pat=$2 n0=$(van "$2") k; step "c263-$3" "$4" ${5:-3}
+    for k in $(seq 1 ${6:-40}); do [ "$(van "$pat")" -gt "$n0" ] && { bien "$q" "$(tr -d '\r' < $CL | grep -E "$pat" | tail -1)"; return; }; sleep 1; done
+    mal "$q" "no salió «$pat»; lo último: $(tail -1 $CL | tr -d '\r')"
+  }
+  av() { adb shell am broadcast "$@" >/dev/null 2>&1; }
+  # ve «qué es» TEXTO si|no: lo que dice la tarjeta (se mira sin volver al inicio, que la refresca)
+  ve() {
+    local l r=no; echo "== mira ==" >> $CL; adb shell am start -n $ACT --es prueba pista-visible >/dev/null 2>&1; sleep 3
+    l=$(tr -d '\r' < $CL | awk '/== mira ==/{x="";next} /StradaPista/{x=$0} END{print x}' | sed 's/^.*StradaPista[^:]*: //')
+    echo "$l" | grep -qE "$2" && r=si; [ "$r" = "$3" ] && bien "$1" "$l" || mal "$1" "«$2» debía ser $3; tarjeta: $l"
+  }
+  # boton «qué es» número «renglón que debe salir en la app falsa»
+  boton() { local n0=$(van "$3") k; adb shell am start -n $ACT --es prueba boton-musica:$2 >/dev/null 2>&1; for k in $(seq 1 15); do [ "$(van "$3")" -gt "$n0" ] && { bien "$1" "$3"; return; }; sleep 1; done; mal "$1" "no llegó «$3»"; }
+  # ── GPS ──
+  step c263-262 gps-262:1 3
+  caso "GPS que no da la velocidad: ANTES salía 0" "gps-ruta 0 velocidad=0 " ruta-antes gps-ruta:0 12
+  step c263-262-fin gps-262:0 3
+  caso "GPS que no da la velocidad: se calcula" "gps-ruta 0 velocidad=50 .*calculada" ruta-sin gps-ruta:0 12
+  caso "GPS que siempre dice 0: se calcula" "gps-ruta 1 velocidad=[45]0 .*calculada" ruta-cero gps-ruta:1 12
+  caso "GPS normal: se respeta la suya (36, no 50)" "gps-ruta 2 velocidad=40 \(36\) la del GPS" ruta-bien gps-ruta:2 12
+  caso "quieto y sin velocidad: 0" "gps-ruta 3 velocidad=0 " ruta-quieto gps-ruta:3 12
+  step c263-sin-antes gps-262:1 3; step c263-sin-antes-2 gps-sin-antena:1 4
+  caso "#195 sin receptor GPS, ANTES: no se pedía la ubicación por internet" "internet: pedida=false" sin-antes-3 gps-internet
+  step c263-sin-fin gps-262:0 4
+  caso "#195 sin receptor GPS: se pide la ubicación por internet" "internet: pedida=true" sin-arreglo gps-internet
+  if [ "$API" -ge 31 ]; then
+    adb shell appops set com.android.shell android:mock_location allow >/dev/null 2>&1
+    adb shell cmd location providers add-test-provider network >> $CA 2>&1; adb shell cmd location providers set-test-provider-enabled network true >> $CA 2>&1
+    step c263-red gps-sin-antena:1 3
+    for k in 1 2 3; do adb shell cmd location providers set-test-provider-location network --location 10.4631,-73.2532 --accuracy 40 >> $CA 2>&1; sleep 4; done
+    caso "#195 la ubicación por internet mueve el mapa" "internet: pedida=true hace [0-9]+ s de network .*mapa=true" red-llega gps-internet
+    step c263-red-inicio inicio 3; step c263-red-diag diag-mapa 4 1
+    adb shell cmd location providers remove-test-provider network >/dev/null 2>&1
+  fi
+  step c263-gps-normal gps-sin-antena:0 8
+  # ── el reporte no lleva la ubicación ──
+  step c263-reporte-texto reporte-texto 4
+  [ "$(van 'reporte\| Posición: ')" -gt 0 ] && bien "el reporte trae el diagnóstico del mapa" sí || mal "el reporte trae el diagnóstico del mapa" "no salió"
+  [ "$(van 'reporte\| .*(4\.6[0-9]{2}|74\.0[0-9]{2}|10\.463)')" = 0 ] && bien "el reporte NO lleva la posición" sí || mal "el reporte NO lleva la posición" "$(tr -d '\r' < $CL | grep -E 'reporte\| .*(4\.6[0-9]{2}|74\.0[0-9]{2}|10\.463)' | head -2)"
+  # ── música y radio de fábrica (API 17+: la tarjeta se lee igual en todos) ──
+  falsa() { bash .github/scripts/equipo-falso/build.sh /tmp/eq-$1.apk $1 >> $OUT/equipo.txt 2>&1 && adb install -r /tmp/eq-$1.apk >> $OUT/equipo.txt 2>&1; av -a com.falso.equipo.PON -n $1/com.falso.equipo.Oye --es t Cancion_T3_1 --ei cel 1 -f 32; }
+  song() { av -a com.tw.launcher.musicinfo --es msg_Song $1 --es msg_Artist Artista_USB --es msg_path /storage/usb/$1.mp3; }
+  tick() { av -a com.tw.launcher.music_progress_duration --ei msg_music_progress $1 --ei msg_music_duration 200000; }
+  song Cancion_USB_0; tick 1000; ve "sin esa app instalada no se escucha nada" "Cancion_USB_0" no
+  falsa com.tw.music; step c263-eq-antes equipo-musica:0 4; song Cancion_USB_A; tick 1000; ve "Anselmo, ANTES (2.62)" "Cancion_USB_A" no
+  step c263-eq-arreglo equipo-musica:1 4; song Cancion_USB_1; tick 1000; tick 2000; ve "Anselmo: música USB de com.tw.music" "Cancion_USB_1» — «Artista_USB» · eqm .*suena" si
+  boton "Anselmo: siguiente" 1 "com.tw.music: next"; boton "Anselmo: anterior" -1 "com.tw.music: prev"; boton "Anselmo: pausa" 0 "com.tw.music: pp"
+  sleep 5; ve "Anselmo: sin avisos de tiempo queda en pausa" "Cancion_USB_1.*pausa" si
+  step c263-eq-diag diag-reproductor 5 1
+  # Bluetooth de las T3: com.tw.bt que solo contesta a las órdenes del asistente de voz
+  falsa com.tw.bt; adb shell am force-stop $PKG; sleep 1; adb shell am start -n $ACT --es prueba inicio >/dev/null 2>&1; sleep 24
+  ve "T3: la canción del Bluetooth" "Cancion_T3_1» — «Artista_T3» · bt" si
+  av -a com.falso.equipo.PON -n com.tw.bt/com.falso.equipo.Oye --es t Cancion_T3_2 --ei cel 1; sleep 7; ve "T3: la canción cambia y suena" "Cancion_T3_2.*suena" si
+  boton "T3: siguiente" 1 "com.tw.bt: txz 6"; boton "T3: anterior" -1 "com.tw.bt: txz 7"; boton "T3: pausa" 0 "com.tw.bt: txz 4"
+  song Cancion_USB_2; ( for k in 1 2 3 4 5 6 7 8 9 10 11 12; do tick ${k}000; done ) & TK=$!; sleep 3; ve "T3: la música USB suena: la tarjeta es de ella" "Cancion_USB_2.*eqm" si; wait $TK 2>/dev/null
+  step c263-t3-diag diag-reproductor 5 1
+  av -a com.falso.equipo.PON -n com.tw.bt/com.falso.equipo.Oye --es t Cancion_T3_2 --ei cel 2; sleep 7; ve "T3: el celular se desconecta" "Cancion_T3" no
+  # radio de la T3: solo si la tarjeta está vacía
+  adb uninstall com.tw.bt >/dev/null 2>&1; falsa com.tw.radio; adb shell am force-stop $PKG; sleep 1; adb shell am start -n $ACT --es prueba inicio >/dev/null 2>&1; sleep 22
+  ve "T3: la radio abierta" "98.1 MHz.*eqr" si
+  adb uninstall com.tw.radio >/dev/null 2>&1; sleep 15; ve "T3: la radio se cerró" "98.1" no; adb uninstall com.tw.music >/dev/null 2>&1
+  # #145: com.tw.media avisa solo al empezar la canción
+  falsa com.tw.media; step c263-145 musica-reiniciar 4; av -a com.tw.music.info --es musicTitle Cancion_145 --es musicaArtist Artista_145 --es musicAlbum Album; ve "#145 música USB de com.tw.media" "Cancion_145» — «Artista_145» · eqm" si
+  av -a com.tw.music.info --es musicPath /storage/usb/Archivo_sin_etiquetas.mp3; ve "#145 archivo sin etiquetas: su nombre" "Archivo_sin_etiquetas» — «null»" si; adb uninstall com.tw.media >/dev/null 2>&1
+  # #110: música y radio de la AC8227L
+  falsa com.acloud.stub.localmusic; falsa com.android.fmradio; step c263-110 musica-reiniciar 4
+  av -a update.widget.songname --es curplaysong Cancion_110 --ez PlayState true --es curplaysongpath /storage/x/Cancion_110.mp3; ve "#110 música local" "Cancion_110.*eqm .*suena" si
+  boton "#110 siguiente" 1 "localmusic: nextmedia"; boton "#110 pausa" 0 "localmusic: playpause"
+  av -a update.widget.playbtnstate --ez PlayState false; ve "#110 en pausa" "Cancion_110.*pausa" si
+  av -a com.android.radio.widget.freq_volue --ei freq 9810 --es fmoram FM --es freqstr 98.1; ve "#110 radio FM" "98.1 MHz.*eqr .*suena" si
+  boton "#110 radio, siguiente emisora" 1 "fmradio: nextmedia"; step c263-110-diag diag-reproductor 5 1
+  av -a xy.android.radio.isplay --ei isplay 0; ve "#110 radio apagada" "98.1.*pausa" si
+  adb uninstall com.acloud.stub.localmusic >/dev/null 2>&1; adb uninstall com.android.fmradio >/dev/null 2>&1; step c263-eq-fin musica-reiniciar 4
+  # ── #183: el sonido del Bluetooth en las Topway que contestan la canción ──
+  falsa com.tw.bt; step c263-183 musica-reiniciar 5
+  avanza() { for k in $(seq 1 14); do av -a com.unisound.intent.action.SEND_ID3_INFO --es musicTitle Cancion_183 --es musicArtist A --ei musicProgress $((k * 1000)) --ei musicDuration 200000; sleep 0.6; done; }
+  step c263-183-radio tw-sonido:1 2; n0=$(van 'tw-sonido: se pide'); avanza
+  [ "$(van 'tw-sonido: se pide')" = "$n0" ] && bien "#183 con la radio puesta no se pide nada" sí || mal "#183 con la radio puesta no se pide nada" "se pidió"
+  sleep 5; step c263-183-nada tw-sonido:0 2; avanza
+  [ "$(van 'tw-sonido: se pide')" -gt "$n0" ] && bien "#183 sin ninguna fuente se pide el Bluetooth" sí || mal "#183 sin ninguna fuente se pide el Bluetooth" "no se pidió"
+  step c263-183-fin tw-sonido:-2 2; adb uninstall com.tw.bt >/dev/null 2>&1; step c263-183-fin2 musica-reiniciar 4
+  # ── ayuda, pregunta de la ruta ──
+  step c263-ayuda ayuda:menu 4 1; step c263-ayuda-musica ayuda:musica 4 1; step c263-ayuda-gps ayuda:gps 4 1
+  step c263-reporte-web reporte:musica 5 1; step c263-api pref:report_api=https://stradaos-reportes.stradaoslauncher.workers.dev 3
+  step c263-reporte reporte:musica 5 1; step c263-reporte-gps reporte:gps 5 1; step c263-api-fin pref:report_api= 2
+  step c263-ruta ruta-pregunta 4 1
+  for l in de ar ru; do step c263-idioma-$l idioma:$l 6; step c263-$l-ayuda ayuda:gps 4 1; step c263-$l-ruta ruta-pregunta 4 1; done; step c263-idioma-es idioma:es 6
+  # ── tamaños nuevos en todos los temas: 3XL con «Gigante»; y «XL» con «Enorme», que no deben cambiar ──
+  step c263-t-clasico-xl diseno:letra-3 4; step c263-t-clasico-enorme diseno:iconos-4 4; step c263-t-clasico-3xl diseno:letra-5 4; step c263-t-clasico-gigante diseno:iconos-5 5
+  step c263-t-ajustes ajustes:5 5; step c263-t-clasico inicio 3
+  for t in aurora cobalto faro carbono cards cockpit arco mirage cristal halo; do step c263-t-$t tema-premium:$t 8; done
+  step c263-t-cristal-v tema-premium:cristal 7; step c263-t-xxl diseno:letra-4 6
+  step c263-t-fin tema-premium: 6; step c263-t-base diseno:base 5
+  kill $LC 2>/dev/null; grep -c '^FALLA' $CA | sed 's/^/fallas de 2.63: /'
+fi
 # el asistente va al final: su primer paso (idioma) no se cierra con «atrás» y taparía los pasos siguientes
 if part 2; then step asistente asistente 5; fi
 sleep 3; kill $GEO $CR 2>/dev/null

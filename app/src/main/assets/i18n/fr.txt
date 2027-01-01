@@ -2710,3 +2710,54 @@ Espera a que el mapa encuentre tu ubicación	Attendez que la carte trouve votre 
 Mostrar el saludo	Afficher le message d'accueil
 «Buenos días» y tu nombre, arriba en la pantalla de inicio	« Bonjour » et votre prénom, en haut de l'écran d'accueil
 {} no muestra el saludo	{} n'affiche pas le message d'accueil
+# 2.63
+Gigante	Géant
+Ubicación por internet · aproximada	Position par internet · approximative
+Sin GPS	Pas de GPS
+¿Dónde quieres ver la ruta?	Où voulez-vous voir l'itinéraire ?
+En el mapa de StradaOS la ruta sale aquí mismo. En otra app se abre Google Maps, Waze u otra.\n\nLo puedes cambiar después en Ajustes → Mapa y clima.	Sur la carte de StradaOS, l'itinéraire s'affiche ici même. Une autre app ouvre Google Maps, Waze ou autre.\n\nVous pourrez le changer dans Réglages → Carte et météo.
+En otra app	Dans une autre app
+¿Qué no funciona?	Qu'est-ce qui ne marche pas ?
+La música no aparece o los botones no responden	La musique n'apparaît pas ou les boutons ne répondent pas
+El mapa o la velocidad no funcionan	La carte ou la vitesse ne marche pas
+Otra cosa	Autre chose
+StradaOS puede leer la canción de tus apps	StradaOS peut lire le titre de vos apps
+StradaOS no tiene permiso para leer la canción. Toca para activarlo	StradaOS n'a pas l'autorisation de lire le titre. Touchez pour l'activer
+Hay música sonando	De la musique est en cours
+No se detecta música. Pon una canción, cámbiala una vez y vuelve aquí	Aucune musique détectée. Lancez un titre, changez-en une fois et revenez ici
+La fuente del reproductor está en automática	La source du lecteur est automatique
+El reproductor está fijo en una sola app. Toca para ponerlo en automático	Le lecteur est bloqué sur une seule app. Touchez pour le mettre en automatique
+StradaOS tiene permiso de ubicación	StradaOS a l'autorisation de localisation
+Falta el permiso de ubicación. Toca para darlo	L'autorisation de localisation manque. Touchez pour la donner
+La ubicación de la pantalla está encendida	La localisation de l'autoradio est activée
+La ubicación de la pantalla está apagada. Toca para encenderla	La localisation de l'autoradio est désactivée. Touchez pour l'activer
+La ubicación por internet está encendida	La position par internet est activée
+La ubicación por internet está apagada. Toca y elige «Alta precisión», si tu pantalla la tiene	La position par internet est désactivée. Touchez et choisissez « Haute précision » si votre autoradio le propose
+El GPS de la pantalla funciona	Le GPS de l'autoradio fonctionne
+El GPS todavía no da señal. Saca el carro a cielo abierto 5 minutos; si sigue igual, revisa la antena GPS	Le GPS n'a pas encore de signal. Laissez la voiture à ciel ouvert 5 minutes ; si rien ne change, vérifiez l'antenne GPS
+El mapa en vivo está encendido	La carte en direct est activée
+El mapa en vivo está apagado. Toca para abrir sus ajustes	La carte en direct est désactivée. Touchez pour ouvrir ses réglages
+Revisa esto primero	Vérifiez d'abord ceci
+Sigue sin funcionar	Ça ne marche toujours pas
+Ya funciona	Ça marche
+Enviar el reporte desde tu celular	Envoyer le rapport depuis votre téléphone
+Guarda el archivo con «Exportar la app de Bluetooth de fábrica», toma fotos del Diagnóstico del reproductor y súbelos en esta página:	Enregistrez le fichier avec « Exporter l'app Bluetooth d'origine », prenez des photos du diagnostic du lecteur et envoyez-les sur cette page :
+Toma fotos del diagnóstico y súbelas en esta página:	Prenez des photos du diagnostic et envoyez-les sur cette page :
+Se envía al equipo de StradaOS: el diagnóstico, el modelo de tu pantalla y lo que escribas aquí. No se envía tu ubicación, tus contactos ni nada de tu celular.	Envoyé à l'équipe StradaOS : le diagnostic, le modèle de votre autoradio et ce que vous écrivez ici. Votre position, vos contacts et le contenu de votre téléphone ne sont pas envoyés.
+También las apps de fábrica de Bluetooth, música y radio, para aprender a leerlas	Aussi les apps d'origine de Bluetooth, musique et radio, pour apprendre à les lire
+¿Qué pasa? Marca y modelo del carro o la pantalla	Que se passe-t-il ? Marque et modèle de la voiture ou de l'autoradio
+Tu correo o usuario, para responderte (opcional)	Votre e-mail ou pseudo, pour vous répondre (facultatif)
+Enviar reporte	Envoyer le rapport
+Enviar	Envoyer
+Enviando… no apagues la pantalla	Envoi… n'éteignez pas l'autoradio
+Enviando…	Envoi…
+Ya enviaste varios reportes hoy. Inténtalo mañana	Vous avez déjà envoyé plusieurs rapports aujourd'hui. Réessayez demain
+No se pudo enviar. Revisa el internet de la pantalla	Envoi impossible. Vérifiez l'internet de l'autoradio
+¡Gracias! Reporte enviado	Merci ! Rapport envoyé
+Tu número de reporte es	Votre numéro de rapport est
+Consulta la respuesta en stradaos.org/reporte con ese número.	Consultez la réponse sur stradaos.org/reporte avec ce numéro.
+El archivo no alcanzó a subir, pero el diagnóstico sí llegó.	Le fichier n'a pas pu être envoyé, mais le diagnostic est bien arrivé.
+¿No aparece la música?	La musique n'apparaît pas ?
+Revisa qué falta y, si sigue igual, envía el reporte	Vérifiez ce qui manque et, si rien ne change, envoyez le rapport
+¿El mapa o la velocidad no funcionan?	La carte ou la vitesse ne marche pas ?
+Ayuda y reportes	Aide et rapports

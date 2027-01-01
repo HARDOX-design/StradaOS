@@ -2712,3 +2712,54 @@ Espera a que el mapa encuentre tu ubicación	Haritanın konumunu bulmasını bek
 Mostrar el saludo	Selamlamayı göster
 «Buenos días» y tu nombre, arriba en la pantalla de inicio	“Günaydın” ve adın, ana ekranın üstünde
 {} no muestra el saludo	{} selamlamayı göstermez
+# 2.63
+Gigante	Dev
+Ubicación por internet · aproximada	İnternet konumu · yaklaşık
+Sin GPS	GPS yok
+¿Dónde quieres ver la ruta?	Rotayı nerede görmek istiyorsunuz?
+En el mapa de StradaOS la ruta sale aquí mismo. En otra app se abre Google Maps, Waze u otra.\n\nLo puedes cambiar después en Ajustes → Mapa y clima.	StradaOS haritasında rota burada görünür. Başka uygulama Google Maps, Waze veya benzerini açar.\n\nDaha sonra Ayarlar → Harita ve hava durumu bölümünden değiştirebilirsiniz.
+En otra app	Başka uygulamada
+¿Qué no funciona?	Ne çalışmıyor?
+La música no aparece o los botones no responden	Müzik görünmüyor veya düğmeler yanıt vermiyor
+El mapa o la velocidad no funcionan	Harita veya hız çalışmıyor
+Otra cosa	Başka bir şey
+StradaOS puede leer la canción de tus apps	StradaOS uygulamalarınızdaki şarkıyı okuyabiliyor
+StradaOS no tiene permiso para leer la canción. Toca para activarlo	StradaOS'un şarkıyı okuma izni yok. Açmak için dokunun
+Hay música sonando	Müzik çalıyor
+No se detecta música. Pon una canción, cámbiala una vez y vuelve aquí	Müzik algılanmadı. Bir şarkı açın, bir kez değiştirin ve buraya dönün
+La fuente del reproductor está en automática	Oynatıcı kaynağı otomatik
+El reproductor está fijo en una sola app. Toca para ponerlo en automático	Oynatıcı tek bir uygulamaya sabit. Otomatik yapmak için dokunun
+StradaOS tiene permiso de ubicación	StradaOS'un konum izni var
+Falta el permiso de ubicación. Toca para darlo	Konum izni eksik. Vermek için dokunun
+La ubicación de la pantalla está encendida	Ekranın konumu açık
+La ubicación de la pantalla está apagada. Toca para encenderla	Ekranın konumu kapalı. Açmak için dokunun
+La ubicación por internet está encendida	İnternet konumu açık
+La ubicación por internet está apagada. Toca y elige «Alta precisión», si tu pantalla la tiene	İnternet konumu kapalı. Dokunun ve varsa “Yüksek doğruluk” seçin
+El GPS de la pantalla funciona	Ekranın GPS'i çalışıyor
+El GPS todavía no da señal. Saca el carro a cielo abierto 5 minutos; si sigue igual, revisa la antena GPS	GPS henüz sinyal almıyor. Aracı 5 dakika açık havaya çıkarın; değişmezse GPS antenini kontrol edin
+El mapa en vivo está encendido	Canlı harita açık
+El mapa en vivo está apagado. Toca para abrir sus ajustes	Canlı harita kapalı. Ayarlarını açmak için dokunun
+Revisa esto primero	Önce bunları kontrol edin
+Sigue sin funcionar	Hâlâ çalışmıyor
+Ya funciona	Artık çalışıyor
+Enviar el reporte desde tu celular	Raporu telefonunuzdan gönderin
+Guarda el archivo con «Exportar la app de Bluetooth de fábrica», toma fotos del Diagnóstico del reproductor y súbelos en esta página:	Dosyayı “Fabrika Bluetooth uygulamasını dışa aktar” ile kaydedin, Oynatıcı tanılamasının fotoğraflarını çekin ve bu sayfaya yükleyin:
+Toma fotos del diagnóstico y súbelas en esta página:	Tanılamanın fotoğraflarını çekin ve bu sayfaya yükleyin:
+Se envía al equipo de StradaOS: el diagnóstico, el modelo de tu pantalla y lo que escribas aquí. No se envía tu ubicación, tus contactos ni nada de tu celular.	StradaOS ekibine şunlar gönderilir: tanılama, ekranınızın modeli ve buraya yazdıklarınız. Konumunuz, kişileriniz ve telefonunuzdaki hiçbir şey gönderilmez.
+También las apps de fábrica de Bluetooth, música y radio, para aprender a leerlas	Ayrıca okumayı öğrenmek için fabrika Bluetooth, müzik ve radyo uygulamaları
+¿Qué pasa? Marca y modelo del carro o la pantalla	Ne oluyor? Araç veya ekran markası ve modeli
+Tu correo o usuario, para responderte (opcional)	Yanıt için e-postanız veya kullanıcı adınız (isteğe bağlı)
+Enviar reporte	Rapor gönder
+Enviar	Gönder
+Enviando… no apagues la pantalla	Gönderiliyor… ekranı kapatmayın
+Enviando…	Gönderiliyor…
+Ya enviaste varios reportes hoy. Inténtalo mañana	Bugün zaten birkaç rapor gönderdiniz. Yarın tekrar deneyin
+No se pudo enviar. Revisa el internet de la pantalla	Gönderilemedi. Ekranın internetini kontrol edin
+¡Gracias! Reporte enviado	Teşekkürler! Rapor gönderildi
+Tu número de reporte es	Rapor numaranız
+Consulta la respuesta en stradaos.org/reporte con ese número.	Yanıtı stradaos.org/reporte adresinde bu numarayla görün.
+El archivo no alcanzó a subir, pero el diagnóstico sí llegó.	Dosya yüklenemedi ama tanılama ulaştı.
+¿No aparece la música?	Müzik görünmüyor mu?
+Revisa qué falta y, si sigue igual, envía el reporte	Eksik olanı kontrol edin, düzelmezse raporu gönderin
+¿El mapa o la velocidad no funcionan?	Harita veya hız çalışmıyor mu?
+Ayuda y reportes	Yardım ve raporlar

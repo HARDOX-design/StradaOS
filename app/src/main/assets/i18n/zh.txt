@@ -2710,3 +2710,54 @@ Espera a que el mapa encuentre tu ubicación	请等待地图找到您的位置
 Mostrar el saludo	显示问候语
 «Buenos días» y tu nombre, arriba en la pantalla de inicio	主屏幕顶部显示“早上好”和您的名字
 {} no muestra el saludo	{} 不显示问候语
+# 2.63
+Gigante	超大
+Ubicación por internet · aproximada	网络定位 · 大致位置
+Sin GPS	无 GPS
+¿Dónde quieres ver la ruta?	您想在哪里查看路线？
+En el mapa de StradaOS la ruta sale aquí mismo. En otra app se abre Google Maps, Waze u otra.\n\nLo puedes cambiar después en Ajustes → Mapa y clima.	在 StradaOS 地图上，路线会直接显示在这里。其他应用会打开 Google 地图、Waze 等。\n\n以后可在“设置 → 地图和天气”中更改。
+En otra app	在其他应用中
+¿Qué no funciona?	哪里不正常？
+La música no aparece o los botones no responden	音乐不显示或按钮没反应
+El mapa o la velocidad no funcionan	地图或速度不正常
+Otra cosa	其他问题
+StradaOS puede leer la canción de tus apps	StradaOS 可以读取您应用中的歌曲
+StradaOS no tiene permiso para leer la canción. Toca para activarlo	StradaOS 没有读取歌曲的权限。点按开启
+Hay música sonando	正在播放音乐
+No se detecta música. Pon una canción, cámbiala una vez y vuelve aquí	未检测到音乐。请播放一首歌，切换一次后返回此处
+La fuente del reproductor está en automática	播放器来源为自动
+El reproductor está fijo en una sola app. Toca para ponerlo en automático	播放器固定在一个应用上。点按改为自动
+StradaOS tiene permiso de ubicación	StradaOS 已有定位权限
+Falta el permiso de ubicación. Toca para darlo	缺少定位权限。点按授予
+La ubicación de la pantalla está encendida	车机定位已开启
+La ubicación de la pantalla está apagada. Toca para encenderla	车机定位已关闭。点按开启
+La ubicación por internet está encendida	网络定位已开启
+La ubicación por internet está apagada. Toca y elige «Alta precisión», si tu pantalla la tiene	网络定位已关闭。点按并选择“高精确度”（如果车机有此选项）
+El GPS de la pantalla funciona	车机 GPS 正常
+El GPS todavía no da señal. Saca el carro a cielo abierto 5 minutos; si sigue igual, revisa la antena GPS	GPS 还没有信号。请把车停到露天处 5 分钟；如仍无变化，请检查 GPS 天线
+El mapa en vivo está encendido	实时地图已开启
+El mapa en vivo está apagado. Toca para abrir sus ajustes	实时地图已关闭。点按打开其设置
+Revisa esto primero	请先检查以下内容
+Sigue sin funcionar	仍然不正常
+Ya funciona	已经正常
+Enviar el reporte desde tu celular	用手机发送报告
+Guarda el archivo con «Exportar la app de Bluetooth de fábrica», toma fotos del Diagnóstico del reproductor y súbelos en esta página:	用“导出原厂蓝牙应用”保存文件，拍下播放器诊断的照片，并在此页面上传：
+Toma fotos del diagnóstico y súbelas en esta página:	拍下诊断照片并在此页面上传：
+Se envía al equipo de StradaOS: el diagnóstico, el modelo de tu pantalla y lo que escribas aquí. No se envía tu ubicación, tus contactos ni nada de tu celular.	将发送给 StradaOS 团队：诊断信息、车机型号以及您在此填写的内容。不会发送您的位置、联系人或手机中的任何内容。
+También las apps de fábrica de Bluetooth, música y radio, para aprender a leerlas	还有原厂的蓝牙、音乐和收音机应用，用于学习如何读取它们
+¿Qué pasa? Marca y modelo del carro o la pantalla	发生了什么？汽车或车机的品牌和型号
+Tu correo o usuario, para responderte (opcional)	您的邮箱或用户名，便于回复（可选）
+Enviar reporte	发送报告
+Enviar	发送
+Enviando… no apagues la pantalla	正在发送… 请勿关闭车机
+Enviando…	正在发送…
+Ya enviaste varios reportes hoy. Inténtalo mañana	您今天已发送多份报告。请明天再试
+No se pudo enviar. Revisa el internet de la pantalla	发送失败。请检查车机网络
+¡Gracias! Reporte enviado	谢谢！报告已发送
+Tu número de reporte es	您的报告编号是
+Consulta la respuesta en stradaos.org/reporte con ese número.	请凭此编号在 stradaos.org/reporte 查看回复。
+El archivo no alcanzó a subir, pero el diagnóstico sí llegó.	文件未能上传，但诊断信息已收到。
+¿No aparece la música?	音乐不显示？
+Revisa qué falta y, si sigue igual, envía el reporte	检查缺少什么；如仍不正常，请发送报告
+¿El mapa o la velocidad no funcionan?	地图或速度不正常？
+Ayuda y reportes	帮助与报告

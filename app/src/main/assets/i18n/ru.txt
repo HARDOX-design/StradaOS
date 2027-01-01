@@ -2711,3 +2711,54 @@ Espera a que el mapa encuentre tu ubicación	Подождите, пока кар
 Mostrar el saludo	Показывать приветствие
 «Buenos días» y tu nombre, arriba en la pantalla de inicio	«Доброе утро» и ваше имя вверху главного экрана
 {} no muestra el saludo	{} не показывает приветствие
+# 2.63
+Gigante	Гигантский
+Ubicación por internet · aproximada	Местоположение по интернету · приблизительно
+Sin GPS	Нет GPS
+¿Dónde quieres ver la ruta?	Где показывать маршрут?
+En el mapa de StradaOS la ruta sale aquí mismo. En otra app se abre Google Maps, Waze u otra.\n\nLo puedes cambiar después en Ajustes → Mapa y clima.	На карте StradaOS маршрут виден прямо здесь. Другое приложение откроет Google Maps, Waze или похожее.\n\nЭто можно изменить позже: Настройки → Карта и погода.
+En otra app	В другом приложении
+¿Qué no funciona?	Что не работает?
+La música no aparece o los botones no responden	Музыка не отображается или кнопки не отвечают
+El mapa o la velocidad no funcionan	Не работает карта или скорость
+Otra cosa	Другое
+StradaOS puede leer la canción de tus apps	StradaOS может читать трек из ваших приложений
+StradaOS no tiene permiso para leer la canción. Toca para activarlo	У StradaOS нет разрешения читать трек. Нажмите, чтобы включить
+Hay música sonando	Музыка играет
+No se detecta música. Pon una canción, cámbiala una vez y vuelve aquí	Музыка не обнаружена. Включите трек, переключите его один раз и вернитесь сюда
+La fuente del reproductor está en automática	Источник плеера — автоматический
+El reproductor está fijo en una sola app. Toca para ponerlo en automático	Плеер закреплён за одним приложением. Нажмите, чтобы сделать автоматическим
+StradaOS tiene permiso de ubicación	У StradaOS есть доступ к местоположению
+Falta el permiso de ubicación. Toca para darlo	Нет доступа к местоположению. Нажмите, чтобы разрешить
+La ubicación de la pantalla está encendida	Местоположение на магнитоле включено
+La ubicación de la pantalla está apagada. Toca para encenderla	Местоположение на магнитоле выключено. Нажмите, чтобы включить
+La ubicación por internet está encendida	Местоположение по интернету включено
+La ubicación por internet está apagada. Toca y elige «Alta precisión», si tu pantalla la tiene	Местоположение по интернету выключено. Нажмите и выберите «Высокая точность», если она есть
+El GPS de la pantalla funciona	GPS магнитолы работает
+El GPS todavía no da señal. Saca el carro a cielo abierto 5 minutos; si sigue igual, revisa la antena GPS	GPS пока без сигнала. Поставьте машину под открытое небо на 5 минут; если не поможет, проверьте антенну GPS
+El mapa en vivo está encendido	Живая карта включена
+El mapa en vivo está apagado. Toca para abrir sus ajustes	Живая карта выключена. Нажмите, чтобы открыть её настройки
+Revisa esto primero	Сначала проверьте это
+Sigue sin funcionar	Всё ещё не работает
+Ya funciona	Теперь работает
+Enviar el reporte desde tu celular	Отправить отчёт с телефона
+Guarda el archivo con «Exportar la app de Bluetooth de fábrica», toma fotos del Diagnóstico del reproductor y súbelos en esta página:	Сохраните файл через «Экспорт заводского приложения Bluetooth», сфотографируйте диагностику плеера и загрузите всё на этой странице:
+Toma fotos del diagnóstico y súbelas en esta página:	Сфотографируйте диагностику и загрузите фото на этой странице:
+Se envía al equipo de StradaOS: el diagnóstico, el modelo de tu pantalla y lo que escribas aquí. No se envía tu ubicación, tus contactos ni nada de tu celular.	Команде StradaOS отправляются: диагностика, модель магнитолы и то, что вы напишете здесь. Ваше местоположение, контакты и данные телефона не отправляются.
+También las apps de fábrica de Bluetooth, música y radio, para aprender a leerlas	Также заводские приложения Bluetooth, музыки и радио, чтобы научиться их читать
+¿Qué pasa? Marca y modelo del carro o la pantalla	Что происходит? Марка и модель машины или магнитолы
+Tu correo o usuario, para responderte (opcional)	Ваша почта или имя пользователя для ответа (необязательно)
+Enviar reporte	Отправить отчёт
+Enviar	Отправить
+Enviando… no apagues la pantalla	Отправка… не выключайте магнитолу
+Enviando…	Отправка…
+Ya enviaste varios reportes hoy. Inténtalo mañana	Сегодня вы уже отправили несколько отчётов. Попробуйте завтра
+No se pudo enviar. Revisa el internet de la pantalla	Не удалось отправить. Проверьте интернет на магнитоле
+¡Gracias! Reporte enviado	Спасибо! Отчёт отправлен
+Tu número de reporte es	Номер вашего отчёта
+Consulta la respuesta en stradaos.org/reporte con ese número.	Ответ смотрите на stradaos.org/reporte по этому номеру.
+El archivo no alcanzó a subir, pero el diagnóstico sí llegó.	Файл не загрузился, но диагностика дошла.
+¿No aparece la música?	Музыка не отображается?
+Revisa qué falta y, si sigue igual, envía el reporte	Проверьте, чего не хватает, и, если не поможет, отправьте отчёт
+¿El mapa o la velocidad no funcionan?	Не работает карта или скорость?
+Ayuda y reportes	Помощь и отчёты

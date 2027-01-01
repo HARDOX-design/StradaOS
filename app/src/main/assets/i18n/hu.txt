@@ -2695,3 +2695,54 @@ Espera a que el mapa encuentre tu ubicación	Várd meg, amíg a térkép megtal�
 Mostrar el saludo	Üdvözlés megjelenítése
 «Buenos días» y tu nombre, arriba en la pantalla de inicio	„Jó reggelt” és a neved a kezdőképernyő tetején
 {} no muestra el saludo	{}: nem jelenik meg az üdvözlés
+# 2.63
+Gigante	Óriás
+Ubicación por internet · aproximada	Internetes hely · hozzávetőleges
+Sin GPS	Nincs GPS
+¿Dónde quieres ver la ruta?	Hol szeretnéd látni az útvonalat?
+En el mapa de StradaOS la ruta sale aquí mismo. En otra app se abre Google Maps, Waze u otra.\n\nLo puedes cambiar después en Ajustes → Mapa y clima.	A StradaOS térképén az útvonal itt jelenik meg. Másik alkalmazás a Google Mapset, a Waze-t vagy mást nyit meg.\n\nKésőbb módosítható: Beállítások → Térkép és időjárás.
+En otra app	Másik alkalmazásban
+¿Qué no funciona?	Mi nem működik?
+La música no aparece o los botones no responden	A zene nem jelenik meg vagy a gombok nem reagálnak
+El mapa o la velocidad no funcionan	A térkép vagy a sebesség nem működik
+Otra cosa	Valami más
+StradaOS puede leer la canción de tus apps	A StradaOS ki tudja olvasni a dalt az alkalmazásaidból
+StradaOS no tiene permiso para leer la canción. Toca para activarlo	A StradaOS nem olvashatja a dalt. Koppints az engedélyezéshez
+Hay música sonando	Szól a zene
+No se detecta música. Pon una canción, cámbiala una vez y vuelve aquí	Nincs észlelt zene. Indíts el egy dalt, váltsd át egyszer, és gyere vissza
+La fuente del reproductor está en automática	A lejátszó forrása automatikus
+El reproductor está fijo en una sola app. Toca para ponerlo en automático	A lejátszó egyetlen alkalmazáshoz van rögzítve. Koppints az automatikushoz
+StradaOS tiene permiso de ubicación	A StradaOS rendelkezik helyengedéllyel
+Falta el permiso de ubicación. Toca para darlo	Hiányzik a helyengedély. Koppints a megadásához
+La ubicación de la pantalla está encendida	A fejegység helymeghatározása be van kapcsolva
+La ubicación de la pantalla está apagada. Toca para encenderla	A fejegység helymeghatározása ki van kapcsolva. Koppints a bekapcsoláshoz
+La ubicación por internet está encendida	Az internetes helymeghatározás be van kapcsolva
+La ubicación por internet está apagada. Toca y elige «Alta precisión», si tu pantalla la tiene	Az internetes helymeghatározás ki van kapcsolva. Koppints, és válaszd a „Nagy pontosság” lehetőséget, ha van
+El GPS de la pantalla funciona	A fejegység GPS-e működik
+El GPS todavía no da señal. Saca el carro a cielo abierto 5 minutos; si sigue igual, revisa la antena GPS	A GPS-nek még nincs jele. Állj az autóval 5 percre szabad ég alá; ha nem változik, ellenőrizd a GPS-antennát
+El mapa en vivo está encendido	Az élő térkép be van kapcsolva
+El mapa en vivo está apagado. Toca para abrir sus ajustes	Az élő térkép ki van kapcsolva. Koppints a beállításaihoz
+Revisa esto primero	Először ezt ellenőrizd
+Sigue sin funcionar	Még mindig nem működik
+Ya funciona	Már működik
+Enviar el reporte desde tu celular	Jelentés küldése telefonról
+Guarda el archivo con «Exportar la app de Bluetooth de fábrica», toma fotos del Diagnóstico del reproductor y súbelos en esta página:	Mentsd el a fájlt „A gyári Bluetooth-alkalmazás exportálása” funkcióval, fotózd le a lejátszó diagnosztikáját, és töltsd fel ezen az oldalon:
+Toma fotos del diagnóstico y súbelas en esta página:	Fotózd le a diagnosztikát, és töltsd fel ezen az oldalon:
+Se envía al equipo de StradaOS: el diagnóstico, el modelo de tu pantalla y lo que escribas aquí. No se envía tu ubicación, tus contactos ni nada de tu celular.	A StradaOS csapata ezt kapja meg: a diagnosztikát, a fejegység típusát és amit ide írsz. A helyzeted, a névjegyeid és a telefonod adatai nem kerülnek elküldésre.
+También las apps de fábrica de Bluetooth, música y radio, para aprender a leerlas	A gyári Bluetooth-, zene- és rádióalkalmazások is, hogy megtanuljuk olvasni őket
+¿Qué pasa? Marca y modelo del carro o la pantalla	Mi történik? Az autó vagy a fejegység márkája és típusa
+Tu correo o usuario, para responderte (opcional)	E-mail-címed vagy felhasználóneved a válaszhoz (nem kötelező)
+Enviar reporte	Jelentés küldése
+Enviar	Küldés
+Enviando… no apagues la pantalla	Küldés… ne kapcsold ki a fejegységet
+Enviando…	Küldés…
+Ya enviaste varios reportes hoy. Inténtalo mañana	Ma már több jelentést küldtél. Próbáld meg holnap
+No se pudo enviar. Revisa el internet de la pantalla	Nem sikerült elküldeni. Ellenőrizd a fejegység internetét
+¡Gracias! Reporte enviado	Köszönjük! Jelentés elküldve
+Tu número de reporte es	A jelentésed száma
+Consulta la respuesta en stradaos.org/reporte con ese número.	A választ ezzel a számmal nézheted meg: stradaos.org/reporte
+El archivo no alcanzó a subir, pero el diagnóstico sí llegó.	A fájlt nem sikerült feltölteni, de a diagnosztika megérkezett.
+¿No aparece la música?	Nem jelenik meg a zene?
+Revisa qué falta y, si sigue igual, envía el reporte	Nézd meg, mi hiányzik, és ha nem változik, küldd el a jelentést
+¿El mapa o la velocidad no funcionan?	Nem működik a térkép vagy a sebesség?
+Ayuda y reportes	Súgó és jelentések
