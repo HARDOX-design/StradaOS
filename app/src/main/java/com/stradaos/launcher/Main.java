@@ -6146,7 +6146,7 @@ public class Main extends Activity {
             LinearLayout c = new LinearLayout(this);
             c.setOrientation(LinearLayout.VERTICAL);
             c.setGravity(Gravity.CENTER);
-            TextView ht = tv(hourLabel(hr.hour), 11, MUTED, false);
+            TextView ht = tvx(hourLabel(hr.hour), 11, MUTED, false);
             ht.setGravity(Gravity.CENTER);
             c.addView(ht, new LinearLayout.LayoutParams(-1, -2));
             Faro.Icon ic = new Faro.Icon(this, Faro.weatherIcon(hr.code, hr.day), TEXT);
@@ -6154,7 +6154,7 @@ public class Main extends Activity {
             ilp.topMargin = (int) (faroHrGap * s);
             ilp.bottomMargin = (int) (faroHrGap * s);
             c.addView(ic, ilp);
-            TextView tt = tv(deg(hr.temp), 13, TEXT, true);
+            TextView tt = tvx(deg(hr.temp), 13, TEXT, true);
             tt.setGravity(Gravity.CENTER);
             c.addView(tt, new LinearLayout.LayoutParams(-1, -2));
             faroHours.addView(c, new LinearLayout.LayoutParams(0, -1, 1f));
@@ -9376,9 +9376,12 @@ public class Main extends Activity {
     }
 
     private Halo.Glass hlGlass(float r) { return new Halo.Glass(r * s, s, LIGHT); }
+    /** 2.63 (#194): Halo mide su letra por su cuenta; con «XXL» y «3XL» también crece (lo que no quepa se achica solo, ver FitText). */
+    private static float hlBig() { return Math.max(1, FONT / FONT_XL); }
+
     private TextView hlTv(String t, float px, boolean light) {
         TextView v = tv(t, 10, Halo.text(LIGHT), false);
-        v.setTextSize(TypedValue.COMPLEX_UNIT_PX, px * s);
+        v.setTextSize(TypedValue.COMPLEX_UNIT_PX, px * s * hlBig());
         if (light) v.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
         return v;
     }
@@ -9429,6 +9432,7 @@ public class Main extends Activity {
         }
         hlWheel = new Halo.Wheel(this, s);
         hlWheel.setTheme(LIGHT);
+        hlWheel.big = hlBig();
         hlWheel.setTexts(I18n.t("Próximo mantenimiento"), I18n.t("Sin mantenimientos programados"));
         place(board, hlWheel, 0, 0, 10, 10);
         hlWheel.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (hlWheel.empty()) showSettings(C_MAINT); else hlWheel.next(); } });
@@ -9591,7 +9595,7 @@ public class Main extends Activity {
         v.setTranslationX(dx); v.setTranslationY(dy);
         v.animate().translationX(0).translationY(0).setDuration(HaloWin.MOVE).setInterpolator(new android.view.animation.DecelerateInterpolator(2)).start();
     }
-    private void hlSize(TextView t, float u) { t.setTextSize(TypedValue.COMPLEX_UNIT_PX, u * hlZ.q * s); }
+    private void hlSize(TextView t, float u) { t.setTextSize(TypedValue.COMPLEX_UNIT_PX, u * hlZ.q * s * hlBig()); }
 
     private void hlPlace(boolean animate) {
         if (hlFace == null) return;
@@ -9615,7 +9619,7 @@ public class Main extends Activity {
             hlVal[i].setGravity(g); hlName[i].setGravity(g);
             hlVal[i].setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
             hlName[i].setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
-            hlVal[i].setTag(new float[]{u.fVal * q * s, cw * q * s - 2 * pd});
+            hlVal[i].setTag(new float[]{u.fVal * q * s * hlBig(), cw * q * s - 2 * pd});
             hlSize(hlVal[i], u.fVal);
             hlSize(hlName[i], u.fName);
             hlVal[i].setTypeface(u.fVal >= 30 ? Typeface.create("sans-serif-light", Typeface.NORMAL) : Typeface.create("sans-serif", Typeface.NORMAL));
@@ -13136,7 +13140,7 @@ public class Main extends Activity {
             place(card, lab, sx, sy, sw, 20);
             LinearLayout num = new LinearLayout(this);
             num.setGravity(Gravity.BOTTOM);
-            speedTv = tv("0", 58, TEXT, false);
+            speedTv = tv("0", 58 * Math.min(FONT, 1.12f) / FONT, TEXT, false);   // 2.63: con XL o más, el número salía cortado por arriba
             speedTv.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
             speedTv.setIncludeFontPadding(false);
             num.addView(speedTv);
@@ -13469,8 +13473,8 @@ public class Main extends Activity {
             // (Cobalto no tiene hora grande: siempre va aquí)
             row.setBaselineAligned(true);
             row.setGravity(Gravity.NO_GRAVITY);
-            timeTv = tv("", 30, TEXT, true);
-            dateTv = tv("", 14, RED, true);
+            timeTv = tvx("", 30, TEXT, true);
+            dateTv = tvx("", 14, RED, true);
             dateTv.setPadding((int) (12 * s), 0, 0, 0);
             row.addView(timeTv);
             row.addView(dateTv);
@@ -13713,7 +13717,7 @@ public class Main extends Activity {
         g.addView(gpsTv);
         LinearLayout sv = new LinearLayout(this);
         sv.setBaselineAligned(true);
-        speedTv = tv("0", oilHome ? 44 : 54, TEXT, true);
+        speedTv = oilHome ? tvx("0", 44, TEXT, true) : tv("0", 54, TEXT, true);
         TextView unit = tv(useMph() ? "mph" : "km/h", 13, MUTED, false);
         unit.setPadding((int) (6 * s), 0, 0, 0);
         sv.addView(speedTv);
@@ -13811,15 +13815,15 @@ public class Main extends Activity {
         LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams((int) (is * s), (int) (is * s));
         ilp.topMargin = (int) ((hh >= 170 ? 10 : 6) * s);
         card.addView(panelWxIc, ilp);
-        panelWxTemp = tv("--°", hh >= 170 ? 30 : 26, TEXT, true);
+        panelWxTemp = tvx("--°", hh >= 170 ? 30 : 26, TEXT, true);
         panelWxTemp.setPadding(0, (int) (4 * s), 0, 0);
         panelWxTemp.setGravity(Gravity.CENTER_HORIZONTAL);
         card.addView(panelWxTemp);
-        panelWxDesc = tv("Clima", 12, TEXT, false);
+        panelWxDesc = tvx("Clima", 12, TEXT, false);
         panelWxDesc.setPadding(0, (int) (4 * s), 0, 0);
         panelWxDesc.setGravity(Gravity.CENTER_HORIZONTAL);
         card.addView(panelWxDesc);
-        panelWxHiLo = tv("", 11, MUTED, false);
+        panelWxHiLo = tvx("", 11, MUTED, false);
         panelWxHiLo.setPadding(0, (int) (3 * s), 0, 0);
         panelWxHiLo.setGravity(Gravity.CENTER_HORIZONTAL);
         card.addView(panelWxHiLo);
@@ -15672,6 +15676,9 @@ public class Main extends Activity {
     }
 
     // ───────────────────────── helpers de UI ─────────────────────────
+
+    /** Como tv, pero sin pasar del tamaño de «XL»: para lo que no tiene a dónde crecer con «XXL» y «3XL» (horas del clima, hora en la franja). */
+    private TextView tvx(String t, float size, int color, boolean medium) { return tv(t, size * fontUi() / FONT, color, medium); }
 
     private TextView tv(String t, float size, int color, boolean medium) {
         // 2.63: con los tamaños nuevos, lo que no quepa se achica solo (ver FitText); Ajustes y el cajón se quedan en «XL»

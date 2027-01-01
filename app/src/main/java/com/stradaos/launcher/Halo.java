@@ -579,6 +579,9 @@ final class Halo {
             c.recycle();
         }
 
+        /** Cuánto crece la letra con «XXL» y «3XL» (1 en los demás tamaños). */
+        float big = 1;
+
         private Item get(int i) { int n = l.size(); return l.get(((i % n) + n) % n); }
 
         private String cut(String t, float w) {
@@ -593,7 +596,7 @@ final class Halo {
             c.scale(u, u);
             p.setColor(txt);
             if (l.isEmpty()) {
-                p.setTypeface(reg); p.setTextSize(wheel ? 17 : 15);
+                p.setTypeface(reg); p.setTextSize((wheel ? 17 : 15) * big);
                 p.setTextAlign(wheel ? Paint.Align.RIGHT : Paint.Align.LEFT);
                 if (p.measureText(none) > W - 34) p.setTextSize(Math.max(12, p.getTextSize() * (W - 34) / p.measureText(none)));
                 c.drawText(cut(none, W - 34), wheel ? W - 6 : 17, wheel ? 17 : H / 2 + 5, p);
