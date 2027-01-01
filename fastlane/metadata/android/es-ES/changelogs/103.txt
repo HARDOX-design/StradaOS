@@ -1,0 +1,11 @@
+Pantallas sin antena GPS: el mapa y el clima usan la ubicación por internet.
+
+La velocidad se calcula cuando el GPS no la da.
+
+Letra XXL y 3XL e íconos gigantes, en todos los temas.
+
+Al tocar el botón del mapa eliges dónde ver la ruta.
+
+Nueva ayuda: qué revisar si la música o la velocidad no funcionan.
+
+Topway y AC8227L: música de la USB. Topway T3: canción del Bluetooth.
