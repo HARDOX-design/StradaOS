@@ -1956,7 +1956,7 @@ PY
   echo "fecha de la pantalla: $(adb shell date | tr -d '\r')" | tee -a $CA
   adb shell am start -n $ACT --es prueba inicio >/dev/null 2>&1; sleep 14
   caso "licencia con la pantalla en 2015: pide revisar la fecha" "licencia r=4$" lic-fecha-mala lic-codigo:STRD-AAAA-AAAA 10; atras
-  adb shell date $(date -u +%m%d%H%M%Y) >/dev/null 2>&1; [ "$(adb shell date +%Y | tr -d '\r')" = 2015 ] && adb shell date -s $(date -u +%Y%m%d.%H%M%S) >/dev/null 2>&1
+  adb shell date $(date -u +%m%d%H%M%Y) >/dev/null 2>&1; [ "$(adb shell date +%Y | tr -d '\r')" = "$(date -u +%Y)" ] || adb shell date -s $(date -u +%Y%m%d.%H%M%S) >/dev/null 2>&1
   caso "licencia después de corregir la fecha" "licencia r=1$" lic-fecha-buena lic-codigo:STRD-AAAA-AAAA 10; atras
   kill $LC 2>/dev/null
   grep -c '^FALLA' $CA | sed 's/^/fallas de casos: /'
