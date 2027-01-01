@@ -5,6 +5,7 @@
 <service android:name="com.goodocom.gocsdkfinal.btMusic.BtMusicService" android:exported="true"/>
 <service android:name="android.microntek.mtcser.BlueToothService" android:exported="true"/>
 <service android:name="app.ToolkitService" android:exported="true"><intent-filter><action android:name="com.syu.ms.toolkit"/></intent-filter></service>
+<service android:name="app.RemoteService" android:exported="true"><intent-filter><action android:name="com.car.service"/></intent-filter></service>
 <service android:name="com.syu.broadcast.BtavNextService" android:exported="true"/>
 <service android:name="com.syu.broadcast.BtavPrevService" android:exported="true"/>
 <service android:name="com.syu.broadcast.BtavPlayPauseService" android:exported="true"/>

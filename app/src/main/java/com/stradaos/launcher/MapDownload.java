@@ -295,17 +295,14 @@ public class MapDownload {
                 }
                 if (ok) {
                     if (total > 0 && part.length() != total) throw new java.io.IOException(I18n.t("el archivo quedó incompleto"));
-                    File tmp = new File(dest.getAbsolutePath() + ".old");
-                    if (dest.exists() && !dest.renameTo(tmp)) dest.delete();
-                    if (!part.renameTo(dest)) throw new java.io.IOException(I18n.t("no se pudo guardar el archivo"));
-                    try {
-                        OfflineMap.open(dest).close();   // que sea un mapa válido
-                    } catch (java.io.IOException e) {
-                        dest.delete();
-                        if (tmp.exists()) tmp.renameTo(dest);
-                        throw e;
+                    // Validar antes de tocar el mapa actual.
+                    try { OfflineMap.open(part).close(); }
+                    catch (java.io.IOException bad) {
+                        part.delete();
+                        p.edit().remove("map_dl_etag").remove("map_dl_total").apply();
+                        throw bad;
                     }
-                    tmp.delete();
+                    if (!ReplaceFile.replace(part, dest)) throw new java.io.IOException(I18n.t("no se pudo guardar el archivo"));
                     p.edit().remove("map_dl_path").remove("map_dl_name").remove("map_dl_dest").remove("map_dl_etag").remove("map_dl_total")
                             .putString("map_file", dest.getAbsolutePath()).apply();
                 }
@@ -353,11 +350,22 @@ public class MapDownload {
             String newTag = c.getHeaderField("ETag");
             if (code == 200 || (etag != null && newTag != null && !etag.equals(newTag))) {
                 // sin «Range» o el mapa cambió en el servidor: se empieza de cero
-                if (code == 206) { c.disconnect(); new RandomAccessFile(part, "rw").setLength(0); p.edit().remove("map_dl_etag").apply(); return false; }
+                if (code == 206) {
+                    RandomAccessFile reset = new RandomAccessFile(part, "rw");
+                    try { reset.setLength(0); } finally { reset.close(); }
+                    p.edit().remove("map_dl_etag").remove("map_dl_total").apply();
+                    total = 0;
+                    return false;
+                }
                 from = 0;
             }
             long len = parseLong(c.getHeaderField("Content-Length"));
-            total = len >= 0 ? from + len : total;
+            long end = -1;
+            if (code == 206) {
+                long[] range = MapRange.parse(c.getHeaderField("Content-Range"), from, len);
+                end = range[0];
+                total = range[1];
+            } else total = len;
             p.edit().putString("map_dl_etag", newTag).putLong("map_dl_total", total).apply();
             if (free(part.getParentFile()) >= 0 && free(part.getParentFile()) < total - from + 20L * 1024 * 1024)
                 throw new java.io.IOException(I18n.t("no hay espacio suficiente") + " (" + mb(total - from) + ")");
@@ -381,7 +389,8 @@ public class MapDownload {
                 out.close();
             }
             if (stop) return false;
-            if (total > 0 && done < total) throw new java.io.IOException(I18n.t("se cortó la descarga"));
+            if (end >= 0 && done == end && done < total) return false;
+            if (end >= 0 && done != end || total > 0 && done < total) throw new java.io.IOException(I18n.t("se cortó la descarga"));
             return true;
         } finally {
             if (c != null) c.disconnect();

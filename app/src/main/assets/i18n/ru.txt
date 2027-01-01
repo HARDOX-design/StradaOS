@@ -1766,8 +1766,6 @@ Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	Что
 Desbloquear	Разблокировать
 Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Разблокируется пожертвованием. Все функции StradaOS остаются бесплатными.
 Desbloqueado en esta pantalla. ¡Gracias por tu donación!	Разблокировано на этом головном устройстве. Спасибо за пожертвование!
-Prueba: volver a aplicar sin código	Тест: применить снова без кода
-Prueba: desbloquear como en la versión normal	Тест: разблокировать как в обычной версии
 1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. Пожертвуйте 5 USD в Ko-fi: отсканируйте код телефоном или перейдите по адресу {}.
 2. En el mensaje de la donación escribe el ID de esta pantalla:	2. В сообщении к пожертвованию напишите ID этого головного устройства:
 3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. Мы пришлём код STRD-XXXX-XXXX, обычно в тот же день. Введите его в разделе «У меня есть код».
@@ -2409,7 +2407,7 @@ Esperando datos del escáner	Ожидание данных сканера
 En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	На верхней панели любой темы. Нажмите, чтобы открыть панель автомобиля
 Botón en la barra	Кнопка на панели
 Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	Рядом с Wi-Fi: нажмите, чтобы показать или скрыть данные; удерживайте, чтобы открыть эту страницу
-Datos (hasta 4)	Данные (до 4)
+Datos (hasta 8)	Данные (до 8)
 Lugar {}	Место {}
 Ya hay {}: quita uno para elegir este	Уже выбрано {}: уберите один, чтобы выбрать этот
 Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	Показываются в порядке выбора. Если на вашем экране не помещаются все сразу, они сменяют друг друга каждые несколько секунд
@@ -2690,3 +2688,26 @@ Cómo instalarla en mi pantalla	Как установить на мой экра
 Instalar StradaOS en la pantalla del carro	Установка StradaOS на экран автомобиля
 1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. На экране автомобиля откройте Google Play и найдите «StradaOS».\n2. Установите её и выберите главным экраном.\n3. Если вы купили тему, войдите там в тот же аккаунт Google и нажмите «Восстановить покупки».\n\nПолная инструкция — на stradaos.org.
 1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. На экране автомобиля откройте stradaos.org и скачайте StradaOS. Можно также скачать здесь и перенести файл на флешке.\n2. Откройте файл, чтобы установить. Работает на Android 4.1 и новее.\n3. Выберите StradaOS главным экраном.
+Recorridos y puntos	Треки и точки
+Agregar un archivo	Добавить файл
+GPX, KML, KMZ o GeoJSON, de la memoria o de una USB: se ve sobre el mapa del inicio	GPX, KML, KMZ или GeoJSON из памяти или с USB-накопителя: показывается на карте главного экрана
+Puntos: {}	Точек: {}
+El archivo no tiene recorridos ni puntos	В файле нет ни треков, ни точек
+El archivo es muy grande para esta pantalla	Файл слишком большой для этого устройства
+Buscando recorridos…	Поиск треков…
+No se encontró ningún recorrido	Треки не найдены
+Copia el archivo .gpx, .kml, .kmz o .geojson en la memoria de la pantalla o en una USB y vuelve a intentarlo.	Скопируйте файл .gpx, .kml, .kmz или .geojson в память устройства или на USB-накопитель и попробуйте снова.
+Elige el recorrido	Выберите трек
+Ya hay {} archivos: quita uno primero	Файлов уже {}: сначала удалите один
+Ver en el mapa	Посмотреть на карте
+Mostrar en el mapa	Показать на карте
+Ir al inicio del recorrido	К началу трека
+Ir a un punto…	К точке…
+Punto {}	Точка {}
+Recorrido agregado: {}	Трек добавлен: {}
+Leyendo el archivo…	Чтение файла…
+¿Quitar este recorrido?	Удалить этот трек?
+Espera a que el mapa encuentre tu ubicación	Подождите, пока карта определит ваше местоположение
+Mostrar el saludo	Показывать приветствие
+«Buenos días» y tu nombre, arriba en la pantalla de inicio	«Доброе утро» и ваше имя вверху главного экрана
+{} no muestra el saludo	{} не показывает приветствие

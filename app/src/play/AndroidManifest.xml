@@ -66,6 +66,17 @@
         <!-- 2.58 (#167): Bluetooth de fábrica Microntek / HCT (su servicio no tiene ícono; sin esto no se ve en Android 11+) -->
         <package android:name="android.microntek.mtcser"/>
         <package android:name="com.microntek.btmusic"/>
+        <!-- 2.62: apps y servicios de fábrica que el código ya usa y que en Android 11+ no se veían en esta versión:
+             TW (#187, #172), música NWD, com.car (#179) y Bluetooth / música FYT (#127) -->
+        <package android:name="com.tw.bt"/>
+        <package android:name="com.tw.service.xt"/>
+        <package android:name="com.nwd.android.music.ui"/>
+        <package android:name="com.car.service"/>
+        <package android:name="com.car.bt"/>
+        <package android:name="com.car.music"/>
+        <package android:name="com.car.radio"/>
+        <package android:name="com.syu.bt"/>
+        <package android:name="com.syu.music"/>
     </queries>
 
     <!-- requestLegacyExternalStorage: Android 10 sigue leyendo la memoria como antes (los .map, la copia de seguridad).

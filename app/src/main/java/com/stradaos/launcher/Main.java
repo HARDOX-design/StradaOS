@@ -216,7 +216,7 @@ public class Main extends Activity {
         LiveMapView.headingUp = prefs.getBoolean("map_heading", false);
         LiveMapView.carLow = prefs.getInt("map_car_pos", 0) == 1;
         lm = (LocationManager) getSystemService(LOCATION_SERVICE);
-        if (getPackageName().endsWith(".debug") && getIntent() != null && "saltar".equals(getIntent().getStringExtra("prueba")))
+        if (testBench() && getIntent() != null && "saltar".equals(getIntent().getStringExtra("prueba")))
             prefs.edit().putBoolean("setup_done", true).apply();
         migrateOrSetup();
         if (Canal.PLAY) Pay.init(this, new Runnable() { public void run() { playOwnedChanged(); } });
@@ -326,6 +326,8 @@ public class Main extends Activity {
         } catch (Throwable ignored) { }
         maybeWelcomeAtBoot();
         maybeBootApp();
+        h.postDelayed(new Runnable() { public void run() { Tracks.load(Main.this, new Runnable() { public void run() {   // 2.62 (#102)
+            h.post(new Runnable() { public void run() { LiveMapView.redrawAll(); } }); }}); }}, 2500);
         Dlg.open = 0;
         Dlg.onChange = new Runnable() { public void run() { winCheck(); } };
         if (MapWin.possible()) {
@@ -506,6 +508,7 @@ public class Main extends Activity {
         try { stopGps(); } catch (Throwable ignored) { }   // 2.47.2: onPause ya no lo apaga al instante
         if (Canal.PLAY) Pay.end();
         if (stateThread != null) { stateThread.quit(); stateThread = null; }
+        if (gpsThread != null) { gpsThread.quit(); gpsThread = null; }
         removeWelcome();
         try { if (welcomeVoice != null) welcomeVoice.shutdown(); } catch (Throwable ignored) { }
         // fuera del hilo de la pantalla: en Android 17 (S23) quitar el observador llegó a esperar 12 s al sistema
@@ -735,6 +738,7 @@ public class Main extends Activity {
             else toast("Sin permiso de almacenamiento no se pueden buscar mapas");
             return;
         }
+        if (req == REQ_TRK_PERM) { h.post(new Runnable() { public void run() { trkPick(); } }); return; }   // con o sin permiso se sigue
         if (req == REQ_OWN_PERM) { h.post(new Runnable() { public void run() { ownPick(); } }); return; }   // con o sin permiso se sigue
         if (req == REQ_BACKUP_A) { h.removeCallbacks(autoBackup); h.postDelayed(autoBackup, 500); return; }   // con o sin permiso se guarda
         if (req == REQ_BACKUP_W) { h.post(new Runnable() { public void run() { backupSave0(); } }); return; }   // con o sin permiso se sigue
@@ -879,7 +883,7 @@ public class Main extends Activity {
      * diseno:izq|der|sinauto|conauto|normal|compacta|lateral|plegar|base (diseño del inicio), sim:5 (1280x480).
      */
     private void testHook(Intent i) {
-        if (i == null || !getPackageName().endsWith(".debug")) return;
+        if (i == null || !testBench()) return;             // 2.62: en una pantalla de verdad no hacen nada (abrían los temas de pago)
         final String v = i.getStringExtra("prueba");
         if (v == null) return;
         if ("pista-visible".equals(v)) {
@@ -1109,6 +1113,23 @@ public class Main extends Activity {
                     FactoryBt.testOff = "0".equals(v.substring(11));
                     try { nowPlaying.stop(); nowPlaying.start(); } catch (Throwable ignored) { }
                 }
+                else if (v.startsWith("recorrido:")) {   // 2.62 (#102): «recorrido:/sdcard/x.gpx», «recorrido:ver», «recorrido:quitar»
+                    final String f = v.substring(10);
+                    if ("ver".equals(f)) { if (Tracks.all.length > 0) trkLook(Tracks.all[Tracks.all.length - 1]); }
+                    else if ("quitar".equals(f)) { while (Tracks.all.length > 0) Tracks.remove(Main.this, Tracks.all[0]); LiveMapView.redrawAll(); }
+                    else if ("estado".equals(f)) android.util.Log.i("StradaCaso", "recorridos " + Tracks.all.length + " tramos " + LiveMapView.trkSegs + " puntos " + LiveMapView.trkPts);
+                    else trkImport(new CarPhoto.Opener() { public InputStream open() throws Exception { return new java.io.FileInputStream(f); } }, new File(f).getName());
+                }
+                else if (v.startsWith("volumen-quieto:")) testVolStuck = v.endsWith("1");
+                else if (v.startsWith("gps-lento:")) testGpsDelay = Integer.parseInt(v.substring(10));   // 2.62
+                else if (v.startsWith("tw-viejo:")) {
+                    // 2.62 (#187): «tw-viejo:0» = las TW de antes como en la 2.61; 1 = el arreglo
+                    Tw.oldTestOff = "0".equals(v.substring(9));
+                    Tw.volOwn = false;
+                    try { nowPlaying.stop(); nowPlaying.start(); } catch (Throwable ignored) { }
+                }
+                else if (v.startsWith("tw-sesion:")) MediaWatcher.btApp = v.length() > 10 ? v.substring(10) : MediaWatcher.ANDROID_BT;   // 2.62 r2 (#187)
+                else if (v.startsWith("obd-nombres:")) { ObdBar.oldTags = "0".equals(v.substring(12)); showObdBar(); }   // 2.62 (#152)
                 else if (v.startsWith("fyt-botones:")) FytBt.testOff = "0".equals(v.substring(12));   // 2.58 (#127)
                 else if (v.startsWith("nwd-musica:")) {
                     // 2.56.1 (Jeffer): «nwd-musica:0» = la música USB de la NWD como antes de la 2.56.1; 1 = el arreglo
@@ -1730,6 +1751,23 @@ public class Main extends Activity {
                     FactoryBt.testOff = "0".equals(v.substring(11));
                     try { nowPlaying.stop(); nowPlaying.start(); } catch (Throwable ignored) { }
                 }
+                else if (v.startsWith("recorrido:")) {   // 2.62 (#102): «recorrido:/sdcard/x.gpx», «recorrido:ver», «recorrido:quitar»
+                    final String f = v.substring(10);
+                    if ("ver".equals(f)) { if (Tracks.all.length > 0) trkLook(Tracks.all[Tracks.all.length - 1]); }
+                    else if ("quitar".equals(f)) { while (Tracks.all.length > 0) Tracks.remove(Main.this, Tracks.all[0]); LiveMapView.redrawAll(); }
+                    else if ("estado".equals(f)) android.util.Log.i("StradaCaso", "recorridos " + Tracks.all.length + " tramos " + LiveMapView.trkSegs + " puntos " + LiveMapView.trkPts);
+                    else trkImport(new CarPhoto.Opener() { public InputStream open() throws Exception { return new java.io.FileInputStream(f); } }, new File(f).getName());
+                }
+                else if (v.startsWith("volumen-quieto:")) testVolStuck = v.endsWith("1");
+                else if (v.startsWith("gps-lento:")) testGpsDelay = Integer.parseInt(v.substring(10));   // 2.62
+                else if (v.startsWith("tw-viejo:")) {
+                    // 2.62 (#187): «tw-viejo:0» = las TW de antes como en la 2.61; 1 = el arreglo
+                    Tw.oldTestOff = "0".equals(v.substring(9));
+                    Tw.volOwn = false;
+                    try { nowPlaying.stop(); nowPlaying.start(); } catch (Throwable ignored) { }
+                }
+                else if (v.startsWith("tw-sesion:")) MediaWatcher.btApp = v.length() > 10 ? v.substring(10) : MediaWatcher.ANDROID_BT;   // 2.62 r2 (#187)
+                else if (v.startsWith("obd-nombres:")) { ObdBar.oldTags = "0".equals(v.substring(12)); showObdBar(); }   // 2.62 (#152)
                 else if (v.startsWith("fyt-botones:")) FytBt.testOff = "0".equals(v.substring(12));   // 2.58 (#127)
                 else if (v.startsWith("nwd-musica:")) {
                     // 2.56.1 (Jeffer): «nwd-musica:0» = la música USB de la NWD como antes de la 2.56.1; 1 = el arreglo
@@ -2366,7 +2404,7 @@ public class Main extends Activity {
         View sep = new View(this);
         sep.setBackgroundColor(BTN);
         weatherBox.addView(sep, new LinearLayout.LayoutParams(Math.max(1, (int) s), (int) (18 * s)));
-        if (!showCar || vertical) sep.setVisibility(View.GONE);   // sin saludo, sin separador
+        if (!showCar || vertical || !greetingOn()) sep.setVisibility(View.GONE);   // sin saludo, sin separador
         if (vertical) {
             // en vertical no caben la ciudad ni el saludo: quedan la hora, la fecha corta, el clima y los íconos
             weatherCityTv.setVisibility(View.GONE);
@@ -2397,7 +2435,7 @@ public class Main extends Activity {
         greetTv.setPadding((int) (14 * s), 0, 0, 0);
         right.addView(greetTv);
         // sin la tarjeta del vehículo, la velocidad y el aceite ocupan la barra de arriba: el saludo se oculta
-        if (!showCar || vertical) greetTv.setVisibility(View.GONE);
+        if (!showCar || vertical || !greetingOn()) greetTv.setVisibility(View.GONE);
         // 2.52: con los datos del motor arriba, el saludo (y su separador) les deja el espacio
         if (greetTv.getVisibility() == View.VISIBLE) obdHide.add(greetTv);
         if (sep.getVisibility() == View.VISIBLE) obdHide.add(sep);
@@ -5352,16 +5390,25 @@ public class Main extends Activity {
         return id != null && premiumUnlocked(id);
     }
 
-    /** Aurora y Cobalto son gratis para todos desde la 2.24. Los temas siguientes: en StradaOS Prueba sin código
-     *  y, en la versión normal, con el código atado al ID de la pantalla (Fase 3). */
+    /** Aurora y Cobalto son gratis para todos desde la 2.24. Los temas siguientes: con el código atado al ID de la
+     *  pantalla (Fase 3), también en StradaOS Prueba desde la 2.62. */
     private boolean premiumUnlocked(String id) {
         return Prem.known(id) && (Prem.free(id) || debugUnlock() || Lic.has(this, id) || (Canal.PLAY && Pay.owns(this, id))
             || Trial.active(this, id));   // 2.51: prueba de 30 min con anuncio
     }
 
-    /** StradaOS Prueba aplica los temas sin código, salvo que se quiera probar el desbloqueo como en la versión normal. */
+    /**
+     * 2.62 (decisión de Andrés, 30 dic. 2026): StradaOS Prueba se reparte a usuarios con un enlace público, así que en una
+     * pantalla o un celular los temas de pago piden lo mismo que en la versión normal (código, compra o la prueba gratis).
+     * Solo quedan abiertos en los emuladores de la regresión.
+     */
     private boolean debugUnlock() {
-        return getPackageName().endsWith(".debug") && !prefs.getBoolean("lic_test", false);
+        return testBench() && !prefs.getBoolean("lic_test", false);
+    }
+
+    /** StradaOS Prueba en un emulador de Android (GitHub Actions): lo único que abre temas y atiende los ganchos de prueba. */
+    private boolean testBench() {
+        return getPackageName().endsWith(".debug") && ("ranchu".equals(android.os.Build.HARDWARE) || "goldfish".equals(android.os.Build.HARDWARE));
     }
 
     /** Tarjeta translúcida con un borde fino de luz. */
@@ -6909,6 +6956,7 @@ public class Main extends Activity {
         renderTrack();
     }
 
+    static boolean testVolStuck;            // solo la regresión (gancho «volumen-quieto:1»): el volumen de Android no se mueve, como en el #172
     private String volLast = "ninguno";     // para el diagnóstico (#172): qué hizo Android con el último toque
 
     /** El volumen de música que Android entrega, si es fijo y qué pasó con el último toque de − o +. */
@@ -6923,15 +6971,41 @@ public class Main extends Activity {
     private void cardsVolume(int dir) {
         try {
             AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
-            int was = am.getStreamVolume(AudioManager.STREAM_MUSIC);
-            am.adjustStreamVolume(AudioManager.STREAM_MUSIC, dir > 0 ? AudioManager.ADJUST_RAISE : AudioManager.ADJUST_LOWER, 0);
+            final int was = am.getStreamVolume(AudioManager.STREAM_MUSIC);
+            // 2.62 (#172, #187): SOPORTE SOLO PARA PANTALLAS TW cuyo volumen no es el de Android (ver twVolume)
+            if (Tw.present && Tw.volOwn && Tw.volume(dir)) { volLast = (dir > 0 ? "+" : "−") + " por el servicio de la pantalla"; return; }
+            if (!testVolStuck) am.adjustStreamVolume(AudioManager.STREAM_MUSIC, dir > 0 ? AudioManager.ADJUST_RAISE : AudioManager.ADJUST_LOWER, 0);
             volLast = (dir > 0 ? "+ " : "− ") + was + " → " + am.getStreamVolume(AudioManager.STREAM_MUSIC);
+            if (Tw.present && am.getStreamVolume(AudioManager.STREAM_MUSIC) == was
+                    && (dir > 0 ? was < am.getStreamMaxVolume(AudioManager.STREAM_MUSIC) : was > 0)) twVolume(dir, was);
         } catch (Throwable e) { volLast = String.valueOf(e); }
         updateCardsVol();
     }
 
+    /**
+     * 2.62 (#172, Ibrahimlucky777; misma familia que el #187): en esas Topway el volumen lo maneja el equipo y el de Android se
+     * queda quieto (14 de 15), así que − y + no hacían nada. Si Android no se movió, el toque va al servicio del equipo, como el
+     * mando del volante. Se espera un momento porque algunas pantallas tardan en mover el de Android: así no sube dos pasos.
+     */
+    private void twVolume(final int dir, final int was) {
+        h.postDelayed(new Runnable() { public void run() {
+            try {
+                if (((AudioManager) getSystemService(AUDIO_SERVICE)).getStreamVolume(AudioManager.STREAM_MUSIC) != was) { updateCardsVol(); return; }
+                Tw.onVolume = new Runnable() { public void run() { updateCardsVol(); } };
+                if (!Tw.volume(dir)) return;
+                Tw.volOwn = true;
+                volLast += " · por el servicio de la pantalla";
+            } catch (Throwable ignored) { }
+        }}, 300);
+    }
+
     private void updateCardsVol() {
         if (cdVolTv == null && arVolTv == null) return;
+        if (Tw.present && Tw.volOwn && Tw.volNow >= 0) {   // el número de la pantalla, no el de Android
+            if (cdVolTv != null) cdVolTv.setText(I18n.integer(Tw.volNow));
+            if (arVolTv != null) { arVolTv.setText(I18n.integer(Tw.volNow)); arVolBar.set(Tw.volNow / (float) Tw.volTop); }
+            return;
+        }
         try {
             AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
             int mx = Math.max(1, am.getStreamMaxVolume(AudioManager.STREAM_MUSIC));
@@ -11937,7 +12011,7 @@ public class Main extends Activity {
         LinearLayout right = new LinearLayout(this);
         right.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         greetTv = tv("", 15, MUTED, false);
-        if (vertical) greetTv.setVisibility(View.GONE);
+        if (vertical || !greetingOn()) greetTv.setVisibility(View.GONE);
         LinearLayout.LayoutParams gl = new LinearLayout.LayoutParams(-2, -2);
         gl.rightMargin = (int) (6 * s);
         right.addView(greetTv, gl);
@@ -11968,7 +12042,7 @@ public class Main extends Activity {
         gear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
         premTopRow = right;
         place(board, right, x + lw, y, w - lw, arTopH);
-        obdHide.add(greetTv);   // con los datos del OBD arriba, el saludo les deja el espacio
+        if (greetTv.getVisibility() == View.VISIBLE) obdHide.add(greetTv);   // con los datos del OBD arriba, el saludo les deja el espacio
         obdBarAttach(board, new View[]{left}, right, Float.NaN, y, arTopH, false);
         arClock = true;
     }
@@ -13340,7 +13414,7 @@ public class Main extends Activity {
             row.addView(timeTv);
             row.addView(dateTv);
             if (vertical) dateTv.setVisibility(View.GONE);
-        } else row.addView(greetTv);
+        } else if (greetingOn()) row.addView(greetTv);
         topSpeedTv = null;   // con «Solo mapa» la velocidad va en el velocímetro del mapa
         topOilTv = null;
         topIconName = null;
@@ -13368,7 +13442,7 @@ public class Main extends Activity {
         topNavDistTv.setPadding((int) (7 * s), 0, 0, 0);
         pill.addView(topNavDistTv);
         LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(-2, -2);
-        plp.leftMargin = (int) (12 * s);
+        plp.leftMargin = row.getChildCount() > 0 ? (int) (12 * s) : 0;
         plp.gravity = Gravity.CENTER_VERTICAL;
         pill.setVisibility(View.GONE);
         pill.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openNavMenu(); } });
@@ -13907,19 +13981,6 @@ public class Main extends Activity {
                 .setPositiveButton(I18n.t("Cerrar"), null)
                 .show();
         }});
-        if (getPackageName().endsWith(".debug") && !free) {
-            // solo en StradaOS Prueba: probar el desbloqueo de verdad (con el ID y el código de esta pantalla)
-            final boolean t = prefs.getBoolean("lic_test", false);
-            TextView tt = tv(t ? "Prueba: volver a aplicar sin código" : "Prueba: desbloquear como en la versión normal", 11, RED, true);
-            multiLine(tt);
-            tt.setPadding((int) (2 * s), (int) (6 * s), 0, 0);
-            cell.addView(tt);
-            tt.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-                SharedPreferences.Editor e = prefs.edit().putBoolean("lic_test", !t);
-                for (String x : Prem.IDS) e.remove("try_used_" + x);     // para poder repetir la prueba gratis en StradaOS Prueba
-                e.apply();
-                showSettings(C_STYLE); }});
-        }
         return cell;
     }
 
@@ -14823,6 +14884,8 @@ public class Main extends Activity {
         if ("Android Auto".equals(curSource) && launchPkg(PKG_HUR)) return;
         if (SDK >= 21 && MediaWatcher.ZLINK_SRC.equals(curSource)) { String z = MediaWatcher.zlPkg(); if (z != null && launchPkg(z)) return; }
         if ("Bluetooth".equals(curSource)) { ComponentName cn = btMusicApp(); if (cn != null && launchComponent(cn)) return; }
+        // 2.62 (#179): solo pantallas CarService: su «Música» también es la del Bluetooth
+        if ("Bluetooth".equals(curSource) && FactoryBt.kind == FactoryBt.CARS && launchComponent(new ComponentName(CAR_APPS[0][0], CAR_APPS[0][1]))) return;
         String p = firstInstalled(MUSIC_PKGS);
         if (p != null && launchPkg(p)) return;
         toast("Elige tu app de música");
@@ -15671,6 +15734,8 @@ public class Main extends Activity {
         if (Math.abs(want - timeTv.getTextSize()) > 0.5f) timeTv.setTextSize(TypedValue.COMPLEX_UNIT_PX, want);
     }
 
+    private boolean greetingOn() { return prefs.getBoolean("greeting_on", true); }
+
     /** «Buenos días/Buenas tardes/Buenas noches, <nombre>» en el idioma del launcher (inicio y bienvenida). */
     private String greetingText() {
         int hr = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
@@ -15731,17 +15796,52 @@ public class Main extends Activity {
     private boolean gpsOn;
     private final Runnable gpsStopRun = new Runnable() { public void run() { stopGps(); } };
 
+    private android.os.HandlerThread gpsThread;
+    private Handler gpsH;
+    /** Cambia con cada encendido y apagado: lo que pidió el hilo del GPS para un encendido que ya no vale se suelta. */
+    private volatile int gpsGen;
+    static int testGpsDelay;        // solo la regresión: cuánto tarda el sistema en contestar
+
+    /**
+     * 2.62 (Play Console, «StradaOS no responde» en startGps): pedir la ubicación espera al sistema, y al encender algunas
+     * pantallas tardan segundos en contestar. Se pide en el hilo «StradaGps»; los avisos siguen llegando al de la pantalla.
+     * Si mientras tanto se apagó (stopGps), lo recién pedido se suelta aquí mismo.
+     */
+    private void gpsAsk(int gen, boolean passive) {
+        if (testGpsDelay > 0) SystemClock.sleep(testGpsDelay);
+        if (gen != gpsGen) return;
+        android.os.Looper ui = android.os.Looper.getMainLooper();
+        try {
+            lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, gpsListener, ui);
+            try { lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 10000, 0, netListener, ui); } catch (Throwable ignored) { }
+            if (passive) try { lm.requestLocationUpdates("passive", 1000, 0, passiveListener, ui); } catch (Throwable ignored) { }
+        } catch (Exception e) {
+            h.post(new Runnable() { public void run() { setGps(false, 0); } });
+        }
+        if (gen != gpsGen) gpsDrop();
+    }
+
+    private void gpsDrop() {
+        try { lm.removeUpdates(gpsListener); } catch (Exception ignored) { }
+        try { lm.removeUpdates(netListener); } catch (Exception ignored) { }
+        try { lm.removeUpdates(passiveListener); } catch (Throwable ignored) { }
+    }
+
     private void startGps() {
         h.removeCallbacks(gpsStopRun);
         if (gpsOn) return;
         gpsOn = true;
         if (gpsStartAt == 0) gpsStartAt = SystemClock.elapsedRealtime();
+        if (gpsThread == null) {
+            gpsThread = new android.os.HandlerThread("StradaGps");
+            gpsThread.start();
+            gpsH = new Handler(gpsThread.getLooper());
+        }
+        final int gen = ++gpsGen;
+        // interruptores internos sin ajuste visible (diagnóstico): «gps_passive» y «gps_sats»
+        final boolean passive = prefs.getBoolean("gps_passive", true);
+        gpsH.post(new Runnable() { public void run() { gpsAsk(gen, passive); } });
         try {
-            lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, gpsListener);
-            try { lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 10000, 0, netListener); } catch (Throwable ignored) { }
-            // interruptores internos sin ajuste visible (diagnóstico): «gps_passive» y «gps_sats»
-            if (prefs.getBoolean("gps_passive", true))
-                try { lm.requestLocationUpdates("passive", 1000, 0, passiveListener); } catch (Throwable ignored) { }
             // 2.60: los satélites (solo diagnóstico) se piden cuando el GPS ya arrancó, no a la vez (ver stopGps)
             if (prefs.getBoolean("gps_sats", true)) { if (gpsOldOrder) Sats.start(lm); else h.postDelayed(satsRun, SATS_WAIT); }
         } catch (Exception e) {
@@ -15770,10 +15870,9 @@ public class Main extends Activity {
         h.removeCallbacks(gpsStopRun);
         h.removeCallbacks(satsRun);
         gpsOn = false;
+        gpsGen++;
         if (!gpsOldOrder) Sats.stop();
-        try { lm.removeUpdates(gpsListener); } catch (Exception ignored) { }
-        try { lm.removeUpdates(netListener); } catch (Exception ignored) { }
-        try { lm.removeUpdates(passiveListener); } catch (Throwable ignored) { }
+        gpsDrop();
         Sats.stop();
     }
 
@@ -16060,6 +16159,9 @@ public class Main extends Activity {
                 }
                 // 2.56.1 (Jeffer): SOPORTE SOLO PARA NWD: música USB de com.nwd.android.music.ui, por su receptor de botones
                 if (!done && NwdMusic.present && NwdMusic.ORIGIN.equals(curOrigin)) done = NwdMusic.command(Main.this, which);
+                // 2.62 (#187): SOPORTE SOLO PARA LAS TW DE ANTES: su sesión de Bluetooth no dice la verdad de si suena (ver twOldCommand)
+                if (!done && !fixed && Tw.present && SDK >= 21 && mediaWatcher != null
+                        && (curOrigin == null || "ms".equals(curOrigin) || "bt".equals(curOrigin))) done = mediaWatcher.twOldCommand(Main.this, which, curOrigin);
                 if (!done && mediaWatcher != null && "ms".equals(curOrigin)) {
                     try { done = mediaWatcher.command(which); } catch (Throwable ignored) { }
                 }
@@ -16242,7 +16344,9 @@ public class Main extends Activity {
         boolean fixed = SDK >= 21 && mediaWatcher != null && MediaWatcher.holds();
         if (fixed && !"ms".equals(t.origin)) { if (!"ms".equals(curOrigin)) mediaWatcher.showNow(); return; }
         // 2.58: el celular en pausa no le quita la tarjeta a lo que está sonando en la pantalla (solo Bluetooth de fábrica)
-        if (t.factory && !t.clear && !Boolean.TRUE.equals(t.playing) && curOrigin != null && !"bt".equals(curOrigin)) return;
+        // 2.62 (#179, solo CarService): una tarjeta con la canción en blanco no cuenta como «sonando»
+        if (t.factory && !t.clear && !Boolean.TRUE.equals(t.playing) && curOrigin != null && !"bt".equals(curOrigin)
+                && !(FactoryBt.kind == FactoryBt.CARS && (curTitle == null || curTitle.trim().length() == 0))) return;
         if ("bt".equals(t.origin) && t.positionMs >= 0) { btPosMs = t.positionMs; btPosAt = now; }
         if (NwdMusic.present && !fixed && nwdMusicHold(t, now)) return;   // 2.56.1: solo pantallas con la «Música» de fábrica NWD
         // Pantalla HCN con una canción local sonando (issue #5): el celular conectado por Bluetooth manda su canción
@@ -17250,6 +17354,7 @@ public class Main extends Activity {
             } else videoTreeFromPicker = false;
             return;
         }
+        if (req == REQ_TRK_DOC) { if (res == RESULT_OK && data != null && data.getData() != null) trkDocument(data.getData()); return; }
         if (req == REQ_OWN_DOC) {
             if (res == RESULT_OK && data != null && data.getData() != null) {
                 try { obdDialogs().ownImport(Own.readText(getContentResolver().openInputStream(data.getData()))); }
@@ -18709,6 +18814,7 @@ public class Main extends Activity {
         boolean au = Aurora.ID.equals(id), cob = Cobalto.ID.equals(id), fa = Faro.ID.equals(id), cb = Carbono.ID.equals(id),
             cd = Cards.ID.equals(id), ck = Cockpit.ID.equals(id), mg = Mirage.ID.equals(id), cr = Cristal.ID.equals(id);
         String r = null;
+        if ("greeting_on".equals(opt)) return au || Arco.ID.equals(id) ? null : "{} no muestra el saludo".replace("{}", Prem.name(id));
         if (Arco.ID.equals(id)) {
             // Arco (2.55): el reproductor va debajo del velocímetro y el vehículo siempre a la derecha
             if ("player_side".equals(opt)) r = "Con {} el reproductor va debajo del velocímetro";
@@ -19213,6 +19319,11 @@ public class Main extends Activity {
             prefs.getBoolean("status_icons", true), new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("status_icons", i == 1).apply(); rebuild();
             }});
+        toggle(top, "Mostrar el saludo", "«Buenos días» y tu nombre, arriba en la pantalla de inicio",
+            greetingOn(), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("greeting_on", i == 1).apply(); rebuild();
+            }});
+        dimLast(top, themeOff("greeting_on"));
         String ck = prefs.getString("clock", "auto");
         segmented(top, "Formato de hora", null, new String[]{"Auto", "12 h", "24 h"}, "12".equals(ck) ? 1 : "24".equals(ck) ? 2 : 0,
             new IntCb() { public void on(int i) {
@@ -19693,6 +19804,7 @@ public class Main extends Activity {
             }});
         }
         secRoadInfo(body);   // 2.48 (#93, #96, #101)
+        secTracks(body);     // 2.62 (#102)
         LinearLayout off = section(body, "Mapa sin conexión");
         LiveMapView.loadFile(this);
         String mf = prefs.getString("map_file", "");
@@ -19745,6 +19857,161 @@ public class Main extends Activity {
     }
 
     /** 2.48: Mapa y clima → Límites y alertas de vía. */
+    // ───────────────────────── 2.62 (#102): recorridos y puntos propios ─────────────────────────
+
+    private static final int REQ_TRK_PERM = 94, REQ_TRK_DOC = 95;
+    private boolean askedTrkRead, trkBusy;
+
+    private void secTracks(LinearLayout body) {
+        LinearLayout v = section(body, "Recorridos y puntos");
+        for (final Tracks.Item it : Tracks.all)
+            rawTitle(v, it.name.length() > 0 ? it.name : it.id, it.describe(), I18n.t(it.on ? "Visible" : "Oculto"), new Runnable() { public void run() { trkOptions(it); } });
+        row(v, "Agregar un archivo", "GPX, KML, KMZ o GeoJSON, de la memoria o de una USB: se ve sobre el mapa del inicio", null,
+            new Runnable() { public void run() { trkPick(); } });
+    }
+
+    /** Fila con el título tal cual (un nombre de archivo no se traduce). */
+    private void rawTitle(LinearLayout card, String title, String sub, String value, Runnable r) {
+        row(card, " ", sub, value, r);
+        View last = card.getChildAt(card.getChildCount() - 1);
+        TextView t = firstText(last);
+        if (t != null) t.setText(title);
+    }
+
+    private static TextView firstText(View v) {
+        if (v instanceof TextView) return (TextView) v;
+        if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) {
+            TextView t = firstText(((ViewGroup) v).getChildAt(i));
+            if (t != null) return t;
+        }
+        return null;
+    }
+
+    private void trkOptions(final Tracks.Item it) {
+        final boolean nav = prefs.getBoolean("map_live", true) && "internal".equals(prefs.getString("nav_app", null));
+        final List<String> items = new ArrayList<String>();
+        final List<Runnable> act = new ArrayList<Runnable>();
+        items.add(I18n.t(it.on ? "Ocultar" : "Mostrar en el mapa"));
+        act.add(new Runnable() { public void run() { Tracks.set(Main.this, it, !it.on); LiveMapView.redrawAll(); showSettings(C_MAP); } });
+        if (prefs.getBoolean("map_live", true)) {
+            items.add(I18n.t("Ver en el mapa"));
+            act.add(new Runnable() { public void run() { trkLook(it); } });
+        }
+        if (nav && !it.lines.isEmpty()) {
+            items.add(I18n.t("Ir al inicio del recorrido"));
+            act.add(new Runnable() { public void run() { double[] p = Tracks.start(it); trkGo(p[0], p[1], it.name); } });
+        }
+        if (nav && !it.points.isEmpty()) {
+            items.add(I18n.t("Ir a un punto…"));
+            act.add(new Runnable() { public void run() { trkPoints(it); } });
+        }
+        items.add(I18n.t("Quitar"));
+        act.add(new Runnable() { public void run() {
+            new TB(Main.this, dlg()).raw().setTitle(I18n.t("¿Quitar este recorrido?")).setMessage(it.name)
+                .setPositiveButton(I18n.t("Quitar"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                    Tracks.remove(Main.this, it); LiveMapView.redrawAll(); showSettings(C_MAP); }})
+                .setNegativeButton(I18n.t("Cancelar"), null).show();
+        } });
+        new TB(this, dlg()).raw().setTitle(it.name).setItems(items.toArray(new String[0]), new DialogInterface.OnClickListener() {
+            public void onClick(DialogInterface d, int w) { act.get(w).run(); } }).setNegativeButton(I18n.t("Cancelar"), null).show();
+    }
+
+    private void trkPoints(final Tracks.Item it) {
+        String[] n = new String[it.points.size()];
+        for (int i = 0; i < n.length; i++) n[i] = it.points.get(i).name.length() > 0 ? it.points.get(i).name : I18n.t("Punto {}").replace("{}", String.valueOf(i + 1));
+        final String[] names = n;
+        new TB(this, dlg()).raw().setTitle(I18n.t("Ir a un punto…")).setItems(n, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+            trkGo(it.points.get(w).lat, it.points.get(w).lon, names[w]); } }).setNegativeButton(I18n.t("Cancelar"), null).show();
+    }
+
+    private void trkGo(double lat, double lon, String name) {
+        Nav.Place p = Nav.pointPlace(lat, lon);
+        if (name != null && name.length() > 0) p.name = name;
+        closeSettings();
+        startInternalNav(p);
+    }
+
+    private void trkLook(final Tracks.Item it) {
+        if (!it.on) Tracks.set(this, it, true);
+        closeSettings();
+        h.postDelayed(new Runnable() { public void run() {
+            if (liveMap == null || !liveMap.look(it)) toast("Espera a que el mapa encuentre tu ubicación");
+        }}, 500);
+    }
+
+    /** Busca los archivos en la memoria y las USB, y deja elegir uno (o buscarlo con el selector de Android). */
+    private void trkPick() {
+        if (trkBusy) return;
+        if (Tracks.all.length >= Tracks.MAX_FILES) { toast(I18n.t("Ya hay {} archivos: quita uno primero").replace("{}", String.valueOf(Tracks.MAX_FILES))); return; }
+        if (!(Canal.PLAY && Store.saf()) && SDK >= 23 && !askedTrkRead && checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            askedTrkRead = true;
+            requestPermissions(new String[]{android.Manifest.permission.READ_EXTERNAL_STORAGE}, REQ_TRK_PERM);
+            return;
+        }
+        trkBusy = true;
+        toast("Buscando recorridos…");
+        new Thread(new Runnable() { public void run() {
+            final List<File> found = Tracks.find(Main.this);
+            h.post(new Runnable() { public void run() { trkBusy = false; trkFiles(found); } });
+        }}, "StradaBuscaGpx").start();
+    }
+
+    private void trkFiles(final List<File> found) {
+        if (isFinishing()) return;
+        final Intent doc = backupDocIntent(false);
+        if (found.isEmpty() && doc == null) {
+            new TB(this, dlg()).setTitle("No se encontró ningún recorrido")
+                .setMessage("Copia el archivo .gpx, .kml, .kmz o .geojson en la memoria de la pantalla o en una USB y vuelve a intentarlo.")
+                .setPositiveButton("OK", null).show();
+            return;
+        }
+        List<String> items = new ArrayList<String>();
+        for (File f : found) items.add(f.getName() + "\n" + f.getParent());
+        if (doc != null) items.add(I18n.t("Buscar el archivo…"));
+        new TB(this, dlg()).raw().wide().setTitle(I18n.t(found.isEmpty() ? "No se encontró ningún recorrido" : "Elige el recorrido"))
+            .setItems(items.toArray(new String[0]), new DialogInterface.OnClickListener() { public void onClick(DialogInterface dd, int w) {
+                if (w >= found.size()) {
+                    try { startActivityForResult(doc, REQ_TRK_DOC); } catch (Throwable e) { toast("No se pudo abrir el selector de archivos"); }
+                    return;
+                }
+                final File f = found.get(w);
+                trkImport(new CarPhoto.Opener() { public InputStream open() throws Exception { return new java.io.FileInputStream(f); } }, f.getName());
+            }})
+            .setNegativeButton(I18n.t("Cancelar"), null).show();
+    }
+
+    private void trkDocument(final Uri u) {
+        String n = null;
+        try { n = Store.name(u); } catch (Throwable ignored) { }
+        trkImport(new CarPhoto.Opener() { public InputStream open() throws Exception { return getContentResolver().openInputStream(u); } }, n);
+    }
+
+    /** Lee el archivo aparte y, si sirve, lo guarda y lo muestra. */
+    private void trkImport(final CarPhoto.Opener src, final String name) {
+        if (trkBusy) return;
+        trkBusy = true;
+        toast("Leyendo el archivo…");
+        new Thread(null, new Runnable() { public void run() {
+            String bad = null;
+            Tracks.Item got = null;
+            try { got = Tracks.parse(src.open(), name); Tracks.add(Main.this, got); }
+            catch (Tracks.Bad e) { bad = e.getMessage(); }
+            catch (OutOfMemoryError e) { bad = Tracks.BIG; }
+            catch (Throwable e) { Guard.log("recorrido: " + e); bad = Tracks.NOT_READ; }
+            final String why = bad;
+            final Tracks.Item it = got;
+            h.post(new Runnable() { public void run() {
+                trkBusy = false;
+                android.util.Log.i("StradaCaso", "recorrido " + (why != null ? "error: " + why : "ok: " + it.name + " | " + it.describe() + " | vertices " + it.verts));
+                if (isFinishing()) return;
+                if (why != null) { new TB(Main.this, dlg()).setTitle("No se pudo usar este archivo").setMessage(why).setPositiveButton("OK", null).show(); return; }
+                toast(I18n.t("Recorrido agregado: {}").replace("{}", it.name));
+                LiveMapView.redrawAll();
+                if (settingsView != null && settingsCat == C_MAP) showSettings(C_MAP);
+            }});
+        }}, "StradaGpx", 1024 * 1024).start();
+    }
+
     private void secRoadInfo(LinearLayout body) {
         LinearLayout v = section(body, "Límites y alertas de vía");
         final boolean limOn = prefs.getBoolean("road_limit", true);
@@ -21030,11 +21297,27 @@ public class Main extends Activity {
         SharedPreferences.Editor e = prefs.edit().putInt("opens", opens);
         if (first == 0) e.putLong("first_use", first = now);
         e.apply();
+        if (Canal.PLAY && !promptShown && rateAsk(opens, first, now)) return;
         long next = prefs.getLong("enjoy_next", first + 5L * 24 * 3600 * 1000);
         if (!promptShown && opens >= 15 && now >= next && !prefs.getBoolean("enjoy_done", false)) {
             promptShown = true;
             enjoyDialog();
         }
+    }
+
+    /**
+     * 2.62, solo la versión de Google Play: la ventana de calificación de Google, una sola vez, tras 5 días y 15 aperturas, con el
+     * carro detenido y sin navegar. No se pregunta nada antes ni se ofrece nada a cambio (reglas de Google); si Google decide no
+     * mostrarla, no se insiste. La de «¿Disfrutando StradaOS?» queda para 45 días después, para no juntar dos avisos.
+     */
+    private boolean rateAsk(int opens, long first, long now) {
+        if (prefs.getBoolean("rate_done", false) || opens < 15 || now < first + 5L * 24 * 3600 * 1000 || Nav.active != null) return false;
+        float v = currentKmh();
+        if (Float.isNaN(v) ? lastFixAny > 0 : v > 3) return false;   // sin señal ahora, pero la hubo: no se sabe si va andando
+        promptShown = true;
+        prefs.edit().putBoolean("rate_done", true).putLong("enjoy_next", Math.max(prefs.getLong("enjoy_next", 0), now + 45L * 24 * 3600 * 1000)).apply();
+        Stars.ask(this);
+        return true;
     }
 
     private void checkUpdates(final boolean manual) {
@@ -21290,6 +21573,7 @@ public class Main extends Activity {
             try {
                 for (ResolveInfo r : pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0))
                     if (!getPackageName().equals(r.activityInfo.packageName)) l.add(r);
+                carApps(pm, l);
                 if (l.isEmpty() || appsSig(l).equals(appsSig)) return;
                 for (ResolveInfo r : l) nameOf(r);
             } catch (Throwable e) { return; }
@@ -21311,6 +21595,26 @@ public class Main extends Activity {
         appCache().verify(getPackageManager(), apps);
     }
 
+    /**
+     * 2.62 (#179, lincentRoll: ROTISS): en las pantallas con com.car.service la música, el Bluetooth y la radio de fábrica no se
+     * anuncian como apps (solo las abre su propio inicio), así que no salían en la caja ni al elegir la app de música.
+     */
+    private static final String[][] CAR_APPS = {{"com.car.music", "com.car.music.activity.MusicActivity"},
+        {"com.car.bt", "com.car.bt.activity.MainActivity"}, {"com.car.radio", "com.car.radio.RadioActivity"}};
+
+    private static void carApps(PackageManager pm, List<ResolveInfo> l) {
+        try { pm.getPackageInfo(FactoryBt.CAR_PKG, 0); } catch (Throwable e) { return; }
+        for (String[] a : CAR_APPS) {
+            boolean there = false;
+            for (ResolveInfo r : l) if (a[0].equals(r.activityInfo.packageName)) there = true;
+            if (there) continue;
+            try {
+                ResolveInfo r = pm.resolveActivity(new Intent(Intent.ACTION_MAIN).setClassName(a[0], a[1]), 0);
+                if (r != null && r.activityInfo != null && r.activityInfo.exported) l.add(r);
+            } catch (Throwable ignored) { }
+        }
+    }
+
     private void loadApps() {
         apps.clear();
         Intent i = new Intent(Intent.ACTION_MAIN);
@@ -21319,6 +21623,7 @@ public class Main extends Activity {
         for (ResolveInfo r : pm.queryIntentActivities(i, 0)) {
             if (!getPackageName().equals(r.activityInfo.packageName)) apps.add(r);
         }
+        carApps(pm, apps);
         final HashMap<ResolveInfo, String> labels = new HashMap<ResolveInfo, String>();
         for (ResolveInfo r : apps) labels.put(r, nameOf(r));
         if (!appCache().waiting()) appCache().save();
@@ -23734,7 +24039,7 @@ public class Main extends Activity {
             prefs.getBoolean("obd_bar_btn", true), new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("obd_bar_btn", i == 1).apply(); rebuild(); }});
         final List<String> ch = ObdBar.chosen(prefs);
-        LinearLayout ds = section(body, "Datos (hasta 4)");
+        LinearLayout ds = section(body, "Datos (hasta 8)");
         List<String> barKeys = new ArrayList<String>(java.util.Arrays.asList(ObdBar.KEYS));
         for (Obd.Sensor x : Own.on(prefs)) barKeys.add(x.key);          // 2.61: los datos propios encendidos
         for (final String key : barKeys) {

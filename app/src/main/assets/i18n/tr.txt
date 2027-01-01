@@ -1674,8 +1674,6 @@ Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	Ne al�
 Desbloquear	Kilidi aç
 Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Bağışla açılır. StradaOS'un tüm özellikleri ücretsiz kalır.
 Desbloqueado en esta pantalla. ¡Gracias por tu donación!	Bu ekranda açıldı. Bağışınız için teşekkürler!
-Prueba: volver a aplicar sin código	Test: yeniden kodsuz uygula
-Prueba: desbloquear como en la versión normal	Test: normal sürümdeki gibi kilidi aç
 1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. Ko-fi'de 5 USD bağışlayın: kodu telefonunuzla tarayın veya {} adresine gidin.
 2. En el mensaje de la donación escribe el ID de esta pantalla:	2. Bağış mesajına bu ekranın kimliğini yazın:
 3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. Size genellikle aynı gün bir STRD-XXXX-XXXX kodu göndeririz. Bunu «Kodum var» bölümüne yazın.
@@ -2410,7 +2408,7 @@ Esperando datos del escáner	Tarayıcı verileri bekleniyor
 En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	Her temanın üst çubuğunda. Araç panelini açmak için dokunun
 Botón en la barra	Çubukta düğme
 Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	Wi-Fi'nin yanında: verileri göstermek veya gizlemek için dokunun; buraya gelmek için basılı tutun
-Datos (hasta 4)	Veriler (en fazla 4)
+Datos (hasta 8)	Veriler (en fazla 8)
 Lugar {}	Sıra {}
 Ya hay {}: quita uno para elegir este	Zaten {} tane var: bunu seçmek için birini kaldırın
 Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	Seçtiğiniz sırayla görünürler. Ekranınıza hepsi birden sığmazsa birkaç saniyede bir sırayla gösterilirler
@@ -2691,3 +2689,26 @@ Cómo instalarla en mi pantalla	Ekranıma nasıl yüklerim
 Instalar StradaOS en la pantalla del carro	StradaOS'u araç ekranına yükleme
 1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. Araç ekranında Google Play'i açın ve “StradaOS” aratın.\n2. Yükleyin ve ana ekran olarak seçin.\n3. Tema satın aldıysanız orada aynı Google hesabıyla oturum açın ve “Satın alımları geri yükle” seçeneğine dokunun.\n\nKılavuzun tamamı stradaos.org'da.
 1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. Araç ekranında stradaos.org'u açıp StradaOS'u indirin. Buradan indirip dosyayı USB bellekle de aktarabilirsiniz.\n2. Yüklemek için dosyayı açın. Android 4.1 ve üzerinde çalışır.\n3. Ana ekran olarak StradaOS'u seçin.
+Recorridos y puntos	Rotalar ve noktalar
+Agregar un archivo	Dosya ekle
+GPX, KML, KMZ o GeoJSON, de la memoria o de una USB: se ve sobre el mapa del inicio	Bellekten veya USB'den GPX, KML, KMZ ya da GeoJSON: ana ekrandaki haritada görünür
+Puntos: {}	Nokta: {}
+El archivo no tiene recorridos ni puntos	Dosyada rota veya nokta yok
+El archivo es muy grande para esta pantalla	Dosya bu ekran için çok büyük
+Buscando recorridos…	Rotalar aranıyor…
+No se encontró ningún recorrido	Rota bulunamadı
+Copia el archivo .gpx, .kml, .kmz o .geojson en la memoria de la pantalla o en una USB y vuelve a intentarlo.	.gpx, .kml, .kmz veya .geojson dosyasını ekranın belleğine ya da bir USB'ye kopyalayıp yeniden dene.
+Elige el recorrido	Rotayı seç
+Ya hay {} archivos: quita uno primero	Zaten {} dosya var: önce birini kaldır
+Ver en el mapa	Haritada gör
+Mostrar en el mapa	Haritada göster
+Ir al inicio del recorrido	Rotanın başına git
+Ir a un punto…	Bir noktaya git…
+Punto {}	Nokta {}
+Recorrido agregado: {}	Rota eklendi: {}
+Leyendo el archivo…	Dosya okunuyor…
+¿Quitar este recorrido?	Bu rota kaldırılsın mı?
+Espera a que el mapa encuentre tu ubicación	Haritanın konumunu bulmasını bekle
+Mostrar el saludo	Selamlamayı göster
+«Buenos días» y tu nombre, arriba en la pantalla de inicio	“Günaydın” ve adın, ana ekranın üstünde
+{} no muestra el saludo	{} selamlamayı göstermez

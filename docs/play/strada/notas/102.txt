@@ -1,0 +1,44 @@
+<es-419>
+Recorridos en el mapa: abre un archivo GPX, KML, KMZ o GeoJSON y míralo sobre el mapa del inicio, con sus puntos.
+
+Escáner OBD-II: hasta 8 datos en la barra de arriba, y los propios con su nombre.
+
+Puedes ocultar el saludo del inicio.
+
+Copias de seguridad y mapas más seguros. Menos bloqueos al encender.
+
+Topway con Android 8 y ROTISS: canción del Bluetooth. Topway: botones de volumen.
+</es-419>
+<en-US>
+Tracks on the map: open a GPX, KML, KMZ or GeoJSON file and see it on the home screen map, with its points.
+
+OBD-II scanner: up to 8 values in the top bar, and custom ones show their name.
+
+You can hide the home screen greeting.
+
+Safer backups and maps. Fewer freezes at startup.
+
+Topway with Android 8 and ROTISS units: Bluetooth song info. Topway: volume buttons.
+</en-US>
+<pt-BR>
+Trajetos no mapa: abra um arquivo GPX, KML, KMZ ou GeoJSON e veja-o no mapa da tela inicial, com seus pontos.
+
+Scanner OBD-II: até 8 dados na barra superior, e os personalizados com o nome.
+
+Você pode ocultar a saudação da tela inicial.
+
+Backups e mapas mais seguros. Menos travamentos ao ligar.
+
+Topway com Android 8 e ROTISS: música do Bluetooth. Topway: botões de volume.
+</pt-BR>
+<it-IT>
+Tracciati sulla mappa: apri un file GPX, KML, KMZ o GeoJSON e guardalo sulla mappa iniziale, con i suoi punti.
+
+Scanner OBD-II: fino a 8 dati nella barra in alto, e quelli personalizzati con il loro nome.
+
+Puoi nascondere il saluto della schermata iniziale.
+
+Backup e mappe più sicuri. Meno blocchi all'avvio.
+
+Topway con Android 8 e ROTISS: brano Bluetooth. Topway: pulsanti del volume.
+</it-IT>

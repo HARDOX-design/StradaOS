@@ -1674,8 +1674,6 @@ Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	Apa ya
 Desbloquear	Buka kunci
 Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Dibuka dengan derma. Semua fungsi StradaOS kekal percuma.
 Desbloqueado en esta pantalla. ¡Gracias por tu donación!	Dibuka pada skrin ini. Terima kasih atas derma anda!
-Prueba: volver a aplicar sin código	Ujian: guna semula tanpa kod
-Prueba: desbloquear como en la versión normal	Ujian: buka kunci seperti versi biasa
 1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. Derma 5 USD di Ko-fi: imbas kod dengan telefon anda atau pergi ke {}.
 2. En el mensaje de la donación escribe el ID de esta pantalla:	2. Dalam mesej derma, tulis ID skrin ini:
 3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. Kami hantar kod STRD-XXXX-XXXX, biasanya pada hari yang sama. Masukkannya dalam “Saya ada kod”.
@@ -2408,7 +2406,7 @@ Esperando datos del escáner	Menunggu data pengimbas
 En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	Di bar atas mana-mana tema. Ketik untuk membuka panel kenderaan
 Botón en la barra	Butang di bar
 Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	Di sebelah Wi-Fi: ketik untuk tunjuk atau sembunyi data; tekan lama untuk datang ke sini
-Datos (hasta 4)	Data (sehingga 4)
+Datos (hasta 8)	Data (sehingga 8)
 Lugar {}	Kedudukan {}
 Ya hay {}: quita uno para elegir este	Sudah ada {}: buang satu untuk memilih ini
 Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	Ia dipaparkan mengikut susunan yang anda pilih. Jika tidak muat semua sekali gus pada skrin anda, ia bergilir setiap beberapa saat
@@ -2689,3 +2687,26 @@ Cómo instalarla en mi pantalla	Cara memasangnya pada skrin saya
 Instalar StradaOS en la pantalla del carro	Pasang StradaOS pada skrin kereta
 1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. Pada skrin kereta, buka Google Play dan cari “StradaOS”.\n2. Pasang dan pilih sebagai skrin utama.\n3. Jika anda telah membeli tema, log masuk di sana dengan akaun Google yang sama dan ketik “Pulihkan pembelian”.\n\nPanduan penuh ada di stradaos.org.
 1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. Pada skrin kereta, buka stradaos.org dan muat turun StradaOS. Anda juga boleh memuat turun di sini dan memindahkan fail dengan pemacu USB.\n2. Buka fail itu untuk memasangnya. Berfungsi dari Android 4.1 ke atas.\n3. Pilih StradaOS sebagai skrin utama.
+Recorridos y puntos	Laluan dan titik
+Agregar un archivo	Tambah fail
+GPX, KML, KMZ o GeoJSON, de la memoria o de una USB: se ve sobre el mapa del inicio	GPX, KML, KMZ atau GeoJSON, dari storan atau USB: dipaparkan pada peta skrin utama
+Puntos: {}	Titik: {}
+El archivo no tiene recorridos ni puntos	Fail ini tiada laluan atau titik
+El archivo es muy grande para esta pantalla	Fail terlalu besar untuk skrin ini
+Buscando recorridos…	Mencari laluan…
+No se encontró ningún recorrido	Tiada laluan ditemui
+Copia el archivo .gpx, .kml, .kmz o .geojson en la memoria de la pantalla o en una USB y vuelve a intentarlo.	Salin fail .gpx, .kml, .kmz atau .geojson ke storan skrin atau USB dan cuba lagi.
+Elige el recorrido	Pilih laluan
+Ya hay {} archivos: quita uno primero	Sudah ada {} fail: buang satu dahulu
+Ver en el mapa	Lihat pada peta
+Mostrar en el mapa	Tunjuk pada peta
+Ir al inicio del recorrido	Pergi ke permulaan laluan
+Ir a un punto…	Pergi ke satu titik…
+Punto {}	Titik {}
+Recorrido agregado: {}	Laluan ditambah: {}
+Leyendo el archivo…	Membaca fail…
+¿Quitar este recorrido?	Buang laluan ini?
+Espera a que el mapa encuentre tu ubicación	Tunggu sehingga peta menemui lokasi anda
+Mostrar el saludo	Tunjuk ucapan
+«Buenos días» y tu nombre, arriba en la pantalla de inicio	“Selamat pagi” dan nama anda, di bahagian atas skrin utama
+{} no muestra el saludo	{} tidak menunjukkan ucapan

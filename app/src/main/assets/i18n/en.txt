@@ -1766,8 +1766,6 @@ Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	What t
 Desbloquear	Unlock
 Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Unlocks with a donation. Every StradaOS feature stays free.
 Desbloqueado en esta pantalla. ¡Gracias por tu donación!	Unlocked on this screen. Thanks for your donation!
-Prueba: volver a aplicar sin código	Test: apply without a code again
-Prueba: desbloquear como en la versión normal	Test: unlock like the regular version
 1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. Donate 5 USD on Ko-fi: scan the code with your phone or go to {}.
 2. En el mensaje de la donación escribe el ID de esta pantalla:	2. In the donation message, write this screen's ID:
 3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. We'll send you a code STRD-XXXX-XXXX, usually the same day. Enter it under “I have a code”.
@@ -2412,7 +2410,7 @@ Esperando datos del escáner	Waiting for scanner data
 En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	In the top bar of any theme. Tap them to open the vehicle panel
 Botón en la barra	Button in the bar
 Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	Next to Wi-Fi: tap it to show or hide the data; hold it to come here
-Datos (hasta 4)	Readings (up to 4)
+Datos (hasta 8)	Readings (up to 8)
 Lugar {}	Position {}
 Ya hay {}: quita uno para elegir este	There are already {}: remove one to pick this
 Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	They appear in the order you pick them. If they don't all fit on your screen at once, they take turns every few seconds
@@ -2693,3 +2691,26 @@ Cómo instalarla en mi pantalla	How to install it on my car screen
 Instalar StradaOS en la pantalla del carro	Install StradaOS on the car screen
 1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. On the car screen, open Google Play and search for “StradaOS”.\n2. Install it and choose it as the home screen.\n3. If you bought a theme, sign in there with the same Google account and tap “Restore purchases”.\n\nThe full guide is at stradaos.org.
 1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. On the car screen, open stradaos.org and download StradaOS. You can also download it here and copy the file with a USB drive.\n2. Open it to install. It works on Android 4.1 and newer.\n3. Choose StradaOS as the home screen.
+Mostrar el saludo	Show the greeting
+«Buenos días» y tu nombre, arriba en la pantalla de inicio	“Good morning” and your name, at the top of the home screen
+{} no muestra el saludo	{} doesn't show the greeting
+Recorridos y puntos	Tracks and points
+Agregar un archivo	Add a file
+GPX, KML, KMZ o GeoJSON, de la memoria o de una USB: se ve sobre el mapa del inicio	GPX, KML, KMZ or GeoJSON, from the storage or a USB drive: shown on the home screen map
+Puntos: {}	Points: {}
+El archivo no tiene recorridos ni puntos	The file has no tracks or points
+El archivo es muy grande para esta pantalla	The file is too large for this screen
+Buscando recorridos…	Looking for tracks…
+No se encontró ningún recorrido	No tracks found
+Copia el archivo .gpx, .kml, .kmz o .geojson en la memoria de la pantalla o en una USB y vuelve a intentarlo.	Copy the .gpx, .kml, .kmz or .geojson file to the screen's storage or a USB drive and try again.
+Elige el recorrido	Choose the track
+Ya hay {} archivos: quita uno primero	There are already {} files: remove one first
+Ver en el mapa	See on the map
+Mostrar en el mapa	Show on the map
+Ir al inicio del recorrido	Go to the start of the track
+Ir a un punto…	Go to a point…
+Punto {}	Point {}
+Recorrido agregado: {}	Track added: {}
+Leyendo el archivo…	Reading the file…
+¿Quitar este recorrido?	Remove this track?
+Espera a que el mapa encuentre tu ubicación	Wait for the map to find your location
