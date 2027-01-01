@@ -9,6 +9,14 @@
 - Donaciones: Ko-fi activo (`ko-fi.com/stradaos`) en el README, `.github/FUNDING.yml` y el botón «Donar» de la app.
 
 ## Pendientes, en orden
+- **✅ 2.62.0 PUBLICADA EN GITHUB (1 ene. 2027, ~01:52; Andrés: «Pruebas hechas, puedes publicar la nueva versión»).** Unión a66e1c7, update.json 56d3755, versionCode 102; `app/` idéntica a la de 86f12a7, la que él probó; firma 1B:8B:AE:C0…5D:99 verificada en el APK del Release. Regresión GitHub 53041264068 VERDE, 0 casos FALLA (una parte de Android 6 pasó del límite de 60 min y se repitió); Play 53019625089 VERDE.
+  - **.aab 2.62.0 (102) ENTREGADO a Andrés el 1 ene.; FALTA que confirme que lo subió a Play.**
+  - **Falta que SirLentas confirme la pausa (#187 r2)** y que Ibrahimlucky777 o Kilmstreet confirmen el volumen (#172). Las notas ya dicen que ▶ también pausa.
+  - **Siguiente:** ID de sus pantallas para sus códigos de temas (por el chat, nunca aquí).
+- **AdSense: SEGUNDO RECHAZO (31 dic. 2026, 17:13), otra vez «Contenido de bajo valor»** (propiedad y ads.txt bien). NO se ha pedido otra revisión.
+  - **Diagnóstico (1 ene., Search Console, 21-30 dic.):** 2.340 clics y 8.660 impresiones; 2.228 clics van a la portada y casi todas las búsquedas son la marca. Las guías casi no reciben visitas. 102 páginas indexadas, pero de 105 direcciones 84 son traducciones. La primera corrección se envió a revisión a los 2 días de hacerla.
+  - **Hecho, SIN PUBLICAR (rama `wip-web-2`):** seis guías nuevas en español e inglés con casos reales de los issues, sin nombres de usuarios: `pantallas-revisadas` (17 radios), `error-al-instalar-apk`, `bluetooth-por-fabricante`, `obd2-datos-falsos`, `cambiar-pantalla-de-inicio`, `sonido-y-volumen`. 117 direcciones, 0 enlaces rotos. **Falta el «sí» de Andrés para publicarlas.**
+  - **Plan:** publicar, pedir la indexación de las nuevas en Search Console, compartirlas y pedir la revisión solo cuando estén indexadas y reciban visitas (2-3 semanas). Mientras tanto, la prueba gratis de los temas sigue sin anuncio.
 - **➡️ 2.62, TERCERA PRUEBA (31 dic., tarde): la vigente es 86f12a7 (rama `wip-2.62`; lo posterior solo toca la regresión). Andrés ya probó la segunda y salió bien; pidió revisar los issues antes de publicar. FALTA SU «SÍ».**
   - **Respuestas:** #152 (ELYES) confirmado, «Everything is working great»; #179 (lincentRoll) confirmado: título, letra y botones; #172 (volumen) sin respuesta; **#187 (SirLentas): canción y artista bien, play/pausa NO.**
   - **#187 r2:** en su diagnóstico la pausa se iba al servicio del equipo (`com.tw.service.xt`, orden 23), que la acepta sin hacer nada, porque su sesión de Bluetooth decía un estado viejo y la r1 solo actuaba con «estado 0». Ahora en las TW de antes (`Tw.old()`) los botones van siempre a la sesión de Bluetooth, según lo que avisa la pantalla (mPlayState), y el servicio queda de respaldo a los 2,5 s. Diagnóstico: «TW 2.62 r2». **Falta que SirLentas confirme.**
