@@ -13147,7 +13147,7 @@ public class Main extends Activity {
             place(card, lab, sx, sy, sw, 20);
             LinearLayout num = new LinearLayout(this);
             num.setGravity(Gravity.BOTTOM);
-            speedTv = tv("0", 58 * Math.min(FONT, 1.12f) / FONT, TEXT, false);   // 2.63: con XL o más, el número salía cortado por arriba
+            speedTv = tvXl("0", 58 * Math.min(FONT, 1.12f) / fontUi(), TEXT, false);   // 2.63: con XL o más, el número salía cortado por arriba
             speedTv.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
             speedTv.setIncludeFontPadding(false);
             num.addView(speedTv);
@@ -13656,7 +13656,8 @@ public class Main extends Activity {
         sourceTv = tv("", 10, RED, true);
         sourceTv.setGravity(Gravity.RIGHT);
         sourceTv.setPadding(0, 0, (int) (4 * s), 0);
-        place(card, sourceTv, w * 0.38f, 12, w * 0.62f - m + 4, 16);
+        final float sx = FONT > FONT_XL ? 0.46f : 0.38f;   // «Música» es más ancho con «XXL» y «3XL»
+        place(card, sourceTv, w * sx, 12, w * (1 - sx) - m + 4, 16);
         // horizontal: carátula un poco más chica para dejar aire entre la línea de tiempo y los botones
         float A = vertical ? Math.min(hh * 0.46f, w * 0.36f) : Math.min(hh * 0.39f, w * 0.34f), ay = vertical ? 32 : 30;
         playerArt = new PlayerArt(this, s, asset("ic/music_note.png"));

@@ -2054,7 +2054,9 @@ if part c263; then
   # ── ayuda, pregunta de la ruta ──
   step c263-ayuda ayuda:menu 4 1; step c263-ayuda-musica ayuda:musica 4 1; step c263-ayuda-gps ayuda:gps 4 1
   step c263-reporte-web reporte:musica 5 1; step c263-api pref:report_api=https://stradaos-reportes.stradaoslauncher.workers.dev 3
-  step c263-reporte reporte:musica 5 1; step c263-reporte-gps reporte:gps 5 1; step c263-api-fin pref:report_api= 2
+  step c263-reporte reporte:musica 5 1; step c263-reporte-gps reporte:gps 5 1
+  for k in 1 2 3; do adb shell input keyevent 4; sleep 1; done   # el primer «atrás» solo cierra el teclado: la ventana quedaba abierta y tapaba lo demás
+  step c263-api-fin pref:report_api= 2
   step c263-ruta ruta-pregunta 4 1
   for l in de ar ru; do step c263-idioma-$l idioma:$l 6; step c263-$l-ayuda ayuda:gps 4 1; step c263-$l-ruta ruta-pregunta 4 1; done; step c263-idioma-es idioma:es 6
   # ── tamaños nuevos en todos los temas: 3XL con «Gigante»; y «XL» con «Enorme», que no deben cambiar ──
@@ -2072,7 +2074,7 @@ if part c263; then
     done
     python3 .github/scripts/letra.py $CL | tee -a $CA
     for c in 11 5 3 4 1 2 7 8 6 9 10; do step c263-a3-$c ajustes:$c 4; done
-    step c263-a3-inicio inicio 3; step c263-a3-cajon cajon 5 1; step c263-a3-ayuda ayuda:menu 4 1; step c263-a3-musica ayuda:musica 4 1; step c263-a3-rep reporte:musica 5 1
+    step c263-a3-inicio inicio 3; step c263-a3-cajon cajon 5 1; step c263-a3-ayuda ayuda:menu 4 1; step c263-a3-musica ayuda:musica 4 1; step c263-a3-rep reporte:musica 5 1; adb shell input keyevent 4; sleep 1; adb shell input keyevent 4; sleep 1
     step c263-a3-de idioma:de 6; for c in 5 4 8 7; do step c263-a3-de-$c ajustes:$c 4; done; step c263-a3-es idioma:es 6
     adb shell am start -n $ACT --es prueba diseno:letra-4 >/dev/null 2>&1; sleep 3; step c263-a2-5 ajustes:5 4; step c263-a2-11 ajustes:11 4
     adb shell wm size 1400x920 >/dev/null 2>&1; sleep 8; adb shell am start -n $ACT --es prueba diseno:letra-5 >/dev/null 2>&1; sleep 3
