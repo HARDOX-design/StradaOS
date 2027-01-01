@@ -9,6 +9,10 @@ on:
     branches: [main]
     paths: ['reportes/**', '.github/workflows/reportes.yml']
   workflow_dispatch:
+    inputs:
+      probar:
+        description: «si» = manda un reporte de prueba de verdad (queda en StradaOS-reportes)
+        default: ''
 
 permissions:
   contents: read
@@ -47,3 +51,12 @@ jobs:
           printf '%s' "$REPORTES_TOKEN" | wrangler secret put GITHUB_TOKEN
       - name: Comprobar
         run: sleep 8; curl -s https://stradaos-reportes.stradaoslauncher.workers.dev/estado
+      - name: Reporte de prueba
+        if: inputs.probar == 'si'
+        run: |
+          U=https://stradaos-reportes.stradaoslauncher.workers.dev
+          A=$(curl -sS -X POST -H 'Content-Type: application/json' -d '{"tema":"otra","nota":"Reporte de PRUEBA del servicio. Se puede cerrar.","equipo":"Prueba automática","canal":"web","diagnostico":"Posición: 10.46314, -73.25322"}' $U/nuevo)
+          ID=$(echo "$A" | jq -r .id); K=$(echo "$A" | jq -r .subir); echo "número: ${ID%-*}-······"
+          head -c 20000000 /dev/urandom > x.txt; zip -q p.zip x.txt
+          curl -sS -X PUT -H 'Content-Type: application/zip' --data-binary @p.zip "$U/archivo?id=$ID&k=$K&n=prueba.zip"; echo
+          curl -sS "$U/ver?id=$ID"; echo
