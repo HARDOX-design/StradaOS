@@ -1460,6 +1460,12 @@ public class Main extends Activity {
                         updateCarData();
                     }
                 }
+                else if (v.startsWith("letra-medir:")) {
+                    // letra-medir:nombre = el tamaño de cada texto del inicio que se ve (para comparar «XL» con «3XL»)
+                    StringBuilder b = new StringBuilder();
+                    measureText(board, b);
+                    android.util.Log.i("StradaCaso", "letra " + v.substring(12) + " " + b);
+                }
                 else if ("reposo".equals(v)) h.postDelayed(new Runnable() { public void run() { showIdle(); } }, 1500);
                 else if (v.startsWith("pref:") && v.indexOf('=') > 5) {
                     // pref:clave=valor (true/false, número o texto); «pref:clave=» la borra
@@ -5500,7 +5506,7 @@ public class Main extends Activity {
         if (Prem.cob()) { cobaltoMetrics(); return; }
         if (mapOnly) premHeadH = 0;
         else if (vertical) premHeadH = 92 + 8 + (shortVertical ? 150 : 172);
-        else premHeadH = 150;
+        else premHeadH = FONT > 1.5f ? 178 : FONT > FONT_XL ? 164 : 150;   // 2.63: con «XXL» y «3XL» las tarjetas son más altas
         mapX = 16;
         mapW = premW() - 32;
         mapY = mapOnly ? premHeadY : premHeadY + premHeadH + 12;
@@ -13706,7 +13712,8 @@ public class Main extends Activity {
         float m = 14;
         // velocímetro elegido en Pantalla de inicio: digital (número) o analógico / mixto (el aro de StradaOS)
         final int speedo = carSpeed ? prefs.getInt("speedo", 0) : 0;
-        float stripH = 34, stripY = hh - stripH - 8;
+        final boolean roomy = FONT > FONT_XL && hh >= 162;   // hay alto para que la velocidad y el clima también crezcan
+        float stripH = roomy ? (FONT > 1.5f ? 41 : 38) : 34, stripY = hh - stripH - 8;
         carTv = tv(prefs.getString("car_name", "Mi vehículo"), 11, MUTED, true);
         LinearLayout g = new LinearLayout(this);
         g.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
@@ -13718,7 +13725,7 @@ public class Main extends Activity {
         g.addView(gpsTv);
         LinearLayout sv = new LinearLayout(this);
         sv.setBaselineAligned(true);
-        speedTv = oilHome ? tvx("0", 44, TEXT, true) : tv("0", 54, TEXT, true);
+        speedTv = oilHome && !roomy ? tvx("0", 44, TEXT, true) : oilHome ? tv("0", 44, TEXT, true) : tv("0", 54, TEXT, true);
         TextView unit = tv(useMph() ? "mph" : "km/h", 13, MUTED, false);
         unit.setPadding((int) (6 * s), 0, 0, 0);
         sv.addView(speedTv);
@@ -13738,7 +13745,7 @@ public class Main extends Activity {
         } else {
             place(card, carTv, m, 12, w - 2 * m - 70, 16);
             place(card, g, w - m - 100, 12, 100, 16);
-            if (oilHome) placeWrap(card, sv, m, 34 + Math.max(0, (stripY - 34 - 50) / 2));
+            if (oilHome) placeWrap(card, sv, m, 34 + Math.max(0, (stripY - 34 - (roomy ? 66 : 50)) / 2));
             else placeWrap(card, sv, m, 34 + Math.max(0, (hh - 34 - 64) / 2));
         }
         if (!carSpeed) {
@@ -13811,20 +13818,22 @@ public class Main extends Activity {
         TextView wl = tv("Clima", 11, MUTED, true);
         wl.setGravity(Gravity.CENTER_HORIZONTAL);
         card.addView(wl);
-        float is = hh >= 170 ? 46 : 40;
+        final boolean big = FONT > FONT_XL && hh < 200;   // el alto que se ganó es para la letra, no para el dibujo
+        final float wf = FONT > FONT_XL && hh >= 162 ? Math.min(FONT, hh >= 176 ? 1.4f : 1.32f) / fontUi() : 1;
+        float is = hh >= 170 && !big ? 46 : 40;
         panelWxIc = icon("cloud", is);
         LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams((int) (is * s), (int) (is * s));
-        ilp.topMargin = (int) ((hh >= 170 ? 10 : 6) * s);
+        ilp.topMargin = (int) ((hh >= 170 && !big ? 10 : 6) * s);
         card.addView(panelWxIc, ilp);
-        panelWxTemp = tvx("--°", hh >= 170 ? 30 : 26, TEXT, true);
+        panelWxTemp = tvx("--°", (hh >= 170 && !big ? 30 : 26) * wf, TEXT, true);
         panelWxTemp.setPadding(0, (int) (4 * s), 0, 0);
         panelWxTemp.setGravity(Gravity.CENTER_HORIZONTAL);
         card.addView(panelWxTemp);
-        panelWxDesc = tvx("Clima", 12, TEXT, false);
+        panelWxDesc = tvx("Clima", 12 * wf, TEXT, false);
         panelWxDesc.setPadding(0, (int) (4 * s), 0, 0);
         panelWxDesc.setGravity(Gravity.CENTER_HORIZONTAL);
         card.addView(panelWxDesc);
-        panelWxHiLo = tvx("", 11, MUTED, false);
+        panelWxHiLo = tvx("", 11 * wf, MUTED, false);
         panelWxHiLo.setPadding(0, (int) (3 * s), 0, 0);
         panelWxHiLo.setGravity(Gravity.CENTER_HORIZONTAL);
         card.addView(panelWxHiLo);
@@ -15682,8 +15691,14 @@ public class Main extends Activity {
     private TextView tvx(String t, float size, int color, boolean medium) { return tv(t, size * fontUi() / FONT, color, medium); }
 
     private TextView tv(String t, float size, int color, boolean medium) {
-        // 2.63: con los tamaños nuevos, lo que no quepa se achica solo (ver FitText); Ajustes y el cajón se quedan en «XL»
-        boolean xxl = FONT > FONT_XL && settingsView == null && drawer == null && !inSettings;
+        // 2.63: con los tamaños nuevos, lo que no quepa se achica solo (ver FitText), en el inicio, los Ajustes y el cajón
+        return tvAt(t, size, color, medium, FONT > FONT_XL);
+    }
+
+    /** Un texto que con «XXL» y «3XL» se queda como en «XL»: títulos de grupo, pestañas y botones que no tienen más espacio. */
+    private TextView tvXl(String t, float size, int color, boolean medium) { return tvAt(t, size, color, medium, false); }
+
+    private TextView tvAt(String t, float size, int color, boolean medium, boolean xxl) {
         TextView v = xxl ? new FitText(this, FONT_XL / FONT) : new TextView(this);
         v.setText(I18n.t(t));
         v.setTextColor(color);
@@ -15703,6 +15718,10 @@ public class Main extends Activity {
     }
 
     private void place(ViewGroup parent, View v, float x, float y, float w, float hh) {
+        if (v instanceof FitText) {   // 2.63: la caja medía lo justo para «XL»; con «XXL» y «3XL» crece a partes iguales arriba y abajo
+            float more = Math.min(((FitText) v).tall() / s - hh, hh * 0.3f);
+            if (more > 0) { y -= more / 2; hh += more; }
+        }
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (w * s), (int) (hh * s));
         lp.gravity = Gravity.TOP | Gravity.LEFT;
         lp.leftMargin = (int) (x * s);
@@ -18673,13 +18692,23 @@ public class Main extends Activity {
         if (board != null) board.setVisibility(View.VISIBLE);
     }
 
-    private boolean inSettings;
+    /** Con «3XL» la lista de secciones es un poco más ancha, para que sus nombres también crezcan. */
+    private static float sideMore() { return FONT > 1.5f ? 26 : FONT > FONT_XL ? 12 : 0; }
+
+    /** Los botones de opciones crecen hasta la mitad de la fila; si ya la pasaban, se quedan como en «XL». */
+    private float segSize(String[] opts, float size) {
+        if (FONT <= FONT_XL) return size;
+        float w = 0;
+        TextView probe = tvXl("", size, TEXT, true);
+        for (String o : opts) w += probe.getPaint().measureText(I18n.t(o) + " ");
+        float room = ((vertical ? 620 : 670 - sideMore()) * 0.55f - 27 * opts.length) * s;
+        return size * Math.max(FONT_XL, Math.min(FONT, FONT_XL * room / Math.max(1, w))) / FONT_XL;
+    }
 
     private void showSettings(int cat) {
         float keep = s;
         s = uiS;
-        inSettings = true;
-        try { showSettings0(cat); } finally { s = keep; inSettings = false; }
+        try { showSettings0(cat); } finally { s = keep; }
     }
 
     private void showSettings0(int cat) {
@@ -18719,14 +18748,23 @@ public class Main extends Activity {
         sideSc.setVerticalScrollBarEnabled(false);
         sideSc.setBackground(round(CARD, 20));
         sideSc.addView(side, new FrameLayout.LayoutParams(-1, -2));
-        place(panel, sideSc, 16, 16, 240, 568);
+        final float sideW = 240 + sideMore();
+        place(panel, sideSc, 16, 16, sideW, 568);
+        // los nombres, todos del mismo tamaño: el más grande que deje entero al más largo
+        float menuSize = 14;
+        if (FONT > FONT_XL) {
+            TextView probe = tvXl("", 14, TEXT, true);
+            float widest = 1;
+            for (int i : CAT_ORDER) widest = Math.max(widest, probe.getPaint().measureText(I18n.t(CAT_NAMES[i])));
+            menuSize = 14 * Math.max(FONT_XL, Math.min(FONT, FONT_XL * (sideW - 74) * s / widest)) / FONT_XL;
+        }
         LinearLayout brand = new LinearLayout(this);
         brand.setGravity(Gravity.CENTER_VERTICAL);
         brand.setPadding((int) (8 * s), 0, 0, (int) (8 * s));
         ImageView logo = new ImageView(this);
         logo.setImageBitmap(asset("logo.png"));
         brand.addView(logo, new LinearLayout.LayoutParams((int) (30 * s), (int) (30 * s)));
-        TextView bt = tv("StradaOS", 18, TEXT, true);
+        TextView bt = tvXl("StradaOS", 18, TEXT, true);
         bt.setPadding((int) (10 * s), 0, 0, 0);
         brand.addView(bt);
         side.addView(brand);
@@ -18736,7 +18774,7 @@ public class Main extends Activity {
             boolean sel = i == cat;
             String grp = catGroup(i);
             if (grp != null) {
-                TextView gt = tv("", 10.5f, MUTED, true);
+                TextView gt = tvXl("", 10.5f, MUTED, true);
                 gt.setText("StradaOS".equals(grp) ? "STRADAOS" : I18n.t(grp).toUpperCase(I18n.loc));
                 gt.setPadding((int) (12 * s), (int) (6 * s), 0, (int) (3 * s));
                 side.addView(gt);
@@ -18749,7 +18787,7 @@ public class Main extends Activity {
             if (sel) ic.setColorFilter(RED);
             else if (ICON == 0xFFFFFFFF) ic.setAlpha(0.7f);
             it.addView(ic, new LinearLayout.LayoutParams((int) (20 * s), (int) (20 * s)));
-            TextView lt = tv(CAT_NAMES[i], 14, sel ? RED : SOFT, sel);
+            TextView lt = tvXl(CAT_NAMES[i], menuSize, sel ? RED : SOFT, sel);
             lt.setPadding((int) (12 * s), 0, 0, 0);
             it.addView(lt);
             // un poco más bajas desde la 2.42 para que quepan los títulos de los grupos
@@ -18786,7 +18824,7 @@ public class Main extends Activity {
         };
         sc.setVerticalScrollBarEnabled(false);
         if (vertical) place(panel, sc, 16, 84, 688, boardH - 96);
-        else place(panel, sc, 272, 16, 736, 568);
+        else place(panel, sc, 272 + sideMore(), 16, 736 - sideMore(), 568);
         settingsScroll = sc; settingsScrollCat = cat; settingsScrollSub = subKey;
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
@@ -18940,7 +18978,7 @@ public class Main extends Activity {
         for (int i = 0; i < opts.length; i++) {
             final int idx = i;
             boolean on = i == sel;
-            TextView o = tv(opts[i], 13, on ? Color.WHITE : SOFT, on);
+            TextView o = tvXl(opts[i], 13, on ? Color.WHITE : SOFT, on);
             o.setGravity(Gravity.CENTER);
             o.setText(o.getText() + " ");
             o.setEllipsize(null);
@@ -19047,6 +19085,17 @@ public class Main extends Activity {
         }
     }
 
+    private void measureText(View v, StringBuilder b) {
+        if (v == null || v.getVisibility() != View.VISIBLE) return;
+        if (v instanceof TextView) {
+            TextView t = (TextView) v;
+            if (t.length() == 0 || t.getWidth() == 0) return;
+            android.graphics.Paint.FontMetrics m = t.getPaint().getFontMetrics();
+            boolean cut = t.getHeight() - t.getPaddingTop() - t.getPaddingBottom() < (m.descent - m.ascent) * 0.9f;
+            b.append(String.format(java.util.Locale.US, "|%.1f%s %s", t.getTextSize() / s, cut ? "!" : "", t.getText().toString().replace('|', ' ').replace('\n', ' ')));
+        } else if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) measureText(((ViewGroup) v).getChildAt(i), b);
+    }
+
     private static void multiLine(TextView v) {
         v.setSingleLine(false);
         v.setMaxLines(6);
@@ -19131,9 +19180,10 @@ public class Main extends Activity {
         g.setBackground(round(BTN, 18));
         int p = (int) (3 * s);
         g.setPadding(p, p, p, p);
+        final float oz = segSize(opts, 13);
         for (int i = 0; i < opts.length; i++) {
             final int idx = i;
-            TextView o = tv(opts[i], 13, i == sel ? Color.WHITE : SOFT, i == sel);
+            TextView o = tvXl(opts[i], oz, i == sel ? Color.WHITE : SOFT, i == sel);
             o.setGravity(Gravity.CENTER);
             // en Android 11+ la «o» final salía cortada («Clarc»): un espacio al final le da aire a la última letra
             o.setText(o.getText() + " ");
@@ -22762,7 +22812,7 @@ public class Main extends Activity {
         drawer.setBackgroundColor((BG & 0x00FFFFFF) | 0xF5000000);
         drawer.setClickable(true);
 
-        TextView title = tv("Aplicaciones  ·  Android " + android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + ")", 18, TEXT, true);
+        TextView title = tvXl("Aplicaciones  ·  Android " + android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + ")", 18, TEXT, true);
         title.setSingleLine(false);
         title.setMaxLines(2);
         final FrameLayout.LayoutParams tlp = new FrameLayout.LayoutParams(-2, -2);
@@ -22782,7 +22832,7 @@ public class Main extends Activity {
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         final int oi = Math.max(0, java.util.Arrays.asList(APP_ORDERS).indexOf(prefs.getString("apps_order", "az")));
-        TextView ord = tv(I18n.t("Orden") + ": " + I18n.t(APP_ORDER_NAMES[oi]), 15, SOFT, false);
+        TextView ord = tvXl(I18n.t("Orden") + ": " + I18n.t(APP_ORDER_NAMES[oi]), 15, SOFT, false);
         ord.setGravity(Gravity.CENTER);
         ord.setBackground(round(BTN, 18));
         ord.setPadding((int) (16 * s), (int) (8 * s), (int) (16 * s), (int) (8 * s));
@@ -22807,7 +22857,7 @@ public class Main extends Activity {
                     .show();
             }
         });
-        TextView siz = tv("Tamaño", 15, SOFT, false);
+        TextView siz = tvXl("Tamaño", 15, SOFT, false);
         siz.setGravity(Gravity.CENTER);
         siz.setBackground(round(BTN, 18));
         siz.setPadding((int) (16 * s), (int) (8 * s), (int) (16 * s), (int) (8 * s));
@@ -22816,7 +22866,7 @@ public class Main extends Activity {
         bar.addView(siz, slp);
         siz.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { drawerSize(); } });
         if (nHidden > 0) {
-            TextView hid = tv(I18n.t("Ocultas: " + nHidden), 15, SOFT, false);
+            TextView hid = tvXl(I18n.t("Ocultas: " + nHidden), 15, SOFT, false);
             hid.setGravity(Gravity.CENTER);
             hid.setBackground(round(BTN, 18));
             hid.setPadding((int) (16 * s), (int) (8 * s), (int) (16 * s), (int) (8 * s));
@@ -22828,7 +22878,7 @@ public class Main extends Activity {
             });
         }
         // 2.56 (#141, #155): crear un acceso propio
-        TextView addAcc = tv("+ Acceso", 15, SOFT, false);
+        TextView addAcc = tvXl("+ Acceso", 15, SOFT, false);
         addAcc.setText(addAcc.getText() + " ");   // en Android 11+ la «o» del final salía cortada
         addAcc.setGravity(Gravity.CENTER);
         addAcc.setBackground(round(BTN, 18));
@@ -22837,7 +22887,7 @@ public class Main extends Activity {
         alp.rightMargin = (int) (10 * s);
         bar.addView(addAcc, alp);
         addAcc.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { newAcc(null); } });
-        TextView close = tv("Cerrar  ✕", 15, SOFT, false);
+        TextView close = tvXl("Cerrar  ✕", 15, SOFT, false);
         close.setGravity(Gravity.CENTER);
         close.setBackground(round(BTN, 18));
         close.setPadding((int) (16 * s), (int) (8 * s), (int) (16 * s), (int) (8 * s));

@@ -112,7 +112,7 @@ class Dlg extends AlertDialog {
         TextView v = new TextView(getContext());
         v.setText(t);
         v.setTextColor(color);
-        v.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * S * Main.fontUi());
+        v.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * S * Main.FONT);
         v.setTypeface(Typeface.create("sans-serif", bold ? Typeface.BOLD : Typeface.NORMAL));
         return v;
     }

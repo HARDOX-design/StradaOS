@@ -5,7 +5,7 @@ import android.util.TypedValue;
 import android.widget.TextView;
 
 /**
- * 2.63 (#194, #84): textos de los tamaños de letra nuevos («XXL» y «3XL»). Las tarjetas miden lo mismo que siempre, así que un
+ * 2.63 (#194, #84): textos de los tamaños de letra nuevos («XXL» y «3XL»). Casi todas las tarjetas miden lo mismo que siempre, así que un
  * texto que no quepa con la letra nueva se achica lo justo, y nunca por debajo de como se veía con «XL», que era la más grande.
  * Con S, M, L y XL no se usa (Main.tv pone un TextView de los de siempre): esos tamaños quedan exactamente igual.
  */
@@ -26,6 +26,14 @@ final class FitText extends TextView {
     }
 
     @Override public void requestLayout() { if (!busy) super.requestLayout(); }
+
+    /** El alto que pide una línea con el tamaño elegido, con sus márgenes. */
+    float tall() {
+        android.text.TextPaint p = new android.text.TextPaint(getPaint());
+        p.setTextSize(base);
+        android.graphics.Paint.FontMetrics m = p.getFontMetrics();
+        return (m.descent - m.ascent) * 0.94f + getPaddingTop() + getPaddingBottom() + 1;
+    }
 
     private void size(float px) {
         if (Math.abs(px - getTextSize()) < 0.5f) return;

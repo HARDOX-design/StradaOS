@@ -2061,6 +2061,25 @@ if part c263; then
   step c263-t-clasico-xl diseno:letra-3 4; step c263-t-clasico-enorme diseno:iconos-4 4; step c263-t-clasico-3xl diseno:letra-5 4; step c263-t-clasico-gigante diseno:iconos-5 5
   step c263-t-ajustes ajustes:5 5; step c263-t-clasico inicio 3
   for t in aurora cobalto faro carbono cards cockpit arco mirage cristal halo; do step c263-p-$t tema-premium:$t 6; step c263-t-$t inicio 5; done
+  # «XXL» y «3XL» tienen que notarse: se mide cada texto del inicio con «XL» y con «3XL», tema por tema (Andrés, 1 ene.)
+  mide() { adb shell am start -n $ACT --es prueba letra-medir:$1 >/dev/null 2>&1; sleep 2; }
+  if [ $API = 17 ] || [ $API = 34 ]; then
+    for t in aurora cobalto faro carbono cards cockpit arco mirage cristal halo clasico; do
+      [ $t = clasico ] && x= || x=$t
+      step c263-m-$t tema-premium:$x 6; adb shell am start -n $ACT --es prueba diseno:letra-5 >/dev/null 2>&1; sleep 3; step c263-m3-$t inicio 4; mide $t-3xl
+      adb shell am start -n $ACT --es prueba diseno:letra-3 >/dev/null 2>&1; sleep 3; step c263-mx-$t inicio 4; mide $t-xl
+      adb shell am start -n $ACT --es prueba diseno:letra-5 >/dev/null 2>&1; sleep 3
+    done
+    python3 .github/scripts/letra.py $CL | tee -a $CA
+    for c in 11 5 3 4 1 2 7 8 6 9 10; do step c263-a3-$c ajustes:$c 4; done
+    step c263-a3-inicio inicio 3; step c263-a3-cajon cajon 5 1; step c263-a3-ayuda ayuda:menu 4 1; step c263-a3-musica ayuda:musica 4 1; step c263-a3-rep reporte:musica 5 1
+    step c263-a3-de idioma:de 6; for c in 5 4 8 7; do step c263-a3-de-$c ajustes:$c 4; done; step c263-a3-es idioma:es 6
+    adb shell am start -n $ACT --es prueba diseno:letra-4 >/dev/null 2>&1; sleep 3; step c263-a2-5 ajustes:5 4; step c263-a2-11 ajustes:11 4
+    adb shell wm size 1400x920 >/dev/null 2>&1; sleep 8; adb shell am start -n $ACT --es prueba diseno:letra-5 >/dev/null 2>&1; sleep 3
+    for t in aurora cristal halo; do step c263-pt-$t tema-premium:$t 6; step c263-tb-$t inicio 4; done; step c263-tb-ajustes ajustes:5 4
+    adb shell wm size 600x1024 >/dev/null 2>&1; sleep 8; step c263-vt-ajustes ajustes:5 4; step c263-vt-4 ajustes:4 4; step c263-pvt-aurora tema-premium:aurora 6; step c263-vt-aurora inicio 4
+    adb shell wm size 1024x600 >/dev/null 2>&1; sleep 8
+  fi
   step c263-p-cristal-5 tema-premium:cristal 6; step c263-t-cristal-izq inicio 4; step c263-t-cristal-xxl diseno:letra-4 6
   adb shell wm size 600x1024 >/dev/null 2>&1; sleep 8; for t in cristal cards halo; do step c263-pv-$t tema-premium:$t 6; step c263-v-$t inicio 5; done; adb shell wm size 1024x600 >/dev/null 2>&1; sleep 8
   step c263-d-base diseno:base 5; for t in cristal cards faro; do step c263-pn-$t tema-premium:$t 6; step c263-n-$t inicio 5; done
