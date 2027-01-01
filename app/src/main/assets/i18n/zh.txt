@@ -1674,8 +1674,6 @@ Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	买什
 Desbloquear	解锁
 Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	通过捐赠解锁。StradaOS 的所有功能仍然免费。
 Desbloqueado en esta pantalla. ¡Gracias por tu donación!	已在此屏幕解锁。感谢你的捐赠！
-Prueba: volver a aplicar sin código	测试：再次无需代码直接应用
-Prueba: desbloquear como en la versión normal	测试：像正式版一样解锁
 1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. 在 Ko-fi 捐赠 5 美元：用手机扫描二维码，或访问 {}。
 2. En el mensaje de la donación escribe el ID de esta pantalla:	2. 在捐赠留言中写下这块屏幕的 ID：
 3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. 我们会发给你一个 STRD-XXXX-XXXX 代码，通常当天就到。在“我有代码”中输入。
@@ -2408,7 +2406,7 @@ Esperando datos del escáner	正在等待扫描仪数据
 En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	显示在任意主题的顶栏。点按可打开车辆面板
 Botón en la barra	顶栏按钮
 Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	位于 Wi-Fi 旁边：点按可显示或隐藏数据；长按可进入此页
-Datos (hasta 4)	数据（最多 4 项）
+Datos (hasta 8)	数据（最多 8 项）
 Lugar {}	第 {} 位
 Ya hay {}: quita uno para elegir este	已选 {} 项：请先移除一项再选择此项
 Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	按你选择的顺序显示。如果屏幕放不下全部，会每隔几秒轮流显示
@@ -2689,3 +2687,26 @@ Cómo instalarla en mi pantalla	如何安装到我的车机
 Instalar StradaOS en la pantalla del carro	在车载屏幕上安装 StradaOS
 1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. 在车载屏幕上打开 Google Play，搜索“StradaOS”。\n2. 安装后将它设为主屏幕。\n3. 如果你购买过主题，请在那里登录同一个 Google 账号，然后点按“恢复购买”。\n\n完整指南见 stradaos.org。
 1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. 在车载屏幕上打开 stradaos.org 下载 StradaOS。也可以在这里下载，再用 U 盘拷过去。\n2. 打开文件进行安装。支持 Android 4.1 及以上版本。\n3. 将 StradaOS 设为主屏幕。
+Recorridos y puntos	轨迹和地点
+Agregar un archivo	添加文件
+GPX, KML, KMZ o GeoJSON, de la memoria o de una USB: se ve sobre el mapa del inicio	存储空间或 U 盘中的 GPX、KML、KMZ 或 GeoJSON 文件：显示在主屏幕地图上
+Puntos: {}	地点：{}
+El archivo no tiene recorridos ni puntos	文件中没有轨迹或地点
+El archivo es muy grande para esta pantalla	文件太大，此车机无法使用
+Buscando recorridos…	正在查找轨迹…
+No se encontró ningún recorrido	未找到轨迹
+Copia el archivo .gpx, .kml, .kmz o .geojson en la memoria de la pantalla o en una USB y vuelve a intentarlo.	请将 .gpx、.kml、.kmz 或 .geojson 文件复制到车机存储空间或 U 盘，然后重试。
+Elige el recorrido	选择轨迹
+Ya hay {} archivos: quita uno primero	已有 {} 个文件：请先移除一个
+Ver en el mapa	在地图上查看
+Mostrar en el mapa	在地图上显示
+Ir al inicio del recorrido	前往轨迹起点
+Ir a un punto…	前往某个地点…
+Punto {}	地点 {}
+Recorrido agregado: {}	已添加轨迹：{}
+Leyendo el archivo…	正在读取文件…
+¿Quitar este recorrido?	要移除此轨迹吗？
+Espera a que el mapa encuentre tu ubicación	请等待地图找到您的位置
+Mostrar el saludo	显示问候语
+«Buenos días» y tu nombre, arriba en la pantalla de inicio	主屏幕顶部显示“早上好”和您的名字
+{} no muestra el saludo	{} 不显示问候语

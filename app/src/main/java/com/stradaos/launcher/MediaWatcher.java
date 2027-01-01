@@ -341,6 +341,63 @@ public class MediaWatcher {
     /** La sesión del Bluetooth de las pantallas Topway. */
     private static boolean tw(MediaController m) { return Tw.present && Tw.PKG.equals(m.getPackageName()); }
 
+    static final String ANDROID_BT = "com.android.bluetooth";
+
+    private static boolean btBlank(MediaController m) {
+        try { return (NowPlaying.twOldShown || FactoryBt.kind == FactoryBt.CARS && FactoryBt.shown) && btApp.equals(m.getPackageName()); }
+        catch (Throwable e) { return false; }
+    }
+
+    /** El paquete del Bluetooth de Android (la regresión pone aquí una app falsa, gancho «tw-sesion»). */
+    static String btApp = ANDROID_BT;
+
+    private static boolean isBt(MediaController m) {
+        try { return m != null && btApp.equals(m.getPackageName()); } catch (Throwable e) { return false; }
+    }
+
+    /**
+     * 2.62 (#187): SOPORTE SOLO PARA LAS TW DE ANTES (ver Tw.old). Lo que dice su sesión de Bluetooth no sirve: o «estado 0»
+     * aunque suene, o un «en pausa» viejo. r2 (SirLentas, 31 dic.: con ese «en pausa» la r1 no actuaba, la pausa se iba al
+     * servicio del equipo y ese servicio la acepta sin hacer nada): los botones van siempre a la sesión de Bluetooth (siguiente
+     * y anterior ya le funcionaban por ahí) y se pausa o reproduce según lo que avisa la pantalla. Si en 2,5 s la pantalla no
+     * avisa el cambio, se prueba el botón de su servicio, que decide con el estado que él conoce.
+     * false = no aplica (sigue lo de siempre). «origin»: de dónde es la canción de la tarjeta.
+     */
+    boolean twOldCommand(final Context c, int which, String origin) {
+        if (!Tw.old()) return false;
+        MediaController m = isBt(current) ? current : null;
+        if (m == null && "bt".equals(origin)) for (MediaController x : all) if (isBt(x)) { m = x; break; }
+        if (m == null) return false;
+        try {
+            MediaController.TransportControls tc = m.getTransportControls();
+            ui.removeCallbacks(twOldCheck);
+            if (which != 0) {
+                if (which > 0) tc.skipToNext(); else tc.skipToPrevious();
+                BtBridge.log("TW de antes: " + (which > 0 ? "siguiente" : "anterior") + " por la sesión de Bluetooth");
+                return true;
+            }
+            Boolean on = NowPlaying.twOldPlaying;
+            final boolean pause;
+            if (on != null) pause = on;
+            else if (playing(m)) pause = true;
+            else { pause = twOldGuess; twOldGuess = !twOldGuess; }   // la pantalla aún no ha dicho si suena: una vez cada cosa
+            if (pause) tc.pause(); else tc.play();
+            BtBridge.log("TW de antes: " + (pause ? "pausa" : "reproducir") + " por la sesión de Bluetooth" + (on == null ? " (sin aviso de la pantalla)" : "")
+                + " · la sesión decía estado " + (m.getPlaybackState() == null ? "ninguno" : String.valueOf(m.getPlaybackState().getState())));
+            twOldCheck = new Runnable() { public void run() {
+                Boolean now = NowPlaying.twOldPlaying;
+                if (now != null && now != pause) { BtBridge.log("TW de antes: respondió"); return; }
+                BtBridge.log("TW de antes: sin respuesta en 2,5 s, se prueba el servicio del equipo");
+                Tw.command(c, 0);
+            }};
+            ui.postDelayed(twOldCheck, 2500);
+            return true;
+        } catch (Throwable e) { return false; }
+    }
+
+    private Runnable twOldCheck = new Runnable() { public void run() { } };
+    private boolean twOldGuess;
+
     private static boolean blank(String v, boolean tw) {
         if (v == null) return false;
         v = v.trim();
@@ -398,6 +455,12 @@ public class MediaWatcher {
                     t.title = t.artist = t.album = null;
                     noSong = true;
                 }
+                // 2.62 (#187, #179): SOPORTE SOLO PARA ESAS PANTALLAS: el Bluetooth de Android abre una sesión con la canción en
+                // blanco («») y la canción de verdad la pone el Bluetooth de fábrica. Solo cuando ya la puso, lo vacío no la tapa.
+                if (btBlank(current) && (t.title == null || t.title.trim().length() == 0) && (t.artist == null || t.artist.trim().length() == 0)) {
+                    t.title = t.artist = t.album = null;
+                    noSong = true;
+                }
                 long d = m.getLong(MediaMetadata.METADATA_KEY_DURATION);
                 if (d > 0) t.durationMs = d;
                 Bitmap art = m.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
@@ -431,6 +494,7 @@ public class MediaWatcher {
     private static boolean screenApp(MediaController m) {
         try {
             String p = m.getPackageName();
+            if (Tw.old() && btApp.equals(p)) return false;   // 2.62 r2 (#187): el Bluetooth de Android no es una app de la pantalla (ver twOldCommand)
             return p != null && !Tw.PKG.equals(p) && !isZlink(p) && useful(m);
         } catch (Throwable e) { return false; }
     }

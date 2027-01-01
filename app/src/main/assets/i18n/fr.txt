@@ -1674,8 +1674,6 @@ Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	Quoi a
 Desbloquear	Débloquer
 Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Se débloque avec un don. Toutes les fonctions de StradaOS restent gratuites.
 Desbloqueado en esta pantalla. ¡Gracias por tu donación!	Débloqué sur cet écran. Merci pour votre don !
-Prueba: volver a aplicar sin código	Test : appliquer à nouveau sans code
-Prueba: desbloquear como en la versión normal	Test : débloquer comme dans la version normale
 1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. Faites un don de 5 USD sur Ko-fi : scannez le code avec votre téléphone ou allez sur {}.
 2. En el mensaje de la donación escribe el ID de esta pantalla:	2. Dans le message du don, écrivez l'ID de cet écran :
 3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. Nous vous envoyons un code STRD-XXXX-XXXX, presque toujours le jour même. Saisissez-le dans « J'ai un code ».
@@ -2408,7 +2406,7 @@ Esperando datos del escáner	En attente des données du scanner
 En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	Dans la barre du haut de n'importe quel thème. Touchez-les pour ouvrir le panneau du véhicule
 Botón en la barra	Bouton dans la barre
 Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	À côté du Wi-Fi : touchez-le pour afficher ou masquer les données ; maintenez-le pour venir ici
-Datos (hasta 4)	Données (jusqu'à 4)
+Datos (hasta 8)	Données (jusqu'à 8)
 Lugar {}	Position {}
 Ya hay {}: quita uno para elegir este	Il y en a déjà {} : retirez-en un pour choisir celui-ci
 Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	Elles s'affichent dans l'ordre où vous les choisissez. Si elles ne tiennent pas toutes ensemble sur votre écran, elles alternent toutes les quelques secondes
@@ -2689,3 +2687,26 @@ Cómo instalarla en mi pantalla	Comment l'installer sur mon écran
 Instalar StradaOS en la pantalla del carro	Installer StradaOS sur l'écran de la voiture
 1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. Sur l'écran de la voiture, ouvrez Google Play et cherchez « StradaOS ».\n2. Installez-le et choisissez-le comme écran d'accueil.\n3. Si vous avez acheté un thème, connectez-vous là-bas avec le même compte Google et touchez « Restaurer les achats ».\n\nLe guide complet est sur stradaos.org.
 1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. Sur l'écran de la voiture, ouvrez stradaos.org et téléchargez StradaOS. Vous pouvez aussi le télécharger ici et copier le fichier avec une clé USB.\n2. Ouvrez le fichier pour l'installer. Il fonctionne à partir d'Android 4.1.\n3. Choisissez StradaOS comme écran d'accueil.
+Recorridos y puntos	Tracés et points
+Agregar un archivo	Ajouter un fichier
+GPX, KML, KMZ o GeoJSON, de la memoria o de una USB: se ve sobre el mapa del inicio	GPX, KML, KMZ ou GeoJSON, depuis la mémoire ou une clé USB : affiché sur la carte de l'accueil
+Puntos: {}	Points : {}
+El archivo no tiene recorridos ni puntos	Le fichier ne contient ni tracé ni point
+El archivo es muy grande para esta pantalla	Le fichier est trop volumineux pour cet écran
+Buscando recorridos…	Recherche des tracés…
+No se encontró ningún recorrido	Aucun tracé trouvé
+Copia el archivo .gpx, .kml, .kmz o .geojson en la memoria de la pantalla o en una USB y vuelve a intentarlo.	Copiez le fichier .gpx, .kml, .kmz ou .geojson dans la mémoire de l'écran ou sur une clé USB, puis réessayez.
+Elige el recorrido	Choisissez le tracé
+Ya hay {} archivos: quita uno primero	Il y a déjà {} fichiers : retirez-en un d'abord
+Ver en el mapa	Voir sur la carte
+Mostrar en el mapa	Afficher sur la carte
+Ir al inicio del recorrido	Aller au début du tracé
+Ir a un punto…	Aller à un point…
+Punto {}	Point {}
+Recorrido agregado: {}	Tracé ajouté : {}
+Leyendo el archivo…	Lecture du fichier…
+¿Quitar este recorrido?	Retirer ce tracé ?
+Espera a que el mapa encuentre tu ubicación	Attendez que la carte trouve votre position
+Mostrar el saludo	Afficher le message d'accueil
+«Buenos días» y tu nombre, arriba en la pantalla de inicio	« Bonjour » et votre prénom, en haut de l'écran d'accueil
+{} no muestra el saludo	{} n'affiche pas le message d'accueil

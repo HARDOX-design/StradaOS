@@ -1712,8 +1712,6 @@ Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	O que 
 Desbloquear	Desbloquear
 Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Desbloqueia com uma doação. Todas as funções do StradaOS continuam grátis.
 Desbloqueado en esta pantalla. ¡Gracias por tu donación!	Desbloqueado nesta tela. Obrigado pela sua doação!
-Prueba: volver a aplicar sin código	Teste: voltar a aplicar sem código
-Prueba: desbloquear como en la versión normal	Teste: desbloquear como na versão normal
 1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. Doe 5 USD no Ko-fi: escaneie o código com o celular ou entre em {}.
 2. En el mensaje de la donación escribe el ID de esta pantalla:	2. Na mensagem da doação, escreva o ID desta tela:
 3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. Enviamos um código STRD-XXXX-XXXX, quase sempre no mesmo dia. Digite-o em “Tenho um código”.
@@ -2411,7 +2409,7 @@ Esperando datos del escáner	Aguardando dados do scanner
 En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	Na barra superior de qualquer tema. Toque neles para abrir o painel do veículo
 Botón en la barra	Botão na barra
 Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	Ao lado do Wi-Fi: toque para mostrar ou ocultar os dados; segure para vir aqui
-Datos (hasta 4)	Dados (até 4)
+Datos (hasta 8)	Dados (até 8)
 Lugar {}	Posição {}
 Ya hay {}: quita uno para elegir este	Já há {}: tire um para escolher este
 Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	Aparecem na ordem em que você os escolhe. Se não couberem todos juntos na sua tela, eles se alternam a cada poucos segundos
@@ -2692,3 +2690,26 @@ Cómo instalarla en mi pantalla	Como instalar na minha tela
 Instalar StradaOS en la pantalla del carro	Instalar o StradaOS na tela do carro
 1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. Na tela do carro, abra o Google Play e procure por “StradaOS”.\n2. Instale e escolha como tela inicial.\n3. Se você comprou um tema, entre lá com a mesma conta do Google e toque em “Restaurar compras”.\n\nO guia completo está em stradaos.org.
 1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. Na tela do carro, abra stradaos.org e baixe o StradaOS. Você também pode baixar aqui e passar o arquivo com um pendrive.\n2. Abra o arquivo para instalar. Funciona a partir do Android 4.1.\n3. Escolha o StradaOS como tela inicial.
+Recorridos y puntos	Trajetos e pontos
+Agregar un archivo	Adicionar um arquivo
+GPX, KML, KMZ o GeoJSON, de la memoria o de una USB: se ve sobre el mapa del inicio	GPX, KML, KMZ ou GeoJSON, da memória ou de um pen drive: aparece no mapa da tela inicial
+Puntos: {}	Pontos: {}
+El archivo no tiene recorridos ni puntos	O arquivo não tem trajetos nem pontos
+El archivo es muy grande para esta pantalla	O arquivo é grande demais para esta tela
+Buscando recorridos…	Procurando trajetos…
+No se encontró ningún recorrido	Nenhum trajeto encontrado
+Copia el archivo .gpx, .kml, .kmz o .geojson en la memoria de la pantalla o en una USB y vuelve a intentarlo.	Copie o arquivo .gpx, .kml, .kmz ou .geojson para a memória da tela ou para um pen drive e tente de novo.
+Elige el recorrido	Escolha o trajeto
+Ya hay {} archivos: quita uno primero	Já há {} arquivos: remova um primeiro
+Ver en el mapa	Ver no mapa
+Mostrar en el mapa	Mostrar no mapa
+Ir al inicio del recorrido	Ir para o início do trajeto
+Ir a un punto…	Ir para um ponto…
+Punto {}	Ponto {}
+Recorrido agregado: {}	Trajeto adicionado: {}
+Leyendo el archivo…	Lendo o arquivo…
+¿Quitar este recorrido?	Remover este trajeto?
+Espera a que el mapa encuentre tu ubicación	Aguarde o mapa encontrar sua localização
+Mostrar el saludo	Mostrar a saudação
+«Buenos días» y tu nombre, arriba en la pantalla de inicio	“Bom dia” e seu nome, no alto da tela inicial
+{} no muestra el saludo	{} não mostra a saudação

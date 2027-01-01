@@ -1638,6 +1638,8 @@ public class LiveMapView extends View {
                 if (t >= 1f) fadeLv = -1;
                 else { drawOld(c, fm, fx, fy, lv, cx, cy, w, h, rot || tilted, 1f - t); fading = true; }
             }
+            if (Tracks.any()) drawTracks(c, fx, fy, cx, cy, ts, n, w, h, rot || tilted, mapBr);   // 2.62 (#102): debajo de la ruta
+            else if (trkSegs + trkPts > 0) trkSegs = trkPts = 0;
             drawRoute(c, fx, fy, cx, cy, ts, n);
             if (!Double.isNaN(pinLat)) drawPin(c, mapX(pinLon, fx, cx, ts, n), mapY(pinLat, fy, cy, ts, n), mapBr);
             // volviendo al carro: la flecha en su sitio del mapa, dentro del giro (apunta según el rumbo)
@@ -2289,6 +2291,125 @@ public class LiveMapView extends View {
         double lr = Math.toRadians(cLat);
         double py = (1.0 - Math.log(Math.tan(lr) + 1.0 / Math.cos(lr)) / Math.PI) / 2.0 * n;
         return cy + (float) ((py - fy) * ts);
+    }
+
+    // ───────────────────────── 2.62 (#102): recorridos y puntos propios (ver Tracks) ─────────────────────────
+    private Paint trkOut, trkIn, trkDot, trkTx;
+    /** Lo que se ve alrededor del carro, para no armar rayas fuera de la vista. */
+    private float bL, bT, bR, bB;
+    /** Diagnóstico y pruebas: tramos y puntos dibujados en el último cuadro. */
+    static volatile int trkSegs, trkPts;
+
+    private void drawTracks(Canvas c, double fx, double fy, float cx, float cy, float ts, int n, float w, float h, boolean spin, float br) {
+        if (trkOut == null) {
+            trkOut = new Paint(routeOut); trkIn = new Paint(routeIn);
+            trkOut.setStrokeWidth(8 * s * MapStyle.routeK()); trkIn.setStrokeWidth(4.5f * s * MapStyle.routeK());
+            trkDot = new Paint(Paint.ANTI_ALIAS_FLAG);
+            trkTx = new Paint(Paint.ANTI_ALIAS_FLAG);
+            trkTx.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+            trkTx.setTextSize(13 * s);
+            trkTx.setTextAlign(Paint.Align.CENTER);
+        }
+        float m = 12 * s;
+        if (viewTilt) { bL = qMinX - m; bR = qMaxX + m; bT = qMinY - m; bB = qMaxY + m; }
+        else {
+            float dx = Math.max(cx, w - cx), dy = Math.max(cy, h - cy);
+            if (spin) dx = dy = (float) Math.sqrt(dx * dx + dy * dy);
+            float z = exploring && pinch > 0 && pinch < 1 ? 1 / pinch : 1;   // alejando con dos dedos se ve más
+            bL = cx - dx * z * 1.5f - m; bR = cx + dx * z * 1.5f + m; bT = cy - dy * z * 1.5f - m; bB = cy + dy * z * 1.5f + m;
+        }
+        int col = Main.MAP_LIGHT ? 0xFF6A3DE8 : 0xFFA98BFF, edge = Main.MAP_LIGHT ? 0xFFFFFFFF : 0xFF1B1530;
+        trkOut.setColor(edge); trkIn.setColor(col);
+        double k = (double) n * ts;                       // del mundo (0..1) a px
+        int segs = 0, dots = 0;
+        Tracks.Item[] all = Tracks.all;
+        for (Tracks.Item it : all) {
+            if (!it.on || it.lines.isEmpty()) continue;
+            double dx = it.ox * n - fx;
+            if (dx > n * 0.5) dx -= n; else if (dx < -n * 0.5) dx += n;
+            double x0 = cx + dx * ts, y0 = cy + (it.oy * n - fy) * ts;
+            routePath.reset();
+            penOn = false;
+            boolean some = false;
+            for (int li = 0; li < it.lines.size(); li++) {
+                float[] l = it.lines.get(li), b = it.boxes.get(li);
+                int np = l.length / 2;
+                for (int ch = 0; ch * 4 < b.length; ch++) {
+                    if (x0 + b[ch * 4 + 2] * k < bL || x0 + b[ch * 4] * k > bR || y0 + b[ch * 4 + 3] * k < bT || y0 + b[ch * 4 + 1] * k > bB) continue;
+                    int i = ch * Tracks.CHUNK, end = Math.min(np - 1, (ch + 1) * Tracks.CHUNK);
+                    float lx = (float) (x0 + l[i * 2] * k), ly = (float) (y0 + l[i * 2 + 1] * k);
+                    for (i++; i <= end; i++) {
+                        float sx = (float) (x0 + l[i * 2] * k), sy = (float) (y0 + l[i * 2 + 1] * k);
+                        if (i < end && Math.abs(sx - lx) < 3f && Math.abs(sy - ly) < 3f) continue;
+                        if (viewTilt) tiltSeg(lx, ly, sx, sy, m); else boxSeg(lx, ly, sx, sy);
+                        lx = sx; ly = sy;
+                        segs++;
+                        some = true;
+                    }
+                }
+            }
+            if (some) { c.drawPath(routePath, trkOut); c.drawPath(routePath, trkIn); }
+        }
+        boolean names = !viewTilt && zv >= 12.5f;
+        for (Tracks.Item it : all) {
+            if (!it.on) continue;
+            for (Tracks.Point p : it.points) {
+                float x = mapX(p.lon, fx, cx, ts, n), y = mapY(p.lat, fy, cy, ts, n);
+                if (x < bL || x > bR || y < bT || y > bB || viewTilt && !inQuad(x, y, m)) continue;
+                if (dots++ > 150) break;
+                trkDot.setColor(edge); c.drawCircle(x, y, 7.5f * s, trkDot);
+                trkDot.setColor(col); c.drawCircle(x, y, 5.5f * s, trkDot);
+                if (names && p.name.length() > 0) {
+                    c.save();
+                    if (br != 0) c.rotate(br, x, y);       // el nombre siempre al derecho
+                    trkTx.setStyle(Paint.Style.STROKE); trkTx.setStrokeWidth(3.2f * s); trkTx.setColor(edge);
+                    c.drawText(p.name, x, y - 12 * s, trkTx);
+                    trkTx.setStyle(Paint.Style.FILL); trkTx.setColor(Main.MAP_LIGHT ? 0xFF3D1FA0 : 0xFFE4DBFF);
+                    c.drawText(p.name, x, y - 12 * s, trkTx);
+                    c.restore();
+                }
+            }
+        }
+        trkSegs = segs; trkPts = dots;
+    }
+
+    /** Suma a routePath el tramo a→b recortado a lo que se ve: una raya de kilómetros no se dibuja en Android 4 (textura muy grande). */
+    private void boxSeg(float ax, float ay, float bx, float by) {
+        float t0 = 0, t1 = 1, dx = bx - ax, dy = by - ay;
+        for (int e = 0; e < 4; e++) {
+            float p = e == 0 ? -dx : e == 1 ? dx : e == 2 ? -dy : dy, q = e == 0 ? ax - bL : e == 1 ? bR - ax : e == 2 ? ay - bT : bB - ay;
+            if (p == 0) { if (q < 0) { penOn = false; return; } continue; }
+            float t = q / p;
+            if (p < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t);
+            if (t0 > t1) { penOn = false; return; }
+        }
+        float x = ax + dx * t0, y = ay + dy * t0;
+        if (!penOn || Math.abs(x - penX) > 0.5f || Math.abs(y - penY) > 0.5f) routePath.moveTo(x, y);
+        penX = ax + dx * t1; penY = ay + dy * t1;
+        routePath.lineTo(penX, penY);
+        penOn = true;
+    }
+
+    /** «Ver en el mapa»: explora con todo el recorrido a la vista. false = todavía no hay ubicación ni mapa. */
+    boolean look(Tracks.Item it) {
+        double x0 = 9, y0 = 9, x1 = -9, y1 = -9;
+        for (float[] b : it.boxes) for (int i = 0; i < b.length; i += 4) {
+            x0 = Math.min(x0, it.ox + b[i]); y0 = Math.min(y0, it.oy + b[i + 1]); x1 = Math.max(x1, it.ox + b[i + 2]); y1 = Math.max(y1, it.oy + b[i + 3]);
+        }
+        for (Tracks.Point p : it.points) {
+            double a = Tracks.wx(p.lon), b = Tracks.wy(p.lat);
+            x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, a); y1 = Math.max(y1, b);
+        }
+        if (x1 < x0 || getWidth() <= 0) return false;
+        explore();
+        if (!exploring) return false;
+        eX = (x0 + x1) / 2; eY = (y0 + y1) / 2;
+        double z = Math.min(Math.log(getWidth() * 0.7 / Math.max(1e-9, (x1 - x0) * 256 * s)), Math.log(getHeight() * 0.6 / Math.max(1e-9, (y1 - y0) * 256 * s))) / Math.log(2);
+        zoom = Math.max(3, Math.min(15, (int) Math.floor(z)));
+        zv = zFrom = zoom; lastLv = fadeLv = -1;
+        lastTouch = SystemClock.uptimeMillis();
+        invalidate();
+        return true;
     }
 
     private void drawRoute(Canvas c, double fx, double fy, float cx, float cy, float ts, int n) {

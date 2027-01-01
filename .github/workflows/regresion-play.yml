@@ -101,6 +101,11 @@ jobs:
           git add -A
           git commit -q -m "Capturas de regresión (${GITHUB_SHA::7})"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "regresion-capturas-play-${GITHUB_REF_NAME}"
+      - name: Casos que fallaron (se ven aunque la app no se cierre)
+        run: |
+          cd out
+          grep -rnE '^FALLA' --include=*.txt . | cut -c1-240 | while read -r l; do echo "::warning::$l"; done
+          echo "Casos FALLA: $(grep -rhE '^FALLA' --include=*.txt . | wc -l)"
       - name: ¿Se cerró la app?
         run: |
           cd out

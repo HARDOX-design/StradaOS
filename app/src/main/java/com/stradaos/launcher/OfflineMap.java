@@ -127,6 +127,7 @@ public class OfflineMap {
     }
 
     static OfflineMap open(File f) throws IOException {
+        ReplaceFile.recover(f);   // por si se fue la luz justo al cambiar un mapa por otro
         if (!f.isFile()) throw new IOException("no se encuentra el archivo");
         if (!f.canRead()) throw new IOException("sin permiso para leer el archivo");
         return new OfflineMap(f);

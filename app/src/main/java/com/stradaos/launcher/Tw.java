@@ -21,14 +21,22 @@ import android.os.SystemClock;
  * - Los botones van por el servicio de comandos del equipo ({@code com.tw.service.xt/.CommandService}, interfaz
  *   {@code com.tw.service.xt.aidl.ITWCommandAidl}): btPlayMusic = 23 (play/pausa), btPre = 24, btNext = 25, que
  *   la app Bluetooth atiende. Si ese servicio no está o no deja conectarse, quedan las teclas multimedia de siempre.
+ *
+ * 2.62 (#187, SirLentas: TS7, sp7731e, Android 8.1; también #170): el {@code com.tw.bt} de 2021 (H20211231) NO contesta
+ * GET_ID3_INFO. Leído (con jadx) de su exportación: avisa cada canción nueva con {@link #INFO} (musicTitle, «musicaArtist»)
+ * y recibe antes el mismo dato del sistema con {@link #ATTR} (trackTitle, artist); si suena o no, con {@link #STATE}
+ * (mPlayState: 10 = sonando). La canción que ya sonaba se le pregunta al servicio del equipo («btinfo»). Todo esto solo
+ * corre mientras esa pantalla no haya contestado GET_ID3_INFO ({@link #old}): en las demás TW nada cambia.
  */
 final class Tw {
     static final String PKG = "com.tw.bt";
     /** Revisión del soporte TW (se ve en el diagnóstico): para saber qué Prueba tiene instalada el usuario. */
-    static final String REV = "TW 2.55.2 r4";
+    static final String REV = "TW 2.62 r2";
     static final String GET_ID3 = "com.unisound.intent.action.GET_ID3_INFO";
     static final String SEND_ID3 = "com.unisound.intent.action.SEND_ID3_INFO";
     static final String BT_CONNECTED = "com.android.bt.connected";
+    static final String INFO = "com.tw.btmusic.info", ATTR = "com.android.getelementattrrsp",
+        STATE = "com.unisound.intent.action.BT_MUSIC_PLAYING_STATE", BT_GONE = "com.android.bt.disconnected";
     private static final String XT_PKG = "com.tw.service.xt", XT_CLS = "com.tw.service.xt.CommandService";
     private static final String XT_IFACE = "com.tw.service.xt.aidl.ITWCommandAidl";
 
@@ -40,6 +48,11 @@ final class Tw {
     /** 2.55.2 (Phil): botones que fueron a una app de la pantalla (Apple Music…) en vez del Bluetooth de la TW. */
     static int appSent;
     static String appLast = "ninguna";
+    /** 2.62: avisos del Bluetooth TW de antes (2021) y el último. */
+    static int oldGot;
+    static String oldLast = "ninguno";
+    /** Solo para la regresión (gancho «tw-viejo:0»): como la 2.61, para ver el «antes». */
+    static boolean oldTestOff;
 
     private static IBinder xtBinder;
     private static boolean binding;
@@ -51,6 +64,9 @@ final class Tw {
         catch (Throwable e) { present = false; }
         return present;
     }
+
+    /** El Bluetooth de esta TW es de los que no contestan GET_ID3_INFO (se le preguntó y nunca respondió). */
+    static boolean old() { return present && !oldTestOff && asked > 0 && got == 0; }
 
     /** Le pide a com.tw.bt la canción (y que siga avisando). */
     static void ask(Context c) {
@@ -86,7 +102,7 @@ final class Tw {
     }
 
     private static final ServiceConnection conn = new ServiceConnection() {
-        public void onServiceConnected(ComponentName n, IBinder s) { xtBinder = s; binding = false; xt = "conectado"; }
+        public void onServiceConnected(ComponentName n, IBinder s) { xtBinder = s; binding = false; xt = "conectado"; listening = false; }
         public void onServiceDisconnected(ComponentName n) { xtBinder = null; binding = false; xt = "desconectado"; }
     };
 
@@ -111,11 +127,98 @@ final class Tw {
         }
     }
 
+    // ───────────────────────── 2.62: servicio del equipo, canción de antes y volumen ─────────────────────────
+    // Órdenes de ITWCommandAidl: 1 = escuchar (ITWCommandCallbackAidl), 40 = subir volumen, 41 = bajar, 46 = preguntar el
+    // volumen, 67 = pregunta general (Bundle). Avisos: 1 = volumen de la pantalla, 8 = respuesta general.
+    private static final String XT_CB = "com.tw.service.xt.aidl.ITWCommandCallbackAidl";
+    interface Song { void onTwSong(String title, String artist); }   // en el hilo principal
+    static Song song;
+    static Runnable onVolume;
+    private static boolean listening;
+    private static final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
+
+    /** El volumen de esta pantalla no es el de Android: los toques de − y + van por el servicio del equipo. */
+    static boolean volOwn;
+    /** Volumen que avisó la pantalla (-1 = no lo ha dicho) y el mayor visto. */
+    static volatile int volNow = -1, volTop = 30;
+
+    private static final android.os.Binder cb = new android.os.Binder() {
+        @Override protected boolean onTransact(int code, Parcel in, Parcel out, int flags) throws android.os.RemoteException {
+            if (code < FIRST_CALL_TRANSACTION || code > LAST_CALL_TRANSACTION) {
+                if (code == INTERFACE_TRANSACTION && out != null) { out.writeString(XT_CB); return true; }
+                return super.onTransact(code, in, out, flags);
+            }
+            try {
+                in.enforceInterface(XT_CB);
+                if (code == 1) {
+                    int v = in.readInt();
+                    if (v >= 0 && v <= 100) {
+                        volNow = v;
+                        if (v > volTop) volTop = v;
+                        ui.post(new Runnable() { public void run() { Runnable r = onVolume; if (r != null && volOwn) r.run(); } });
+                    }
+                } else if (code == 8 && in.readInt() != 0) {
+                    android.os.Bundle b = android.os.Bundle.CREATOR.createFromParcel(in);
+                    if ("btinfo".equals(b.getString("action"))) {
+                        final String t = b.getString("songName"), a = b.getString("artistName");
+                        ui.post(new Runnable() { public void run() { Song s = song; if (s != null && old()) s.onTwSong(t, a); } });
+                    }
+                }
+            } catch (Throwable e) { Guard.log("TW, aviso del equipo: " + e); }
+            if (out != null && (flags & IBinder.FLAG_ONEWAY) == 0) out.writeNoException();
+            return true;
+        }
+    };
+
+    /** Una orden al servicio del equipo. «arg»: 0 = sin datos, 1 = el oyente, 2 = la pregunta «btinfo». */
+    private static boolean xtCall(int code, int arg) {
+        IBinder b = xtBinder;
+        if (!present || b == null || !b.isBinderAlive()) return false;
+        Parcel d = Parcel.obtain(), r = Parcel.obtain();
+        try {
+            d.writeInterfaceToken(XT_IFACE);
+            if (arg == 1) d.writeStrongBinder(cb);
+            else if (arg == 2) {
+                android.os.Bundle q = new android.os.Bundle();
+                q.putString("type", "btinfo");
+                d.writeInt(1);
+                q.writeToParcel(d, 0);
+            }
+            if (!b.transact(code, d, r, 0)) return false;
+            r.readException();
+            return true;
+        } catch (Throwable e) {
+            return false;
+        } finally {
+            d.recycle();
+            r.recycle();
+        }
+    }
+
+    private static boolean listen() {
+        if (!listening) listening = xtCall(1, 1);
+        return listening;
+    }
+
+    /** Solo en las TW de antes: qué canción está sonando (la respuesta llega a {@link #song}). */
+    static void askOld() { if (old() && listen()) xtCall(67, 2); }
+
+    /** Sube o baja el volumen por el servicio del equipo. false = esa pantalla no lo tiene o no está conectado. */
+    static boolean volume(int dir) {
+        if (!present || oldTestOff) return false;
+        boolean ear = listen();
+        if (!xtCall(dir > 0 ? 40 : 41, 0)) return false;
+        if (ear) ui.postDelayed(new Runnable() { public void run() { xtCall(46, 0); } }, 250);
+        return true;
+    }
+
     static String report() {
         if (!present) return "Pantalla TW (com.tw.bt): no aplica";
         return "Pantalla TW (com.tw.bt): pedidos " + asked + " · avisos " + got
             + (lastAt > 0 ? ", el último hace " + ((SystemClock.elapsedRealtime() - lastAt) / 1000) + " s: " + last : "")
             + "\n  botones por el servicio del equipo: " + xt
+            + (old() ? "\n  Bluetooth TW de antes: " + oldGot + " avisos: " + oldLast : "")
+            + (volOwn || volNow >= 0 ? "\n  volumen de la pantalla: " + (volNow < 0 ? "no lo dice" : String.valueOf(volNow)) + (volOwn ? " (botones por el servicio del equipo)" : "") : "")
             + (appSent > 0 ? "\n  botones a una app de la pantalla: " + appSent + " · " + appLast : "");
     }
 }

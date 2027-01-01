@@ -1,0 +1,9 @@
+Tracks on the map: open a GPX, KML, KMZ or GeoJSON file and see it on the home screen map, with its points.
+
+OBD-II scanner: up to 8 values in the top bar, and custom ones show their name.
+
+You can hide the home screen greeting.
+
+Safer backups and maps. Fewer freezes at startup.
+
+Topway with Android 8 and ROTISS units: Bluetooth song info. Topway: volume buttons.

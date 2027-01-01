@@ -317,8 +317,8 @@ final class OwnPid {
         String t = u == null ? "" : u.trim();
         if ("null".equalsIgnoreCase(t)) return "";
         String l = t.toLowerCase(Locale.US).replace(" ", "").replace("º", "°").replace("˚", "°").replace("\uFFFD", "°").replace("\u00C2", "");
-        if (l.equals("c") || l.equals("°c") || l.equals("degc") || l.equals("deg.c") || l.equals("celsius")) return "°C";
-        if (l.equals("f") || l.equals("°f") || l.equals("degf") || l.equals("deg.f") || l.equals("fahrenheit")) return "°F";
+        if (l.equals("c") || l.equals("°c") || l.equals("c°") || l.equals("degc") || l.equals("deg.c") || l.equals("celsius")) return "°C";
+        if (l.equals("f") || l.equals("°f") || l.equals("f°") || l.equals("degf") || l.equals("deg.f") || l.equals("fahrenheit")) return "°F";
         if (l.equals("km/h") || l.equals("kph") || l.equals("kmh")) return "km/h";
         if (l.equals("kpa")) return "kPa";
         if (l.equals("v") || l.equals("volt") || l.equals("volts")) return "V";
