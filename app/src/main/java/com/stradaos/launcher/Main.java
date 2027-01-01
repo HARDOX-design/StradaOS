@@ -13155,7 +13155,10 @@ public class Main extends Activity {
             TextView unit = tv(useMph() ? "mph" : "km/h", 17, MUTED, false);
             unit.setPadding((int) (8 * s), 0, 0, (int) (8 * s));
             num.addView(unit);
-            place(card, num, sx - 3, sy + 22, sw, 62);
+            if (FONT >= FONT_XL) {   // el número entero: en 62 no cabía y en Android 4 salía sin la parte de abajo
+                num.setBaselineAligned(false);
+                place(card, num, sx - 3, sy + 16, sw, 77);
+            } else place(card, num, sx - 3, sy + 22, sw, 62);
             // revoluciones del escáner a la derecha de la velocidad (Ajustes → «Revoluciones junto al velocímetro»);
             // solo si queda ancho para no pisar el número (con 3 cifras y la unidad ocupa ~150)
             if (sw >= 270) {
