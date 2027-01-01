@@ -12,8 +12,11 @@ for t, d in D.items():
     if not a or not b: print('FALLA | letra 3XL en %s | falta una medida' % t); continue
     A = {}
     for m in a:
-        if m: A.setdefault(re.sub(r'\d', '0', m.group(3)), float(m.group(1)))
-    R = [(float(m.group(1)) / A[k], m.group(2), m.group(3)[:22], A[k]) for m in b if m for k in [re.sub(r'\d', '0', m.group(3))] if k in A]
+        if m: A.setdefault(re.sub(r'\d+', '0', m.group(3)), []).append(float(m.group(1)))   # los repetidos («19°») se comparan en su orden
+    R = []
+    for m in b:
+        q = A.get(re.sub(r'\d+', '0', m.group(3))) if m else None
+        if q: v = q.pop(0); R.append((float(m.group(1)) / v, m.group(2), m.group(3)[:22], v))
     if not R: print('FALLA | letra 3XL en %s | sin textos en común' % t); continue
     av = sum(r[0] for r in R) / len(R)
     small = [r for r in R if r[0] < 0.97]

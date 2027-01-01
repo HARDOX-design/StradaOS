@@ -6757,9 +6757,10 @@ public class Main extends Activity {
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding((int) (10 * s), 0, 0, 0);
-        cdCityTv = tv("Mapa", 16, TEXT, true);
+        final float two = Math.min(FONT, 1.4f) / fontUi();   // dos renglones en 52: con más, la «g» de «Navegar» salía cortada
+        cdCityTv = tvx("Mapa", 16 * two, TEXT, true);
         col.addView(cdCityTv);
-        faroPillTv = tv("", 12, MUTED, false);
+        faroPillTv = tvx("", 12 * two, MUTED, false);
         faroPillTv.setPadding(0, (int) (3 * s), 0, 0);
         col.addView(faroPillTv);
         blk.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
@@ -12997,7 +12998,7 @@ public class Main extends Activity {
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding((int) (9 * s), 0, 0, 0);
-        TextView t = tv(title, 13, TEXT, true);
+        TextView t = tvx(title, 13 * (FONT > FONT_XL ? 1.08f : 1), TEXT, true);
         col.addView(t);
         TextView sub = tv("", 10, MUTED, false);
         sub.setPadding(0, (int) (2 * s), 0, 0);

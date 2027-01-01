@@ -2072,7 +2072,7 @@ if part c263; then
       adb shell am start -n $ACT --es prueba diseno:letra-3 >/dev/null 2>&1; sleep 3; step c263-mx-$t inicio 4; mide $t-xl
       adb shell am start -n $ACT --es prueba diseno:letra-5 >/dev/null 2>&1; sleep 3
     done
-    python3 .github/scripts/letra.py $CL | tee -a $CA
+    python3 .github/scripts/letra.py $CL | tee -a $CA | tee /dev/stderr | grep "^FALLA" >> $OUT/CIERRES.txt; [ -s $OUT/CIERRES.txt ] || rm -f $OUT/CIERRES.txt
     for c in 11 5 3 4 1 2 7 8 6 9 10; do step c263-a3-$c ajustes:$c 4; done
     step c263-a3-inicio inicio 3; step c263-a3-cajon cajon 5 1; step c263-a3-ayuda ayuda:menu 4 1; step c263-a3-musica ayuda:musica 4 1; step c263-a3-rep reporte:musica 5 1; adb shell input keyevent 4; sleep 1; adb shell input keyevent 4; sleep 1
     step c263-a3-de idioma:de 6; for c in 5 4 8 7; do step c263-a3-de-$c ajustes:$c 4; done; step c263-a3-es idioma:es 6
