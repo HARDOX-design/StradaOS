@@ -1,0 +1,60 @@
+<!--title: Pantallas Android de carro revisadas caso por caso: qué fallaba y cómo quedó-->
+<!--desc: Diecisiete radios reales con su chip, su Android verdadero y su carro: qué no funcionaba, cuál era la causa, qué versión de StradaOS lo arregló y qué sigue pendiente.-->
+<!--date: 2027-01-01-->
+<h1>Pantallas Android de carro revisadas caso por caso</h1>
+<p class="muted">Guía · 7 minutos de lectura</p>
+
+<p>Buscar «¿sirve en mi radio?» casi nunca da una respuesta útil, porque la marca de la caja dice muy poco. Lo que manda es la <b>plataforma</b>: el chip más el software de fábrica. Esta lista sale de los reportes públicos que los usuarios abren en nuestro <a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">GitHub</a>, con el equipo que cada uno declaró. Incluimos también lo que no se pudo arreglar.</p>
+
+<h2>La tabla</h2>
+<table class="tbl">
+<thead><tr><th>Plataforma y Android real</th><th>Carro</th><th>Qué fallaba</th><th>Cómo quedó</th></tr></thead>
+<tbody>
+<tr><td>Autochips AC8227, apps Clinkway · Android 4.2</td><td>Kia Picanto 2019</td><td>El Bluetooth no sonaba sin abrir la app de fábrica</td><td>Resuelto en la 2.9.0. Es nuestra pantalla de pruebas</td></tr>
+<tr><td>HCN / Hengchen, AC8227L · Android 8.1</td><td>Toyota Corolla Fielder 2014</td><td>Los botones servían, pero no salía el título</td><td>Resuelto en la 2.25.0</td></tr>
+<tr><td>FYT, UIS7862 · Android 10 · 1920×720</td><td>Mazda 6 2016</td><td>Sin canción ni botones por Bluetooth</td><td>Resuelto en la 2.49.0. La primera vez hay que abrir la app Bluetooth de fábrica para que suene</td></tr>
+<tr><td>FYT, UIS8581A (TS18) · Android 10, aunque dice 13</td><td>Renault Logan 2024</td><td>Sin canción por USB ni Bluetooth, y los pitidos del mapa dejaban muda la radio</td><td>Canción en la 2.49.0; botones y pitidos en la 2.58.0</td></tr>
+<tr><td>Topway (<code>com.tw.bt</code>)</td><td>Volkswagen Jetta</td><td>Sin canción ni botones por Bluetooth</td><td>Resuelto en la 2.47.0</td></tr>
+<tr><td>Topway TS10S, UIS7862A · Android 12</td><td>Mazda CX-5 2019</td><td>Una canción vieja del Bluetooth tapaba la de YouTube Music</td><td>Resuelto en la 2.57.0. En algunos casos el celular no suena hasta elegir la fuente Bluetooth: pendiente</td></tr>
+<tr><td>Topway, Unisoc sp7731e · Android 8.1</td><td>No indicado</td><td>Sin título, y ▶ nunca pausaba</td><td>Título confirmado en la 2.62.0; la pausa está en esa versión, a la espera de confirmación</td></tr>
+<tr><td>NWD, Allwinner T3 · Android 10</td><td>Hyundai Tucson 2013</td><td>Salía la canción, pero los botones no hacían nada</td><td>Resuelto en la 2.55.1, confirmado por el dueño</td></tr>
+<tr><td>NWD, K2401</td><td>No indicado</td><td>La música USB de fábrica no aparecía</td><td>Resuelto en la 2.57.0</td></tr>
+<tr><td>Microntek / HCT MTCD, Rockchip PX5 · Android 6.0.1</td><td>Hyundai Sonata 2014</td><td>El Bluetooth figuraba desconectado y sin canción</td><td>Resuelto en la 2.58.0, confirmado. La radio FM sigue pendiente</td></tr>
+<tr><td>Goodocom / Soling, Allwinner T3 · Android 4.4.2</td><td>No indicado (radio Symphony)</td><td>El botón ▶ no iniciaba la música</td><td>Resuelto en la 2.58.0, confirmado</td></tr>
+<tr><td>Bluetooth nFore · Android 4.4.2</td><td>Changan Eado 2020</td><td>Sin título ni botones con un iPhone</td><td>Resuelto en la 2.58.0, confirmado</td></tr>
+<tr><td>ROTISS, Unisoc SP9853i · Android 8.1</td><td>Honda Breeze</td><td>El título llegaba vacío y su app de música no se podía elegir</td><td>Resuelto en la 2.62.0, confirmado</td></tr>
+<tr><td>Pantalla vertical, CPU 8239 · Android 13</td><td>Toyota Land Cruiser 2008</td><td>El escáner OBD-II no volvía al encender el carro</td><td>Resuelto en la 2.54.0, confirmado</td></tr>
+<tr><td>Genérica MT8321 · Android 9</td><td>Gasolina, CAN</td><td>Alerta falsa de «215 °C» en el aire de admisión</td><td>Corregido en la 2.55.0</td></tr>
+<tr><td>Allwinner T3L, y T3 con Android 5.1.2</td><td>Toyota y Buick Verano 2017</td><td>La canción del Bluetooth nunca llega</td><td>En estudio</td></tr>
+<tr><td>Radio de fábrica Honda · Android 6.0.1</td><td>Honda Insight 2022</td><td>El botón «Instalar» no responde</td><td>Sin solución: todo apunta a que la marca bloquea las instalaciones</td></tr>
+</tbody>
+</table>
+
+<h2>Lo que se repite en casi todos los casos</h2>
+<p><b>La versión de Android de la caja suele ser falsa.</b> Un dueño escribió «según la app dice 13, yo sospecho que es 10», y tenía razón. Otro reportó «Android 15 (API 28)», que es imposible: la API 28 es Android 9. El número de API no miente; te explicamos cómo verlo en <a href="@/guias/pantalla-android-real.html">qué Android tiene de verdad tu pantalla</a>.</p>
+<p><b>El problema más común es la música por Bluetooth,</b> y no porque el sonido falle, sino porque cada fabricante guarda el título y los botones en un lugar distinto. De los diecisiete casos de la tabla, la gran mayoría es de ese tipo. Si es el tuyo, sigue con <a href="@/guias/bluetooth-por-fabricante.html">cómo reparte la música cada fabricante</a>.</p>
+<p><b>Dos radios con el mismo chip pueden comportarse al revés.</b> El UIS7862 aparece en una FYT y en una Topway, y necesitaron arreglos que no se parecen en nada. El Allwinner T3 aparece en al menos tres plataformas. Por eso comprar «la que tiene el mismo procesador» no garantiza nada.</p>
+
+<!--ad-->
+
+<h2>Cómo leer la columna «Cómo quedó»</h2>
+<ul>
+<li><b>Resuelto:</b> el cambio está en la versión que se indica. Si ya tienes esa versión o una más nueva, no tienes que activar nada.</li>
+<li><b>Confirmado:</b> además, el dueño de esa radio lo probó en su carro y nos lo escribió.</li>
+<li><b>Corregido:</b> encontramos la causa y la arreglamos, pero nadie con esa radio nos ha contado el resultado.</li>
+<li><b>En estudio o pendiente:</b> sabemos qué pasa o parte de lo que pasa, y todavía no hay arreglo.</li>
+</ul>
+<p>Cada arreglo para una plataforma se activa solo en esa plataforma. Aprendimos la razón por las malas: en la versión 2.54.0, una regla pensada para una app de conexión quedó activa para todas y rompió los botones de la música de un usuario que no tenía nada que ver. Se corrigió en la 2.54.1 y desde entonces cada cambio se prueba también en una radio «normal», que no debe cambiar.</p>
+
+<h2>¿Tu radio no está en la lista?</h2>
+<p>Que no aparezca no significa que no sirva. La mayoría de las radios funciona sin arreglos especiales y sus dueños nunca escriben. StradaOS necesita Android 4.1 o más nuevo y se desinstala como cualquier app, así que probar no compromete nada.</p>
+<p>Si algo falla, estos cuatro datos nos permiten ubicar tu plataforma y a veces resolverlo en una sola versión:</p>
+<ol class="steps">
+<li>El número de API que aparece en StradaOS → Ajustes → Acerca de.</li>
+<li>Una foto de «Información del equipo» en los ajustes de la radio, donde se vean el chip y la versión del MCU.</li>
+<li>Qué app suena y cómo llega: Bluetooth, USB, Android Auto o una app instalada.</li>
+<li>La foto del diagnóstico del reproductor con la música sonando (Ajustes → Música).</li>
+</ol>
+<p>Las instrucciones completas están en <a href="@/contacto.html">Contacto</a>. Cuando un caso nuevo se resuelva, lo sumaremos a esta tabla.</p>
+
+<div class="note">Los datos del carro y del equipo son los que escribió cada usuario en su reporte. No publicamos nombres. Las marcas mencionadas pertenecen a sus dueños y no tienen relación con StradaOS.</div>

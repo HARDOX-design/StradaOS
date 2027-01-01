@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<script>(function(d){var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='oscuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches?'claro':'oscuro';d.setAttribute('data-tema',t)})(document.documentElement)</script>
+<title>False OBD-II scanner data: 215 °C, 0 volts and disconnects every 5 seconds · StradaOS</title>
+<meta content="What impossible ELM327 readings mean, why some clones disconnect in a loop, how to tell whether it&#x27;s the car, the scanner or the app, and what to do in each case." name="description"/>
+<meta content="#0A0B0E" name="theme-color"/>
+<meta content="StradaOS" property="og:site_name"/>
+<meta content="False OBD-II scanner data: 215 °C, 0 volts and disconnects every 5 seconds · StradaOS" property="og:title"/>
+<meta content="What impossible ELM327 readings mean, why some clones disconnect in a loop, how to tell whether it&#x27;s the car, the scanner or the app, and what to do in each case." property="og:description"/>
+<meta content="https://stradaos.org/img/og.png" property="og:image"/>
+<meta content="https://stradaos.org/en/guias/obd2-datos-falsos.html" property="og:url"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="article" property="og:type"/>
+<link href="/img/favicon.png" rel="icon"/>
+<link href="https://stradaos.org/en/guias/obd2-datos-falsos.html" rel="canonical"/>
+<link rel="alternate" hreflang="es" href="https://stradaos.org/guias/obd2-datos-falsos.html"/>
+<link rel="alternate" hreflang="en" href="https://stradaos.org/en/guias/obd2-datos-falsos.html"/>
+<link rel="alternate" hreflang="x-default" href="https://stradaos.org/guias/obd2-datos-falsos.html"/>
+<link href="/web.css" rel="stylesheet"/>
+
+<link href="/doc.css" rel="stylesheet"/>
+<meta content="ca-pub-6147538339346917" name="google-adsense-account"/>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6147538339346917"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "False OBD-II scanner data: 215 °C, 0 volts and disconnects every 5 seconds", "description": "What impossible ELM327 readings mean, why some clones disconnect in a loop, how to tell whether it's the car, the scanner or the app, and what to do in each case.", "inLanguage": "en", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "StradaOS", "url": "https://stradaos.org/"}, "publisher": {"@type": "Organization", "name": "StradaOS", "logo": {"@type": "ImageObject", "url": "https://stradaos.org/img/logo-192.png"}}, "mainEntityOfPage": "https://stradaos.org/en/guias/obd2-datos-falsos.html", "image": "https://stradaos.org/img/og.png"}</script>
+</head>
+<body>
+<div class="lee" aria-hidden="true"><i data-lee></i></div>
+<header class="cab"><div class="wrap nav">
+<a class="brand" href="/?lang=en"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a>
+<ul><li><a href="/?lang=en">Home</a></li><li><a href="/en/guias/" class="on" aria-current="page">Guides</a></li><li><a href="/en/preguntas.html">FAQ</a></li><li><a href="/en/novedades.html">What&#x27;s new</a></li><li><a href="/en/acerca.html">About</a></li><li><a href="/en/donar.html">Donate</a></li></ul>
+<div class="lang" data-enlaces><button type="button" class="lang-btn bic" aria-haspopup="true" aria-expanded="false" aria-label="Languages"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>EN</button><div class="lang-menu"><a href="/guias/obd2-datos-falsos.html" hreflang="es" lang="es"><b>ES</b>Español</a><a href="/en/guias/obd2-datos-falsos.html" hreflang="en" lang="en" class="on"><b>EN</b>English</a></div></div>
+<button type="button" class="bic sol" data-sol aria-label="Switch between light and dark mode"><i data-ico="dark_mode" style="display:contents"></i><i data-ico="light_mode" style="display:contents"></i></button>
+<a class="bic gh" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="20"></i><span data-gh="estrellas"></span></a>
+<a class="btn btn-a btn-s nav-dl" href="/en/descargar.html" aria-label="Download"><i data-ico="download" data-s="20"></i><span>Download</span></a>
+<button type="button" class="bic menu-b" aria-expanded="false" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16v2H4zM4 15h16v2H4z"/></svg></button>
+</div></header>
+<nav class="menu-m" aria-label="Menu"></nav>
+<main>
+<div class="wrap"><div class="also" id="also" hidden></div></div>
+<div class="dh con"><div class="luz" aria-hidden="true"><i></i><i></i></div><div class="wrap dh-t"><a class="mig" href="/en/guias/">Guides</a><h1>False <span class="nb">OBD-II</span> scanner data: 215 °C, 0 volts and disconnect loops</h1><p class="muted">Guide · 6 min read</p></div><div class="wrap dh-v"><div data-incl="30"><div class="unidad"><div class="unidad-p"><img src="/img/obd-panel-en.webp" alt="" width="1536" height="900"/></div><i class="brillo"></i></div></div></div></div><div class="wrap cuerpo"><aside class="toc"><b>On this page</b><ol><li><a href="#s1">215 °C: the car is saying “I don't have that”</a></li><li><a href="#s2">0 volts when you turn the key</a></li><li><a href="#s3">It connects and drops every 5 seconds</a></li><li><a href="#s4">Absurd fuel consumption</a></li><li><a href="#s5">Is it the car, the scanner or the app?</a></li><li><a href="#s6">When to take it seriously</a></li></ol></aside><article class="doc"><p>The engine is cold, the car is parked, and the unit warns: “Intake air temperature too high: 215 °C”. It's scary, but the number gives the mistake away. A cheap OBD-II scanner delivers useful data most of the time and, now and then, impossible figures. These are real cases we had to solve, and how to tell them from a genuine fault.</p>
+
+<h2 id="s1">215 °C: the car is saying “I don't have that”</h2>
+<p>The OBD-II protocol sends temperatures in a single byte, from 0 to 255, and you subtract 40 to get degrees. When a car lacks a sensor it shouldn't answer. Some answer with the highest value instead: 255 − 40 = <b>215 °C</b> (419 °F). With 254 you get 214 °C.</p>
+<p>The owner of a car whose list of available data did not include <code>0F</code>, intake air temperature, worked it out. So remember the number: <b>215 °C on any OBD temperature isn't heat, it's a missing sensor.</b> StradaOS shows it as “—” since 2.55.0, and does the same with coolant, oil, outside air and catalyst. If you see it in another app, you can safely ignore it.</p>
+
+<h2 id="s2">0 volts when you turn the key</h2>
+<p>Another scanner answered 0.0 V for the first few seconds, and the low voltage alert repeated every 20 seconds. Logic rules it out: the scanner is powered by the very battery it measures. With less than 6 V it would be off and couldn't answer anything.</p>
+<p>These are the figures that do deserve attention on a 12 V system:</p>
+<table class="tbl">
+<thead><tr><th>Reading</th><th>Engine off</th><th>Engine running</th></tr></thead>
+<tbody>
+<tr><td>Above 15 V</td><td>Shouldn't happen</td><td>Possible bad regulator: have it checked</td></tr>
+<tr><td>13.5 to 14.8 V</td><td>Just switched off, or on a charger</td><td>Normal, the alternator is charging</td></tr>
+<tr><td>12.4 to 12.8 V</td><td>Charged battery</td><td>The alternator may not be charging</td></tr>
+<tr><td>Below 12 V</td><td>Low battery</td><td>Careful: the car may stall</td></tr>
+</tbody>
+</table>
+<p>Some modern cars lower charging on purpose for short periods to save fuel. That's why a sustained reading counts more than a single moment.</p>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+<h2 id="s3">It connects and drops every 5 seconds</h2>
+<p>The log of a user with an “ELM327 v1.5” in a Volkswagen Golf VI repeated endlessly: connected, five seconds, “the scanner isn't responding”, connected again. With the previous version of the app, the same scanner worked without trouble.</p>
+<p>The difference was reading speed. To refresh data faster, an app can request up to six values in a single question. The protocol allows it on CAN bus cars, but many clones don't support it: instead of replying that they don't understand, they go silent. We saw the same with some Wi-Fi scanners, and others that dropped when the app reset them on connecting.</p>
+<p>StradaOS detects that silence, goes back to reading one value at a time and remembers it for that scanner. In another app, look for an option called “fast reading”, “multiple PIDs per request” or “multi-PID” and turn it off.</p>
+
+<h2 id="s4">Absurd fuel consumption</h2>
+<p>One driver saw averages of 122 km per gallon in a Mazda CX-5. Two mistakes of ours were adding up. With the engine off, sensors keep their last reading and the program kept adding fuel. And when the scanner took between 5 and 15 seconds, it counted the distance but not the fuel. With both corrected, the average fell to 45.8 km per gallon, against roughly 39 on the dashboard.</p>
+<p>The gap that remains is normal. Most cars don't report how much fuel they burn: the app <b>calculates</b> it from the air entering the engine or from manifold pressure. It's good for comparing one trip with another, not for arguing with the gas pump.</p>
+
+<h2 id="s5">Is it the car, the scanner or the app?</h2>
+<ol class="steps">
+<li><b>See if the number is a limit.</b> 215, −40, 0 and 255 are the ends of the byte, not measurements.</li>
+<li><b>Look at the rest.</b> If RPM and coolant make sense and a single value is absurd, the connection is fine and your car doesn't have that value.</li>
+<li><b>Try another app with the same scanner.</b> If it doesn't drop there, the problem is how the first one asks.</li>
+<li><b>Try the scanner in another car.</b> If it fails in both, it's the scanner.</li>
+<li><b>Check that nothing else is using it.</b> A Bluetooth ELM327 serves one app at a time. If your phone is still connected, the head unit can't be.</li>
+</ol>
+
+<h2 id="s6">When to take it seriously</h2>
+<p>A real fault behaves differently: the value <b>climbs gradually</b>, stays there, and usually comes with another sign, such as the dashboard gauge or the engine light. Coolant that goes from 90 to 105 °C on a climb and doesn't come down is a reason to stop somewhere safe. That's why StradaOS alerts wait for a value to stay out of range for a while before warning you.</p>
+<p>If you're going to buy a new scanner, read <a href="/en/guias/escaner-obd2.html">which OBD-II scanner works on an Android head unit</a> first.</p>
+
+<div class="note">This guide helps you interpret the data; it doesn't replace a mechanic's diagnosis.</div></article></div><nav class="wrap more"><h2>More guides</h2><div class="carril"><a class="gcard" href="/en/guias/pantallas-revisadas.html"><i class="mn"><img src="/img/comunidad/carro-winca.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Android car head units reviewed case by case: what failed and how it ended</b></a><a class="gcard" href="/en/guias/pantalla-android-real.html"><i class="mn"><img src="/img/guias/pantalla-android-real-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Is your car screen really Android? How to tell which version it runs</b></a><a class="gcard" href="/en/guias/error-al-instalar-apk.html"><i class="mn"><img src="/img/comunidad/carro-lada-granta.webp" alt="" loading="lazy" width="720" height="422"/></i><b>“There was a problem parsing the package” and other APK errors on a car head unit</b></a><a class="gcard" href="/en/guias/cambiar-pantalla-de-inicio.html"><i class="mn"><img src="/img/comunidad/carro-toyota-camry.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Changing your head unit&#x27;s home screen without getting stuck</b></a><a class="gcard" href="/en/guias/tipos-de-pantalla.html"><i class="mn"><img src="/img/comunidad/carro-tata-nexon.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Android car head units: the most common families and what to expect from each</b></a><a class="gcard" href="/en/guias/bluetooth-por-fabricante.html"><i class="mn"><img src="/img/comunidad/carro-buick.webp" alt="" loading="lazy" width="720" height="422"/></i><b>How each Android head unit maker shares Bluetooth music</b></a><a class="gcard" href="/en/guias/musica-bluetooth.html"><i class="mn"><img src="/img/guias/musica-bluetooth-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Bluetooth music on your car head unit: title, album art and buttons</b></a><a class="gcard" href="/en/guias/sonido-y-volumen.html"><i class="mn"><img src="/img/comunidad/carro-polonia.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Head unit volume doesn&#x27;t respond or the sound cuts out: what happens inside</b></a><a class="gcard" href="/en/guias/escaner-obd2.html"><i class="mn"><img src="/img/guias/escaner-obd2-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Which OBD-II scanner to buy and how to connect it to your car head unit</b></a><a class="gcard" href="/en/guias/android-4.html"><i class="mn"><img src="/img/guias/android-4-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>StradaOS on head units with Android 4.1, 4.2 and 4.4</b></a><a class="gcard" href="/en/guias/android-auto-carplay.html"><i class="mn"><img src="/img/guias/android-auto-carplay-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Android Auto and CarPlay on Chinese Android head units: what&#x27;s possible and what isn&#x27;t</b></a><a class="gcard" href="/en/guias/mapa-sin-conexion.html"><i class="mn"><img src="/img/guias/mapa-sin-conexion-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Offline map and voice navigation on your car head unit</b></a><a class="gcard" href="/en/guias/stradaos-link.html"><i class="mn"><img src="/img/guias/stradaos-link-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>StradaOS Link: your phone&#x27;s screen on the car head unit, no cables</b></a><a class="gcard" href="/en/guias/temas.html"><i class="mn"><img src="/img/guias/temas-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>StradaOS themes: free, paid and how to try them before buying</b></a><a class="gcard" href="/en/guias/mantenimientos.html"><i class="mn"><img src="/img/guias/mantenimientos-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Car maintenance on your screen: oil, brakes, insurance and more without forgetting anything</b></a></div></nav><div class="wrap"><div class="cierre rv"><img src="/img/logo-192.png" alt="" width="84" height="84" loading="lazy"/><div><h2>Try it on your screen</h2><p>Free, no accounts, from Android 4.1. If it's not for you, remove it and everything stays as it was.</p></div><div class="fila"><a class="btn btn-a" href="/en/descargar.html"><i data-ico="download" data-s="22"></i>Download</a><a class="btn btn-g" href="https://ko-fi.com/stradaos" rel="noopener" target="_blank"><i data-ico="kofi" data-s="24"></i>Ko-fi</a><a class="btn btn-g" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank"><i data-ico="github" data-s="20"></i><span data-gh="estrellas">GitHub</span></a></div></div></div>
+</main>
+<footer class="pieg"><div class="wrap">
+<div class="cols"><div><a class="brand" href="/?lang=en"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a><p>StradaOS is free, open source (GPL-3.0) and not for sale. Only download it from stradaos.org, Google Play or GitHub. Made in Colombia 🇨🇴.</p><div class="redes"><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="22"></i></a><a href="https://ko-fi.com/stradaos" rel="noopener" target="_blank" aria-label="Ko-fi"><i data-ico="kofi" data-s="24"></i></a></div></div><div><b>Product</b><a href="/en/descargar.html">Download</a><a href="/en/guias/">Guides</a><a href="/en/guia.html">Install guide</a><a href="/en/novedades.html">What&#x27;s new</a></div><div><b>Project</b><a href="/en/acerca.html">About</a><a href="/en/donar.html">Donate</a><a href="/en/contacto.html">Contact</a><a href="/en/preguntas.html">FAQ</a></div><div><b>Community</b><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">GitHub</a><a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">Report a problem</a><a href="https://ko-fi.com/stradaos" rel="noopener">Ko-fi</a></div><div><b>Legal</b><a href="/en/privacidad.html">Privacy</a><a href="/en/terminos.html">Terms of use</a></div></div>
+<p class="legal">Independent project, not affiliated with Google, Apple or any vehicle or screen maker. Android Auto is a trademark of Google LLC and CarPlay of Apple Inc. Don&#x27;t operate the screen while driving.</p>
+</div></footer>
+<button type="button" class="arriba" aria-label="Back to top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2l7 7-1.6 1.6-4.3-4.3V19h-2.2V9.5l-4.3 4.3L5 12.2z"/></svg></button>
+<script src="/iconos.js"></script>
+
+<script src="/web.js"></script>
+
+<script>
+(function(){
+  var O={"es": "/guias/obd2-datos-falsos.html"},N={"es": "Espa\u00f1ol", "en": "English", "fr": "Fran\u00e7ais", "it": "Italiano", "pt": "Portugu\u00eas", "ar": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"},A={"es": "Esta página también está en", "en": "This page is also available in", "fr": "Cette page existe aussi en", "it": "Questa pagina è disponibile anche in", "pt": "Esta página também está em", "ar": "هذه الصفحة متاحة أيضاً بـ"},cur='en';
+  var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+  if(q&&O[q]){location.replace(O[q]+location.hash);return;}
+  var n=(navigator.language||'').slice(0,2).toLowerCase();
+  if(n&&n!==cur&&O[n]){var b=document.getElementById('also');b.innerHTML=A[n]+' <a href="'+O[n]+'">'+N[n]+'</a>';b.setAttribute('lang',n);b.hidden=false;}
+})();
+</script>
+<script defer src="/ads.js"></script>
+</body>
+</html>

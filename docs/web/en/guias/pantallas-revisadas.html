@@ -1,0 +1,60 @@
+<!--title: Android car head units reviewed case by case: what failed and how it ended-->
+<!--desc: Seventeen real units with their chip, true Android version and car: what didn't work, what the cause was, which StradaOS version fixed it and what is still open.-->
+<!--date: 2027-01-01-->
+<h1>Android car head units reviewed case by case</h1>
+<p class="muted">Guide · 7 min read</p>
+
+<p>“Will it work on my unit?” rarely gets a useful answer, because the brand on the box says very little. What matters is the <b>platform</b>: the chip plus the factory software. This list comes from the public reports users open on our <a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">GitHub</a>, with the hardware each person declared. We also include what could not be fixed.</p>
+
+<h2>The table</h2>
+<table class="tbl">
+<thead><tr><th>Platform and real Android</th><th>Car</th><th>What failed</th><th>How it ended</th></tr></thead>
+<tbody>
+<tr><td>Autochips AC8227, Clinkway apps · Android 4.2</td><td>Kia Picanto 2019</td><td>Bluetooth stayed silent until the factory app was opened</td><td>Solved in 2.9.0. This is our own test unit</td></tr>
+<tr><td>HCN / Hengchen, AC8227L · Android 8.1</td><td>Toyota Corolla Fielder 2014</td><td>Buttons worked, but no song title</td><td>Solved in 2.25.0</td></tr>
+<tr><td>FYT, UIS7862 · Android 10 · 1920×720</td><td>Mazda 6 2016</td><td>No Bluetooth song or buttons</td><td>Solved in 2.49.0. The factory Bluetooth app must be opened once before sound comes out</td></tr>
+<tr><td>FYT, UIS8581A (TS18) · Android 10, though it claims 13</td><td>Renault Logan 2024</td><td>No USB or Bluetooth song, and map beeps muted the radio</td><td>Song in 2.49.0; buttons and beeps in 2.58.0</td></tr>
+<tr><td>Topway (<code>com.tw.bt</code>)</td><td>Volkswagen Jetta</td><td>No Bluetooth song or buttons</td><td>Solved in 2.47.0</td></tr>
+<tr><td>Topway TS10S, UIS7862A · Android 12</td><td>Mazda CX-5 2019</td><td>An old Bluetooth song covered the one playing in YouTube Music</td><td>Solved in 2.57.0. Sometimes the phone stays silent until the Bluetooth source is selected: still open</td></tr>
+<tr><td>Topway, Unisoc sp7731e · Android 8.1</td><td>Not stated</td><td>No title, and ▶ never paused</td><td>Title confirmed in 2.62.0; pause is in that version, waiting for confirmation</td></tr>
+<tr><td>NWD, Allwinner T3 · Android 10</td><td>Hyundai Tucson 2013</td><td>The song showed up, but the buttons did nothing</td><td>Solved in 2.55.1, confirmed by the owner</td></tr>
+<tr><td>NWD, K2401</td><td>Not stated</td><td>Music from the factory USB player was missing</td><td>Solved in 2.57.0</td></tr>
+<tr><td>Microntek / HCT MTCD, Rockchip PX5 · Android 6.0.1</td><td>Hyundai Sonata 2014</td><td>Bluetooth looked disconnected, no song</td><td>Solved in 2.58.0, confirmed. FM radio is still open</td></tr>
+<tr><td>Goodocom / Soling, Allwinner T3 · Android 4.4.2</td><td>Not stated (Symphony unit)</td><td>The ▶ button did not start the music</td><td>Solved in 2.58.0, confirmed</td></tr>
+<tr><td>nFore Bluetooth · Android 4.4.2</td><td>Changan Eado 2020</td><td>No title or buttons with an iPhone</td><td>Solved in 2.58.0, confirmed</td></tr>
+<tr><td>ROTISS, Unisoc SP9853i · Android 8.1</td><td>Honda Breeze</td><td>The title arrived empty and its music app could not be chosen</td><td>Solved in 2.62.0, confirmed</td></tr>
+<tr><td>Vertical unit, CPU 8239 · Android 13</td><td>Toyota Land Cruiser 2008</td><td>The OBD-II scanner did not come back after starting the car</td><td>Solved in 2.54.0, confirmed</td></tr>
+<tr><td>Generic MT8321 · Android 9</td><td>Petrol, CAN</td><td>False “215 °C” intake air alert</td><td>Corrected in 2.55.0</td></tr>
+<tr><td>Allwinner T3L, and T3 with Android 5.1.2</td><td>Toyota and Buick Verano 2017</td><td>The Bluetooth song never arrives</td><td>Under study</td></tr>
+<tr><td>Honda factory unit · Android 6.0.1</td><td>Honda Insight 2022</td><td>The Install button does not respond</td><td>No solution: everything suggests the brand blocks installs</td></tr>
+</tbody>
+</table>
+
+<h2>What comes up again and again</h2>
+<p><b>The Android version on the box is usually false.</b> One owner wrote that the app said 13 but he suspected 10, and he was right. Another reported “Android 15 (API 28)”, which is impossible: API 28 is Android 9. The API number doesn't lie; see <a href="@/guias/pantalla-android-real.html">which Android your screen really runs</a>.</p>
+<p><b>Bluetooth music is the most common problem,</b> and not because sound fails, but because every maker keeps the title and the buttons in a different place. Most of the seventeen cases above are of that kind. If it's yours too, continue with <a href="@/guias/bluetooth-por-fabricante.html">how each maker shares Bluetooth music</a>.</p>
+<p><b>Two units with the same chip can behave in opposite ways.</b> The UIS7862 appears in an FYT and in a Topway, and their fixes have nothing in common. The Allwinner T3 appears in at least three platforms. Buying “the one with the same processor” guarantees nothing.</p>
+
+<!--ad-->
+
+<h2>How to read the last column</h2>
+<ul>
+<li><b>Solved:</b> the change is in the version shown. With that version or a newer one, there is nothing to turn on.</li>
+<li><b>Confirmed:</b> the owner of that unit also tried it in the car and told us.</li>
+<li><b>Corrected:</b> we found the cause and fixed it, but nobody with that unit has reported back.</li>
+<li><b>Under study or open:</b> we know all or part of what happens, and there is no fix yet.</li>
+</ul>
+<p>Each platform fix only turns on for that platform. We learned why the hard way: in 2.54.0, a rule written for one phone-link app was active for everyone and broke the music buttons of a user who had nothing to do with it. We corrected it in 2.54.1, and since then every change is also tested on a “normal” unit that must stay the same.</p>
+
+<h2>Is your unit missing?</h2>
+<p>Not being listed doesn't mean it won't work. Most units need no special fix, and their owners never write to us. StradaOS needs Android 4.1 or newer and uninstalls like any other app, so trying it commits you to nothing.</p>
+<p>If something fails, these four details let us place your platform, and sometimes solve it in a single version:</p>
+<ol class="steps">
+<li>The API number in StradaOS → Settings → About.</li>
+<li>A photo of “Device information” in the unit's settings, showing the chip and the MCU version.</li>
+<li>Which app is playing and how it arrives: Bluetooth, USB, Android Auto or an installed app.</li>
+<li>A photo of the player diagnostics while music is playing (Settings → Music).</li>
+</ol>
+<p>Full instructions are on the <a href="@/contacto.html">Contact</a> page. When a new case is solved, we'll add it to this table.</p>
+
+<div class="note">Car and hardware details are what each user wrote in their report. We don't publish names. Brands belong to their owners and are not related to StradaOS.</div>

@@ -1,0 +1,53 @@
+<!--title: Cómo reparte la música Bluetooth cada fabricante de radios Android-->
+<!--desc: Topway, FYT, Microntek, NWD, Hengchen, Clinkway, Goodocom y CarService: qué app de fábrica usa cada una, por qué el título no llega a otras apps y cómo reconocer la tuya por el nombre del paquete.-->
+<!--date: 2027-01-01-->
+<h1>Cómo reparte la música Bluetooth cada fabricante de radios Android</h1>
+<p class="muted">Guía · 7 minutos de lectura</p>
+
+<p>En un celular, cualquier app puede preguntar qué canción está sonando: Android tiene una forma estándar de hacerlo. En las radios de carro esa puerta existe, pero muchos fabricantes no la usan. La app Bluetooth de fábrica sabe el título, lo muestra en su propia pantalla y no se lo cuenta a nadie más. Este artículo reúne lo que encontramos al revisar las apps de fábrica que nos enviaron los dueños de radios de ocho plataformas.</p>
+
+<h2>La forma estándar y por qué falla</h2>
+<p>Desde Android 5, una app de música publica una <b>sesión multimedia</b>: título, artista, tiempo, si suena o está en pausa y qué botones acepta. Spotify, YouTube Music o Poweramp lo hacen bien, y por eso su canción aparece en cualquier launcher después de dar el acceso a notificaciones.</p>
+<p>Con el Bluetooth de fábrica vimos cuatro variantes del mismo problema:</p>
+<ul>
+<li><b>No hay sesión.</b> La radio suena y Android cree que no suena nada.</li>
+<li><b>Hay sesión, pero vacía.</b> En una ROTISS, Android sabía que sonaba música y el título llegaba en blanco. En una Hengchen, la sesión tenía cero datos.</li>
+<li><b>Hay sesión y miente.</b> En una Topway con Android 8.1, el estado se quedaba en un «en pausa» viejo mientras la música sonaba, así que el botón siempre mandaba «reproducir» y nunca «pausar».</li>
+<li><b>El título se queda pegado.</b> En una Topway TS10S, la app de Bluetooth repetía la última canción cada vez que se le preguntaba, aunque el celular ya no estuviera conectado.</li>
+</ul>
+
+<h2>Cómo reconocer tu plataforma</h2>
+<p>El nombre comercial de la radio no ayuda, pero el <b>nombre del paquete</b> de sus apps sí. Lo ves en Ajustes → Apps (a veces hay que activar «Mostrar procesos del sistema») o en la carpeta <code>StradaDiag</code> que crea StradaOS al exportar el diagnóstico.</p>
+<table class="tbl">
+<thead><tr><th>Si ves este paquete</th><th>Tu plataforma es</th><th>Cómo comparte la canción</th></tr></thead>
+<tbody>
+<tr><td><code>com.clw.btmusic</code></td><td>Autochips con apps Clinkway</td><td>Un servicio propio que responde título, tiempo y botones</td></tr>
+<tr><td><code>com.tw.bt</code></td><td>Topway (TS10, TS10S y otras)</td><td>Hay que preguntarle; las versiones viejas no contestan y solo avisan al cambiar de canción</td></tr>
+<tr><td><code>com.syu.bt</code>, <code>com.syu.music</code></td><td>FYT / SYU (también TS18)</td><td>Un servicio del equipo que comparten la radio, el Bluetooth y la USB</td></tr>
+<tr><td><code>com.microntek.btmusic</code></td><td>Microntek / HCT (MTCD, PX5)</td><td>Avisos internos propios de Microntek</td></tr>
+<tr><td><code>com.nwd…</code></td><td>NWD (K2001, K2401, K2501)</td><td>Avisos para el título y un servicio aparte para los botones</td></tr>
+<tr><td><code>com.hcn…</code></td><td>HCN / Hengchen</td><td>Un servicio del sistema llamado <code>sourceinfo</code></td></tr>
+<tr><td><code>com.goodocom…</code></td><td>Goodocom / Soling (Android 4.4)</td><td>Un servicio de música Bluetooth propio</td></tr>
+<tr><td><code>com.car.bt</code>, <code>com.car.service</code></td><td>Radios con CarService, como ROTISS</td><td>Un servicio común para todas las fuentes</td></tr>
+</tbody>
+</table>
+
+<!--ad-->
+
+<h2>Lo que sí puedes arreglar tú</h2>
+<ol class="steps">
+<li><b>Da el acceso a notificaciones.</b> Es la causa más frecuente de «no aparece nada» con apps instaladas en la pantalla. En StradaOS: Ajustes → Música → Música de cualquier app.</li>
+<li><b>Sal de la app Bluetooth con Inicio, no con Atrás.</b> En las FYT y en otras, Atrás cierra la app y corta el audio.</li>
+<li><b>Abre la app Bluetooth una vez después de encender.</b> En las FYT y las Microntek el sonido lo enruta esa app. StradaOS puede abrirla y volver solo cuando el celular se conecta (Ajustes → Música → Audio Bluetooth); en Android 10 o más nuevo el sistema no deja que una app vuelva al frente por su cuenta.</li>
+<li><b>Cambia de canción una vez.</b> En las Topway viejas la radio solo avisa en el momento del cambio. Si abriste el launcher con la música ya sonando, el título aparece con la siguiente canción.</li>
+</ol>
+
+<h2>Una canción, dos caminos</h2>
+<p>Si usas Android Auto con el celular también conectado por Bluetooth, la misma canción llega dos veces: una por cada conexión. En una radio con Open Headunit el reproductor saltaba entre «Android Auto» y «Bluetooth» cada pocos segundos. La solución fue comparar los títulos: si son iguales, se queda la fuente de Android Auto, que además trae la carátula, y el Bluetooth solo aporta el tiempo.</p>
+
+<h2>¿Y en una tablet?</h2>
+<p>Una tablet común no puede recibir música de otro aparato por Bluetooth, porque Android solo activa ese papel de «parlante» en los equipos que el fabricante prepara para eso, como las radios de carro. Un usuario emparejó cuatro celulares con dos tablets y todos se desconectaban a los pocos segundos: no era una falla, simplemente no tenían ningún perfil de audio en común. En una tablet, reproduce la música en la propia tablet, o usa KDE Connect si solo quieres ver y controlar lo que suena en el celular.</p>
+
+<h2>Por qué no hay un arreglo único</h2>
+<p>Cada fila de la tabla es un idioma distinto. Para hablarlo hay que ver cómo lo usa la app de fábrica, y por eso StradaOS puede exportar esa app a un archivo (Ajustes → Música → Exportar la app de Bluetooth de fábrica). Con ese archivo y una foto del diagnóstico hemos agregado plataformas completas en un par de días; sin ellos solo queda adivinar. El archivo contiene las apps de fábrica y un informe técnico del equipo.</p>
+<p>El estado de cada radio está en <a href="@/guias/pantallas-revisadas.html">pantallas revisadas caso por caso</a>, y lo básico de carátulas y botones, en <a href="@/guias/musica-bluetooth.html">música por Bluetooth en la radio</a>.</p>

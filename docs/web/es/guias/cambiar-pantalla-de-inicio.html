@@ -1,0 +1,54 @@
+<!--title: Cambiar la pantalla de inicio de la radio sin quedar atrapado-->
+<!--desc: Cómo poner otro launcher en una radio Android de carro, por qué no conviene hacerlo desde el menú de fábrica, qué hacer si las apps dejan de abrir y cómo volver al menú original.-->
+<!--date: 2027-01-01-->
+<h1>Cambiar la pantalla de inicio de la radio sin quedar atrapado</h1>
+<p class="muted">Guía · 5 minutos de lectura</p>
+
+<p>Un launcher es una app como cualquier otra: la instalas, la eliges como inicio y, si no te gusta, la quitas. Eso es cierto en un celular y en la mayoría de las radios. Pero en algunas, el menú de fábrica hace más trabajo del que parece, y cambiarlo por el camino equivocado puede dejarte sin abrir ninguna app. Te contamos el caso que nos enseñó la diferencia y cómo evitarlo.</p>
+
+<h2>El caso: una radio que solo mostraba el inicio</h2>
+<p>En noviembre de 2026, un usuario con una radio Android 11 entró al <b>modo de fábrica</b>, el menú oculto con contraseña, y puso ahí StradaOS como app de arranque. Al reiniciar, el inicio funcionaba, pero ninguna app abría: parpadeaban y volvían atrás. Tampoco respondía la barra de notificaciones, y las ventanas para desinstalar se cerraban solas.</p>
+<p>La explicación más probable es que en varias radios con Android 10 o más nuevo el launcher original también se encarga de partes del sistema, como las ventanas de las apps. Si el modo de fábrica lo reemplaza <b>desde el arranque</b>, esas partes nunca se cargan. Con el método normal de Android, en cambio, el menú de fábrica sigue vivo por debajo y todo funciona.</p>
+
+<h2>La forma segura</h2>
+<ol class="steps">
+<li>Instala el launcher y ábrelo como una app normal. Úsalo así uno o dos días.</li>
+<li>Comprueba lo que de verdad importa: la cámara de reversa, la radio, las llamadas y los botones del volante.</li>
+<li>Toca el botón Inicio. Android preguntará qué app usar: elige la nueva y luego «Siempre». En StradaOS también puedes hacerlo desde Ajustes → Sistema → Pantalla de inicio.</li>
+<li>Reinicia la radio y vuelve a probar la reversa antes de salir a la calle.</li>
+</ol>
+<p><b>No uses el modo de fábrica para esto</b>, sobre todo en Android 10 o más nuevo. Ese menú está pensado para el instalador y cambia ajustes que no siempre se pueden deshacer desde la pantalla.</p>
+
+<h2>«Siempre vuelve al menú de fábrica»</h2>
+<p>Algunas radios ignoran tu elección y abren su propio menú al encender o al tocar Inicio. En StradaOS hay dos ajustes para eso, los dos en Ajustes → Sistema:</p>
+<ul>
+<li><b>Abrir StradaOS al encender,</b> para Android 4 a 9.</li>
+<li><b>Volver a StradaOS al tocar Inicio,</b> que detecta cuando aparece el menú de fábrica y regresa. Necesita el permiso de Accesibilidad.</li>
+</ul>
+<p>Ninguno reemplaza el menú original: solo lo tapan. Si los apagas, todo queda como venía.</p>
+
+<!--ad-->
+
+<h2>Si ya quedaste atrapado</h2>
+<p>Ve en orden y detente en cuanto recuperes el control:</p>
+<ol class="steps">
+<li><b>Reinicia de verdad.</b> Apaga el carro y espera un par de minutos, o usa el botón <b>RES</b> o <b>RST</b>, un agujero pequeño en el frente, con un clip.</li>
+<li><b>Abre el launcher de fábrica.</b> En StradaOS: Ajustes → Sistema → Salir de StradaOS → Abrir el launcher de fábrica.</li>
+<li><b>Desactiva StradaOS.</b> Está en el mismo menú y no necesita las ventanas de Android, que son justo lo que falla en este caso. Lo agregamos en la versión 2.14.0 por este reporte, y el usuario confirmó que lo sacó del bloqueo.</li>
+<li><b>Aprovecha los primeros segundos.</b> Mientras la radio termina de arrancar, a veces alcanzas a bajar la barra de notificaciones y entrar a los ajustes.</li>
+<li><b>Desde un computador,</b> si alguna vez activaste la depuración: <code>adb uninstall com.stradaos.launcher</code>.</li>
+<li><b>Como último recurso,</b> el restablecimiento de fábrica. Borra todas tus apps y ajustes.</li>
+</ol>
+<div class="note">Cuidado con el modo de recuperación: en muchas radios no ofrece un menú, sino que espera un archivo de firmware en una USB. Poner el firmware de otro modelo, aunque se parezca, puede dejar la radio inservible.</div>
+
+<h2>Lo que un launcher no puede cambiar</h2>
+<p>La cámara de reversa, los botones del volante y el aire acondicionado en pantalla no pasan por el launcher. Los maneja el <b>MCU</b>, un segundo chip de la radio, a través de la caja CAN del carro. Un usuario nos reportó que perdió la cámara y los botones del volante después de una actualización «CN» que le ofreció su pantalla: era una actualización del propio equipo, no del launcher.</p>
+<p>Si te pasa, busca en los ajustes de fábrica la sección «Vehículo» o «CANbus» y comprueba que tu marca y tu modelo sigan elegidos. Anota o fotografía esa configuración <b>antes</b> de aceptar cualquier actualización de la radio: es lo primero que se pierde y lo más difícil de adivinar después.</p>
+
+<h2>Antes de empezar, toma tres fotos</h2>
+<ul>
+<li>La pantalla «Información del equipo», con el chip y la versión del MCU.</li>
+<li>La configuración de CANbus o vehículo.</li>
+<li>El menú de fábrica original, para saber qué apps tenía.</li>
+</ul>
+<p>Con eso, tú o cualquier técnico podrán dejar la radio como estaba. Si aún no instalas StradaOS, sigue la <a href="@/guia.html">guía de instalación</a>; si el APK no abre, mira <a href="@/guias/error-al-instalar-apk.html">los errores más comunes al instalar</a>.</p>

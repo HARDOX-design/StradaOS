@@ -1,0 +1,54 @@
+<!--title: Changing your head unit's home screen without getting stuck-->
+<!--desc: How to use another launcher on an Android car head unit, why you shouldn't do it from the factory menu, what to do if apps stop opening, and how to get the original menu back.-->
+<!--date: 2027-01-01-->
+<h1>Changing your head unit's home screen without getting stuck</h1>
+<p class="muted">Guide · 5 min read</p>
+
+<p>A launcher is an app like any other: you install it, choose it as home and, if you don't like it, remove it. That's true on a phone and on most head units. On some, though, the factory menu does more work than it seems, and replacing it the wrong way can leave you unable to open any app. Here's the case that taught us the difference, and how to avoid it.</p>
+
+<h2>The case: a unit that only showed the home screen</h2>
+<p>In November 2026, a user with an Android 11 unit entered <b>factory mode</b>, the hidden menu with a password, and set StradaOS there as the startup app. After a restart the home screen worked, but no app would open: they flashed and went back. The notification bar didn't respond either, and the uninstall windows closed by themselves.</p>
+<p>The most likely explanation is that on several units with Android 10 or newer the original launcher also runs parts of the system, such as app windows. If factory mode replaces it <b>from startup</b>, those parts never load. With Android's normal method, the factory menu stays alive underneath and everything works.</p>
+
+<h2>The safe way</h2>
+<ol class="steps">
+<li>Install the launcher and open it like a normal app. Use it that way for a day or two.</li>
+<li>Check what really matters: the reversing camera, the radio, calls and steering wheel buttons.</li>
+<li>Tap Home. Android will ask which app to use: pick the new one and then “Always”. In StradaOS you can also do it from Settings → System → Home screen.</li>
+<li>Restart the unit and test reverse again before going out.</li>
+</ol>
+<p><b>Don't use factory mode for this</b>, especially on Android 10 or newer. That menu is meant for the installer and changes settings that can't always be undone from the screen.</p>
+
+<h2>“It always goes back to the factory menu”</h2>
+<p>Some units ignore your choice and open their own menu at startup or when you tap Home. StradaOS has two settings for that, both in Settings → System:</p>
+<ul>
+<li><b>Open StradaOS at startup,</b> for Android 4 to 9.</li>
+<li><b>Return to StradaOS when tapping Home,</b> which notices when the factory menu appears and comes back. It needs the Accessibility permission.</li>
+</ul>
+<p>Neither replaces the original menu: they only cover it. Turn them off and everything is as it came.</p>
+
+<!--ad-->
+
+<h2>If you're already stuck</h2>
+<p>Go in order and stop as soon as you regain control:</p>
+<ol class="steps">
+<li><b>Restart for real.</b> Turn the car off and wait a couple of minutes, or press the <b>RES</b> or <b>RST</b> button, a small hole on the front, with a paper clip.</li>
+<li><b>Open the factory launcher.</b> In StradaOS: Settings → System → Leave StradaOS → Open the factory launcher.</li>
+<li><b>Disable StradaOS.</b> It's in the same menu and doesn't need Android's windows, which are exactly what fails here. We added it in 2.14.0 because of this report, and the user confirmed it got him out.</li>
+<li><b>Use the first few seconds.</b> While the unit finishes starting, you can sometimes pull down the notification bar and reach the settings.</li>
+<li><b>From a computer,</b> if you ever turned on debugging: <code>adb uninstall com.stradaos.launcher</code>.</li>
+<li><b>As a last resort,</b> a factory reset. It erases all your apps and settings.</li>
+</ol>
+<div class="note">Be careful with recovery mode: many units don't offer a menu there, but wait for a firmware file on a USB drive. Flashing firmware from another model, even a similar one, can leave the unit unusable.</div>
+
+<h2>What a launcher can't change</h2>
+<p>The reversing camera, steering wheel buttons and on-screen climate don't go through the launcher. They are handled by the <b>MCU</b>, a second chip in the unit, through the car's CAN box. One user told us he lost the camera and the steering wheel buttons after a “CN” update his screen offered: it was an update of the unit itself, not of the launcher.</p>
+<p>If it happens to you, look for the “Vehicle” or “CANbus” section in the factory settings and check that your make and model are still selected. Write down or photograph that setup <b>before</b> accepting any unit update: it's the first thing to get lost and the hardest to guess later.</p>
+
+<h2>Before you start, take three photos</h2>
+<ul>
+<li>The “Device information” screen, with the chip and MCU version.</li>
+<li>The CANbus or vehicle setup.</li>
+<li>The original factory menu, so you know which apps it had.</li>
+</ul>
+<p>With those, you or any technician can put the unit back as it was. If you haven't installed StradaOS yet, follow the <a href="@/guia.html">install guide</a>; if the APK won't open, see <a href="@/guias/error-al-instalar-apk.html">the most common install errors</a>.</p>

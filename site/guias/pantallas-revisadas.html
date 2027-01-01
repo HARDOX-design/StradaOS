@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<script>(function(d){var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='oscuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches?'claro':'oscuro';d.setAttribute('data-tema',t)})(document.documentElement)</script>
+<title>Pantallas Android de carro revisadas caso por caso: qué fallaba y cómo quedó · StradaOS</title>
+<meta content="Diecisiete radios reales con su chip, su Android verdadero y su carro: qué no funcionaba, cuál era la causa, qué versión de StradaOS lo arregló y qué sigue pendiente." name="description"/>
+<meta content="#0A0B0E" name="theme-color"/>
+<meta content="StradaOS" property="og:site_name"/>
+<meta content="Pantallas Android de carro revisadas caso por caso: qué fallaba y cómo quedó · StradaOS" property="og:title"/>
+<meta content="Diecisiete radios reales con su chip, su Android verdadero y su carro: qué no funcionaba, cuál era la causa, qué versión de StradaOS lo arregló y qué sigue pendiente." property="og:description"/>
+<meta content="https://stradaos.org/img/og.png" property="og:image"/>
+<meta content="https://stradaos.org/guias/pantallas-revisadas.html" property="og:url"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="article" property="og:type"/>
+<link href="/img/favicon.png" rel="icon"/>
+<link href="https://stradaos.org/guias/pantallas-revisadas.html" rel="canonical"/>
+<link rel="alternate" hreflang="es" href="https://stradaos.org/guias/pantallas-revisadas.html"/>
+<link rel="alternate" hreflang="en" href="https://stradaos.org/en/guias/pantallas-revisadas.html"/>
+<link rel="alternate" hreflang="x-default" href="https://stradaos.org/guias/pantallas-revisadas.html"/>
+<link href="/web.css" rel="stylesheet"/>
+
+<link href="/doc.css" rel="stylesheet"/>
+<meta content="ca-pub-6147538339346917" name="google-adsense-account"/>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6147538339346917"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Pantallas Android de carro revisadas caso por caso: qué fallaba y cómo quedó", "description": "Diecisiete radios reales con su chip, su Android verdadero y su carro: qué no funcionaba, cuál era la causa, qué versión de StradaOS lo arregló y qué sigue pendiente.", "inLanguage": "es", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "StradaOS", "url": "https://stradaos.org/"}, "publisher": {"@type": "Organization", "name": "StradaOS", "logo": {"@type": "ImageObject", "url": "https://stradaos.org/img/logo-192.png"}}, "mainEntityOfPage": "https://stradaos.org/guias/pantallas-revisadas.html", "image": "https://stradaos.org/img/og.png"}</script>
+</head>
+<body>
+<div class="lee" aria-hidden="true"><i data-lee></i></div>
+<header class="cab"><div class="wrap nav">
+<a class="brand" href="/"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a>
+<ul><li><a href="/">Inicio</a></li><li><a href="/guias/" class="on" aria-current="page">Guías</a></li><li><a href="/preguntas.html">Preguntas</a></li><li><a href="/novedades.html">Novedades</a></li><li><a href="/acerca.html">Acerca de</a></li><li><a href="/donar.html">Donar</a></li></ul>
+<div class="lang" data-enlaces><button type="button" class="lang-btn bic" aria-haspopup="true" aria-expanded="false" aria-label="Idiomas"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>ES</button><div class="lang-menu"><a href="/guias/pantallas-revisadas.html" hreflang="es" lang="es" class="on"><b>ES</b>Español</a><a href="/en/guias/pantallas-revisadas.html" hreflang="en" lang="en"><b>EN</b>English</a></div></div>
+<button type="button" class="bic sol" data-sol aria-label="Cambiar entre modo claro y oscuro"><i data-ico="dark_mode" style="display:contents"></i><i data-ico="light_mode" style="display:contents"></i></button>
+<a class="bic gh" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="20"></i><span data-gh="estrellas"></span></a>
+<a class="btn btn-a btn-s nav-dl" href="/descargar.html" aria-label="Descargar"><i data-ico="download" data-s="20"></i><span>Descargar</span></a>
+<button type="button" class="bic menu-b" aria-expanded="false" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16v2H4zM4 15h16v2H4z"/></svg></button>
+</div></header>
+<nav class="menu-m" aria-label="Menú"></nav>
+<main>
+<div class="wrap"><div class="also" id="also" hidden></div></div>
+<div class="dh con"><div class="luz" aria-hidden="true"><i></i><i></i></div><div class="wrap dh-t"><a class="mig" href="/guias/">Guías</a><h1>Pantallas Android de carro revisadas caso por caso</h1><p class="muted">Guía · 7 minutos de lectura</p></div><div class="wrap dh-v"><div class="trio" aria-hidden="true"><img src="/img/comunidad/carro-winca.webp" alt="" loading="eager"/><img src="/img/comunidad/carro-tata-nexon.webp" alt="" loading="eager"/><img src="/img/comunidad/carro-lada-granta.webp" alt="" loading="eager"/></div></div></div><div class="wrap cuerpo"><aside class="toc"><b>En esta página</b><ol><li><a href="#s1">La tabla</a></li><li><a href="#s2">Lo que se repite en casi todos los casos</a></li><li><a href="#s3">Cómo leer la columna «Cómo quedó»</a></li><li><a href="#s4">¿Tu radio no está en la lista?</a></li></ol></aside><article class="doc"><p>Buscar «¿sirve en mi radio?» casi nunca da una respuesta útil, porque la marca de la caja dice muy poco. Lo que manda es la <b>plataforma</b>: el chip más el software de fábrica. Esta lista sale de los reportes públicos que los usuarios abren en nuestro <a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">GitHub</a>, con el equipo que cada uno declaró. Incluimos también lo que no se pudo arreglar.</p>
+
+<h2 id="s1">La tabla</h2>
+<table class="tbl">
+<thead><tr><th>Plataforma y Android real</th><th>Carro</th><th>Qué fallaba</th><th>Cómo quedó</th></tr></thead>
+<tbody>
+<tr><td>Autochips AC8227, apps Clinkway · Android 4.2</td><td>Kia Picanto 2019</td><td>El Bluetooth no sonaba sin abrir la app de fábrica</td><td>Resuelto en la 2.9.0. Es nuestra pantalla de pruebas</td></tr>
+<tr><td>HCN / Hengchen, AC8227L · Android 8.1</td><td>Toyota Corolla Fielder 2014</td><td>Los botones servían, pero no salía el título</td><td>Resuelto en la 2.25.0</td></tr>
+<tr><td>FYT, UIS7862 · Android 10 · 1920×720</td><td>Mazda 6 2016</td><td>Sin canción ni botones por Bluetooth</td><td>Resuelto en la 2.49.0. La primera vez hay que abrir la app Bluetooth de fábrica para que suene</td></tr>
+<tr><td>FYT, UIS8581A (TS18) · Android 10, aunque dice 13</td><td>Renault Logan 2024</td><td>Sin canción por USB ni Bluetooth, y los pitidos del mapa dejaban muda la radio</td><td>Canción en la 2.49.0; botones y pitidos en la 2.58.0</td></tr>
+<tr><td>Topway (<code>com.tw.bt</code>)</td><td>Volkswagen Jetta</td><td>Sin canción ni botones por Bluetooth</td><td>Resuelto en la 2.47.0</td></tr>
+<tr><td>Topway TS10S, UIS7862A · Android 12</td><td>Mazda CX-5 2019</td><td>Una canción vieja del Bluetooth tapaba la de YouTube Music</td><td>Resuelto en la 2.57.0. En algunos casos el celular no suena hasta elegir la fuente Bluetooth: pendiente</td></tr>
+<tr><td>Topway, Unisoc sp7731e · Android 8.1</td><td>No indicado</td><td>Sin título, y ▶ nunca pausaba</td><td>Título confirmado en la 2.62.0; la pausa está en esa versión, a la espera de confirmación</td></tr>
+<tr><td>NWD, Allwinner T3 · Android 10</td><td>Hyundai Tucson 2013</td><td>Salía la canción, pero los botones no hacían nada</td><td>Resuelto en la 2.55.1, confirmado por el dueño</td></tr>
+<tr><td>NWD, K2401</td><td>No indicado</td><td>La música USB de fábrica no aparecía</td><td>Resuelto en la 2.57.0</td></tr>
+<tr><td>Microntek / HCT MTCD, Rockchip PX5 · Android 6.0.1</td><td>Hyundai Sonata 2014</td><td>El Bluetooth figuraba desconectado y sin canción</td><td>Resuelto en la 2.58.0, confirmado. La radio FM sigue pendiente</td></tr>
+<tr><td>Goodocom / Soling, Allwinner T3 · Android 4.4.2</td><td>No indicado (radio Symphony)</td><td>El botón ▶ no iniciaba la música</td><td>Resuelto en la 2.58.0, confirmado</td></tr>
+<tr><td>Bluetooth nFore · Android 4.4.2</td><td>Changan Eado 2020</td><td>Sin título ni botones con un iPhone</td><td>Resuelto en la 2.58.0, confirmado</td></tr>
+<tr><td>ROTISS, Unisoc SP9853i · Android 8.1</td><td>Honda Breeze</td><td>El título llegaba vacío y su app de música no se podía elegir</td><td>Resuelto en la 2.62.0, confirmado</td></tr>
+<tr><td>Pantalla vertical, CPU 8239 · Android 13</td><td>Toyota Land Cruiser 2008</td><td>El escáner OBD-II no volvía al encender el carro</td><td>Resuelto en la 2.54.0, confirmado</td></tr>
+<tr><td>Genérica MT8321 · Android 9</td><td>Gasolina, CAN</td><td>Alerta falsa de «215 °C» en el aire de admisión</td><td>Corregido en la 2.55.0</td></tr>
+<tr><td>Allwinner T3L, y T3 con Android 5.1.2</td><td>Toyota y Buick Verano 2017</td><td>La canción del Bluetooth nunca llega</td><td>En estudio</td></tr>
+<tr><td>Radio de fábrica Honda · Android 6.0.1</td><td>Honda Insight 2022</td><td>El botón «Instalar» no responde</td><td>Sin solución: todo apunta a que la marca bloquea las instalaciones</td></tr>
+</tbody>
+</table>
+
+<h2 id="s2">Lo que se repite en casi todos los casos</h2>
+<p><b>La versión de Android de la caja suele ser falsa.</b> Un dueño escribió «según la app dice 13, yo sospecho que es 10», y tenía razón. Otro reportó «Android 15 (API 28)», que es imposible: la API 28 es Android 9. El número de API no miente; te explicamos cómo verlo en <a href="/guias/pantalla-android-real.html">qué Android tiene de verdad tu pantalla</a>.</p>
+<p><b>El problema más común es la música por Bluetooth,</b> y no porque el sonido falle, sino porque cada fabricante guarda el título y los botones en un lugar distinto. De los diecisiete casos de la tabla, la gran mayoría es de ese tipo. Si es el tuyo, sigue con <a href="/guias/bluetooth-por-fabricante.html">cómo reparte la música cada fabricante</a>.</p>
+<p><b>Dos radios con el mismo chip pueden comportarse al revés.</b> El UIS7862 aparece en una FYT y en una Topway, y necesitaron arreglos que no se parecen en nada. El Allwinner T3 aparece en al menos tres plataformas. Por eso comprar «la que tiene el mismo procesador» no garantiza nada.</p>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+<h2 id="s3">Cómo leer la columna «Cómo quedó»</h2>
+<ul>
+<li><b>Resuelto:</b> el cambio está en la versión que se indica. Si ya tienes esa versión o una más nueva, no tienes que activar nada.</li>
+<li><b>Confirmado:</b> además, el dueño de esa radio lo probó en su carro y nos lo escribió.</li>
+<li><b>Corregido:</b> encontramos la causa y la arreglamos, pero nadie con esa radio nos ha contado el resultado.</li>
+<li><b>En estudio o pendiente:</b> sabemos qué pasa o parte de lo que pasa, y todavía no hay arreglo.</li>
+</ul>
+<p>Cada arreglo para una plataforma se activa solo en esa plataforma. Aprendimos la razón por las malas: en la versión 2.54.0, una regla pensada para una app de conexión quedó activa para todas y rompió los botones de la música de un usuario que no tenía nada que ver. Se corrigió en la 2.54.1 y desde entonces cada cambio se prueba también en una radio «normal», que no debe cambiar.</p>
+
+<h2 id="s4">¿Tu radio no está en la lista?</h2>
+<p>Que no aparezca no significa que no sirva. La mayoría de las radios funciona sin arreglos especiales y sus dueños nunca escriben. StradaOS necesita Android 4.1 o más nuevo y se desinstala como cualquier app, así que probar no compromete nada.</p>
+<p>Si algo falla, estos cuatro datos nos permiten ubicar tu plataforma y a veces resolverlo en una sola versión:</p>
+<ol class="steps">
+<li>El número de API que aparece en StradaOS → Ajustes → Acerca de.</li>
+<li>Una foto de «Información del equipo» en los ajustes de la radio, donde se vean el chip y la versión del MCU.</li>
+<li>Qué app suena y cómo llega: Bluetooth, USB, Android Auto o una app instalada.</li>
+<li>La foto del diagnóstico del reproductor con la música sonando (Ajustes → Música).</li>
+</ol>
+<p>Las instrucciones completas están en <a href="/contacto.html">Contacto</a>. Cuando un caso nuevo se resuelva, lo sumaremos a esta tabla.</p>
+
+<div class="note">Los datos del carro y del equipo son los que escribió cada usuario en su reporte. No publicamos nombres. Las marcas mencionadas pertenecen a sus dueños y no tienen relación con StradaOS.</div></article></div><nav class="wrap more"><h2>Más guías</h2><div class="carril"><a class="gcard" href="/guias/pantalla-android-real.html"><i class="mn"><img src="/img/guias/pantalla-android-real-es.webp" alt="" loading="lazy" width="720" height="422"/></i><b>¿Tu pantalla es Android de verdad? Cómo saber qué versión tiene</b></a><a class="gcard" href="/guias/error-al-instalar-apk.html"><i class="mn"><img src="/img/comunidad/carro-lada-granta.webp" alt="" loading="lazy" width="720" height="422"/></i><b>«Error al analizar el paquete» y otros fallos al instalar un APK en la radio del carro</b></a><a class="gcard" href="/guias/cambiar-pantalla-de-inicio.html"><i class="mn"><img src="/img/comunidad/carro-toyota-camry.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Cambiar la pantalla de inicio de la radio sin quedar atrapado</b></a><a class="gcard" href="/guias/tipos-de-pantalla.html"><i class="mn"><img src="/img/comunidad/carro-tata-nexon.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Radios Android de carro: las familias más comunes y qué esperar de cada una</b></a><a class="gcard" href="/guias/bluetooth-por-fabricante.html"><i class="mn"><img src="/img/comunidad/carro-buick.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Cómo reparte la música Bluetooth cada fabricante de radios Android</b></a><a class="gcard" href="/guias/musica-bluetooth.html"><i class="mn"><img src="/img/guias/musica-bluetooth-es.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Música por Bluetooth en la radio del carro: título, carátula y botones</b></a><a class="gcard" href="/guias/sonido-y-volumen.html"><i class="mn"><img src="/img/comunidad/carro-polonia.webp" alt="" loading="lazy" width="720" height="422"/></i><b>El volumen de la radio no obedece o el sonido se corta: qué pasa por dentro</b></a><a class="gcard" href="/guias/escaner-obd2.html"><i class="mn"><img src="/img/guias/escaner-obd2-es.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Qué escáner OBD-II comprar y cómo conectarlo a la radio del carro</b></a><a class="gcard" href="/guias/obd2-datos-falsos.html"><i class="mn"><img src="/img/obd-panel-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Datos falsos del escáner OBD-II: 215 °C, 0 voltios y desconexiones cada 5 segundos</b></a><a class="gcard" href="/guias/android-4.html"><i class="mn"><img src="/img/guias/android-4-es.webp" alt="" loading="lazy" width="720" height="422"/></i><b>StradaOS en pantallas con Android 4.1, 4.2 y 4.4</b></a><a class="gcard" href="/guias/android-auto-carplay.html"><i class="mn"><img src="/img/guias/android-auto-carplay-es.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Android Auto y CarPlay en radios Android chinas: qué sí se puede y qué no</b></a><a class="gcard" href="/guias/mapa-sin-conexion.html"><i class="mn"><img src="/img/guias/mapa-sin-conexion-es.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Mapa sin conexión y navegación por voz en la radio del carro</b></a><a class="gcard" href="/guias/stradaos-link.html"><i class="mn"><img src="/img/guias/stradaos-link-es.webp" alt="" loading="lazy" width="720" height="422"/></i><b>StradaOS Link: la pantalla de tu celular en la radio del carro, sin cables</b></a><a class="gcard" href="/guias/temas.html"><i class="mn"><img src="/img/guias/temas-es.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Temas de StradaOS: gratis, de pago y cómo probarlos antes de comprar</b></a><a class="gcard" href="/guias/mantenimientos.html"><i class="mn"><img src="/img/guias/mantenimientos-es.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Mantenimientos del carro en la pantalla: aceite, frenos, SOAT y más sin olvidar nada</b></a></div></nav><div class="wrap"><div class="cierre rv"><img src="/img/logo-192.png" alt="" width="84" height="84" loading="lazy"/><div><h2>Pruébala en tu pantalla</h2><p>Gratis, sin cuentas y desde Android 4.1. Si no te convence, la quitas y todo queda como estaba.</p></div><div class="fila"><a class="btn btn-a" href="/descargar.html"><i data-ico="download" data-s="22"></i>Descargar</a><a class="btn btn-g" href="https://ko-fi.com/stradaos" rel="noopener" target="_blank"><i data-ico="kofi" data-s="24"></i>Ko-fi</a><a class="btn btn-g" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank"><i data-ico="github" data-s="20"></i><span data-gh="estrellas">GitHub</span></a></div></div></div>
+</main>
+<footer class="pieg"><div class="wrap">
+<div class="cols"><div><a class="brand" href="/"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a><p>StradaOS es gratis, de código abierto (GPL-3.0) y no se vende. Descárgalo solo desde stradaos.org, Google Play o GitHub. Hecho en Colombia 🇨🇴.</p><div class="redes"><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="22"></i></a><a href="https://ko-fi.com/stradaos" rel="noopener" target="_blank" aria-label="Ko-fi"><i data-ico="kofi" data-s="24"></i></a></div></div><div><b>Producto</b><a href="/descargar.html">Descargar</a><a href="/guias/">Guías</a><a href="/guia.html">Guía de instalación</a><a href="/novedades.html">Novedades</a></div><div><b>Proyecto</b><a href="/acerca.html">Acerca de</a><a href="/donar.html">Donar</a><a href="/contacto.html">Contacto</a><a href="/preguntas.html">Preguntas</a></div><div><b>Comunidad</b><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">GitHub</a><a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">Reportar un problema</a><a href="https://ko-fi.com/stradaos" rel="noopener">Ko-fi</a></div><div><b>Legal</b><a href="/privacidad.html">Privacidad</a><a href="/terminos.html">Términos de uso</a></div></div>
+<p class="legal">Proyecto independiente, no afiliado a Google, Apple ni a ningún fabricante de vehículos o pantallas. Android Auto es marca de Google LLC y CarPlay, de Apple Inc. No manipules la pantalla mientras conduces.</p>
+</div></footer>
+<button type="button" class="arriba" aria-label="Volver al principio"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2l7 7-1.6 1.6-4.3-4.3V19h-2.2V9.5l-4.3 4.3L5 12.2z"/></svg></button>
+<script src="/iconos.js"></script>
+
+<script src="/web.js"></script>
+
+<script>
+(function(){
+  var O={"en": "/en/guias/pantallas-revisadas.html"},N={"es": "Espa\u00f1ol", "en": "English", "fr": "Fran\u00e7ais", "it": "Italiano", "pt": "Portugu\u00eas", "ar": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"},A={"es": "Esta página también está en", "en": "This page is also available in", "fr": "Cette page existe aussi en", "it": "Questa pagina è disponibile anche in", "pt": "Esta página também está em", "ar": "هذه الصفحة متاحة أيضاً بـ"},cur='es';
+  var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+  if(q&&O[q]){location.replace(O[q]+location.hash);return;}
+  var n=(navigator.language||'').slice(0,2).toLowerCase();
+  if(n&&n!==cur&&O[n]){var b=document.getElementById('also');b.innerHTML=A[n]+' <a href="'+O[n]+'">'+N[n]+'</a>';b.setAttribute('lang',n);b.hidden=false;}
+})();
+</script>
+<script defer src="/ads.js"></script>
+</body>
+</html>
