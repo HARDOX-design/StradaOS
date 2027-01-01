@@ -1,0 +1,57 @@
+<!--title: Head unit volume doesn't respond or the sound cuts out: what happens inside-->
+<!--desc: Why an app's + and − buttons don't change the volume on some Android head units, why a GPS prompt mutes the music, and which settings to check on FYT, Topway and others.-->
+<!--date: 2027-01-01-->
+<h1>Volume doesn't respond or the sound cuts out: what happens inside</h1>
+<p class="muted">Guide · 5 min read</p>
+
+<p>You tap + in an app and the number goes up, but the sound stays the same. Or a map prompt plays and the radio goes silent until you open it again. They're two different problems with one origin: in a car head unit, sound doesn't always go through Android.</p>
+
+<h2>Two roads for sound</h2>
+<p>On a phone, everything you hear goes through Android, which mixes it and applies the volume. A head unit has a second road. The FM tuner, the auxiliary input and, on many models, Bluetooth go straight to the <b>amplifier</b>, controlled by a separate chip called the MCU. Android can't hear them or turn them down.</p>
+<table class="tbl">
+<thead><tr><th>What's playing</th><th>Usual road</th></tr></thead>
+<tbody>
+<tr><td>Spotify, YouTube, Waze and other installed apps</td><td>Android</td></tr>
+<tr><td>Music from a USB drive</td><td>Android, through the factory app</td></tr>
+<tr><td>FM radio and auxiliary input</td><td>Straight to the amplifier</td></tr>
+<tr><td>Phone Bluetooth</td><td>Depends on the platform</td></tr>
+<tr><td>Volume keys and steering wheel buttons</td><td>MCU, which sometimes tells Android</td></tr>
+</tbody>
+</table>
+<p>The amplifier plays one <b>active source</b> at a time. Switching from radio to Bluetooth really means asking the MCU to change input.</p>
+
+<h2>“+ raises the number, but not the sound”</h2>
+<p>Android's volume and the MCU's are two separate counts. A normal app can only move the first. If your unit keeps Android's volume fixed and does everything in the MCU, any launcher's buttons will move a number nobody hears. One user described it well: in the Arco theme the number stayed at 93, while the unit's own keys worked.</p>
+<p>How to tell if that's you:</p>
+<ol class="steps">
+<li>Play music and change the volume with the unit's <b>knob or keys</b>.</li>
+<li>See whether the app's number changes too. If it doesn't move, they take separate roads.</li>
+<li>Try the opposite: tap + in the app and listen.</li>
+<li>In StradaOS, open Settings → Music → Player diagnostics. The volume line shows Android's level, whether it's fixed and what happened with your last tap.</li>
+</ol>
+<p>On Topway units, since 2.62.0 StradaOS checks whether Android's volume moved and, if it didn't, uses the unit's own control. It's a recent fix and we're still waiting for more owners to tell us how it goes. On other platforms that manage volume themselves, for now you need the unit's keys.</p>
+
+<!--ad-->
+
+<h2>“A map prompt mutes the radio”</h2>
+<p>This came from an FYT TS18 in a Renault Logan. When a speed limit beep sounded, FM radio went silent and didn't come back. The same happened with OBD-II scanner alerts.</p>
+<p>The first thing we tried was changing the beep's sound type so it behaved like a navigator's voice. It didn't work. The cause was deeper: when <b>any</b> app makes a sound, that unit switches the active source to Android so you can hear it, and then nobody gives it back. The solution, in 2.58.0, was to remember what was playing and return the source when the prompt ends.</p>
+<p>If it happens with another app, such as a navigator, try this:</p>
+<ul>
+<li>In the unit's sound settings look for “GPS mix” or “Navigation over radio” and turn it on.</li>
+<li>Check for a default <b>navigation app</b> setting. Many units only mix the sound of the app chosen there.</li>
+<li>Raise the navigation volume, which is usually separate from the music volume.</li>
+</ul>
+
+<h2>“The phone is connected, the song advances and there's no sound”</h2>
+<p>The active source is still something else. On a Topway TS10S the phone's title appeared on screen, but nothing played until the Bluetooth music tab was opened. That step is what asks the MCU to change input. Until there's a fix for your unit, open the factory Bluetooth app once and leave with <b>Home</b>. More detail by brand in <a href="@/guias/bluetooth-por-fabricante.html">how each maker shares Bluetooth music</a>.</p>
+<p>Check the phone too: in its Bluetooth settings, the head unit must have “Media audio” on, not just “Calls”.</p>
+
+<h2>“The volume changes by itself at startup”</h2>
+<p>Many units have a <b>startup volume</b> and a maximum volume at power-on, so you don't get a scare if you left it loud. They're in the factory settings, usually as “Default volume” or “Power-on volume”. If your unit starts at one number and then jumps to another, check those two values before blaming an app.</p>
+<p>Another confusing option is <b>speed-dependent volume</b> (SVC or “compensation”), which raises it as you accelerate. If you don't like it, it's turned off in the same menu.</p>
+
+<h2>What to send if you need help</h2>
+<p>Say which source was playing, what you tapped, and what happened to the sound and to the number, separately. With a photo of the player diagnostics taken right after tapping + and −, we can almost always tell which of the two roads your unit takes. The steps are on the <a href="@/contacto.html">Contact</a> page.</p>
+
+<div class="note">Adjust the sound with the car stopped. A volume that keeps you from hearing a siren or a horn is a risk.</div>

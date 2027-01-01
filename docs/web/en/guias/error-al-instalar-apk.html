@@ -1,0 +1,61 @@
+<!--title: “There was a problem parsing the package” and other APK errors on a car head unit-->
+<!--desc: Why an Android head unit rejects an APK, what each message means, what to do when the Install button doesn't respond, and how to download on old screens that no longer open secure pages.-->
+<!--date: 2027-01-01-->
+<h1>“Problem parsing the package” and other APK errors on a head unit</h1>
+<p class="muted">Guide · 6 min read</p>
+
+<p>You download an app, open it on the head unit and get “There was a problem parsing the package”, or “App not installed”, or worse: the Install button is there and does nothing. It's almost never a virus or a broken unit. Each message points to a different cause, and you can check them in a few minutes.</p>
+
+<h2>First, identify the message</h2>
+<table class="tbl">
+<thead><tr><th>What you see</th><th>Most likely cause</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>“Problem parsing the package” / “Parse error”</td><td>Incomplete file, wrong format, or an app made for a newer Android</td><td>Check the size, the extension and your API number</td></tr>
+<tr><td>“App not installed”</td><td>There's a copy with another signature, a newer version, or not enough space</td><td>Free some space and uninstall the previous copy</td></tr>
+<tr><td>“Install blocked” / “Unknown sources”</td><td>Permission to install from outside the store is missing</td><td>Turn it on in Android settings</td></tr>
+<tr><td>The Install button doesn't respond</td><td>Another app is drawing over the screen, or the brand blocks installs</td><td>Turn off floating buttons; if nothing changes, try ADB</td></tr>
+<tr><td>The download never starts</td><td>The unit's browser is too old or the date is wrong</td><td>Download on your phone and use a USB drive</td></tr>
+</tbody>
+</table>
+
+<h2>“Problem parsing the package”: the three causes</h2>
+<h3>1. The file is incomplete</h3>
+<p>This is the usual one when sharing a phone's connection inside the car. Compare the size: the StradaOS APK is about 4 MB. If yours is a few KB, what you saved is not the app but the download web page under another name. Delete it and download again. On GitHub, each release file also shows its <code>sha256</code> fingerprint; on a Windows PC you can compare it with <code>certutil -hashfile file.apk SHA256</code>.</p>
+<h3>2. It isn't a regular APK</h3>
+<p>Many sites hand out <code>.apks</code>, <code>.xapk</code> or <code>.apkm</code> files. Those are bundles with several pieces inside, and Android's installer can't open them without a special app. An <code>.aab</code> can't be installed either: it's the format developers send to Google Play. Renaming the extension won't change the error.</p>
+<h3>3. The app needs a newer Android than yours</h3>
+<p>This is the head unit trap: they say “Android 10” and run Android 4.2 or 5.1 inside. The installer ignores the label, reads the true API number and rejects the app. Current versions of nearly all well-known apps need Android 6 or newer. If it always happens to you, find your API number with <a href="@/guias/pantalla-android-real.html">this guide</a> and look for apps that support it. StradaOS works from API 16 (Android 4.1).</p>
+
+<!--ad-->
+
+<h2>The Install button does nothing</h2>
+<p>Android deliberately ignores taps on the install window while another app is drawing on top. It's a protection: it stops a malicious app from making you accept something you can't see. On a head unit the usual suspects are the floating “Home / Back” button, night brightness filters and floating speedometers.</p>
+<ol class="steps">
+<li>Turn off any floating button, bubble or screen filter.</li>
+<li>Open the APK from a different file manager.</li>
+<li>Plug in a USB mouse and click Install with it.</li>
+<li>If you have USB debugging, install from a computer with <code>adb install file.apk</code>.</li>
+</ol>
+<p>There's one case where none of this is enough. A user with the original unit of a 2022 Honda Insight (Android 6.0.1) tried a mouse, developer mode and ADB: the button stayed gray and the computer's authorization prompt never appeared. Everything suggests the brand locked installs. <b>Original factory</b> units are often like that; aftermarket ones almost never are.</p>
+
+<h2>When the unit can't download any more</h2>
+<p>Today's sites use secure connections (TLS 1.2 or newer) that Android 4 browsers don't have turned on. The symptom is a blank page or a “connection error” even though Wi-Fi works. It also happens if the unit lost its date when the battery was disconnected: with the wrong year, every certificate looks expired. Check the date, and if that isn't enough, use your phone:</p>
+<ol class="steps">
+<li>Download the APK on your phone or computer from the <a href="@/descargar.html">download page</a>.</li>
+<li>Copy it to a FAT32 USB drive, in the main folder rather than inside others.</li>
+<li>Plug it into the unit and open the file with the file manager.</li>
+<li>If the drive doesn't show up, try the other USB cable: on many units one of the two is only for Android Auto or a camera.</li>
+</ol>
+
+<h2>“App not installed” when updating</h2>
+<p>Android only lets you install one version over another if both carry the same signature. If yours came from a site that modified it, the official one can't update it, and that's a good reason to remove it anyway. Uninstall it, download the original and install again. In StradaOS you can save a <b>backup</b> first from Settings → System; keep it on a USB drive, because Android deletes an app's own folders when you uninstall it.</p>
+<p>The other cause is trying to install an older version than the one you have. Android doesn't allow that without uninstalling first.</p>
+
+<h2>Where the install permission is</h2>
+<ul>
+<li><b>Android 4 to 7:</b> Settings → Security → Unknown sources. It's a single switch for everything.</li>
+<li><b>Android 8 or newer:</b> the permission belongs to each app. If you open the APK from the file manager, the file manager is the one that needs “Install unknown apps”.</li>
+</ul>
+<p>You can turn it off again when you finish. It's only needed while installing.</p>
+
+<div class="note">Only install files whose origin you know. A head unit often has access to your contacts and calls over Bluetooth, so it deserves the same care as your phone.</div>

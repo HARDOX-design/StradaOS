@@ -1,0 +1,61 @@
+<!--title: «Error al analizar el paquete» y otros fallos al instalar un APK en la radio del carro-->
+<!--desc: Por qué una radio Android rechaza un APK, qué significa cada mensaje, qué hacer cuando el botón Instalar no responde y cómo descargar en pantallas viejas que ya no abren páginas seguras.-->
+<!--date: 2027-01-01-->
+<h1>«Error al analizar el paquete» y otros fallos al instalar un APK en la radio</h1>
+<p class="muted">Guía · 6 minutos de lectura</p>
+
+<p>Descargas una app, la abres en la radio y aparece «Error al analizar el paquete», o «App no instalada», o peor: el botón Instalar está ahí y no hace nada. Casi nunca es un virus ni una radio dañada. Cada mensaje apunta a una causa distinta, y se pueden revisar en pocos minutos.</p>
+
+<h2>Primero, identifica el mensaje</h2>
+<table class="tbl">
+<thead><tr><th>Lo que ves</th><th>Causa más probable</th><th>Qué hacer</th></tr></thead>
+<tbody>
+<tr><td>«Error al analizar el paquete» / «Parse error»</td><td>Archivo incompleto, formato equivocado o app hecha para un Android más nuevo</td><td>Revisa el tamaño, la extensión y tu número de API</td></tr>
+<tr><td>«App no instalada»</td><td>Ya hay una copia con otra firma, una versión más nueva, o falta espacio</td><td>Libera espacio y desinstala la copia anterior</td></tr>
+<tr><td>«Instalación bloqueada» / «Orígenes desconocidos»</td><td>Falta el permiso para instalar fuera de la tienda</td><td>Actívalo en los ajustes de Android</td></tr>
+<tr><td>El botón Instalar no responde</td><td>Otra app dibuja encima de la pantalla, o la marca bloquea las instalaciones</td><td>Apaga botones flotantes; si sigue igual, prueba por ADB</td></tr>
+<tr><td>La descarga ni siquiera empieza</td><td>El navegador de la radio es muy viejo o la fecha está mal</td><td>Descarga en el celular y pasa el archivo por USB</td></tr>
+</tbody>
+</table>
+
+<h2>«Error al analizar el paquete»: las tres causas</h2>
+<h3>1. El archivo llegó incompleto</h3>
+<p>Es lo más frecuente con la señal del celular compartida dentro del carro. Compara el tamaño: el APK de StradaOS pesa alrededor de 4 MB. Si el tuyo pesa unos pocos KB, lo que guardaste no es la app, sino la página web de la descarga con otro nombre. Bórralo y descárgalo de nuevo. En GitHub, junto a cada archivo de una versión, aparece además su huella <code>sha256</code>; en un computador con Windows la puedes comparar con <code>certutil -hashfile archivo.apk SHA256</code>.</p>
+<h3>2. No es un APK normal</h3>
+<p>Muchas páginas entregan archivos <code>.apks</code>, <code>.xapk</code> o <code>.apkm</code>. Son paquetes con varias piezas adentro y el instalador de Android no los abre; necesitan una app especial. El <code>.aab</code> tampoco se instala: es el formato que los desarrolladores le envían a Google Play. Si cambias la extensión a mano, el error será el mismo.</p>
+<h3>3. La app pide un Android más nuevo que el tuyo</h3>
+<p>Aquí está la trampa de las radios: dicen «Android 10» y por dentro son Android 4.2 o 5.1. El instalador no mira la etiqueta, mira el número de API verdadero, y rechaza la app. Las versiones actuales de casi todas las apps conocidas piden Android 6 o más. Si siempre te pasa, mide tu número de API con <a href="@/guias/pantalla-android-real.html">esta guía</a> y busca apps que lo admitan. StradaOS funciona desde la API 16 (Android 4.1).</p>
+
+<!--ad-->
+
+<h2>El botón Instalar no hace nada</h2>
+<p>Android ignora a propósito los toques en la ventana de instalación cuando otra app está dibujando encima. Es una protección: evita que una app maliciosa te haga aceptar algo sin verlo. En una radio, los culpables habituales son el botón flotante de «Inicio / Atrás», los filtros de brillo nocturno y los velocímetros flotantes.</p>
+<ol class="steps">
+<li>Apaga cualquier botón flotante, burbuja o filtro de pantalla.</li>
+<li>Abre el APK desde otro explorador de archivos.</li>
+<li>Conecta un mouse USB y haz clic en Instalar con él.</li>
+<li>Si tienes la depuración USB, instala desde un computador con <code>adb install archivo.apk</code>.</li>
+</ol>
+<p>Hay un caso en el que nada de esto alcanza. Un usuario con la radio original de un Honda Insight 2022 (Android 6.0.1) probó mouse, modo de desarrollador y ADB: el botón seguía gris y la autorización del computador nunca apareció. Todo indica que la marca cerró las instalaciones. Las radios <b>originales de fábrica</b> suelen ser así; las que se compran aparte casi nunca.</p>
+
+<h2>Cuando la radio ya no puede descargar</h2>
+<p>Las páginas actuales usan conexiones seguras (TLS 1.2 o más nuevo) que los navegadores de Android 4 no traen activadas. El síntoma es una página en blanco o un «error de conexión», aunque el Wi-Fi funcione. También pasa si la radio perdió la fecha al desconectar la batería: con el año equivocado, todos los certificados parecen vencidos. Revisa la fecha y, si no basta, usa el celular:</p>
+<ol class="steps">
+<li>Descarga el APK en el celular o en un computador, desde la <a href="@/descargar.html">página de descarga</a>.</li>
+<li>Cópialo a una memoria USB con formato FAT32, en la carpeta principal y no dentro de otras.</li>
+<li>Conéctala a la radio y abre el archivo con el explorador de archivos.</li>
+<li>Si la memoria no aparece, prueba el otro cable USB: en muchas radios uno de los dos es solo para Android Auto o para la cámara.</li>
+</ol>
+
+<h2>«App no instalada» al actualizar</h2>
+<p>Android solo deja instalar una versión encima de otra si las dos llevan la misma firma. Si la que tienes vino de una página que la modificó, no se podrá actualizar con la oficial, y además es una buena razón para quitarla. Desinstálala, descarga la original y vuelve a instalar. En StradaOS puedes guardar antes una <b>copia de seguridad</b> desde Ajustes → Sistema; déjala en una USB, porque Android borra las carpetas propias de una app cuando la desinstalas.</p>
+<p>La otra causa es intentar poner una versión más vieja que la instalada. Android no lo permite sin desinstalar primero.</p>
+
+<h2>Dónde está el permiso para instalar</h2>
+<ul>
+<li><b>Android 4 a 7:</b> Ajustes → Seguridad → Orígenes desconocidos. Es un solo interruptor para todo.</li>
+<li><b>Android 8 o más nuevo:</b> el permiso se da a cada app. Si abres el APK desde el explorador de archivos, es ese explorador el que necesita «Instalar apps desconocidas».</li>
+</ul>
+<p>Cuando termines, puedes volver a apagarlo. Solo hace falta mientras instalas.</p>
+
+<div class="note">Instala únicamente archivos de los que conozcas el origen. Una radio suele tener acceso a tus contactos y llamadas por Bluetooth, así que merece el mismo cuidado que tu celular.</div>

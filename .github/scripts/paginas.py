@@ -35,7 +35,8 @@ HOME = {'es': '/', 'en': '/?lang=en', 'fr': '/?lang=fr', 'it': '/', 'pt': '/?lan
 FALLBACK = ['en', 'es']
 
 # orden de las guías en el índice /guias/
-GUIDES = ['pantalla-android-real', 'android-4', 'tipos-de-pantalla', 'musica-bluetooth', 'escaner-obd2',
+GUIDES = ['pantallas-revisadas', 'pantalla-android-real', 'error-al-instalar-apk', 'cambiar-pantalla-de-inicio', 'tipos-de-pantalla',
+          'bluetooth-por-fabricante', 'musica-bluetooth', 'sonido-y-volumen', 'escaner-obd2', 'obd2-datos-falsos', 'android-4',
           'android-auto-carplay', 'mapa-sin-conexion', 'stradaos-link', 'temas', 'mantenimientos']
 
 UI = {
@@ -127,10 +128,18 @@ PORTADA = {
     'guias/mapa-sin-conexion.html': ('vivo', 'aurora', 'solomapa', None),
     'guias/stradaos-link.html': ('vivo', 'mirage', 'celular', None),
     'guias/temas.html': ('tienda',),
+    'guias/pantallas-revisadas.html': ('fotos',),
+    'guias/obd2-datos-falsos.html': ('obd',),
+    'guias/bluetooth-por-fabricante.html': ('vivo', 'aurora', 'musica', None),
+    'guias/sonido-y-volumen.html': ('vivo', 'arco', 'musica', None),
+    'guias/cambiar-pantalla-de-inicio.html': ('vivo', 'clasico', 'inicio', None),
     'guias/mantenimientos.html': ('vivo', 'arco', 'mantes', None),
     'descargar.html': ('gira',), 'guia.html': ('vivo', 'faro', None, None), 'novedades.html': ('vivo', 'cockpit', None, None),
 }
-MINI = {'tipos-de-pantalla': '/img/comunidad/carro-tata-nexon.webp'}  # las demás miniaturas: img/guias/<guía>-<es|en>.webp
+MINI = {'tipos-de-pantalla': '/img/comunidad/carro-tata-nexon.webp', 'pantallas-revisadas': '/img/comunidad/carro-winca.webp',
+        'error-al-instalar-apk': '/img/comunidad/carro-lada-granta.webp', 'cambiar-pantalla-de-inicio': '/img/comunidad/carro-toyota-camry.webp',
+        'bluetooth-por-fabricante': '/img/comunidad/carro-buick.webp', 'sonido-y-volumen': '/img/comunidad/carro-polonia.webp',
+        'obd2-datos-falsos': '/img/obd-panel-en.webp'}  # las demás miniaturas: img/guias/<guía>-<es|en>.webp
 
 AD = '<div class="ad-slot" aria-hidden="true"></div>'
 

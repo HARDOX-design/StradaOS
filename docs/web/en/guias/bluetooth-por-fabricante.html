@@ -1,0 +1,53 @@
+<!--title: How each Android head unit maker shares Bluetooth music-->
+<!--desc: Topway, FYT, Microntek, NWD, Hengchen, Clinkway, Goodocom and CarService: which factory app each one uses, why the title doesn't reach other apps, and how to recognize yours by its package name.-->
+<!--date: 2027-01-01-->
+<h1>How each Android head unit maker shares Bluetooth music</h1>
+<p class="muted">Guide · 7 min read</p>
+
+<p>On a phone, any app can ask which song is playing: Android has a standard way to do it. Head units have that door too, but many makers don't use it. The factory Bluetooth app knows the title, shows it on its own screen and tells nobody else. This article gathers what we found when studying the factory apps that owners of eight platforms sent us.</p>
+
+<h2>The standard way, and why it fails</h2>
+<p>Since Android 5, a music app publishes a <b>media session</b>: title, artist, time, whether it's playing or paused, and which buttons it accepts. Spotify, YouTube Music and Poweramp do it well, which is why their song shows up in any launcher once you allow notification access.</p>
+<p>With factory Bluetooth we saw four versions of the same problem:</p>
+<ul>
+<li><b>There's no session.</b> The unit plays, and Android thinks nothing is playing.</li>
+<li><b>There's a session, but it's empty.</b> On a ROTISS, Android knew music was playing and the title arrived blank. On a Hengchen, the session held zero data.</li>
+<li><b>There's a session, and it lies.</b> On a Topway with Android 8.1, the state stayed on an old “paused” while music was playing, so the button always sent “play” and never “pause”.</li>
+<li><b>The title gets stuck.</b> On a Topway TS10S, the Bluetooth app repeated the last song every time it was asked, even with the phone gone.</li>
+</ul>
+
+<h2>How to recognize your platform</h2>
+<p>The unit's trade name doesn't help, but the <b>package name</b> of its apps does. You'll find it in Settings → Apps (sometimes you must turn on “Show system processes”) or in the <code>StradaDiag</code> folder StradaOS creates when you export diagnostics.</p>
+<table class="tbl">
+<thead><tr><th>If you see this package</th><th>Your platform is</th><th>How it shares the song</th></tr></thead>
+<tbody>
+<tr><td><code>com.clw.btmusic</code></td><td>Autochips with Clinkway apps</td><td>Its own service answers title, time and buttons</td></tr>
+<tr><td><code>com.tw.bt</code></td><td>Topway (TS10, TS10S and others)</td><td>It has to be asked; old versions don't answer and only announce track changes</td></tr>
+<tr><td><code>com.syu.bt</code>, <code>com.syu.music</code></td><td>FYT / SYU (TS18 too)</td><td>One service shared by radio, Bluetooth and USB</td></tr>
+<tr><td><code>com.microntek.btmusic</code></td><td>Microntek / HCT (MTCD, PX5)</td><td>Microntek's own internal broadcasts</td></tr>
+<tr><td><code>com.nwd…</code></td><td>NWD (K2001, K2401, K2501)</td><td>Broadcasts for the title and a separate service for the buttons</td></tr>
+<tr><td><code>com.hcn…</code></td><td>HCN / Hengchen</td><td>A system service called <code>sourceinfo</code></td></tr>
+<tr><td><code>com.goodocom…</code></td><td>Goodocom / Soling (Android 4.4)</td><td>Its own Bluetooth music service</td></tr>
+<tr><td><code>com.car.bt</code>, <code>com.car.service</code></td><td>Units with CarService, such as ROTISS</td><td>One common service for every source</td></tr>
+</tbody>
+</table>
+
+<!--ad-->
+
+<h2>What you can fix yourself</h2>
+<ol class="steps">
+<li><b>Allow notification access.</b> It's the most frequent cause of “nothing shows up” with apps installed on the unit. In StradaOS: Settings → Music → Music from any app.</li>
+<li><b>Leave the Bluetooth app with Home, not Back.</b> On FYT units and others, Back closes the app and cuts the audio.</li>
+<li><b>Open the Bluetooth app once after starting the car.</b> On FYT and Microntek units that app routes the sound. StradaOS can open it and return by itself when the phone connects (Settings → Music → Bluetooth audio); on Android 10 or newer the system doesn't let an app bring itself back to the front.</li>
+<li><b>Skip one track.</b> Old Topway units only announce the moment of the change. If you opened the launcher with music already playing, the title appears with the next song.</li>
+</ol>
+
+<h2>One song, two roads</h2>
+<p>If you use Android Auto with the phone also connected over Bluetooth, the same song arrives twice, once per connection. On a unit with Open Headunit, the player jumped between “Android Auto” and “Bluetooth” every few seconds. The solution was to compare titles: if they match, Android Auto stays as the source, since it also brings the cover, and Bluetooth only contributes the time.</p>
+
+<h2>What about a tablet?</h2>
+<p>A regular tablet can't receive music from another device over Bluetooth, because Android only enables that “speaker” role on hardware whose maker prepares it, such as head units. One user paired four phones with two tablets and they all disconnected within seconds: nothing was broken, they simply had no audio profile in common. On a tablet, play the music on the tablet itself, or use KDE Connect if you only want to see and control what the phone is playing.</p>
+
+<h2>Why there's no single fix</h2>
+<p>Each row in the table is a different language. To speak it you have to see how the factory app uses it, and that's why StradaOS can export that app to a file (Settings → Music → Export the factory Bluetooth app). With that file and a photo of the diagnostics we have added whole platforms in a couple of days; without them, all that's left is guessing. The file contains the factory apps and a technical report about the unit.</p>
+<p>The status of each unit is in <a href="@/guias/pantallas-revisadas.html">head units reviewed case by case</a>, and the basics of covers and buttons in <a href="@/guias/musica-bluetooth.html">Bluetooth music on your head unit</a>.</p>

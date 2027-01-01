@@ -1,0 +1,51 @@
+<!--title: Datos falsos del escáner OBD-II: 215 °C, 0 voltios y desconexiones cada 5 segundos-->
+<!--desc: Qué significan las lecturas imposibles de un ELM327, por qué algunos clones se desconectan en bucle, cómo saber si el problema es el carro, el escáner o la app, y qué hacer en cada caso.-->
+<!--date: 2027-01-01-->
+<h1>Datos falsos del escáner OBD-II: 215 °C, 0 voltios y desconexiones en bucle</h1>
+<p class="muted">Guía · 6 minutos de lectura</p>
+
+<p>Con el motor frío y el carro quieto, la radio avisa: «Temperatura de admisión demasiado alta: 215 °C». Asusta, pero el número delata el error. Un escáner OBD-II barato entrega datos útiles la mayor parte del tiempo y, de vez en cuando, cifras imposibles. Estos son los casos reales que hemos tenido que resolver y la forma de distinguirlos de una falla de verdad.</p>
+
+<h2>215 °C: el carro está diciendo «no tengo ese dato»</h2>
+<p>El protocolo OBD-II envía las temperaturas en un solo byte, de 0 a 255, y hay que restarle 40 para obtener los grados. Cuando un carro no tiene un sensor, debería no contestar. Algunos, en cambio, contestan con el valor máximo: 255 − 40 = <b>215 °C</b>. Con 254 sale 214 °C.</p>
+<p>Lo descubrió el dueño de un carro cuya lista de datos disponibles no incluía el <code>0F</code>, la temperatura del aire de admisión. Así que recuerda el número: <b>215 °C en cualquier temperatura del OBD no es calor, es un sensor ausente.</b> StradaOS lo muestra como «—» desde la versión 2.55.0, igual con el refrigerante, el aceite, el aire exterior y el catalizador. Si usas otra app y lo ves, puedes ignorarlo con tranquilidad.</p>
+
+<h2>0 voltios al poner el contacto</h2>
+<p>Otro escáner contestaba 0,0 V durante los primeros segundos, y la alerta de voltaje bajo se repetía cada 20 segundos. La lógica lo descarta: el escáner se alimenta de la misma batería que está midiendo. Si de verdad hubiera menos de 6 V, estaría apagado y no podría contestar nada.</p>
+<p>Las cifras que sí merecen atención en un sistema de 12 V:</p>
+<table class="tbl">
+<thead><tr><th>Lectura</th><th>Motor apagado</th><th>Motor encendido</th></tr></thead>
+<tbody>
+<tr><td>Más de 15 V</td><td>No debería pasar</td><td>Posible regulador dañado: revísalo</td></tr>
+<tr><td>13,5 a 14,8 V</td><td>Recién apagado o con cargador</td><td>Normal, el alternador está cargando</td></tr>
+<tr><td>12,4 a 12,8 V</td><td>Batería cargada</td><td>El alternador puede no estar cargando</td></tr>
+<tr><td>Menos de 12 V</td><td>Batería baja</td><td>Atención: puede apagarse en marcha</td></tr>
+</tbody>
+</table>
+<p>Algunos carros modernos bajan la carga a propósito por momentos para ahorrar combustible. Por eso cuenta más una lectura sostenida que un instante.</p>
+
+<!--ad-->
+
+<h2>Se conecta y se cae cada 5 segundos</h2>
+<p>El registro de un usuario con un «ELM327 v1.5» en un Volkswagen Golf VI se repetía sin fin: conectado, cinco segundos, «el escáner no responde», conectado otra vez. Con la versión anterior de la app, el mismo escáner funcionaba sin problemas.</p>
+<p>La diferencia era la velocidad de lectura. Para refrescar los datos más rápido, una app puede pedir hasta seis valores en una sola pregunta. El protocolo lo permite en carros con bus CAN, pero muchos clones no lo soportan: en vez de contestar que no entienden, se quedan callados. Con algunos escáneres Wi-Fi vimos lo mismo, y también otros que se cortaban cuando la app los reiniciaba al conectar.</p>
+<p>StradaOS detecta ese silencio, vuelve a la lectura de a un dato y lo recuerda para ese escáner. Si usas otra app, busca una opción llamada «lectura rápida», «varios PID por consulta» o «multi-PID» y apágala.</p>
+
+<h2>Consumos absurdos</h2>
+<p>Un conductor veía promedios de 122 km por galón en una Mazda CX-5. Había dos errores nuestros sumados. Con el motor apagado, los sensores conservan su última lectura y el programa seguía sumando gasolina. Y cuando el escáner tardaba entre 5 y 15 segundos, contaba los kilómetros, pero no el combustible. Corregidos los dos, el promedio bajó a 45,8 km por galón, frente a unos 39 que marcaba el tablero.</p>
+<p>Esa diferencia que queda es normal. La mayoría de los carros no informa cuánto combustible gasta: la app lo <b>calcula</b> a partir del aire que entra al motor o de la presión del múltiple. Sirve para comparar un viaje con otro, no para pelear con la bomba de gasolina.</p>
+
+<h2>¿Es el carro, el escáner o la app?</h2>
+<ol class="steps">
+<li><b>Mira si el número es un límite.</b> 215, −40, 0 y 255 son los extremos del byte, no mediciones.</li>
+<li><b>Mira el resto.</b> Si las RPM y el refrigerante se ven lógicos y un solo dato es absurdo, la conexión está bien y ese dato no existe en tu carro.</li>
+<li><b>Prueba otra app con el mismo escáner.</b> Si allá no se corta, el problema es cómo lo pide la primera.</li>
+<li><b>Prueba el escáner en otro carro.</b> Si falla en los dos, es el escáner.</li>
+<li><b>Revisa que nada más lo use.</b> Un ELM327 Bluetooth atiende a una sola app a la vez. Si el celular sigue conectado, la radio no podrá.</li>
+</ol>
+
+<h2>Cuándo sí hacer caso</h2>
+<p>Una falla de verdad se comporta distinto: el valor <b>sube poco a poco</b>, se mantiene y suele venir acompañado de otra señal, como la aguja del tablero o la luz del motor. Un refrigerante que pasa de 90 a 105 °C en una subida y no baja es motivo para detenerse en un lugar seguro. Por eso las alertas de StradaOS esperan a que el valor siga fuera de rango un rato antes de avisar.</p>
+<p>Si vas a comprar un escáner nuevo, lee antes <a href="@/guias/escaner-obd2.html">qué escáner OBD-II sirve en una radio Android</a>.</p>
+
+<div class="note">Esta guía ayuda a interpretar los datos; no reemplaza el diagnóstico de un mecánico.</div>
