@@ -2368,6 +2368,7 @@ public class Main extends Activity {
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setBaselineAligned(true);
         timeTv = tv("", 30, TEXT, true);
+        if (FONT > FONT_XL) timeTv.setTextSize(TypedValue.COMPLEX_UNIT_PX, 30 * s * FONT_XL);   // 2.63: ya es grande; más no cabe en la franja
         dateTv = tv("", 14, MUTED, false);
         dateTv.setPadding((int) (12 * s), 0, 0, 0);
         row.addView(timeTv);
@@ -2464,6 +2465,7 @@ public class Main extends Activity {
         // 2.52: con los datos del motor arriba, el saludo (y su separador) les deja el espacio
         if (greetTv.getVisibility() == View.VISIBLE) obdHide.add(greetTv);
         if (sep.getVisibility() == View.VISIBLE) obdHide.add(sep);
+        if (FONT > FONT_XL) { right.setClipChildren(false); right.setClipToPadding(false); weatherBox.setClipChildren(false); }
         place(board, right, ox + 400 + ex - (noDock ? 50 : 0), 14, 552, 32);
         obdBarAttach(board, new View[]{row}, right, Float.NaN, 14, 32, false);
         // #81 (shaharyarz): la fecha y la velocidad van alineadas por la base del texto de la hora; el clima y el saludo
@@ -5157,9 +5159,10 @@ public class Main extends Activity {
         // lateral, los botones se juntan en el centro en vez de repartirse a lo alto. Pequeño/Normal/Grande, como siempre.
         boolean big = isz >= 3;
         float ik = isz == 0 ? 0.82f : isz == 2 ? 1.2f : isz == 3 ? 1.5f : isz == 4 ? 1.8f : isz >= 5 ? 2.1f : 1f;
-        float lk = isz == 3 ? 1.2f : isz == 4 ? 1.35f : isz >= 5 ? 1.5f : 1f;
-        final float lblSize = (sideDock ? 10 : compactDock ? 12 : 13) * lk, lblPad = sideDock ? 2 : compactDock ? 2 : 8;
-        final float lblH = dockLabels ? lblSize * FONT * 1.3f + lblPad : 0;
+        float lk = isz == 3 ? 1.2f : isz >= 4 ? 1.35f : 1f;
+        final float lblSize = (sideDock ? 10 : compactDock ? 12 : 13) * lk, lblPad = sideDock ? 2 : compactDock ? 2 : isz >= 5 ? 3 : 8;
+        // 2.63: los nombres no pasan de «XL»: con letra más grande los círculos de la barra quedaban más chicos
+        final float lblH = dockLabels ? lblSize * fontUi() * 1.3f + lblPad : 0;
         final float railX = railLeft ? 16 : 1016 + ex, step0 = (boardH - 24) / (float) n;
         float cs0 = (sideDock ? (dockLabels ? 40 : 48) : compactDock ? 50 : 64) * ik;
         if (sideDock) cs0 = Math.min(cs0, step0 - (dockLabels ? 18 : 6));          // que quepan en la barra lateral
@@ -5209,7 +5212,7 @@ public class Main extends Activity {
                 b.addView(circleIcon(dockFn(id)[2], cs, cs * 0.44f, CIRCLE), new LinearLayout.LayoutParams((int) (cs * s), (int) (cs * s)));
             }
             if (dockLabels) {
-                TextView l = tv(dockName(i), lblSize, SOFT, false);
+                TextView l = tv(dockName(i), lblSize * fontUi() / FONT, SOFT, false);
                 l.setGravity(Gravity.CENTER_HORIZONTAL);
                 l.setSingleLine(true);
                 l.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -16295,7 +16298,7 @@ public class Main extends Activity {
         }
         if (topSpeedTv != null) topSpeedTv.setText((ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--") + " " + (useMph() ? "mph" : "km/h"));
         int gs = ok ? 0 : gpsState();
-        gpsTv.setText(fromObd ? "OBD" : ok ? "GPS" : I18n.t(gs == 1 ? "Sin permiso" : gs == 2 ? "GPS apagado" : netLive() ? "Sin GPS" : "Buscando GPS"));
+        gpsTv.setText(fromObd ? "OBD" : ok ? "GPS" : I18n.t(gs == 1 ? "Sin permiso" : gs == 2 ? "GPS apagado" : netLive() && gpsAskNote.startsWith("gps") ? "Sin GPS" : "Buscando GPS"));
         gpsDot.setBackground(round(ok ? 0xFF3DDC84 : MUTED, 4));
         updateMapTag();
     }

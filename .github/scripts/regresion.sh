@@ -2060,8 +2060,10 @@ if part c263; then
   # ── tamaños nuevos en todos los temas: 3XL con «Gigante»; y «XL» con «Enorme», que no deben cambiar ──
   step c263-t-clasico-xl diseno:letra-3 4; step c263-t-clasico-enorme diseno:iconos-4 4; step c263-t-clasico-3xl diseno:letra-5 4; step c263-t-clasico-gigante diseno:iconos-5 5
   step c263-t-ajustes ajustes:5 5; step c263-t-clasico inicio 3
-  for t in aurora cobalto faro carbono cards cockpit arco mirage cristal halo; do step c263-t-$t tema-premium:$t 8; done
-  step c263-t-cristal-v tema-premium:cristal 7; step c263-t-xxl diseno:letra-4 6
+  for t in aurora cobalto faro carbono cards cockpit arco mirage cristal halo; do step c263-p-$t tema-premium:$t 6; step c263-t-$t inicio 5; done
+  step c263-p-cristal-5 tema-premium:cristal 6; step c263-t-cristal-izq inicio 4; step c263-t-cristal-xxl diseno:letra-4 6
+  adb shell wm size 600x1024 >/dev/null 2>&1; sleep 8; for t in cristal cards halo; do step c263-pv-$t tema-premium:$t 6; step c263-v-$t inicio 5; done; adb shell wm size 1024x600 >/dev/null 2>&1; sleep 8
+  step c263-d-base diseno:base 5; for t in cristal cards faro; do step c263-pn-$t tema-premium:$t 6; step c263-n-$t inicio 5; done
   step c263-t-fin tema-premium: 6; step c263-t-base diseno:base 5
   kill $LC 2>/dev/null; grep -c '^FALLA' $CA | sed 's/^/fallas de 2.63: /'
 fi
