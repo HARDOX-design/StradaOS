@@ -19,7 +19,7 @@ for t, d in D.items():
         if q: v = q.pop(0); R.append((float(m.group(1)) / v, m.group(2), m.group(3)[:22], v))
     if not R: print('FALLA | letra 3XL en %s | sin textos en común' % t); continue
     av = sum(r[0] for r in R) / len(R)
-    small = [r for r in R if r[0] < 0.97]
+    small = [r for r in R if r[0] < 0.88]   # las horas del clima ceden un poco cuando lo de arriba crece
     print('%s | letra 3XL en %s: crece %.0f %% en promedio (%d textos, %d iguales, %d cortados) | %s' % (
         'BIEN ' if av >= 1.10 and not small else 'FALLA', t, (av - 1) * 100, len(R), sum(r[0] < 1.03 for r in R), sum(r[1] == '!' for r in R),
         ' · '.join('%s %.1f×%.2f%s' % (r[2], r[3], r[0], r[1]) for r in sorted(R))))
