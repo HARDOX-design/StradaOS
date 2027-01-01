@@ -9902,21 +9902,22 @@ public class Main extends Activity {
         boolean two = true;   // el mapa y el video de StradaOS caben a la vez en cualquier pantalla
         int extras = 1 + (two ? 2 : 1), room = Math.max(2, (int) (nw / 42) - extras), n = noDock ? 0 : Math.min(dockCount, room);
         boolean apps = false, gear = false;
+        final float hi = (giant() ? 35 : 27) * q;   // 2.63: «Gigante» también en Halo (la barra mide lo mismo)
         for (int i = 0; i < n; i++) {
             int at = i == n - 1 && n < dockCount ? dockCount - 1 : i;   // si no caben todos, el último (el cajón) no se pierde
             String t = dockTarget(at);
             if ("fn:apps".equals(t)) apps = true;
             if ("fn:strada".equals(t)) gear = true;
-            nav.addView(mirageDockItem(at, 27 * q, false), new LinearLayout.LayoutParams(0, -1, 1f));
+            nav.addView(mirageDockItem(at, hi, false), new LinearLayout.LayoutParams(0, -1, 1f));
         }
         if (!apps) {
-            FrameLayout f = faroIconBtn(Faro.I_APPS, 40 * q, 25 * q, 0);
+            FrameLayout f = faroIconBtn(Faro.I_APPS, 40 * q, hi - 2 * q, 0);
             ((Faro.Icon) f.getTag()).setColor(Halo.text(LIGHT));
             f.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
             nav.addView(f, new LinearLayout.LayoutParams(0, -1, 1f));
         }
         if (!gear) {   // siempre queda un botón para los ajustes de StradaOS (r1: el engranaje abría los de Android y no había otro)
-            FrameLayout f = circleIcon("settings", 40 * q, 27 * q, 0);
+            FrameLayout f = circleIcon("settings", 40 * q, hi, 0);
             ((ImageView) f.getChildAt(0)).setColorFilter(Halo.text(LIGHT));
             f.setContentDescription(I18n.t("Ajustes de StradaOS"));
             f.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
