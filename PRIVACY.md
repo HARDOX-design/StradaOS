@@ -15,6 +15,7 @@ StradaOS **no tiene cuentas, anuncios, rastreadores ni analíticas**, y no enví
 | Foto del vehículo | Mostrarla en la pantalla de inicio | No. Se procesa y se guarda en el equipo. |
 | Lista de apps instaladas | Accesos directos y cajón de apps | No. |
 | Datos del motor (OBD-II), VIN y códigos de falla | Pantalla «Vehículo» y alertas por voz, si conectas un escáner | No, salvo que configures una IA: entonces, al explicar un código, se envían a tu proveedor (Anthropic, OpenAI, Google Gemini, Groq, OpenRouter u otro compatible, con tu propia API key) el código, el vehículo que escribiste y los datos del motor de ese momento. El VIN solo se envía si lo activas en *⚙ → Inteligencia artificial*. Nunca la ubicación. Las respuestas se guardan en el equipo. |
+| Reporte de un problema (opcional) | Arreglar lo que no funciona en tu pantalla | Solo si tocas *Enviar reporte* (versión de GitHub) o usas https://stradaos.org/reporte/. Lleva el diagnóstico sin tu ubicación, el modelo de la pantalla, lo que escribas y, si es de música, las apps de fábrica de Bluetooth, música y radio. Pasa por Cloudflare y queda en un repositorio privado de GitHub; los archivos y lo que escribiste se borran a los 12 meses. |
 
 ## Conexiones de red
 

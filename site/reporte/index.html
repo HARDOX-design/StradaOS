@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="noindex" name="robots"/>
+<title>Ayuda y reportes · StradaOS</title>
+<meta content="Revisa qué falta cuando la música, el mapa o la velocidad no funcionan en tu pantalla y, si sigue igual, envía el reporte." name="description"/>
+<meta content="#0A0B0E" name="theme-color"/>
+<link href="../img/favicon.png" rel="icon"/>
+<style>
+@font-face{font-family:R;font-weight:400;font-display:swap;src:url(../fonts/roboto-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:R;font-weight:700;font-display:swap;src:url(../fonts/roboto-latin-700-normal.woff2) format("woff2")}
+:root{--bg:#0A0B0E;--panel:#14171D;--in:#0E1014;--line:rgba(255,255,255,.1);--t:#F2F3F5;--s:#D5D8DD;--m:#9AA0AA;--a:#FE3211;--ok:#2FBF71}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:R,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;-webkit-text-size-adjust:100%;min-height:100vh}
+.wrap{width:min(640px,100% - 32px);margin:0 auto;padding:22px 0 56px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.top a{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.top img{width:40px;height:40px;border-radius:11px}
+.top b{font-size:19px}
+#lang{margin-left:auto;background:none;color:var(--s);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:700 14px R,system-ui,sans-serif;width:auto}
+h1{font-size:28px;line-height:1.2;margin-bottom:10px;text-wrap:balance}
+p{color:var(--s);margin:0 0 14px}
+.muted{color:var(--m);font-size:14px}
+.opt{display:grid;gap:10px;margin:20px 0}
+.opt button,.chk button{width:100%;text-align:left;background:var(--panel);color:var(--t);border:1px solid var(--line);border-radius:18px;padding:18px 20px;font:700 17px/1.35 R,system-ui,sans-serif;cursor:pointer}
+.opt button:hover,.opt button:focus-visible{border-color:var(--a)}
+.chk{display:grid;gap:10px;margin:18px 0;counter-reset:n}
+.chk label{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--a)}
+.chk span{color:var(--s)}.chk b{display:block;color:var(--t)}
+.btn{display:block;width:100%;border:0;border-radius:999px;background:var(--a);color:#fff;font:700 17px R,system-ui,sans-serif;padding:15px 20px;cursor:pointer;margin:10px 0;text-align:center;text-decoration:none}
+.btn.g{background:none;border:1px solid var(--line);color:var(--t)}
+.btn[disabled]{opacity:.45;cursor:default}
+.f{display:block;margin:0 0 16px}
+.f b{display:block;margin-bottom:6px;font-size:15px}
+.f input,.f textarea,.f select{width:100%;background:var(--in);color:var(--t);border:1px solid var(--line);border-radius:14px;padding:13px 15px;font:400 16px R,system-ui,sans-serif}
+.f textarea{min-height:110px;resize:vertical}
+.f small{color:var(--m);font-size:13px;display:block;margin-top:5px}
+.two{display:grid;gap:0 14px}
+@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+#files{list-style:none;margin:8px 0 0}#files li{color:var(--s);font-size:14px;overflow-wrap:anywhere}
+.code{font:700 27px/1.2 ui-monospace,Menlo,Consolas,monospace;text-align:center;background:#000;border:1px solid var(--line);border-radius:16px;padding:18px 8px;margin:14px 0;user-select:all}
+.bar{height:6px;border-radius:3px;background:#2A2E36;overflow:hidden;margin:14px 0 6px}.bar i{display:block;height:100%;width:0;background:var(--a)}
+.err{color:#FF8A75}.hide{display:none}.trap{position:absolute;left:-9999px}
+a{color:#FF7A60}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/"><img alt="" src="../img/logo-192.png"/><b>StradaOS</b></a><button id="lang" type="button">English</button></div>
+
+<section id="s1">
+<h1 data-t="h1"></h1><p data-t="p1"></p>
+<div class="opt"><button data-k="musica" data-t="musica" type="button"></button><button data-k="gps" data-t="gps" type="button"></button><button data-k="instalar" data-t="instalar" type="button"></button><button data-k="otra" data-t="otra" type="button"></button></div>
+<form id="look"><label class="f"><b data-t="tengo"></b><input id="num" autocomplete="off" placeholder="R-123-A1B2C3"/></label><button class="btn g" data-t="ver" type="submit"></button><p id="ans" aria-live="polite"></p></form>
+</section>
+
+<section class="hide" id="s2">
+<h1 data-t="h2"></h1><p data-t="p2"></p>
+<div class="chk" id="chk"></div>
+<button class="btn" id="bad" data-t="sigue" type="button"></button><button class="btn g" id="good" data-t="listo" type="button"></button>
+</section>
+
+<section class="hide" id="s2b"><h1 data-t="hb"></h1><p data-t="pb"></p><a class="btn g" href="/reporte/" data-t="volver"></a></section>
+
+<section class="hide" id="s3">
+<h1 data-t="h3"></h1><p data-t="p3"></p>
+<form id="form">
+<label class="f"><b data-t="f1"></b><textarea id="nota" required maxlength="2000"></textarea></label>
+<div class="two">
+<label class="f"><b data-t="f2"></b><input id="equipo" maxlength="150"/><small data-t="f2s"></small></label>
+<label class="f"><b data-t="f3"></b><input id="version" maxlength="40"/><small data-t="f3s"></small></label>
+</div>
+<label class="f"><b data-t="f4"></b><input id="up" type="file" multiple accept=".zip,.jpg,.jpeg,.png,.webp,.txt"/><small data-t="f4s"></small><ul id="files"></ul></label>
+<label class="f"><b data-t="f5"></b><input id="contacto" maxlength="120"/><small data-t="f5s"></small></label>
+<input class="trap" id="sitio" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+<p class="muted"><span data-t="priv"></span> <a href="/privacidad.html" data-t="privl"></a></p>
+<button class="btn" id="send" data-t="enviar" type="submit"></button>
+<div class="hide" id="prog"><div class="bar"><i id="bar"></i></div><p class="muted" id="pt" aria-live="polite"></p></div>
+<p class="err" id="err" aria-live="assertive"></p>
+</form>
+</section>
+
+<section class="hide" id="s4"><h1 data-t="h4"></h1><p data-t="p4"></p><div class="code" id="id"></div><p class="muted" id="late"></p><a class="btn g" href="/" data-t="inicio"></a></section>
+
+<section class="hide" id="off"><h1 data-t="ho"></h1><p data-t="po"></p><a class="btn" href="https://github.com/lordnordic-debug/StradaOS/issues/new/choose" rel="noopener">GitHub</a><a class="btn g" href="mailto:stradaoslauncher@gmail.com">stradaoslauncher@gmail.com</a></section>
+</div>
+<script>
+(function(){
+var API='https://stradaos-reportes.stradaoslauncher.workers.dev';
+var T={es:{otro:'English',titulo:'Ayuda y reportes · StradaOS',
+h1:'¿Qué no funciona en tu pantalla?',p1:'Primero revisamos juntos lo que casi siempre lo arregla. Si sigue igual, nos envías el reporte desde aquí mismo.',
+musica:'La música no aparece o los botones no responden',gps:'El mapa o la velocidad no funcionan',instalar:'No se instala o se cierra',otra:'Otra cosa',
+tengo:'¿Ya enviaste uno? Escribe su número',ver:'Ver la respuesta',
+h2:'Prueba esto en la pantalla del carro',p2:'Marca cada paso cuando lo hagas. Al terminar, apaga y enciende la pantalla y vuelve a mirar.',
+sigue:'Sigue sin funcionar',listo:'¡Ya funciona!',hb:'¡Qué bien!',pb:'Gracias por usar StradaOS. Si algo más falla, aquí estamos.',volver:'Volver',
+h3:'Cuéntanos qué pasa',p3:'Con los archivos y una buena descripción casi siempre encontramos la causa sin volver a preguntarte.',
+f1:'¿Qué pasa y qué esperabas?',f2:'Pantalla y carro',f2s:'Marca, modelo o procesador, si lo sabes',f3:'Versión de StradaOS y número de API',f3s:'Ajustes → Acerca de',
+f4:'Archivos',f4s:'El .zip de «Exportar la app de Bluetooth de fábrica» y fotos del diagnóstico. Hasta 8 archivos de 95 MB.',
+f5:'Tu correo o usuario, para responderte (opcional)',f5s:'También puedes consultar la respuesta aquí con tu número de reporte.',
+priv:'Usamos estos datos solo para arreglar StradaOS y los borramos a los 12 meses. No envíes documentos ni claves.',privl:'Privacidad',enviar:'Enviar reporte',
+h4:'¡Gracias! Lo recibimos',p4:'Este es tu número. Guárdalo: con él puedes ver la respuesta en esta misma página.',inicio:'Ir al inicio',
+ho:'El envío no está disponible ahora',po:'Mientras tanto, escríbenos por GitHub o por correo y adjunta los archivos.',
+subiendo:'Subiendo {0} de {1}…',grande:'Este archivo pasa de 95 MB: ',tipo:'Ese tipo de archivo no se puede enviar: ',muchos:'Son máximo 8 archivos.',
+red:'No se pudo enviar. Revisa tu internet e inténtalo otra vez.',limite:'Ya enviaste varios reportes hoy. Inténtalo mañana.',tarde:'El reporte llegó, pero estos archivos no alcanzaron a subir: ',
+no:'No encontramos ese número. Revisa que esté completo.',estados:{'en revisión':'En revisión. Todavía no hay respuesta.',respondido:'Respondido',resuelto:'Resuelto'},
+c:{musica:[['Actualiza StradaOS','Cada versión aprende a leer más pantallas. La tuya puede estar ya incluida.'],['Da el acceso a notificaciones','Ajustes de StradaOS → Música → ¿No aparece la música? Toca lo que salga con ✗.'],['Pon una canción y cámbiala una vez','Muchas pantallas solo avisan la canción cuando cambia.'],['Deja la fuente del reproductor en «Automática»','Ajustes → Música → Fuente del reproductor.'],['Con una canción sonando, exporta la app de Bluetooth de fábrica','Ajustes → Música → Exportar la app de Bluetooth de fábrica. Guárdala en una USB: es lo que más nos ayuda.']],
+gps:[['Actualiza StradaOS','Desde la 2.63 el mapa también funciona con la ubicación por internet, y la velocidad se calcula si tu GPS no la da.'],['Da el permiso de ubicación','Ajustes de StradaOS → Mapa y clima → ¿El mapa o la velocidad no funcionan? Toca lo que salga con ✗.'],['Enciende la ubicación en «Alta precisión»','En los ajustes de Android de la pantalla → Ubicación. Así también usa internet.'],['Espera 5 minutos a cielo abierto','Bajo techo el GPS no recibe señal. Google Maps puede ubicarte por internet aunque el GPS no reciba.'],['Toma una foto del Diagnóstico del mapa','Ajustes → Mapa y clima → Avanzado → Diagnóstico del mapa.']],
+instalar:[['Descarga el archivo otra vez desde stradaos.org','Si se cortó, Android dice «Error al analizar».'],['Comprueba la versión real de Android','Hace falta Android 4.1 o más nuevo. La app gratuita CPU-Z muestra el número de API.'],['Cópialo a una USB y ábrelo desde la pantalla','Algunos navegadores viejos no descargan bien.'],['Toma una foto del aviso completo','']],
+otra:[['Actualiza StradaOS','Puede que ya esté arreglado.'],['Apaga y enciende la pantalla',''],['Toma fotos o un video corto de lo que pasa','']]}},
+en:{otro:'Español',titulo:'Help and reports · StradaOS',
+h1:"What isn't working on your head unit?",p1:"First we go through what usually fixes it. If it's still the same, you send us the report right here.",
+musica:"Music doesn't show or the buttons don't respond",gps:"The map or the speed doesn't work",instalar:"It won't install or it closes",otra:'Something else',
+tengo:'Already sent one? Type its number',ver:'See the answer',
+h2:'Try this on the head unit',p2:'Tick each step as you go. When you finish, turn the unit off and on and look again.',
+sigue:"It still doesn't work",listo:'It works now!',hb:'Great!',pb:'Thanks for using StradaOS. If anything else fails, we are here.',volver:'Back',
+h3:"Tell us what's happening",p3:'With the files and a good description we can almost always find the cause without asking you again.',
+f1:'What happens, and what did you expect?',f2:'Head unit and car',f2s:'Brand, model or processor, if you know it',f3:'StradaOS version and API number',f3s:'Settings → About',
+f4:'Files',f4s:'The .zip from “Export the factory Bluetooth app” and photos of the diagnostics. Up to 8 files of 95 MB.',
+f5:'Your email or username, so we can reply (optional)',f5s:'You can also check the answer here with your report number.',
+priv:'We only use this to fix StradaOS and delete it after 12 months. Do not send documents or passwords.',privl:'Privacy',enviar:'Send report',
+h4:'Thank you! We got it',p4:'This is your number. Keep it: with it you can see the answer on this same page.',inicio:'Go to the home page',
+ho:"Sending isn't available right now",po:'In the meantime, write to us on GitHub or by email and attach the files.',
+subiendo:'Uploading {0} of {1}…',grande:'This file is over 95 MB: ',tipo:"That type of file can't be sent: ",muchos:'The limit is 8 files.',
+red:"It couldn't be sent. Check your internet and try again.",limite:"You've sent several reports today. Try again tomorrow.",tarde:'We got the report, but these files could not be uploaded: ',
+no:"We couldn't find that number. Check that it's complete.",estados:{'en revisión':'Under review. No answer yet.',respondido:'Answered',resuelto:'Solved'},
+c:{musica:[['Update StradaOS','Every version learns to read more units. Yours may already be included.'],['Allow notification access','StradaOS settings → Music → No music showing? Tap whatever shows ✗.'],['Play a song and change it once','Many units only announce the song when it changes.'],['Leave the player source on “Automatic”','Settings → Music → Player source.'],['With a song playing, export the factory Bluetooth app','Settings → Music → Export the factory Bluetooth app. Save it to a USB drive: it is what helps us most.']],
+gps:[['Update StradaOS','From 2.63 the map also works with internet location, and the speed is calculated if your GPS does not provide it.'],['Allow the location permission','StradaOS settings → Map & weather → Map or speed not working? Tap whatever shows ✗.'],['Set location to “High accuracy”','In the unit’s Android settings → Location. That way it also uses the internet.'],['Wait 5 minutes under open sky','GPS gets no signal indoors. Google Maps can find you over the internet even when the GPS gets nothing.'],['Take a photo of the Map diagnostics','Settings → Map & weather → Advanced → Map diagnostics.']],
+instalar:[['Download the file again from stradaos.org','If it was cut off, Android says “Parse error”.'],['Check the real Android version','You need Android 4.1 or newer. The free CPU-Z app shows the API number.'],['Copy it to a USB drive and open it on the unit','Some old browsers do not download properly.'],['Take a photo of the whole message','']],
+otra:[['Update StradaOS','It may already be fixed.'],['Turn the unit off and on',''],['Take photos or a short video of what happens','']]}}};
+var $=function(i){return document.getElementById(i)},L=/^es/i.test(navigator.language||'es')?'es':'en',q=new URLSearchParams(location.search),tema='otra',list=[];
+if(q.get('l')==='en'||q.get('l')==='es')L=q.get('l');
+function paint(){var t=T[L];document.documentElement.lang=L;document.title=t.titulo;$('lang').textContent=t.otro;
+document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t[e.getAttribute('data-t')]});checks()}
+function show(id){['s1','s2','s2b','s3','s4','off'].forEach(function(x){$(x).classList.toggle('hide',x!==id)});scrollTo(0,0)}
+function checks(){var b=$('chk');b.textContent='';T[L].c[tema].forEach(function(c){var l=document.createElement('label'),i=document.createElement('input'),s=document.createElement('span'),h=document.createElement('b');
+i.type='checkbox';h.textContent=c[0];s.appendChild(h);s.appendChild(document.createTextNode(c[1]));l.appendChild(i);l.appendChild(s);b.appendChild(l)})}
+$('lang').onclick=function(){L=L==='es'?'en':'es';paint()};
+document.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){tema=b.getAttribute('data-k');checks();show('s2')}});
+$('good').onclick=function(){show('s2b')};
+$('bad').onclick=function(){show('s3');fetch(API+'/estado').then(function(r){return r.json()}).then(function(j){if(!j.ok)show('off')}).catch(function(){show('off')})};
+$('up').onchange=function(){var e=$('err'),t=T[L];e.textContent='';
+[].forEach.call(this.files,function(f){if(!/\.(zip|jpe?g|png|webp|txt)$/i.test(f.name))e.textContent=t.tipo+f.name;else if(f.size>95*1048576)e.textContent=t.grande+f.name;else if(list.length>=8)e.textContent=t.muchos;else if(!list.some(function(o){return o.name===f.name&&o.size===f.size}))list.push(f)});
+this.value='';files()};
+function files(){var u=$('files');u.textContent='';list.forEach(function(f){var l=document.createElement('li');l.textContent='✓ '+f.name+' · '+(f.size/1048576).toFixed(1)+' MB';u.appendChild(l)})}
+function put(id,k,f,on){return new Promise(function(ok,no){var x=new XMLHttpRequest();x.open('PUT',API+'/archivo?id='+encodeURIComponent(id)+'&k='+encodeURIComponent(k)+'&n='+encodeURIComponent(f.name));
+x.upload.onprogress=function(e){if(e.lengthComputable)on(e.loaded/e.total)};x.onload=function(){x.status===200?ok():no()};x.onerror=no;x.send(f)})}
+$('form').onsubmit=function(ev){ev.preventDefault();var t=T[L],b=$('send');b.disabled=true;$('err').textContent='';
+var v=function(i){return $(i).value.trim()};
+fetch(API+'/nuevo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tema:tema,nota:v('nota'),equipo:v('equipo'),version:v('version'),contacto:v('contacto'),sitio:v('sitio'),idioma:L,canal:'web'})})
+.then(function(r){if(r.status===429)throw 'limite';if(!r.ok)throw 'red';return r.json()}).then(function(j){
+var bad=[],i=0;$('prog').classList.toggle('hide',!list.length);
+function next(){if(i>=list.length)return;var f=list[i++];$('pt').textContent=t.subiendo.replace('{0}',i).replace('{1}',list.length);
+return put(j.id,j.subir,f,function(p){$('bar').style.width=Math.round(p*100)+'%'}).catch(function(){bad.push(f.name)}).then(next)}
+return Promise.resolve(next()).then(function(){$('id').textContent=j.id;$('late').textContent=bad.length?t.tarde+bad.join(', '):'';show('s4')})
+}).catch(function(e){$('err').textContent=t[e]||t.red;b.disabled=false;$('prog').classList.add('hide')})};
+$('look').onsubmit=function(ev){ev.preventDefault();var a=$('ans'),n=$('num').value.trim();a.textContent='…';
+fetch(API+'/ver?id='+encodeURIComponent(n)).then(function(r){if(r.status===404)throw 'no';if(!r.ok)throw 'red';return r.json()}).then(function(j){a.textContent=(T[L].estados[j.estado]||j.estado)+(j.respuesta?': '+j.respuesta:'')}).catch(function(e){a.textContent=T[L][e]||T[L].red})};
+paint();var k=q.get('tema');if(k&&T.es.c[k]){tema=k;checks();show('s2')}
+if(q.get('r')){$('num').value=q.get('r')}
+})();
+</script>
+</body>
+</html>

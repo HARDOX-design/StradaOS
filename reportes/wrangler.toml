@@ -1,0 +1,17 @@
+# Servicio de reportes de StradaOS (2.63). Lo instala .github/workflows/reportes.yml.
+# Guarda cada reporte como un issue, y su .zip y sus fotos como archivos, en el repositorio PRIVADO REPO.
+name = "stradaos-reportes"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[triggers]
+crons = ["0 7 1 * *"]
+
+[vars]
+REPO = "lordnordic-debug/StradaOS-reportes"
+POR_DIA = "5"
+
+[[kv_namespaces]]
+binding = "LIMITES"
+id = "KV_ID"
