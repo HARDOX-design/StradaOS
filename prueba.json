@@ -3,5 +3,6 @@
   "min": 20,
   "free": true,
   "free_min": 20,
-  "api": "https://stradaos-pruebas.stradaoslauncher.workers.dev"
+  "api": "https://stradaos-pruebas.stradaoslauncher.workers.dev",
+  "reportes": "https://stradaos-reportes.stradaoslauncher.workers.dev"
 }
