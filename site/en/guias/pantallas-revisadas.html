@@ -5,11 +5,11 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <script>(function(d){var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='oscuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches?'claro':'oscuro';d.setAttribute('data-tema',t)})(document.documentElement)</script>
 <title>Android car head units reviewed case by case: what failed and how it ended · StradaOS</title>
-<meta content="Seventeen real units with their chip, true Android version and car: what didn&#x27;t work, what the cause was, which StradaOS version fixed it and what is still open." name="description"/>
+<meta content="Twenty real units with their chip, true Android version and car: what didn&#x27;t work, what the cause was, which StradaOS version fixed it and what is still open." name="description"/>
 <meta content="#0A0B0E" name="theme-color"/>
 <meta content="StradaOS" property="og:site_name"/>
 <meta content="Android car head units reviewed case by case: what failed and how it ended · StradaOS" property="og:title"/>
-<meta content="Seventeen real units with their chip, true Android version and car: what didn&#x27;t work, what the cause was, which StradaOS version fixed it and what is still open." property="og:description"/>
+<meta content="Twenty real units with their chip, true Android version and car: what didn&#x27;t work, what the cause was, which StradaOS version fixed it and what is still open." property="og:description"/>
 <meta content="https://stradaos.org/img/og.png" property="og:image"/>
 <meta content="https://stradaos.org/en/guias/pantallas-revisadas.html" property="og:url"/>
 <meta content="en_US" property="og:locale"/>
@@ -24,7 +24,7 @@
 <link href="/doc.css" rel="stylesheet"/>
 <meta content="ca-pub-6147538339346917" name="google-adsense-account"/>
 <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6147538339346917"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Android car head units reviewed case by case: what failed and how it ended", "description": "Seventeen real units with their chip, true Android version and car: what didn't work, what the cause was, which StradaOS version fixed it and what is still open.", "inLanguage": "en", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "StradaOS", "url": "https://stradaos.org/"}, "publisher": {"@type": "Organization", "name": "StradaOS", "logo": {"@type": "ImageObject", "url": "https://stradaos.org/img/logo-192.png"}}, "mainEntityOfPage": "https://stradaos.org/en/guias/pantallas-revisadas.html", "image": "https://stradaos.org/img/og.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Android car head units reviewed case by case: what failed and how it ended", "description": "Twenty real units with their chip, true Android version and car: what didn't work, what the cause was, which StradaOS version fixed it and what is still open.", "inLanguage": "en", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "StradaOS", "url": "https://stradaos.org/"}, "publisher": {"@type": "Organization", "name": "StradaOS", "logo": {"@type": "ImageObject", "url": "https://stradaos.org/img/logo-192.png"}}, "mainEntityOfPage": "https://stradaos.org/en/guias/pantallas-revisadas.html", "image": "https://stradaos.org/img/og.png"}</script>
 </head>
 <body>
 <div class="lee" aria-hidden="true"><i data-lee></i></div>
@@ -51,7 +51,10 @@
 <tr><td>FYT, UIS7862 · Android 10 · 1920×720</td><td>Mazda 6 2016</td><td>No Bluetooth song or buttons</td><td>Solved in 2.49.0. The factory Bluetooth app must be opened once before sound comes out</td></tr>
 <tr><td>FYT, UIS8581A (TS18) · Android 10, though it claims 13</td><td>Renault Logan 2024</td><td>No USB or Bluetooth song, and map beeps muted the radio</td><td>Song in 2.49.0; buttons and beeps in 2.58.0</td></tr>
 <tr><td>Topway (<code>com.tw.bt</code>)</td><td>Volkswagen Jetta</td><td>No Bluetooth song or buttons</td><td>Solved in 2.47.0</td></tr>
-<tr><td>Topway TS10S, UIS7862A · Android 12</td><td>Mazda CX-5 2019</td><td>An old Bluetooth song covered the one playing in YouTube Music</td><td>Solved in 2.57.0. Sometimes the phone stays silent until the Bluetooth source is selected: still open</td></tr>
+<tr><td>Topway TS10S, UIS7862A · Android 12</td><td>Mazda CX-5 2019</td><td>An old Bluetooth song covered the one playing in YouTube Music</td><td>Solved in 2.57.0. Sometimes the phone stayed silent until the Bluetooth source was selected: corrected in 2.63.0, waiting for confirmation</td></tr>
+<tr><td>Topway, Allwinner T3 · Android 8.1, though it claims 12</td><td>Chevrolet Trailblazer</td><td>Neither USB nor phone music showed up, and the buttons did nothing</td><td>Corrected in 2.63.0, waiting for confirmation</td></tr>
+<tr><td>Topway, Unisoc sp7731e · Android 8.1</td><td>Kia Sportage 2008</td><td>Music from the factory USB player was missing</td><td>Corrected in 2.63.0, waiting for confirmation. The factory radio never says which station is on: no solution</td></tr>
+<tr><td>AC8227L (B9320) · Android 8.1, though it claims 9.1</td><td>Jeep Patriot 2013</td><td>Local music and the factory radio were missing</td><td>Corrected in 2.63.0, waiting for confirmation</td></tr>
 <tr><td>Topway, Unisoc sp7731e · Android 8.1</td><td>Not stated</td><td>No title, and ▶ never paused</td><td>Title confirmed in 2.62.0; pause is in that version, waiting for confirmation</td></tr>
 <tr><td>NWD, Allwinner T3 · Android 10</td><td>Hyundai Tucson 2013</td><td>The song showed up, but the buttons did nothing</td><td>Solved in 2.55.1, confirmed by the owner</td></tr>
 <tr><td>NWD, K2401</td><td>Not stated</td><td>Music from the factory USB player was missing</td><td>Solved in 2.57.0</td></tr>
@@ -68,7 +71,7 @@
 
 <h2 id="s2">What comes up again and again</h2>
 <p><b>The Android version on the box is usually false.</b> One owner wrote that the app said 13 but he suspected 10, and he was right. Another reported “Android 15 (API 28)”, which is impossible: API 28 is Android 9. The API number doesn't lie; see <a href="/en/guias/pantalla-android-real.html">which Android your screen really runs</a>.</p>
-<p><b>Bluetooth music is the most common problem,</b> and not because sound fails, but because every maker keeps the title and the buttons in a different place. Most of the seventeen cases above are of that kind. If it's yours too, continue with <a href="/en/guias/bluetooth-por-fabricante.html">how each maker shares Bluetooth music</a>.</p>
+<p><b>Bluetooth music is the most common problem,</b> and not because sound fails, but because every maker keeps the title and the buttons in a different place. Most of the twenty cases above are of that kind. If it's yours too, continue with <a href="/en/guias/bluetooth-por-fabricante.html">how each maker shares Bluetooth music</a>.</p>
 <p><b>Two units with the same chip can behave in opposite ways.</b> The UIS7862 appears in an FYT and in a Topway, and their fixes have nothing in common. The Allwinner T3 appears in at least three platforms. Buying “the one with the same processor” guarantees nothing.</p>
 
 <div class="ad-slot" aria-hidden="true"></div>

@@ -1,5 +1,5 @@
 <!--title: Pantallas Android de carro revisadas caso por caso: qué fallaba y cómo quedó-->
-<!--desc: Diecisiete radios reales con su chip, su Android verdadero y su carro: qué no funcionaba, cuál era la causa, qué versión de StradaOS lo arregló y qué sigue pendiente.-->
+<!--desc: Veinte radios reales con su chip, su Android verdadero y su carro: qué no funcionaba, cuál era la causa, qué versión de StradaOS lo arregló y qué sigue pendiente.-->
 <!--date: 2027-01-01-->
 <h1>Pantallas Android de carro revisadas caso por caso</h1>
 <p class="muted">Guía · 7 minutos de lectura</p>
@@ -15,7 +15,10 @@
 <tr><td>FYT, UIS7862 · Android 10 · 1920×720</td><td>Mazda 6 2016</td><td>Sin canción ni botones por Bluetooth</td><td>Resuelto en la 2.49.0. La primera vez hay que abrir la app Bluetooth de fábrica para que suene</td></tr>
 <tr><td>FYT, UIS8581A (TS18) · Android 10, aunque dice 13</td><td>Renault Logan 2024</td><td>Sin canción por USB ni Bluetooth, y los pitidos del mapa dejaban muda la radio</td><td>Canción en la 2.49.0; botones y pitidos en la 2.58.0</td></tr>
 <tr><td>Topway (<code>com.tw.bt</code>)</td><td>Volkswagen Jetta</td><td>Sin canción ni botones por Bluetooth</td><td>Resuelto en la 2.47.0</td></tr>
-<tr><td>Topway TS10S, UIS7862A · Android 12</td><td>Mazda CX-5 2019</td><td>Una canción vieja del Bluetooth tapaba la de YouTube Music</td><td>Resuelto en la 2.57.0. En algunos casos el celular no suena hasta elegir la fuente Bluetooth: pendiente</td></tr>
+<tr><td>Topway TS10S, UIS7862A · Android 12</td><td>Mazda CX-5 2019</td><td>Una canción vieja del Bluetooth tapaba la de YouTube Music</td><td>Resuelto en la 2.57.0. En algunos casos el celular no sonaba hasta elegir la fuente Bluetooth: corregido en la 2.63.0, a la espera de confirmación</td></tr>
+<tr><td>Topway, Allwinner T3 · Android 8.1, aunque dice 12</td><td>Chevrolet Trailblazer</td><td>Ni la música USB ni la del celular aparecían, y los botones no servían</td><td>Corregido en la 2.63.0, a la espera de confirmación</td></tr>
+<tr><td>Topway, Unisoc sp7731e · Android 8.1</td><td>Kia Sportage 2008</td><td>La música USB de fábrica no aparecía</td><td>Corregido en la 2.63.0, a la espera de confirmación. La radio de fábrica no avisa qué emisora suena: sin solución</td></tr>
+<tr><td>AC8227L (B9320) · Android 8.1, aunque dice 9.1</td><td>Jeep Patriot 2013</td><td>La música local y la radio de fábrica no aparecían</td><td>Corregido en la 2.63.0, a la espera de confirmación</td></tr>
 <tr><td>Topway, Unisoc sp7731e · Android 8.1</td><td>No indicado</td><td>Sin título, y ▶ nunca pausaba</td><td>Título confirmado en la 2.62.0; la pausa está en esa versión, a la espera de confirmación</td></tr>
 <tr><td>NWD, Allwinner T3 · Android 10</td><td>Hyundai Tucson 2013</td><td>Salía la canción, pero los botones no hacían nada</td><td>Resuelto en la 2.55.1, confirmado por el dueño</td></tr>
 <tr><td>NWD, K2401</td><td>No indicado</td><td>La música USB de fábrica no aparecía</td><td>Resuelto en la 2.57.0</td></tr>
@@ -32,7 +35,7 @@
 
 <h2>Lo que se repite en casi todos los casos</h2>
 <p><b>La versión de Android de la caja suele ser falsa.</b> Un dueño escribió «según la app dice 13, yo sospecho que es 10», y tenía razón. Otro reportó «Android 15 (API 28)», que es imposible: la API 28 es Android 9. El número de API no miente; te explicamos cómo verlo en <a href="@/guias/pantalla-android-real.html">qué Android tiene de verdad tu pantalla</a>.</p>
-<p><b>El problema más común es la música por Bluetooth,</b> y no porque el sonido falle, sino porque cada fabricante guarda el título y los botones en un lugar distinto. De los diecisiete casos de la tabla, la gran mayoría es de ese tipo. Si es el tuyo, sigue con <a href="@/guias/bluetooth-por-fabricante.html">cómo reparte la música cada fabricante</a>.</p>
+<p><b>El problema más común es la música por Bluetooth,</b> y no porque el sonido falle, sino porque cada fabricante guarda el título y los botones en un lugar distinto. De los veinte casos de la tabla, la gran mayoría es de ese tipo. Si es el tuyo, sigue con <a href="@/guias/bluetooth-por-fabricante.html">cómo reparte la música cada fabricante</a>.</p>
 <p><b>Dos radios con el mismo chip pueden comportarse al revés.</b> El UIS7862 aparece en una FYT y en una Topway, y necesitaron arreglos que no se parecen en nada. El Allwinner T3 aparece en al menos tres plataformas. Por eso comprar «la que tiene el mismo procesador» no garantiza nada.</p>
 
 <!--ad-->
