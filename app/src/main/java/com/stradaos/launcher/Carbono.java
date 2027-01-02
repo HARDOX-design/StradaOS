@@ -527,7 +527,7 @@ final class Carbono {
                 if (Math.abs(target - val) < 5) { val = target; last = 0; }
                 else { last = now; postInvalidateOnAnimation(); }
             }
-            float w = getWidth(), f = Main.FONT;
+            float w = getWidth(), f = Main.fontUi();
             pLab.setColor(muted);
             pLab.setTextSize(14 * s * f);
             c.drawText("rpm", w, 15 * s, pLab);

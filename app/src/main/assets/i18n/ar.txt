@@ -2710,3 +2710,54 @@ Espera a que el mapa encuentre tu ubicación	انتظر حتى تجد الخري
 Mostrar el saludo	إظهار التحية
 «Buenos días» y tu nombre, arriba en la pantalla de inicio	«صباح الخير» واسمك في أعلى الشاشة الرئيسية
 {} no muestra el saludo	{} لا يعرض التحية
+# 2.63
+Gigante	عملاق
+Ubicación por internet · aproximada	الموقع عبر الإنترنت · تقريبي
+Sin GPS	لا يوجد GPS
+¿Dónde quieres ver la ruta?	أين تريد رؤية المسار؟
+En el mapa de StradaOS la ruta sale aquí mismo. En otra app se abre Google Maps, Waze u otra.\n\nLo puedes cambiar después en Ajustes → Mapa y clima.	على خريطة StradaOS يظهر المسار هنا مباشرة. أما التطبيق الآخر فيفتح خرائط Google أو Waze أو غيرهما.\n\nيمكنك تغيير ذلك لاحقًا من الإعدادات → الخريطة والطقس.
+En otra app	في تطبيق آخر
+¿Qué no funciona?	ما الذي لا يعمل؟
+La música no aparece o los botones no responden	الموسيقى لا تظهر أو الأزرار لا تستجيب
+El mapa o la velocidad no funcionan	الخريطة أو السرعة لا تعمل
+Otra cosa	شيء آخر
+StradaOS puede leer la canción de tus apps	يمكن لـ StradaOS قراءة الأغنية من تطبيقاتك
+StradaOS no tiene permiso para leer la canción. Toca para activarlo	ليس لدى StradaOS إذن لقراءة الأغنية. المس لتفعيله
+Hay música sonando	هناك موسيقى قيد التشغيل
+No se detecta música. Pon una canción, cámbiala una vez y vuelve aquí	لم يتم اكتشاف موسيقى. شغّل أغنية وبدّلها مرة واحدة ثم عد إلى هنا
+La fuente del reproductor está en automática	مصدر المشغّل تلقائي
+El reproductor está fijo en una sola app. Toca para ponerlo en automático	المشغّل مثبت على تطبيق واحد. المس لجعله تلقائيًا
+StradaOS tiene permiso de ubicación	لدى StradaOS إذن الموقع
+Falta el permiso de ubicación. Toca para darlo	إذن الموقع غير موجود. المس لمنحه
+La ubicación de la pantalla está encendida	موقع الشاشة مفعّل
+La ubicación de la pantalla está apagada. Toca para encenderla	موقع الشاشة متوقف. المس لتشغيله
+La ubicación por internet está encendida	الموقع عبر الإنترنت مفعّل
+La ubicación por internet está apagada. Toca y elige «Alta precisión», si tu pantalla la tiene	الموقع عبر الإنترنت متوقف. المس واختر «دقة عالية» إن وُجدت في شاشتك
+El GPS de la pantalla funciona	نظام GPS في الشاشة يعمل
+El GPS todavía no da señal. Saca el carro a cielo abierto 5 minutos; si sigue igual, revisa la antena GPS	لا توجد إشارة GPS بعد. ضع السيارة تحت سماء مفتوحة 5 دقائق؛ وإن لم يتغير شيء فافحص هوائي GPS
+El mapa en vivo está encendido	الخريطة المباشرة مفعّلة
+El mapa en vivo está apagado. Toca para abrir sus ajustes	الخريطة المباشرة متوقفة. المس لفتح إعداداتها
+Revisa esto primero	تحقق من هذا أولًا
+Sigue sin funcionar	ما زال لا يعمل
+Ya funciona	يعمل الآن
+Enviar el reporte desde tu celular	أرسل البلاغ من هاتفك
+Guarda el archivo con «Exportar la app de Bluetooth de fábrica», toma fotos del Diagnóstico del reproductor y súbelos en esta página:	احفظ الملف عبر «تصدير تطبيق البلوتوث الأصلي» والتقط صورًا لتشخيص المشغّل وارفعها في هذه الصفحة:
+Toma fotos del diagnóstico y súbelas en esta página:	التقط صورًا للتشخيص وارفعها في هذه الصفحة:
+Se envía al equipo de StradaOS: el diagnóstico, el modelo de tu pantalla y lo que escribas aquí. No se envía tu ubicación, tus contactos ni nada de tu celular.	يُرسل إلى فريق StradaOS: التشخيص وطراز شاشتك وما تكتبه هنا. لا يُرسل موقعك ولا جهات اتصالك ولا أي شيء من هاتفك.
+También las apps de fábrica de Bluetooth, música y radio, para aprender a leerlas	وكذلك تطبيقات المصنع للبلوتوث والموسيقى والراديو لنتعلم قراءتها
+¿Qué pasa? Marca y modelo del carro o la pantalla	ماذا يحدث؟ ماركة وطراز السيارة أو الشاشة
+Tu correo o usuario, para responderte (opcional)	بريدك أو اسم المستخدم للرد عليك (اختياري)
+Enviar reporte	إرسال بلاغ
+Enviar	إرسال
+Enviando… no apagues la pantalla	جارٍ الإرسال… لا تطفئ الشاشة
+Enviando…	جارٍ الإرسال…
+Ya enviaste varios reportes hoy. Inténtalo mañana	لقد أرسلت عدة بلاغات اليوم. حاول غدًا
+No se pudo enviar. Revisa el internet de la pantalla	تعذر الإرسال. تحقق من الإنترنت في الشاشة
+¡Gracias! Reporte enviado	شكرًا! تم إرسال البلاغ
+Tu número de reporte es	رقم بلاغك هو
+Consulta la respuesta en stradaos.org/reporte con ese número.	اطّلع على الرد في stradaos.org/reporte بهذا الرقم.
+El archivo no alcanzó a subir, pero el diagnóstico sí llegó.	لم يكتمل رفع الملف، لكن التشخيص وصل.
+¿No aparece la música?	الموسيقى لا تظهر؟
+Revisa qué falta y, si sigue igual, envía el reporte	تحقق مما ينقص، وإن لم يتغير شيء فأرسل البلاغ
+¿El mapa o la velocidad no funcionan?	الخريطة أو السرعة لا تعمل؟
+Ayuda y reportes	المساعدة والبلاغات

@@ -479,7 +479,7 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
     private TextView tv(String s, float size, int color, boolean bold) {
         TextView t = new TextView(getContext());
         t.setText(s);
-        t.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * k * Main.FONT);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * k * Main.fontUi());
         t.setTextColor(color);
         t.setIncludeFontPadding(false);
         if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
@@ -546,11 +546,11 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
             txt.setColor(has ? Main.TEXT : Main.MUTED);
             txt.setTypeface(Typeface.DEFAULT_BOLD);
             String v = has ? s.text() : "—";
-            txt.setTextSize(px(v.length() > 4 ? 24 : 30) * Main.FONT);
+            txt.setTextSize(px(v.length() > 4 ? 24 : 30) * Main.fontUi());
             c.drawText(v, w / 2, h / 2 + px(8), txt);
             txt.setTypeface(Typeface.DEFAULT);
             txt.setColor(Main.MUTED);
-            txt.setTextSize(px(12) * Main.FONT);
+            txt.setTextSize(px(12) * Main.fontUi());
             c.drawText(s.dunit(), w / 2, h / 2 + px(28), txt);
         }
     }

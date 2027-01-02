@@ -2713,3 +2713,54 @@ Espera a que el mapa encuentre tu ubicación	Aguarde o mapa encontrar sua locali
 Mostrar el saludo	Mostrar a saudação
 «Buenos días» y tu nombre, arriba en la pantalla de inicio	“Bom dia” e seu nome, no alto da tela inicial
 {} no muestra el saludo	{} não mostra a saudação
+# 2.63
+Gigante	Gigante
+Ubicación por internet · aproximada	Localização pela internet · aproximada
+Sin GPS	Sem GPS
+¿Dónde quieres ver la ruta?	Onde você quer ver a rota?
+En el mapa de StradaOS la ruta sale aquí mismo. En otra app se abre Google Maps, Waze u otra.\n\nLo puedes cambiar después en Ajustes → Mapa y clima.	No mapa do StradaOS a rota aparece aqui mesmo. Em outro app abre o Google Maps, Waze ou outro.\n\nVocê pode mudar depois em Configurações → Mapa e clima.
+En otra app	Em outro app
+¿Qué no funciona?	O que não funciona?
+La música no aparece o los botones no responden	A música não aparece ou os botões não respondem
+El mapa o la velocidad no funcionan	O mapa ou a velocidade não funcionam
+Otra cosa	Outra coisa
+StradaOS puede leer la canción de tus apps	O StradaOS pode ler a música dos seus apps
+StradaOS no tiene permiso para leer la canción. Toca para activarlo	O StradaOS não tem permissão para ler a música. Toque para ativar
+Hay música sonando	Há música tocando
+No se detecta música. Pon una canción, cámbiala una vez y vuelve aquí	Nenhuma música detectada. Toque uma música, troque uma vez e volte aqui
+La fuente del reproductor está en automática	A fonte do player está automática
+El reproductor está fijo en una sola app. Toca para ponerlo en automático	O player está fixo em um só app. Toque para deixar automático
+StradaOS tiene permiso de ubicación	O StradaOS tem permissão de localização
+Falta el permiso de ubicación. Toca para darlo	Falta a permissão de localização. Toque para permitir
+La ubicación de la pantalla está encendida	A localização da central está ligada
+La ubicación de la pantalla está apagada. Toca para encenderla	A localização da central está desligada. Toque para ligar
+La ubicación por internet está encendida	A localização pela internet está ligada
+La ubicación por internet está apagada. Toca y elige «Alta precisión», si tu pantalla la tiene	A localização pela internet está desligada. Toque e escolha “Alta precisão”, se a sua central tiver
+El GPS de la pantalla funciona	O GPS da central funciona
+El GPS todavía no da señal. Saca el carro a cielo abierto 5 minutos; si sigue igual, revisa la antena GPS	O GPS ainda não tem sinal. Deixe o carro a céu aberto por 5 minutos; se continuar igual, verifique a antena GPS
+El mapa en vivo está encendido	O mapa ao vivo está ligado
+El mapa en vivo está apagado. Toca para abrir sus ajustes	O mapa ao vivo está desligado. Toque para abrir as configurações
+Revisa esto primero	Verifique isto primeiro
+Sigue sin funcionar	Continua sem funcionar
+Ya funciona	Já funciona
+Enviar el reporte desde tu celular	Enviar o relatório pelo celular
+Guarda el archivo con «Exportar la app de Bluetooth de fábrica», toma fotos del Diagnóstico del reproductor y súbelos en esta página:	Salve o arquivo com “Exportar o app de Bluetooth de fábrica”, tire fotos do Diagnóstico do player e envie tudo nesta página:
+Toma fotos del diagnóstico y súbelas en esta página:	Tire fotos do diagnóstico e envie nesta página:
+Se envía al equipo de StradaOS: el diagnóstico, el modelo de tu pantalla y lo que escribas aquí. No se envía tu ubicación, tus contactos ni nada de tu celular.	É enviado à equipe do StradaOS: o diagnóstico, o modelo da sua central e o que você escrever aqui. Não são enviados sua localização, seus contatos nem nada do seu celular.
+También las apps de fábrica de Bluetooth, música y radio, para aprender a leerlas	Também os apps de fábrica de Bluetooth, música e rádio, para aprender a lê-los
+¿Qué pasa? Marca y modelo del carro o la pantalla	O que acontece? Marca e modelo do carro ou da central
+Tu correo o usuario, para responderte (opcional)	Seu e-mail ou usuário, para respondermos (opcional)
+Enviar reporte	Enviar relatório
+Enviar	Enviar
+Enviando… no apagues la pantalla	Enviando… não desligue a central
+Enviando…	Enviando…
+Ya enviaste varios reportes hoy. Inténtalo mañana	Você já enviou vários relatórios hoje. Tente amanhã
+No se pudo enviar. Revisa el internet de la pantalla	Não foi possível enviar. Verifique a internet da central
+¡Gracias! Reporte enviado	Obrigado! Relatório enviado
+Tu número de reporte es	O número do seu relatório é
+Consulta la respuesta en stradaos.org/reporte con ese número.	Veja a resposta em stradaos.org/reporte com esse número.
+El archivo no alcanzó a subir, pero el diagnóstico sí llegó.	O arquivo não foi enviado, mas o diagnóstico chegou.
+¿No aparece la música?	A música não aparece?
+Revisa qué falta y, si sigue igual, envía el reporte	Veja o que falta e, se continuar igual, envie o relatório
+¿El mapa o la velocidad no funcionan?	O mapa ou a velocidade não funcionam?
+Ayuda y reportes	Ajuda e relatórios

@@ -1,0 +1,11 @@
+Units without a GPS antenna: the map and weather use internet location.
+
+Speed is calculated when the GPS doesn't report it.
+
+XXL and 3XL text and giant icons, in every theme.
+
+Tap the map button to choose where to see the route.
+
+New help: what to check if music or speed doesn't work.
+
+Topway and AC8227L: USB music. Topway T3: Bluetooth song info.

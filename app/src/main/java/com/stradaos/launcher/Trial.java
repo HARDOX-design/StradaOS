@@ -133,6 +133,8 @@ final class Trial {
                     if (f >= 5 && f <= 120) e.putInt("try_free_min", f);
                     String a = o.optString("api", "");
                     if (okApi(a)) e.putString("try_api", a);
+                    String rp = o.optString("reportes", "");      // 2.63: servicio de «Enviar reporte» («» = apagado)
+                    e.putString("report_api", Report.okApi(rp) ? rp : "");
                     e.apply();
                     return;
                 } catch (Throwable e) {

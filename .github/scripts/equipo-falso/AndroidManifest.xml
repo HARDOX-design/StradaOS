@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.falso.equipo" android:versionCode="1" android:versionName="1">
+<uses-sdk android:minSdkVersion="16" android:targetSdkVersion="25"/>
+<application android:label="EquipoFalso">
+<receiver android:name="com.falso.equipo.Oye" android:exported="true"><intent-filter>
+<action android:name="com.tw.music.action.prev"/><action android:name="com.tw.music.action.next"/><action android:name="com.tw.music.action.pp"/>
+<action android:name="xy.android.nextmedia"/><action android:name="xy.android.previousmedia"/><action android:name="xy.android.playpause"/><action android:name="xy.fmradio.quit"/>
+<action android:name="com.txznet.launcher.btmusic.action.send"/><action android:name="com.txznet.launcher.bt.action.send"/><action android:name="com.txznet.launcher.radio.action.send"/>
+<action android:name="com.falso.equipo.PON"/>
+</intent-filter></receiver>
+</application></manifest>

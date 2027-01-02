@@ -107,6 +107,9 @@ public class NowPlaying {
         // 2.56.1 (Jeffer, NWD K2401): música USB de la app de fábrica com.nwd.android.music.ui (solo si está; ver NwdMusic)
         boolean nwdMusic = NwdMusic.check(ctx);
         if (nwdMusic) { f.addAction(NwdMusic.TIME); f.addAction(NwdMusic.DIED); }
+        if (tw) { f.addAction(Tw.TXZ_SONG); f.addAction(Tw.TXZ_BT); }   // 2.63: TW con chip T3 (ver Tw)
+        boolean unit = UnitMusic.check(ctx);                             // 2.63 (Anselmo, #145, #110): solo si están esas apps
+        if (unit) UnitMusic.listen(f);
         // Versión Play (targetSdk 36): desde Android 14 hay que decir que el receptor escucha a otras apps (los avisos
         // de música de la radio y de los reproductores no son del sistema); sin eso Android no lo registra
         try {
@@ -127,6 +130,8 @@ public class NowPlaying {
         if (NwdBt.check(ctx)) NwdBt.bind(ctx);
         active = this;
         if (nwdMusic) ui.postDelayed(nwdMusicAsk, 1500);
+        ui.removeCallbacks(unitCheck);
+        if (unit) ui.postDelayed(unitCheck, 2000);
         FytSound.start(ctx);                               // 2.58 (#129): solo pantallas FYT
         // 2.58 (#167, #169, #132): Microntek, nFore y Goodocom, solo si está su app de fábrica (ver FactoryBt)
         if (FactoryBt.check(ctx)) FactoryBt.start(ctx, new FactoryBt.Listener() { public void onFactoryBt() { handleFactoryBt(); } });
@@ -246,6 +251,8 @@ public class NowPlaying {
         twOldPlaying = null;
         ui.removeCallbacks(nwdMusicAsk);
         ui.removeCallbacks(nwdMusicQuiet);
+        ui.removeCallbacks(unitCheck);
+        ui.removeCallbacks(twTxz);
         if (registered) { try { ctx.unregisterReceiver(receiver); } catch (Throwable ignored) { } registered = false; }
         unregisterDisplay();
     }
@@ -263,6 +270,8 @@ public class NowPlaying {
                 if (NwdMusic.present && NwdMusic.DIED.equals(a)) { emit(NwdMusic.onDied()); return; }
                 if (x == null) return;
                 if (NwdMusic.present && handleNwdMusic(a, x)) return;
+                if (UnitMusic.mine(a)) { handleUnit(UnitMusic.on(a, x)); return; }
+                if (Tw.TXZ_SONG.equals(a) || Tw.TXZ_BT.equals(a)) { handleTxz(a, x); return; }
                 if (handleVendor(a, x)) return;
                 if (AvrcpMeta.ACTION.equals(a) && android.os.Build.VERSION.SDK_INT >= 21 && handleAvrcp(x)) return;
                 Track t = new Track();
@@ -282,6 +291,31 @@ public class NowPlaying {
             } catch (Throwable ignored) { }
         }
     };
+
+    // ── 2.63: música USB y radio de otras apps de fábrica (ver UnitMusic; solo si están instaladas) ──
+    private void handleUnit(Track t) {
+        if (t == null) return;
+        emit(t);
+        final String p = t.clear ? null : UnitMusic.toRead();
+        if (p != null) new Thread(new Runnable() { public void run() {
+            final NwdMusic.Tags r = NwdMusic.read(p);
+            ui.post(new Runnable() { public void run() {
+                Track n = UnitMusic.onTags(p, r);
+                if (n != null && registered) listener.onTrack(n);
+            }});
+        }}, "equipo-etiquetas").start();
+    }
+
+    private int unitTurn;
+    private final Runnable unitCheck = new Runnable() { public void run() {
+        ui.removeCallbacks(this);
+        if (!registered || !UnitMusic.present) return;
+        if (++unitTurn % 2 == 0) UnitMusic.askRadio(ctx);
+        boolean music = false;
+        try { music = ((AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE)).isMusicActive(); } catch (Throwable ignored) { }
+        handleUnit(UnitMusic.onCheck(music));
+        ui.postDelayed(this, 2000);
+    }};
 
     // ── pantallas NWD: música USB de la app de fábrica com.nwd.android.music.ui (2.56.1; ver NwdMusic) ──
     /** StradaOS abrió con la música ya sonando: se pide la canción (si ya llegó un aviso, no hace falta). */
@@ -391,7 +425,55 @@ public class NowPlaying {
     static volatile Boolean twOldPlaying;
     private String twPendT, twPendA;
 
-    private final Runnable twOldAsk = new Runnable() { public void run() { if (!twOldShown) Tw.askOld(); } };
+    private final Runnable twOldAsk = new Runnable() { public void run() {
+        if (!twOldShown) Tw.askOld();
+        if (Tw.old() && Tw.oldGot == 0 && Tw.txzGot == 0) Tw.askTxz(ctx);   // 2.63: ¿es de las T3?
+    }};
+
+    // ── 2.63: TW con chip T3 (ver Tw.askTxz). SOPORTE A ESA PANTALLA ──
+    private String txzSong;
+    /** Contestó: esa pantalla no avisa sola, se le pregunta cada 4 s. */
+    private final Runnable twTxz = new Runnable() { public void run() {
+        ui.removeCallbacks(this);
+        if (!registered || !Tw.old()) return;
+        Tw.askTxz(ctx);
+        ui.postDelayed(this, 4000);
+    }};
+
+    private void handleTxz(String a, Bundle x) {
+        if (!Tw.old() || Tw.oldGot > 0 || !Tw.PKG.equals(x.getString("packageName"))) return;
+        if (Tw.txzGot++ == 0) { ui.removeCallbacks(twTxz); ui.postDelayed(twTxz, 4000); }
+        if (Tw.TXZ_BT.equals(a)) {
+            boolean phone = x.getInt("action", 0) == 1;
+            Tw.txzPhone = phone;
+            if (!phone && txzSong != null) { txzSong = null; twOldSong(null, null, true); }
+            return;
+        }
+        String title = clean(str(x, "title")), artist = clean(str(x, "artist"));
+        if (title == null || Boolean.FALSE.equals(Tw.txzPhone)) return;
+        String k = title + "\n" + artist;
+        if (k.equals(txzSong)) return;
+        // la primera puede ser la que dejó en pausa; si después cambia, es que el celular está sonando
+        if (txzSong != null) { twOldPlaying = true; twPlaying = true; twMovedAt = android.os.SystemClock.elapsedRealtime(); }
+        txzSong = k;
+        Tw.txzLast = "«" + title + "» — " + artist;
+        twOldSong(title, artist, false);
+    }
+
+    /** El botón play/pausa se le mandó al celular por ese camino: la pantalla no avisa el cambio. */
+    void txzToggled() {
+        if (txzSong == null) return;
+        boolean on = !Boolean.TRUE.equals(twOldPlaying);
+        twOldPlaying = on;
+        twPlaying = on;
+        Track t = new Track();
+        t.origin = "bt";
+        t.source = "Bluetooth";
+        t.title = btTitle;
+        t.artist = btArtist;
+        t.playing = on;
+        emit(t);
+    }
 
     private void handleTwOld(String a, Bundle x) {
         Tw.oldGot++;
@@ -480,6 +562,7 @@ public class NowPlaying {
                 twPlaying = true;
                 twMovedAt = android.os.SystemClock.elapsedRealtime();
                 t.playing = true;
+                TwSound.playing(ctx);                      // 2.63 (#183)
                 ui.removeCallbacks(twPause);
                 ui.postDelayed(twPause, 3000);
             } else if (twPlaying) t.playing = true;
@@ -489,6 +572,7 @@ public class NowPlaying {
             // el celular se desconectó (com.tw.bt borra la canción): se deja de mostrar
             if (btTitle == null && btArtist == null) return true;
             btTitle = null; btArtist = null; twPlaying = false; twLastPos = -1;
+            TwSound.gone();
             t.clear = true;
             t.playing = false;
         }

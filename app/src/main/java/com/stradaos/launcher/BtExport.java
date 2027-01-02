@@ -257,7 +257,7 @@ final class BtExport {
     }
 
     /** Escribe el .zip (informe + archivos de cada app) en el destino y lo cierra. */
-    private static Result writeZip(Context c, List<App> apps, final FileOutputStream os) {
+    static Result writeZip(Context c, List<App> apps, final FileOutputStream os) {
         final Result r = new Result();
         ZipOutputStream z = null;
         StringBuilder done = new StringBuilder("Archivos guardados (si este texto no está, el .zip llegó cortado):\n");

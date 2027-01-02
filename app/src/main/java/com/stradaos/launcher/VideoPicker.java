@@ -173,7 +173,7 @@ class VideoPicker extends LinearLayout {
         TextView v = new TextView(getContext());
         v.setText(t);
         v.setTextColor(color);
-        v.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * S * Main.FONT);
+        v.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * S * Main.fontUi());
         if (bold) v.setTypeface(Typeface.DEFAULT_BOLD);
         return v;
     }
